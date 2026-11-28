@@ -7,14 +7,14 @@
     "2026_based": 5019,
     "rookie_frozen_without_box": 158,
     "older_season_based": 7469,
-    "current_updated": 4963,
+    "current_updated": 4960,
     "current_missing_context": 0,
     "roster_without_prior": 21,
     "no_prior_model": 0,
     "current_without_2027": 7367
   },
   "sha256": {
-    "factual": "4075ae732829ba9902c49e7d160d3a8cbf0b4e7e7b7f3faaef4d34361b1983a6",
+    "factual": "7acd819dbea343e44499c25df24eda03564c9fd6e55fb57c45ce85cfbd728b30",
     "historicalTeam": "b15927171d62e48a8f175b96d6461dece650a946027accf856953bde5d44d77c",
     "currentTeam": "5c384cd6e44882b3910aa2600cd18fbd0cf2374226df0a7158fe85873a94efe9",
     "teamGames": null,
