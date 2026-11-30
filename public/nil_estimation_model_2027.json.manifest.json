@@ -11,10 +11,10 @@
     "current_missing_context": 0,
     "roster_without_prior": 21,
     "no_prior_model": 0,
-    "current_without_2027": 7360
+    "current_without_2027": 7359
   },
   "sha256": {
-    "factual": "c1f9bbcdfa32d9af8e31062dfea923e88e46c7e24aedb81c47a5744d84593b80",
+    "factual": "d5036e872d5ca4e7353b7e7d6528af4bc0ce0f0c7912aeea2b34d19068d8af2f",
     "historicalTeam": "b15927171d62e48a8f175b96d6461dece650a946027accf856953bde5d44d77c",
     "currentTeam": "5c0915dfbf142c3d2bf9be05effaa6080316b02475612e76ecb0f87be444022b",
     "teamGames": null,
