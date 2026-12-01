@@ -1,20 +1,20 @@
 {
   "release": "nil-v4-relative-v3-universal-coldstart-v1-2026-10-27",
-  "asOf": "2026-11-30",
+  "asOf": "2026-12-01",
   "count": 12744,
-  "baseCoverage": 0.9983214771001518,
+  "baseCoverage": 0.998321611253197,
   "stats": {
     "2026_based": 5019,
     "rookie_frozen_without_box": 156,
-    "older_season_based": 7471,
-    "current_updated": 4963,
+    "older_season_based": 7472,
+    "current_updated": 4966,
     "current_missing_context": 0,
     "roster_without_prior": 21,
     "no_prior_model": 0,
-    "current_without_2027": 7359
+    "current_without_2027": 7357
   },
   "sha256": {
-    "factual": "1e153771e6559ea70fbca9ffa336512c8720132dd05294ef709fd991b5f31a1a",
+    "factual": "ecde8f0a01d1343664353329781963ad8ac9f6a34c4b0216b7364c89ff7a7d2e",
     "historicalTeam": "b15927171d62e48a8f175b96d6461dece650a946027accf856953bde5d44d77c",
     "currentTeam": "98dc7edd04db99ecbe53b0f017773607fc86a0542ef16fcf2ad014fe6e1a8ee1",
     "teamGames": null,
