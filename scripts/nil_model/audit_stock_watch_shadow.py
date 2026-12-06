@@ -79,7 +79,7 @@ def report(candidate_path, prior_path, factual_path, opening_path, corrections_p
         if previous and previous.get('preseason') == row.get('preseason'):
             daily_ratio=row['value']/max(FLOOR,previous['value'])
             current_changes.append(math.log(daily_ratio))
-        if not row.get('games') and row.get('preseason') is not None and row['value']!=row['preseason']:
+        if not row.get('games') and row.get('preseason') is not None and row['value']!=row['preseason'] and row.get('status')!='HELD_LAST_VALID':
             unplayed_different.append(id)
         if row.get('status')=='HELD_LAST_VALID' and previous and row['value']!=previous['value']:
             last_valid_movers.append(id)
