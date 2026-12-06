@@ -61,7 +61,9 @@ jobs:
             --candidate "$RUNNER_TEMP/stock_shadow/candidate.json" \
             --previous public/nil_estimation_model_2027.json \
             --factual public/portal_factual_data.json \
-            --opening public/stock_watch/preseason_2027.json
+            --opening public/stock_watch/preseason_2027.json \
+            --opening-corrections public/stock_watch/opening_price_corrections_2027.json \
+            --late-entrants public/stock_watch/late_entrant_baselines_2027.json
           python "$HERE/validate_publish.py" \
             --new "$RUNNER_TEMP/stock_shadow/candidate.json" \
             --manifest "$RUNNER_TEMP/stock_shadow/candidate.json.manifest.json" \
