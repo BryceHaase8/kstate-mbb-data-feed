@@ -1,0 +1,69 @@
+name: NIL Stock Watch shadow validation (no publish)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/nil_model/**"
+      - ".github/workflows/nil-stock-shadow-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  shadow:
+    # Only run the owner's same-repo audit branch with private model access.
+    if: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'audit/nil-stock-watch-breakout-reliability-20261206' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout pull-request changes without publishing
+        uses: actions/checkout@v6
+      - name: Install Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install the existing NIL model dependencies
+        run: python -m pip install -r scripts/nil_model/requirements-nil.txt
+      - name: Run frozen-baseline and reliability unit tests
+        run: |
+          python scripts/nil_model/test_safety.py
+          python scripts/nil_model/test_stock_watch_reliability.py
+      - name: Validate candidate in a temporary directory only
+        env:
+          NIL_MODEL_KEY: ${{ secrets.NIL_MODEL_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "$NIL_MODEL_KEY" ]; then
+            echo "::error::NIL_MODEL_KEY is unavailable for a private model shadow run"
+            exit 1
+          fi
+          HERE=scripts/nil_model
+          mkdir -p "$RUNNER_TEMP/stock_shadow"
+          trap 'rm -f "$HERE/nil_estimation_model_core_shadow.joblib"' EXIT
+          python "$HERE/decrypt_model.py"
+          curl --fail --retry 3 -L --max-time 90 \
+            -o "$RUNNER_TEMP/stock_shadow/teams.json" \
+            'https://raw.githubusercontent.com/BryceHaase8/kstate-mbb-data-feed/torvik-daily-json-research-2026/research_qa/torvik_team_strength_2027_validated.json'
+          python "$HERE/nil_season_engine.py" \
+            --factual public/portal_factual_data.json \
+            --archived-teams "$HERE/source_data/torvik_team_context.json" \
+            --current-teams "$RUNNER_TEMP/stock_shadow/teams.json" \
+            --as-of "$(date -u +%F)" \
+            --output "$RUNNER_TEMP/stock_shadow/candidate.json" \
+            --preseason-anchor public/stock_watch/preseason_2027.json \
+            --late-entrants public/stock_watch/late_entrant_baselines_2027.json \
+            --opening-corrections public/stock_watch/opening_price_corrections_2027.json \
+            --previous-model public/nil_estimation_model_2027.json \
+            --stock-history-root public/stock_watch \
+            --min-coverage .50
+          python "$HERE/audit_stock_watch_shadow.py" \
+            --candidate "$RUNNER_TEMP/stock_shadow/candidate.json" \
+            --previous public/nil_estimation_model_2027.json \
+            --factual public/portal_factual_data.json \
+            --opening public/stock_watch/preseason_2027.json
+          python "$HERE/validate_publish.py" \
+            --new "$RUNNER_TEMP/stock_shadow/candidate.json" \
+            --manifest "$RUNNER_TEMP/stock_shadow/candidate.json.manifest.json" \
+            --previous public/nil_estimation_model_2027.json
+          echo "Shadow-only: no history changes, no public price files changed, no Netlify deploy." >> "$GITHUB_STEP_SUMMARY"
