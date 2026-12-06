@@ -17,8 +17,9 @@ sys.path.insert(0,str(HERE))
 import features as old
 from season_features import enrich, make_catboost_row
 from cold_start import cold_start_reference, cold_start_relative_update
+from d1_box_evidence import load as load_verified_d1_evidence
 MODEL=HERE/'nil_estimation_model_core_shadow.joblib'
-RELEASE='nil-v4-relative-v3-adaptive-guard-v1-2026-12-06'
+RELEASE='nil-v4-relative-v3-adaptive-guard-d1-verified-v1-2026-12-06'
 FLOOR=20_000
 FULL_GAMES=30
 STATS=('pts','reb','ast','stl','blk','tov','pf','oreb','dreb','fga','two_pa','three_pa','fta')
@@ -276,7 +277,7 @@ def verified_context(x,year,asof):
  if len(out)<300:raise ValueError('Insufficient ESPN-team identity coverage')
  return out
 
-def run(players_file,archived_context_file, current_context_file, asof,output, min_coverage=0.5, team_games_file=None, preseason_anchor_file=None, late_entrants_file=None, opening_corrections_file=None, previous_model_file=None, stock_history_root=None):
+def run(players_file,archived_context_file, current_context_file, asof,output, min_coverage=0.5, team_games_file=None, preseason_anchor_file=None, late_entrants_file=None, opening_corrections_file=None, previous_model_file=None, stock_history_root=None, d1_game_logs_dir=None):
  # When publishable source is from the future, fail instead of constructing
  # fake historical checkpoints from full-season aggregates.
  asof=datetime.date.fromisoformat(asof).isoformat()
@@ -494,6 +495,7 @@ def run(players_file,archived_context_file, current_context_file, asof,output, m
                   or str(previous.get('generatedAt') or '')[:10]>asof):
   raise ValueError('Previous NIL model must be season-matched and not future-dated')
  last_valid=load_last_valid_stock_prices(stock_history_root,frozen,asof,late_entrants_file,opening_corrections_file)
+ d1rows,d1qa=load_verified_d1_evidence(payload,d1_game_logs_dir) if d1_game_logs_dir else ({},None)
  asset=joblib.load(MODEL);allrows={};stats={'2026_based':0,'rookie_frozen_without_box':0,'older_season_based':0,'current_updated':0,'current_missing_context':0,'roster_without_prior':0,'no_prior_model':0,'current_without_2027':0,'bounded_relative_updates':0,'held_last_valid':0}
  for athlete,entry in sorted((payload.get('players') or {}).items()):
   if not str(athlete).isdigit():continue
@@ -511,7 +513,8 @@ def run(players_file,archived_context_file, current_context_file, asof,output, m
    if prior is None:
     # Archived statistical identity may be absent; keep the safe fallback.
     prior_season=None
-  current=get_player_season(entry,2027)
+  factual_current=get_player_season(entry,2027)
+  current=d1rows.get(str(athlete)) if d1_game_logs_dir else factual_current
   if baseline is None:
    stats['roster_without_prior']+=1
    if not current:continue
@@ -602,6 +605,9 @@ def run(players_file,archived_context_file, current_context_file, asof,output, m
    'weight':round(w,5),'roleWeight':round(role_w,5),'status':status,'updateMethod':update_method,
    'evidenceGP':int(gp),'evidenceMPG':round(minutes/gp,2) if gp else 0,
    'anchorType':anchor_meta.get(str(athlete),'V4_OR_ARCHIVED_ESPN')}
+  if d1_game_logs_dir and factual_current:
+   row['evidenceScope']='D1_ONLY_BOX_VERIFIED' if current else 'D1_ONLY_UNVERIFIED_HELD'
+   row['officialESPNGP']=int(factual_current.get('gp') or 0)
   if relative_guard:row['relativeGuard']=relative_guard
   if hold_reason:row.update(holdReason=hold_reason,holdSourceDate=hold_date)
   allrows[str(athlete)]=row
@@ -624,17 +630,17 @@ def run(players_file,archived_context_file, current_context_file, asof,output, m
   'generatedAt':asof+'T00:00:00Z','factualGeneratedAt':payload.get('generatedAt'),
   'target':'open-market transfer NIL estimate; not actual compensation or asking price',
   'inputContext':'Frozen 2026-27 price anchor; factual 2026-27 ESPN results; veteran relative evidence or explicit nonhistorical newcomer reference',
-  'policyVersion':3,'weightPolicy':'universal_newcomer_v1; nonlinear_games_and_minutes_1.65; veteran adaptive soft bounds 4x/12x; 30x30 ~91% evidence weight',
+  'policyVersion':3,'weightPolicy':'universal_newcomer_v1; nonlinear_games_and_minutes_1.65; veteran adaptive soft bounds 4x/12x; verified D1-only 2027 games; 30x30 ~91% evidence weight',
   'productionModelFrozen':True, 'playerCount':len(allrows),'byESPNId':allrows}
  dest=pathlib.Path(output);dest.parent.mkdir(parents=True,exist_ok=True)
  dest.write_text(json.dumps(out,separators=(',',':'))+'\n')
  def sha(path):return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest() if path else None
- manifest={'release':RELEASE,'asOf':asof,'count':len(allrows),'baseCoverage':coverage,'stats':stats,
+ manifest={'release':RELEASE,'asOf':asof,'count':len(allrows),'baseCoverage':coverage,'stats':stats,'d1QA':d1qa,
   'sha256':{'factual':sha(players_file),'historicalTeam':sha(archived_context_file),'currentTeam':sha(current_context_file),'teamGames':sha(team_games_file),'model':sha(MODEL),'frozenPreseason':sha(preseason_anchor_file),'lateEntrants':sha(late_entrants_file),'openingCorrections':sha(opening_corrections_file)},
   'safety':{'joins':'ESPN-ID only','liveStatsAsOfChecked':True,'currentTeamSeasonMatch':bool(current_context_file),'marketGroundTruthVerified':False,'liveSiteWrites':False}}
  (dest.parent/(dest.name+'.manifest.json')).write_text(json.dumps(manifest,indent=2)+'\n')
  return manifest
 
 if __name__=='__main__':
- ap=argparse.ArgumentParser();ap.add_argument('--factual',required=True);ap.add_argument('--archived-teams',required=True);ap.add_argument('--current-teams');ap.add_argument('--preseason-anchor');ap.add_argument('--as-of',required=True);ap.add_argument('--output',required=True);ap.add_argument('--team-games');ap.add_argument('--late-entrants');ap.add_argument('--opening-corrections');ap.add_argument('--previous-model');ap.add_argument('--stock-history-root');ap.add_argument('--min-coverage',type=float,default=.5)
- a=ap.parse_args();print(json.dumps(run(a.factual,a.archived_teams,a.current_teams,a.as_of,a.output,a.min_coverage,a.team_games,a.preseason_anchor,a.late_entrants,a.opening_corrections,a.previous_model,a.stock_history_root),indent=2))
+ ap=argparse.ArgumentParser();ap.add_argument('--factual',required=True);ap.add_argument('--archived-teams',required=True);ap.add_argument('--current-teams');ap.add_argument('--preseason-anchor');ap.add_argument('--as-of',required=True);ap.add_argument('--output',required=True);ap.add_argument('--team-games');ap.add_argument('--late-entrants');ap.add_argument('--opening-corrections');ap.add_argument('--previous-model');ap.add_argument('--stock-history-root');ap.add_argument('--d1-game-logs-dir');ap.add_argument('--min-coverage',type=float,default=.5)
+ a=ap.parse_args();print(json.dumps(run(a.factual,a.archived_teams,a.current_teams,a.as_of,a.output,a.min_coverage,a.team_games,a.preseason_anchor,a.late_entrants,a.opening_corrections,a.previous_model,a.stock_history_root,a.d1_game_logs_dir),indent=2))
