@@ -95,6 +95,10 @@ def main():
   temp_manifest=read(stock/'manifest_2027.json')
   temp_manifest.update(dates=[],months=[],latestDate=None,lastSourceGeneratedAt=None)
   write(stock/'manifest_2027.json',temp_manifest)
+  # A fresh synthetic timeline cannot reuse November/December daily shards
+  # copied from live data; they already contain later dates than game 1.
+  for old_month in stock.glob('20??-??.json'):
+   old_month.unlink()
   assert not read(stock/'manifest_2027.json')['dates']
   for stage,day,gp,mpg in [
    ('game1','2026-11-10',1,30),
