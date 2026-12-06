@@ -34,6 +34,13 @@ def pct(values, q):
 
 def report(candidate_path, prior_path, factual_path, opening_path, corrections_path=None, entrants_path=None):
     new=json.loads(pathlib.Path(candidate_path).read_text())
+    score_manifest=json.loads(pathlib.Path(str(candidate_path)+'.manifest.json').read_text())
+    d1qa=score_manifest.get('d1QA')
+    if not d1qa or d1qa.get('d1Teams',0)<350:
+        raise ValueError('D-I-only verified model input is missing')
+    summary=d1qa['summary']
+    if summary['verifiedD1Players']<.75*summary['sourcePlayers']:
+        raise ValueError('Insufficient reconciliation of D-I game logs to player season boxes')
     old=json.loads(pathlib.Path(prior_path).read_text())
     facts=json.loads(pathlib.Path(factual_path).read_text())
     opening=json.loads(pathlib.Path(opening_path).read_text())
@@ -56,6 +63,10 @@ def report(candidate_path, prior_path, factual_path, opening_path, corrections_p
     if len(newrows)<0.95*len(oldrows):
         raise ValueError('Unexpected NIL model coverage loss')
     broken_anchors=[id for id,opening_price in anchor.items() if id not in newrows or newrows[id].get('preseason')!=opening_price]
+    for id,row in newrows.items():
+        if row.get('updateMethod') in ('HISTORICAL_RELATIVE_V4','COLD_START_RELATIVE_V1'):
+            if row.get('evidenceScope') != 'D1_ONLY_BOX_VERIFIED':
+                raise ValueError('Published in-season value lacks verified D-I-only player game evidence: '+id)
     if broken_anchors:raise ValueError('Frozen preseason baseline changed: '+str(broken_anchors[:10]))
     methods=collections.Counter(r.get('updateMethod') for r in newrows.values())
     statuses=collections.Counter(r.get('status') for r in newrows.values())
@@ -113,6 +124,7 @@ def report(candidate_path, prior_path, factual_path, opening_path, corrections_p
         'frozenOpeningIDsVerified':len(anchor),
         'methods':dict(methods),'statuses':dict(statuses),
         'boundedRelativeUpdates':len(bounded),
+        'd1EvidenceQA':d1qa,
         'dailyMedianAbsLogChange':pct([abs(x) for x in current_changes],.5),
         'dailyP95AbsLogChange':pct([abs(x) for x in current_changes],.95),
         'dailyOver4xPriceChange':daily_high,
