@@ -21,7 +21,7 @@ python "$HERE/publish_guard.py"  --new "$RUNNER_TEMP/nil_candidate/nil_estimatio
 # Compute snapshot in temp first, so any history-recording failure does not
 # modify the checked-out published Stock Watch data.
 cp -a public/stock_watch "$RUNNER_TEMP/nil_candidate/stock_watch"
-python "$HERE/record_stock_history.py"  --new "$RUNNER_TEMP/nil_candidate/nil_estimation_model_2027.json"  --root "$RUNNER_TEMP/nil_candidate/stock_watch"
+python "$HERE/record_stock_history.py"  --new "$RUNNER_TEMP/nil_candidate/nil_estimation_model_2027.json"  --root "$RUNNER_TEMP/nil_candidate/stock_watch" --previous-model public/nil_estimation_model_2027.json
 cp "$RUNNER_TEMP/nil_candidate/nil_estimation_model_2027.json" public/nil_estimation_model_2027.json
 cp "$RUNNER_TEMP/nil_candidate/nil_estimation_model_2027.json.manifest.json" public/nil_estimation_model_2027.json.manifest.json
 cp -a "$RUNNER_TEMP/nil_candidate/stock_watch/." public/stock_watch/
