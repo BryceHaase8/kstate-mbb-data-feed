@@ -56,6 +56,7 @@ jobs:
             --opening-corrections public/stock_watch/opening_price_corrections_2027.json \
             --previous-model public/nil_estimation_model_2027.json \
             --stock-history-root public/stock_watch \
+            --d1-game-logs-dir public/portal_game_logs_2027 \
             --min-coverage .50
           python "$HERE/audit_stock_watch_shadow.py" \
             --candidate "$RUNNER_TEMP/stock_shadow/candidate.json" \
