@@ -29,6 +29,7 @@ jobs:
         run: |
           python scripts/nil_model/test_safety.py
           python scripts/nil_model/test_stock_watch_reliability.py
+          python tests/test_stock_watch_d1_evidence.py
       - name: Validate candidate in a temporary directory only
         env:
           NIL_MODEL_KEY: ${{ secrets.NIL_MODEL_KEY }}
