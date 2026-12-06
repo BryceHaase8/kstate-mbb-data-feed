@@ -18,7 +18,7 @@ import features as old
 from season_features import enrich, make_catboost_row
 from cold_start import cold_start_reference, cold_start_relative_update
 MODEL=HERE/'nil_estimation_model_core_shadow.joblib'
-RELEASE='nil-v4-relative-v3-universal-coldstart-v1-2026-10-27'
+RELEASE='nil-v4-relative-v3-adaptive-guard-v1-2026-12-06'
 FLOOR=20_000
 FULL_GAMES=30
 STATS=('pts','reb','ast','stl','blk','tov','pf','oreb','dreb','fga','two_pa','three_pa','fta')
@@ -176,15 +176,91 @@ def comparable_virtual_reference(prior, year, current_team_id):
  neutral['teamId'] = current_team_id
  return neutral
 
-def relative_v4_update(v4, auxiliary_now, auxiliary_reference, w):
- """Return the frozen V4 price scaled by reliable *relative* evidence."""
+def relative_limit_for_role(current, prior, gp, minutes):
+ """Permit broader bounded evidence when current role or scoring changes materially.
+
+ Preserves the old 4x bound for short/stable samples. The auxiliary-model
+ limit is NOT a multiplier on the frozen dollar anchor: GP/minutes evidence
+ still shrinks changes to a small fraction early in the season.
+ """
+ if num(gp)<5 or num(minutes)<90:return 4.
+ prior_mpg=num(prior.get('mpg'))
+ current_mpg=num(current.get('mpg'))
+ prior_ppg=num(prior.get('ppg'))
+ current_ppg=num(current.get('ppg'))
+ return 12. if abs(current_mpg-prior_mpg)>=6 or abs(current_ppg-prior_ppg)>=5 else 4.
+
+
+def relative_v4_update(v4, auxiliary_now, auxiliary_reference, w, *, cap=4.):
+ """Safe frozen-anchor update without an all-or-nothing fourfold rejection.
+
+ Exactly legacy math below 4x. Above 4x, smoothly saturate to a role-aware
+ 4x/12x auxiliary limit, symmetrically for increases and decreases. This
+ avoids publishing arbitrary extreme model extrapolations or resetting prices.
+ """
  base=num(v4);cur=num(auxiliary_now);reference=num(auxiliary_reference)
  if min(base,cur,reference)<=0:raise ValueError('Missing or nonpositive relative pricing input')
  if not 0<=w<1:raise ValueError('Invalid evidence weight')
- log_movement=math.log(cur/reference)
- if abs(log_movement)>math.log(4):
-  raise ValueError('Auxiliary evidence implies >4x movement; review required')
- return int(round(clamp(base*math.exp(w*log_movement),FLOOR,20_000_000)))
+ if not 4<=cap<=12:raise ValueError('Invalid relative evidence cap')
+ raw_log=math.log(cur/reference)
+ start=math.log(4.)
+ if abs(raw_log)<=start:bounded_log=raw_log
+ elif cap==4:bounded_log=math.copysign(start,raw_log)
+ else:
+  width=math.log(cap)-start
+  bounded_log=math.copysign(start+width*math.tanh((abs(raw_log)-start)/width),raw_log)
+ return int(round(clamp(base*math.exp(w*bounded_log),FLOOR,20_000_000)))
+
+
+def load_last_valid_stock_prices(history_root, baselines, asof, late_entrants_file=None, opening_corrections_file=None):
+ """Read-only ID-matched fallback from previously published historical prices.
+
+ These snapshots have passed the original publisher guards. Skips technical
+ reset-to-baseline entries; never backdates late entrants or opening reviews.
+ Does not modify, overwrite, or recalculate a historical Stock Watch snapshot.
+ """
+ if not history_root:return {}
+ root=pathlib.Path(history_root)
+ manifest=json.loads((root/'manifest_2027.json').read_text())
+ if manifest.get('season')!=2027 or manifest.get('schemaVersion')!=1:
+  raise ValueError('Invalid Stock Watch history manifest')
+ minimum={}
+ for filename in (late_entrants_file,opening_corrections_file):
+  if not filename:continue
+  doc=json.loads(pathlib.Path(filename).read_text())
+  if doc.get('season')!=2027:raise ValueError('Incorrect opening baseline season')
+  for pid,entry in (doc.get('byESPNId') or {}).items():
+   day=entry.get('effectiveDate')
+   if isinstance(day,str):minimum[str(pid)]=max(minimum.get(str(pid),'0000-00-00'),day)
+ latest={}
+ for month in sorted(manifest.get('months') or []):
+  shard=json.loads((root/(month+'.json')).read_text())
+  dates=shard.get('dates') or []
+  if shard.get('season')!=2027 or shard.get('month')!=month:
+   raise ValueError('Incorrect Stock Watch history shard '+month)
+  for pid,prices in (shard.get('byESPNId') or {}).items():
+   prior=baselines.get(str(pid))
+   if prior is None:continue
+   if len(prices)!=len(dates):raise ValueError('Misaligned Stock Watch history '+month)
+   for day,price in zip(dates,prices):
+    if day>asof or day<minimum.get(str(pid),'0000-00-00'):continue
+    if type(price) is int and FLOOR<=price<=20_000_000 and price!=prior:
+     if str(pid) not in latest or day>latest[str(pid)][1]:
+      latest[str(pid)]=(price,day)
+ return latest
+
+
+def hold_last_valid_price(pid, baseline, previous, history):
+ """Get last previously validated price (or frozen baseline if none exists)."""
+ if baseline is None:return None,None
+ old=(previous.get('byESPNId') or {}).get(str(pid))
+ if (old and old.get('preseason')==baseline
+     and old.get('status') in ('UPDATED','HELD_LAST_VALID')
+     and type(old.get('value')) is int and FLOOR<=old['value']<=20_000_000):
+  return old['value'],str(previous.get('generatedAt') or '')[:10]
+ if str(pid) in history:return history[str(pid)]
+ return baseline,None
+
 
 def verified_context(x,year,asof):
  # Only signed-off schema/stage. Preseason forecast intentionally allowed.
