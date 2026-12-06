@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Read-only, post-score cohort QA for a shadow NIL release.
+
+Uses the fitted model's published-form output, but NEVER writes to public/.
+Runs after the model is scored in a temporary GitHub Actions directory.
+"""
+import argparse
+import collections
+import json
+import math
+import pathlib
+import statistics
+
+EXAMPLES = {
+    '5175357': 'Brock Vice',
+    '4873086': 'Mercy Miller',
+    '5185444': 'Spencer Ahrens',
+    '5108060': 'Amani Lyles',
+    '5243278': 'Kahmare Holmes',
+    '5103590': 'Brandon Rechsteiner',
+    '5311896': 'Ivan Kharchenkov',
+    '5106254': 'Tamin Lipsey',
+}
+AUDIT_TOP100 = {'5175357', '4873086', '5185444', '5108060', '5103590'}
+FLOOR = 20_000
+
+
+def pct(values, q):
+    values=sorted(values)
+    if not values:return None
+    pos=q*(len(values)-1)
+    return round(values[math.floor(pos)]+(values[math.ceil(pos)]-values[math.floor(pos)])*(pos-math.floor(pos)),5)
+
+
+def report(candidate_path, prior_path, factual_path, opening_path):
+    new=json.loads(pathlib.Path(candidate_path).read_text())
+    old=json.loads(pathlib.Path(prior_path).read_text())
+    facts=json.loads(pathlib.Path(factual_path).read_text())
+    opening=json.loads(pathlib.Path(opening_path).read_text())
+    newrows=new.get('byESPNId') or {}
+    oldrows=old.get('byESPNId') or {}
+    anchor=opening.get('byESPNId') or {}
+    if new.get('season')!=2027 or new.get('policyVersion')!=3:
+        raise ValueError('Wrong season or protected model version')
+    if new.get('factualGeneratedAt')!=facts.get('generatedAt'):
+        raise ValueError('Shadow source is not the latest verified ESPN factual snapshot')
+    if len(newrows)<0.95*len(oldrows):
+        raise ValueError('Unexpected NIL model coverage loss')
+    broken_anchors=[id for id,opening_price in anchor.items() if id not in newrows or newrows[id].get('preseason')!=opening_price]
+    if broken_anchors:raise ValueError('Frozen preseason baseline changed: '+str(broken_anchors[:10]))
+    methods=collections.Counter(r.get('updateMethod') for r in newrows.values())
+    statuses=collections.Counter(r.get('status') for r in newrows.values())
+    bounded=[id for id,r in newrows.items() if r.get('relativeGuard')=='ADAPTIVE_BOUNDED']
+    current_changes=[]
+    last_valid_movers=[]
+    unplayed_different=[]
+    for id,row in newrows.items():
+        previous=oldrows.get(id)
+        if previous and previous.get('preseason') == row.get('preseason'):
+            daily_ratio=row['value']/max(FLOOR,previous['value'])
+            current_changes.append(math.log(daily_ratio))
+        if not row.get('games') and row.get('preseason') is not None and row['value']!=row['preseason']:
+            unplayed_different.append(id)
+        if row.get('status')=='HELD_LAST_VALID' and previous and row['value']!=previous['value']:
+            last_valid_movers.append(id)
+    if unplayed_different:raise ValueError('Player without appearances moved: '+str(unplayed_different[:10]))
+    # A score rejection must not silently be labelled as a successful update.
+    for id,row in newrows.items():
+        if row.get('status')=='HELD_LAST_VALID':
+            if not row.get('holdReason') or not row.get('holdSourceDate'):
+                raise ValueError('Missing provenance for held price '+id)
+    person={}
+    for id,name in EXAMPLES.items():
+        p=facts['players'].get(id,{})
+        season=next((s for s in p.get('seasons',[]) if s.get('season')==2027),{})
+        prior=next((s for s in sorted(p.get('seasons',[]),key=lambda s:s.get('season',0),reverse=True)
+                    if s.get('season',0)<2027 and s.get('gp',0)>0),{})
+        row=newrows.get(id,{})
+        prev=oldrows.get(id,{})
+        person[name]={'ESPN':id,'team':season.get('team'),'games':season.get('gp'),
+            'mpg':season.get('mpg'),'ppg':season.get('ppg'),
+            'priorMpg':prior.get('mpg'),'priorPpg':prior.get('ppg'),
+            'preseason':row.get('preseason'),
+            'oldPublishedPrice':prev.get('value'),'shadowPrice':row.get('value'),
+            'changePct':round(100*(row['value']/row['preseason']-1),2) if row.get('preseason') else None,
+            'guard':row.get('relativeGuard'),'holdReason':row.get('holdReason'),
+            'method':row.get('updateMethod')}
+    # Staff-priority reality checks. A private scorer must satisfy them rather
+    # than silently deploying a new policy that still freezes obvious cases.
+    assert person['Brock Vice']['shadowPrice']>1.5*person['Brock Vice']['preseason'], 'Brock still suppressed'
+    assert person['Mercy Miller']['shadowPrice']>person['Mercy Miller']['preseason'], 'Mercy reset persists'
+    assert person['Amani Lyles']['shadowPrice']<person['Amani Lyles']['preseason'], 'Amani role decline not recognized'
+    if statuses.get('HELD_LAST_VALID',0)>70:
+        raise ValueError('Too many unresolved scoring exceptions, despite bounded model')
+    daily_high=sum(abs(x)>math.log(4) for x in current_changes)
+    if daily_high>max(6,int(len(current_changes)*.005)):
+        raise ValueError('Fails existing daily >4x repricing publisher guard: '+str(daily_high))
+    if pct([abs(x) for x in current_changes],.5)>=.12:
+        raise ValueError('Fails existing median daily change guard')
+    out={
+        'asOf':new['generatedAt'][:10],
+        'factualGeneratedAt':new['factualGeneratedAt'],
+        'players':len(newrows),
+        'frozenOpeningIDsVerified':len(anchor),
+        'methods':dict(methods),'statuses':dict(statuses),
+        'boundedRelativeUpdates':len(bounded),
+        'dailyMedianAbsLogChange':pct([abs(x) for x in current_changes],.5),
+        'dailyP95AbsLogChange':pct([abs(x) for x in current_changes],.95),
+        'dailyOver4xPriceChange':daily_high,
+        'heldPriceDifferentFromPrevious':len(last_valid_movers),
+        'priorityPlayers':person,
+        'marketGroundTruthVerified':False,
+    }
+    print(json.dumps(out,indent=2))
+    return out
+
+
+if __name__=='__main__':
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--candidate',required=True)
+    ap.add_argument('--previous',required=True)
+    ap.add_argument('--factual',required=True)
+    ap.add_argument('--opening',required=True)
+    a=ap.parse_args()
+    report(a.candidate,a.previous,a.factual,a.opening)
