@@ -108,6 +108,12 @@ def record(candidate,root,asof=None,previous_model_file=None):
       or str(previous.get('generatedAt') or '')[:10]>day):
    raise ValueError('Invalid previous NIL model for transition')
   if old_release and new_release and old_release!=new_release:
+   # Never silently overwrite a dated old-method snapshot on the same day
+   # as a release switch. Recalibration starts on a NEW immutable date.
+   if (manifest.get('dates') or []) and day<=(manifest['dates'][-1]) and not any(
+       x.get('date')==day and x.get('toRelease')==new_release
+       for x in (manifest.get('modelTransitions') or [])):
+    raise ValueError('NIL model transition must begin on a new calendar snapshot date')
    events=manifest.setdefault('modelTransitions',[])
    if any(x.get('date')==day and x.get('toRelease')==new_release for x in events):
     pass # same-day idempotence
