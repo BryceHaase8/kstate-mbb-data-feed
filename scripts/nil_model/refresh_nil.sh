@@ -6,6 +6,7 @@ cd "$ROOT"
 : "${NIL_MODEL_KEY:?NIL_MODEL_KEY must be configured as a repository Actions secret}"
 python "$HERE/test_safety.py"
 python "$HERE/test_stock_watch_reliability.py"
+python tests/test_stock_watch_d1_evidence.py
 python "$HERE/test_opening_review.py"
 python "$HERE/test_nov06_international_priors.py"
 python "$HERE/decrypt_model.py"
