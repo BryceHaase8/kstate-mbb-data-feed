@@ -58,7 +58,7 @@ jobs:
           assert all(p[k]['preseason']==v for k,v in anchors.items())
           assert all(p[k]['preseason']==v for k,v in orig.items() if k not in overlay)
           assert all(p[k]['value']==p[k]['preseason'] and p[k]['status']=='PRESEASON_BASELINE' and p[k]['weight']==0
-                     for k in effective if not p[k].get('games'))
+                     for k in effective if not p[k].get('officialESPNGP',p[k].get('games')))
           sw=get('public/stock_watch/manifest_2027.json')
           factual=get('public/portal_factual_qa.json')
           if factual['currentDataSeason']==2026:
