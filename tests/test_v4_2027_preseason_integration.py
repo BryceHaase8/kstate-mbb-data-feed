@@ -90,8 +90,10 @@ class PreseasonIntegrationQA(unittest.TestCase):
         self.assertEqual(f(900000,600000,600000,.91),900000)
         self.assertEqual(f(900000,900000,600000,0.),900000)
         self.assertTrue(1200000<f(900000,900000,600000,.91)<1400000)
-        with self.assertRaises(ValueError):
-            f(900000,8000000,600000,.20)
+        # A large auxiliary disagreement must be bounded, not publish an
+        # unbounded price or erase the last legitimate price with an exception.
+        self.assertEqual(f(900000,8000000,600000,.20),
+                         round(900000*4**.20))
     def test_preseason_reference_context_is_same_target_team(self):
         c={'num':lambda x:float(x or 0),
           'stabilized_virtual_season':lambda prior,second,year:({'teamId':'old','season':year},.2)}
