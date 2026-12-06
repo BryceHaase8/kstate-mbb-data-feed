@@ -276,7 +276,7 @@ def verified_context(x,year,asof):
  if len(out)<300:raise ValueError('Insufficient ESPN-team identity coverage')
  return out
 
-def run(players_file,archived_context_file, current_context_file, asof,output, min_coverage=0.5, team_games_file=None, preseason_anchor_file=None, late_entrants_file=None, opening_corrections_file=None):
+def run(players_file,archived_context_file, current_context_file, asof,output, min_coverage=0.5, team_games_file=None, preseason_anchor_file=None, late_entrants_file=None, opening_corrections_file=None, previous_model_file=None, stock_history_root=None):
  # When publishable source is from the future, fail instead of constructing
  # fake historical checkpoints from full-season aggregates.
  asof=datetime.date.fromisoformat(asof).isoformat()
@@ -489,7 +489,12 @@ def run(players_file,archived_context_file, current_context_file, asof,output, m
    if effective<=asof:
     frozen[pid]=amount
     anchor_meta[pid]='INTERNATIONAL_PRO_PRESEASON_STAFF_REVIEWED'
- asset=joblib.load(MODEL);allrows={};stats={'2026_based':0,'rookie_frozen_without_box':0,'older_season_based':0,'current_updated':0,'current_missing_context':0,'roster_without_prior':0,'no_prior_model':0,'current_without_2027':0}
+ previous=json.loads(pathlib.Path(previous_model_file).read_text()) if previous_model_file else {}
+ if previous and (previous.get('season')!=2027 or previous.get('model')!='NIL Estimation Model'
+                  or str(previous.get('generatedAt') or '')[:10]>asof):
+  raise ValueError('Previous NIL model must be season-matched and not future-dated')
+ last_valid=load_last_valid_stock_prices(stock_history_root,frozen,asof,late_entrants_file,opening_corrections_file)
+ asset=joblib.load(MODEL);allrows={};stats={'2026_based':0,'rookie_frozen_without_box':0,'older_season_based':0,'current_updated':0,'current_missing_context':0,'roster_without_prior':0,'no_prior_model':0,'current_without_2027':0,'bounded_relative_updates':0,'held_last_valid':0}
  for athlete,entry in sorted((payload.get('players') or {}).items()):
   if not str(athlete).isdigit():continue
   past=past_seasons(entry,2027)
@@ -514,11 +519,16 @@ def run(players_file,archived_context_file, current_context_file, asof,output, m
   else:stats['older_season_based']+=1
   score=baseline;current_price=None;reference_price=None;w=0;role_w=0;gp=num((current or {}).get('gp'));minutes=num((current or {}).get('minutes'))
   status='PRESEASON_BASELINE' if baseline else 'UNPRICED_NO_PRIOR'
-  update_method='PRESEASON_ONLY'
+  update_method='PRESEASON_ONLY';relative_guard=None;hold_date=None;hold_reason=None
   team_id=str((current or {}).get('teamId') or '')
   if current and gp>0 and minutes>0:
    if not newctx or team_id not in newctx:
-    stats['current_missing_context']+=1;status='MISSING_CURRENT_TEAM_CONTEXT'
+    stats['current_missing_context']+=1
+    score,hold_date=hold_last_valid_price(str(athlete),baseline,previous,last_valid)
+    status='HELD_LAST_VALID' if hold_date and score!=baseline else 'MISSING_CURRENT_TEAM_CONTEXT'
+    update_method='MISSING_CONTEXT_PRESERVED_LAST_VALID'
+    hold_reason='MISSING_CURRENT_TEAM_CONTEXT'
+    if status=='HELD_LAST_VALID':stats['held_last_valid']+=1
    else:
     # Historical priors are always factual. The separate cold-start
     # comparison profile is NEVER appended to past college seasons.
@@ -549,7 +559,11 @@ def run(players_file,archived_context_file, current_context_file, asof,output, m
       else:
        reference=comparable_virtual_reference(prior,2027,team_id)
        reference_price=score_model(asset,reference,past,2027,newctx[team_id])
-       score=relative_v4_update(baseline,current_price,reference_price,w)
+       cap=relative_limit_for_role(current,prior,gp,minutes)
+       raw_ratio=current_price/reference_price
+       score=relative_v4_update(baseline,current_price,reference_price,w,cap=cap)
+       relative_guard='ADAPTIVE_BOUNDED' if abs(math.log(raw_ratio))>math.log(4.) else 'WITHIN_LEGACY_4X'
+       if relative_guard=='ADAPTIVE_BOUNDED':stats['bounded_relative_updates']+=1
        update_method='HISTORICAL_RELATIVE_V4'
       score,status=hold_preseason_if_tiny_evidence(baseline,score,w)
       if status=='PRESEASON_BASELINE':update_method='MINIMAL_EVIDENCE_PRESERVED_PRESEASON'
@@ -563,21 +577,34 @@ def run(players_file,archived_context_file, current_context_file, asof,output, m
       stats['current_updated']+=1
     except Exception as exc:
      print('WARNING: NIL in-season update deferred for ESPN athlete '+str(athlete)+' (team '+team_id+'): '+repr(exc),file=sys.stderr,flush=True)
-     # A guarded anomalous delta or missing reference must NEVER override
-     # a verified preseason/archived price or prevent safe records publishing.
-     # Preserve the unchanged baseline and explicitly identify the deferral.
-     status='PRESEASON_BASELINE' if baseline is not None else 'SCORING_ERROR'
-     update_method='DEFERRED_MODEL_UPDATE_PRESERVED_PRIOR' if baseline is not None else 'UNANCHORED_SCORING_DEFERRED'
-     current_price=None;reference_price=None;score=baseline
-  elif baseline:stats['current_without_2027']+=1
+     # A true scoring failure must never create a false one-day price move.
+     # Preserve the last ID-matched validated in-season price if available.
+     score,hold_date=hold_last_valid_price(str(athlete),baseline,previous,last_valid)
+     status='HELD_LAST_VALID' if hold_date and score!=baseline else ('PRESEASON_BASELINE' if baseline is not None else 'SCORING_ERROR')
+     update_method='DEFERRED_MODEL_UPDATE_PRESERVED_LAST_VALID' if status=='HELD_LAST_VALID' else 'DEFERRED_MODEL_UPDATE_PRESERVED_PRIOR'
+     hold_reason=type(exc).__name__
+     if status=='HELD_LAST_VALID':stats['held_last_valid']+=1
+     current_price=None;reference_price=None
+  elif baseline:
+   stats['current_without_2027']+=1
+   previous_row=(previous.get('byESPNId') or {}).get(str(athlete)) or {}
+   if int(previous_row.get('games') or 0)>0:
+    score,hold_date=hold_last_valid_price(str(athlete),baseline,previous,last_valid)
+    status='HELD_LAST_VALID' if hold_date and score!=baseline else 'PRESEASON_BASELINE'
+    update_method='MISSING_GAME_EVIDENCE_PRESERVED_LAST_VALID'
+    hold_reason='CURRENT_ESPN_GAME_DATA_MISSING'
+    if status=='HELD_LAST_VALID':stats['held_last_valid']+=1
   if score is None:continue
   # No end-to-end website cash change if as-of fails. Prices published as
   # full replacement snapshot and can always be rolled back to V4 fallback.
-  allrows[str(athlete)]={'value':int(score),'preseason':baseline,'currentOnly':current_price,'referenceOnly':reference_price,
+  row={'value':int(score),'preseason':baseline,'currentOnly':current_price,'referenceOnly':reference_price,
    'season':2027,'priorSeason':prior_season,'games':int(gp),'minutes':round(minutes,2),
    'weight':round(w,5),'roleWeight':round(role_w,5),'status':status,'updateMethod':update_method,
    'evidenceGP':int(gp),'evidenceMPG':round(minutes/gp,2) if gp else 0,
    'anchorType':anchor_meta.get(str(athlete),'V4_OR_ARCHIVED_ESPN')}
+  if relative_guard:row['relativeGuard']=relative_guard
+  if hold_reason:row.update(holdReason=hold_reason,holdSourceDate=hold_date)
+  allrows[str(athlete)]=row
  # Incoming first-year athletes don't appear in historical player stats before
  # their actual debut. Publish their VERIFIED FROZEN BASELINE anyway, so
  # Stock Watch and the Player tab can use the same ESPN-ID reference.
@@ -597,7 +624,7 @@ def run(players_file,archived_context_file, current_context_file, asof,output, m
   'generatedAt':asof+'T00:00:00Z','factualGeneratedAt':payload.get('generatedAt'),
   'target':'open-market transfer NIL estimate; not actual compensation or asking price',
   'inputContext':'Frozen 2026-27 price anchor; factual 2026-27 ESPN results; veteran relative evidence or explicit nonhistorical newcomer reference',
-  'policyVersion':3,'weightPolicy':'universal_newcomer_v1; nonlinear_games_and_minutes_1.65; 30x30 ~91% evidence weight',
+  'policyVersion':3,'weightPolicy':'universal_newcomer_v1; nonlinear_games_and_minutes_1.65; veteran adaptive soft bounds 4x/12x; 30x30 ~91% evidence weight',
   'productionModelFrozen':True, 'playerCount':len(allrows),'byESPNId':allrows}
  dest=pathlib.Path(output);dest.parent.mkdir(parents=True,exist_ok=True)
  dest.write_text(json.dumps(out,separators=(',',':'))+'\n')
@@ -609,5 +636,5 @@ def run(players_file,archived_context_file, current_context_file, asof,output, m
  return manifest
 
 if __name__=='__main__':
- ap=argparse.ArgumentParser();ap.add_argument('--factual',required=True);ap.add_argument('--archived-teams',required=True);ap.add_argument('--current-teams');ap.add_argument('--preseason-anchor');ap.add_argument('--as-of',required=True);ap.add_argument('--output',required=True);ap.add_argument('--team-games');ap.add_argument('--late-entrants');ap.add_argument('--opening-corrections');ap.add_argument('--min-coverage',type=float,default=.5)
- a=ap.parse_args();print(json.dumps(run(a.factual,a.archived_teams,a.current_teams,a.as_of,a.output,a.min_coverage,a.team_games,a.preseason_anchor,a.late_entrants,a.opening_corrections),indent=2))
+ ap=argparse.ArgumentParser();ap.add_argument('--factual',required=True);ap.add_argument('--archived-teams',required=True);ap.add_argument('--current-teams');ap.add_argument('--preseason-anchor');ap.add_argument('--as-of',required=True);ap.add_argument('--output',required=True);ap.add_argument('--team-games');ap.add_argument('--late-entrants');ap.add_argument('--opening-corrections');ap.add_argument('--previous-model');ap.add_argument('--stock-history-root');ap.add_argument('--min-coverage',type=float,default=.5)
+ a=ap.parse_args();print(json.dumps(run(a.factual,a.archived_teams,a.current_teams,a.as_of,a.output,a.min_coverage,a.team_games,a.preseason_anchor,a.late_entrants,a.opening_corrections,a.previous_model,a.stock_history_root),indent=2))
