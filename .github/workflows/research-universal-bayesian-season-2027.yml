@@ -50,7 +50,7 @@ jobs:
           if mismatch: print('FROZEN_ANCHOR_MISMATCHES',len(mismatch),mismatch[:15],flush=True)
           assert not mismatch,'Frozen opening prices were changed by 2027 updater'
           assert all(a[k]['status']=='PRESEASON_BASELINE' and a[k]['weight']==0 and a[k]['value']==v
-                     for k,v in effective.items() if not a[k].get('games'))
+                     for k,v in effective.items() if not a[k].get('officialESPNGP',a[k].get('games')))
           assert a['5455519']['anchorType']=='INTERNATIONAL_PRO_PRESEASON_STAFF_REVIEWED'
           factual=json.loads((root/'public/portal_factual_qa.json').read_text())
           if factual['currentDataSeason']==2026:
