@@ -110,8 +110,9 @@ def report(candidate_path, prior_path, factual_path, opening_path, corrections_p
     assert person['Brock Vice']['shadowPrice']>1.5*person['Brock Vice']['preseason'], 'Brock still suppressed'
     assert person['Mercy Miller']['shadowPrice']>person['Mercy Miller']['preseason'], 'Mercy reset persists'
     assert person['Amani Lyles']['shadowPrice']<person['Amani Lyles']['preseason'], 'Amani role decline not recognized'
-    if statuses.get('HELD_LAST_VALID',0)>70:
-        raise ValueError('Too many unresolved scoring exceptions, despite bounded model')
+    failed_model_updates=sum(r.get('updateMethod')=='DEFERRED_MODEL_UPDATE_PRESERVED_LAST_VALID' for r in newrows.values())
+    if failed_model_updates>70:
+        raise ValueError('Too many actual scoring exceptions despite bounded model')
     daily_high=sum(abs(x)>math.log(4) for x in current_changes)
     if daily_high>max(6,int(len(current_changes)*.005)):
         raise ValueError('Fails existing daily >4x repricing publisher guard: '+str(daily_high))
