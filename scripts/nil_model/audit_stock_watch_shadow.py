@@ -32,14 +32,23 @@ def pct(values, q):
     return round(values[math.floor(pos)]+(values[math.ceil(pos)]-values[math.floor(pos)])*(pos-math.floor(pos)),5)
 
 
-def report(candidate_path, prior_path, factual_path, opening_path):
+def report(candidate_path, prior_path, factual_path, opening_path, corrections_path=None, entrants_path=None):
     new=json.loads(pathlib.Path(candidate_path).read_text())
     old=json.loads(pathlib.Path(prior_path).read_text())
     facts=json.loads(pathlib.Path(factual_path).read_text())
     opening=json.loads(pathlib.Path(opening_path).read_text())
     newrows=new.get('byESPNId') or {}
     oldrows=old.get('byESPNId') or {}
-    anchor=opening.get('byESPNId') or {}
+    anchor=dict(opening.get('byESPNId') or {})
+    # Only exact staff-reviewed opening-price corrections may supersede
+    # the original immutable October snapshot. The original stays unchanged.
+    for filename in (corrections_path,entrants_path):
+        if not filename:continue
+        doc=json.loads(pathlib.Path(filename).read_text())
+        if doc.get('season')!=2027:raise ValueError('Wrong season in approved opening register')
+        for id,entry in (doc.get('byESPNId') or {}).items():
+            if entry.get('effectiveDate','9999')<=new['generatedAt'][:10]:
+                anchor[id]=entry['value']
     if new.get('season')!=2027 or new.get('policyVersion')!=3:
         raise ValueError('Wrong season or protected model version')
     if new.get('factualGeneratedAt')!=facts.get('generatedAt'):
@@ -121,5 +130,7 @@ if __name__=='__main__':
     ap.add_argument('--previous',required=True)
     ap.add_argument('--factual',required=True)
     ap.add_argument('--opening',required=True)
+    ap.add_argument('--opening-corrections')
+    ap.add_argument('--late-entrants')
     a=ap.parse_args()
-    report(a.candidate,a.previous,a.factual,a.opening)
+    report(a.candidate,a.previous,a.factual,a.opening,a.opening_corrections,a.late_entrants)
