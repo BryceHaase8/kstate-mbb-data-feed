@@ -72,17 +72,56 @@ def report(candidate_path, prior_path, factual_path, opening_path, corrections_p
     statuses=collections.Counter(r.get('status') for r in newrows.values())
     bounded=[id for id,r in newrows.items() if r.get('relativeGuard')=='ADAPTIVE_BOUNDED']
     current_changes=[]
+    extreme_cases=[]
+    held_cases=[]
     last_valid_movers=[]
+    history_root=pathlib.Path(opening_path).parent
+    history_manifest=json.loads((history_root/'manifest_2027.json').read_text())
+    history_shards={month:json.loads((history_root/(month+'.json')).read_text())
+                    for month in history_manifest.get('months',[])}
+    def case_details(id,row,previous):
+        p=facts['players'].get(id,{})
+        season=next((s for s in p.get('seasons',[]) if s.get('season')==2027),{})
+        prior=next((s for s in sorted(p.get('seasons',[]),key=lambda s:s.get('season',0),reverse=True)
+                    if s.get('season',0)<2027 and s.get('gp',0)>0),{})
+        return {'id':id,'name':p.get('name') or p.get('displayName') or (p.get('latest') or {}).get('name') or id,
+                'team':season.get('team'),'priorMPG':prior.get('mpg'),'priorPPG':prior.get('ppg'),
+                'officialGP':season.get('gp'),'currentMPG':season.get('mpg'),'currentPPG':season.get('ppg'),
+                'opening':row.get('preseason'),'previous':previous.get('value'),'candidate':row.get('value'),
+                'previousStatus':previous.get('status'),'previousMethod':previous.get('updateMethod'),
+                'status':row.get('status'),'method':row.get('updateMethod'),'guard':row.get('relativeGuard'),
+                'verifiedGP':row.get('evidenceGP'),'verifiedMPG':row.get('evidenceMPG'),
+                'evidenceScope':row.get('evidenceScope'),'weight':row.get('weight'),
+                'holdReason':row.get('holdReason'),'holdSourceDate':row.get('holdSourceDate')}
+    def exact_historical_price(id,day):
+        if not day or day not in history_manifest.get('dates',[]):return None
+        shard=history_shards.get(day[:7],{})
+        dates=shard.get('dates',[])
+        prices=(shard.get('byESPNId') or {}).get(id,[])
+        if day not in dates or len(prices)!=len(dates):return None
+        return prices[dates.index(day)]
     unplayed_different=[]
     for id,row in newrows.items():
         previous=oldrows.get(id)
         if previous and previous.get('preseason') == row.get('preseason'):
             daily_ratio=row['value']/max(FLOOR,previous['value'])
             current_changes.append(math.log(daily_ratio))
+            if abs(math.log(daily_ratio))>math.log(4):
+                detail=case_details(id,row,previous)
+                detail['ratio']=round(daily_ratio,5)
+                extreme_cases.append(detail)
         if not row.get('games') and row.get('preseason') is not None and row['value']!=row['preseason'] and row.get('status')!='HELD_LAST_VALID':
             unplayed_different.append(id)
         if row.get('status')=='HELD_LAST_VALID' and previous and row['value']!=previous['value']:
             last_valid_movers.append(id)
+            detail=case_details(id,row,previous)
+            detail['historicalPriceAtSourceDate']=exact_historical_price(id,row.get('holdSourceDate'))
+            if previous.get('status') in ('UPDATED','HELD_LAST_VALID') and previous.get('preseason')==row.get('preseason'):
+                raise ValueError('Previously valid held price changed without evidence: '+id)
+            if detail['historicalPriceAtSourceDate']!=row['value']:
+                raise ValueError('Recovered held price cannot be reconciled to exact dated history: '+id)
+            detail['recoveryVerified']=True
+            held_cases.append(detail)
     if unplayed_different:raise ValueError('Player without appearances moved: '+str(unplayed_different[:10]))
     # A score rejection must not silently be labelled as a successful update.
     for id,row in newrows.items():
@@ -130,6 +169,8 @@ def report(candidate_path, prior_path, factual_path, opening_path, corrections_p
         'dailyP95AbsLogChange':pct([abs(x) for x in current_changes],.95),
         'dailyOver4xPriceChange':daily_high,
         'heldPriceDifferentFromPrevious':len(last_valid_movers),
+        'extremePriceCases':extreme_cases,
+        'heldRecoveryCases':held_cases,
         'priorityPlayers':person,
         'marketGroundTruthVerified':False,
     }
