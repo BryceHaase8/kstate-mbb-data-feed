@@ -3,6 +3,13 @@ set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 cd "$ROOT"
+SHADOW=0
+case "${1:-}" in
+  "") ;;
+  --shadow) SHADOW=1 ;;
+  *) echo "Unknown refresh option: $1" >&2; exit 2 ;;
+esac
+if [ "$#" -gt 1 ]; then echo "Unexpected refresh arguments" >&2; exit 2; fi
 : "${NIL_MODEL_KEY:?NIL_MODEL_KEY must be configured as a repository Actions secret}"
 python "$HERE/test_safety.py"
 python "$HERE/test_stock_watch_reliability.py"
@@ -22,6 +29,35 @@ python "$HERE/publish_guard.py"  --new "$RUNNER_TEMP/nil_candidate/nil_estimatio
 # Compute snapshot in temp first, so any history-recording failure does not
 # modify the checked-out published Stock Watch data.
 cp -a public/stock_watch "$RUNNER_TEMP/nil_candidate/stock_watch"
+if [ "$SHADOW" = 1 ]; then
+  # CI validates the real scoring date. A same-day methodology change must
+  # fail closed, even in a shadow run. Confirm that expected rejection is
+  # non-mutating; never copy candidate model or history into public/.
+  PYTHONPATH="$HERE${PYTHONPATH:+:$PYTHONPATH}" python - "$RUNNER_TEMP/nil_candidate" <<'PY'
+import json, pathlib, sys
+from record_stock_history import record
+candidate = pathlib.Path(sys.argv[1])
+root = candidate / 'stock_watch'
+new = candidate / 'nil_estimation_model_2027.json'
+old = pathlib.Path('public/nil_estimation_model_2027.json')
+before = {str(p.relative_to(root)): p.read_bytes() for p in root.rglob('*') if p.is_file()}
+try:
+    record(new, root, previous_model_file=old)
+except ValueError as exc:
+    if str(exc) != 'NIL model transition must begin on a new calendar snapshot date':
+        raise
+    manifest = json.loads(before['manifest_2027.json'])
+    prior = json.loads(old.read_text())
+    next_model = json.loads(new.read_text())
+    day = next_model['generatedAt'][:10]
+    assert manifest['dates'] and day == manifest['dates'][-1], 'Not a same-day transition'
+    assert prior.get('release') and next_model.get('release') and prior['release'] != next_model['release']
+    assert before == {str(p.relative_to(root)): p.read_bytes() for p in root.rglob('*') if p.is_file()}, 'Rejected transition modified history'
+    print('PASS: same-day model transition correctly rejected; real history left intact')
+print('PASS: read-only shadow candidate; no public files changed')
+PY
+  exit 0
+fi
 python "$HERE/record_stock_history.py"  --new "$RUNNER_TEMP/nil_candidate/nil_estimation_model_2027.json"  --root "$RUNNER_TEMP/nil_candidate/stock_watch" --previous-model public/nil_estimation_model_2027.json
 cp "$RUNNER_TEMP/nil_candidate/nil_estimation_model_2027.json" public/nil_estimation_model_2027.json
 cp "$RUNNER_TEMP/nil_candidate/nil_estimation_model_2027.json.manifest.json" public/nil_estimation_model_2027.json.manifest.json
