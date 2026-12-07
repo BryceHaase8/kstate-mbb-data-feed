@@ -258,7 +258,9 @@ def hold_last_valid_price(pid, baseline, previous, history):
  if (old and old.get('preseason')==baseline
      and old.get('status') in ('UPDATED','HELD_LAST_VALID')
      and type(old.get('value')) is int and FLOOR<=old['value']<=20_000_000):
-  return old['value'],str(previous.get('generatedAt') or '')[:10]
+  # A held price's original evidence date must survive subsequent holds.
+  source_day=old.get('holdSourceDate') if old.get('status')=='HELD_LAST_VALID' else None
+  return old['value'],source_day or str(previous.get('generatedAt') or '')[:10]
  if str(pid) in history:return history[str(pid)]
  return baseline,None
 
@@ -591,7 +593,10 @@ def run(players_file,archived_context_file, current_context_file, asof,output, m
   elif baseline:
    stats['current_without_2027']+=1
    previous_row=(previous.get('byESPNId') or {}).get(str(athlete)) or {}
-   if int(previous_row.get('games') or 0)>0:
+   # A hold can itself have zero verified games. Do not reset its price
+   # on the second or subsequent refresh with incomplete evidence.
+   if (int(previous_row.get('games') or 0)>0 or
+       previous_row.get('status')=='HELD_LAST_VALID' or str(athlete) in last_valid):
     score,hold_date=hold_last_valid_price(str(athlete),baseline,previous,last_valid)
     status='HELD_LAST_VALID' if hold_date and score!=baseline else 'PRESEASON_BASELINE'
     update_method='MISSING_GAME_EVIDENCE_PRESERVED_LAST_VALID'
