@@ -31,12 +31,13 @@ jobs:
         run: |
           set -euo pipefail
           test -n "$NIL_MODEL_KEY"
-          bash scripts/nil_model/refresh_nil.sh
+          bash scripts/nil_model/refresh_nil.sh --shadow
+          git diff --exit-code -- public/
           python - <<'PY'
-          import json,pathlib
+          import json,pathlib,os
           root=pathlib.Path('.')
           old=json.loads((root/'public/stock_watch/preseason_2027.json').read_text())
-          n=json.loads((root/'public/nil_estimation_model_2027.json').read_text())
+          n=json.loads((pathlib.Path(os.environ['RUNNER_TEMP'])/'nil_candidate/nil_estimation_model_2027.json').read_text())
           m=json.loads((root/'public/stock_watch/manifest_2027.json').read_text())
           a=n['byESPNId']
           assert len(old['byESPNId'])==6057 and len(a)>=12000
