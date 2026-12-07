@@ -65,6 +65,13 @@ def test_preserve_from_history():
         previous['byESPNId']['5175357']['status']='UPDATED'
         previous['byESPNId']['5175357']['value']=160000
         assert hold_last_valid_price('5175357',74280,previous,history)==(160000,'2026-12-06')
+        # Consecutive incomplete refreshes retain the exact held price and
+        # original evidence date, even if zero games reconcile on that date.
+        previous['generatedAt']='2026-12-07T00:00:00Z'
+        previous['byESPNId']['5175357'].update(status='HELD_LAST_VALID',games=0,holdSourceDate='2026-12-06')
+        assert hold_last_valid_price('5175357',74280,previous,history)==(160000,'2026-12-06')
+        previous['generatedAt']='2026-12-08T00:00:00Z'
+        assert hold_last_valid_price('5175357',74280,previous,history)==(160000,'2026-12-06')
         assert hold_last_valid_price('5175357',99999,previous,{})==(99999,None)
         assert hold_last_valid_price('9999999',50000,previous,history)==(50000,None)
 
