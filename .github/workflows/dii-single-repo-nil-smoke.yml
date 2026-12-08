@@ -1,0 +1,42 @@
+name: DII single-repository NIL smoke test (read only)
+on:
+  push:
+    branches: [research-dii-single-repo-nil-2026-12-08]
+    paths: ['.github/workflows/dii-single-repo-nil-smoke.yml']
+permissions:
+  contents: read
+concurrency:
+  group: dii-single-repo-nil-smoke
+  cancel-in-progress: false
+jobs:
+  smoke:
+    if: github.repository == 'BryceHaase8/kstate-mbb-data-feed' && github.ref == 'refs/heads/research-dii-single-repo-nil-2026-12-08'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Install existing NIL dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install -r scripts/nil_model/requirements-nil.txt
+          python -m py_compile research/dii_nil/smoke_score.py
+      - name: Execute native NIL scorer without publishing
+        env:
+          NIL_MODEL_KEY: ${{ secrets.NIL_MODEL_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "${NIL_MODEL_KEY:-}" || { echo 'Required model authorization unavailable; no scoring attempted'; exit 1; }
+          trap 'rm -f scripts/nil_model/nil_estimation_model_core_shadow.joblib' EXIT
+          python scripts/nil_model/decrypt_model.py
+          unset NIL_MODEL_KEY
+          python research/dii_nil/smoke_score.py
+          rm -f scripts/nil_model/nil_estimation_model_core_shadow.joblib
+          git diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=no)"
+          echo 'No tracked production files changed; no push, publication, or deployment.'
