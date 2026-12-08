@@ -1,0 +1,37 @@
+name: DII national native NIL scoring (read only)
+on:
+  push:
+    branches: [research-dii-single-repo-nil-2026-12-08]
+    paths: ['research/dii_nil/national_sealed_input.json']
+permissions:
+  contents: read
+jobs:
+  score:
+    if: github.repository == 'BryceHaase8/kstate-mbb-data-feed' && github.ref == 'refs/heads/research-dii-single-repo-nil-2026-12-08'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Install existing runtime
+        run: |
+          python -m pip install -r scripts/nil_model/requirements-nil.txt
+          python -m py_compile research/dii_nil/sealed_national.py
+      - name: Score sealed national projections
+        env:
+          NIL_MODEL_KEY: ${{ secrets.NIL_MODEL_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "${NIL_MODEL_KEY:-}"
+          trap 'rm -f scripts/nil_model/nil_estimation_model_core_shadow.joblib' EXIT
+          python scripts/nil_model/decrypt_model.py
+          python research/dii_nil/sealed_national.py
+          rm -f scripts/nil_model/nil_estimation_model_core_shadow.joblib
+          git diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=no)"
+          echo 'No production files changed.'
