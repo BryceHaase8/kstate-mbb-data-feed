@@ -92,6 +92,12 @@ def main():
   stock=tmp/'stock_watch'
   shutil.copytree(public/'stock_watch',stock)
   # Fresh simulated timeline in the TEMP copy; real history is untouched.
+  # The manifest AND its monthly shards must be reset together. A copied
+  # real shard can contain dates later than the first synthetic game.
+  real_shards={p.name:p.read_bytes() for p in (public/'stock_watch').glob('????-??.json')}
+  for shard in stock.glob('????-??.json'):
+   shard.unlink()
+  assert not list(stock.glob('????-??.json'))
   temp_manifest=read(stock/'manifest_2027.json')
   temp_manifest.update(dates=[],months=[],latestDate=None,lastSourceGeneratedAt=None)
   write(stock/'manifest_2027.json',temp_manifest)
@@ -160,8 +166,11 @@ def main():
     assert weights[2]>.90,(pid,weights)
    else:
     assert weights[2]>.70,(pid,weights)
-  assert len(read(stock/'manifest_2027.json')['dates'])==3
+  assert read(stock/'manifest_2027.json')['dates']==['2026-11-10','2026-12-10','2027-03-05']
+  for day in ('2026-11-10','2026-12-10','2027-03-05'):
+   assert read(stock/(day[:7]+'.json'))['dates']==[day]
   assert read(public/'stock_watch/manifest_2027.json')==original_public_history
+  assert {p.name:p.read_bytes() for p in (public/'stock_watch').glob('????-??.json')}==real_shards
  print(json.dumps({'status':'PASS','playersSimulated':ids,
                    'groups':['high-market international','NBL professional','youth U21',
                              'prior college redshirt','HS freshman','returning D-I'],
