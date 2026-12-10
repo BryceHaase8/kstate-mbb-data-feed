@@ -1,7 +1,8 @@
 """Private daily scoring regression checks, no network or Sheet writes."""
 import copy,unittest
 from pathlib import Path
-from daily_nil import load_seed,price,reconcile,good_stats
+from daily_nil import price,reconcile,good_stats
+from score_sealed import open_seed
 
 class DailyNIL(unittest.TestCase):
     def setUp(self):
@@ -11,7 +12,7 @@ class DailyNIL(unittest.TestCase):
         self.new['sourceFetchedThrough']='2026-12-10T12:00:00Z'
         self.new['players'][0]['fetchedAt']=self.new['sourceFetchedThrough']
     def test_exact_seed(self):
-        m,a=load_seed(Path(__file__).parent/'model/frozen_v8.json.gz.b64')
+        m,a=open_seed(Path(__file__).parent/'model/sealed_seed.json.b64')
         self.assertEqual(len(a),3889)
         self.assertEqual(len(m['models']),3)
     def test_policy_bounds(self):
