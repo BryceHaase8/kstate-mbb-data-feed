@@ -71,3 +71,46 @@ jobs:
             --manifest "$RUNNER_TEMP/stock_shadow/candidate.json.manifest.json" \
             --previous public/nil_estimation_model_2027.json
           echo "Shadow-only: no history changes, no public price files changed, no Netlify deploy." >> "$GITHUB_STEP_SUMMARY"
+
+  dii-regression:
+    # Read-only DII validation alongside the Stock Watch shadow; no refresh or publish.
+    if: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'audit/nil-stock-watch-breakout-reliability-20261206' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: dii_pipeline
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt 'cryptography>=44,<48'
+      - name: DII source and automation regression checks
+        run: |
+          python automation/verify_baseline.py
+          python -m unittest discover -s tests -v
+          python -m unittest discover -s automation -p 'test_*.py' -v
+      - name: Reproduce DII scoring using the migrated sealed seed
+        env:
+          NIL_MODEL_KEY: ${{ secrets.NIL_MODEL_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$NIL_MODEL_KEY"
+          cp ../public/dii_live.json "$RUNNER_TEMP/dii_smoke.json"
+          python automation/dii_portal_refresh.py --source data/development/current --crosswalk automation/dii_massey_crosswalk.csv --out "$RUNNER_TEMP/dii_smoke.json"
+          python automation/score_sealed.py --source data/development/current --seed automation/model/sealed_seed.json.b64 --feed "$RUNNER_TEMP/dii_smoke.json" --previous-feed ../public/dii_live.json --source-commit "$GITHUB_SHA"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          p = Path(os.environ['RUNNER_TEMP']) / 'dii_smoke.json'
+          d = json.loads(p.read_text())
+          assert d['valuationFreshCount'] >= 3800
+          assert all(10000 <= p['estimatedNil'] <= 500000 for p in d['players'] if 'estimatedNil' in p)
+          assert not list(Path('automation/model').glob('frozen_v8*'))
+          assert all('prices' not in p and 'probabilities' not in p for p in d['players'])
+          print('Protected DII score verified without publishing.')
+          PY
+          git diff --exit-code -- ../public/ .
