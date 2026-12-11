@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-11T08:35:35.181116Z",
+  "checkedAt": "2026-12-11T12:09:40.778639Z",
   "completedByDate": {
     "2026-11-01": {
       "401920409": [
@@ -8656,14 +8656,8 @@
   "latestScannedDate": "2026-12-11",
   "missingGameIds": [],
   "monitorHealth": {
-    "ageMinutes": 3.0,
-    "healthySchedulers": 2,
-    "lastScheduledAt": "2026-12-11T08:32:33Z",
-    "schedulerAgeMinutes": {
-      "espn-game-monitor-backup.yml": 3.0,
-      "espn-game-monitor.yml": 5.1
-    },
-    "status": "HEALTHY"
+    "lastScheduledAt": null,
+    "status": "OUTSIDE_GAME_WINDOW"
   },
   "note": "Verified data remains publishable when missing ESPN game boxes are pending.",
   "publishedTotalGames": 2142,
