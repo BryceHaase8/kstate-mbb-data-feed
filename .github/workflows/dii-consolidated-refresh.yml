@@ -1,0 +1,235 @@
+name: DII consolidated guarded refresh
+on:
+  workflow_dispatch:
+  push:
+    branches: [dii-consolidation-test-2026-12-10, main]
+    paths:
+      - '.github/workflows/dii-consolidated-refresh.yml'
+      - 'dii_pipeline/automation/**'
+      - 'dii_pipeline/*.py'
+      - 'dii_pipeline/tests/**'
+  schedule:
+    - cron: '17 11 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: dii-consolidated-refresh-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.repository == 'BryceHaase8/kstate-mbb-data-feed' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dii-consolidation-test-2026-12-10')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: dii_pipeline
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python automation/verify_baseline.py && python -m unittest discover -s tests -v
+  smoke:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: dii_pipeline
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt 'cryptography>=44,<48'
+      - name: Verify factual and logo refresh against exact migrated baseline
+        env:
+          MASSEY_DII_CSV_URL: ${{ secrets.MASSEY_DII_CSV_URL }}
+        run: |
+          set -euo pipefail
+          cp ../public/dii_live.json "$RUNNER_TEMP/dii_smoke.json"
+          python automation/dii_portal_refresh.py --source data/development/current --crosswalk automation/dii_massey_crosswalk.csv --out "$RUNNER_TEMP/dii_smoke.json"
+      - name: Validate protected seed and exact national valuation
+        env:
+          NIL_MODEL_KEY: ${{ secrets.NIL_MODEL_KEY }}
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s automation -p 'test_*.py' -v
+          python automation/score_sealed.py --source data/development/current --seed automation/model/sealed_seed.json.b64 --feed "$RUNNER_TEMP/dii_smoke.json" --previous-feed ../public/dii_live.json --source-commit "$GITHUB_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          d=json.loads((Path(os.environ['RUNNER_TEMP'])/'dii_smoke.json').read_text())
+          assert d['valuationFreshCount']>=3800
+          assert all(10000<=p['estimatedNil']<=500000 for p in d['players'] if 'estimatedNil' in p)
+          assert not list(Path('automation/model').glob('frozen_v8*'))
+          assert all('prices' not in p and 'probabilities' not in p for p in d['players'])
+          print('Protected DII baseline score verified. No private seed artifact written.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: consolidated-dii-smoke-scored
+          path: ${{ runner.temp }}/dii_smoke.json
+          retention-days: 7
+  refresh:
+    needs: [prepare, smoke]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: dii_pipeline
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: National refresh shard
+        timeout-minutes: 40
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/output"
+          python -u scrape_d2.py --season 2026-27 --directory data/development/current/d2_teams.csv --workers 3 --shards 8 --shard ${{ matrix.shard }} --out "$RUNNER_TEMP/output" | tee "$RUNNER_TEMP/output/run.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: retry-${{ matrix.shard }}
+          path: ${{ runner.temp }}/output/
+          retention-days: 7
+  conference:
+    needs: [prepare, smoke]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: dii_pipeline
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt 'playwright>=1.50,<2'
+      - run: python -m playwright install --with-deps chromium
+      - name: Refresh nineteen conference sources
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/conference"
+          python -u conference_probe.py --browser --out "$RUNNER_TEMP/conference" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: conference-current
+          path: ${{ runner.temp }}/conference/
+          retention-days: 7
+  report:
+    needs: [prepare, smoke, refresh, conference]
+    if: always() && needs.prepare.result == 'success' && needs.smoke.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: dii_pipeline
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt 'cryptography>=44,<48'
+      - uses: actions/download-artifact@v4
+        with:
+          path: ${{ runner.temp }}/dii-input
+      - name: Merge guarded national and conference data
+        env:
+          MASSEY_DII_CSV_URL: ${{ secrets.MASSEY_DII_CSV_URL }}
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/dii-publish"
+          input="$RUNNER_TEMP/dii-input"
+          mkdir -p "$stage/current" "$stage/partial"
+          base=data/development/current
+          python refresh_candidate.py --baseline "$base" --retry "$input" --out "$stage/current" --expected-directory "$base/d2_teams.csv" | tee -a "$GITHUB_STEP_SUMMARY"
+          # Match the prior pipeline's partial recovery guard. If the conference job failed,
+          # merge_partial will fail closed or retain the previous verified partial snapshot.
+          python merge_partial.py --input data/development/archive/conference-47928805771/conference_partial_players.csv --input data/development/partial/conference_partial_players.csv --input "$input/conference-current/conference_partial_players.csv" --out "$stage/partial" | tee -a "$GITHUB_STEP_SUMMARY"
+          python build_portal_preview.py --source "$base" --out "$RUNNER_TEMP/old-preview" --partial data/development/partial/conference_partial_players.csv
+          python build_portal_preview.py --source "$stage/current" --out "$RUNNER_TEMP/new-preview" --partial "$stage/partial/conference_partial_players.csv"
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP'])
+          old=json.loads((p/'old-preview/manifest.json').read_text())
+          new=json.loads((p/'new-preview/manifest.json').read_text())
+          assert new['coverage']['refresh_attempted']==298
+          assert new['coverage']['validated']>=old['coverage']['validated']
+          assert new['coverage']['reported_players']>=old['coverage']['reported_players']
+          assert new['coverage']['validated']+new['partial_school_count']>=old['coverage']['validated']+old['partial_school_count']
+          PY
+          cp ../public/dii_live.json "$stage/dii_live.json"
+          python automation/dii_portal_refresh.py --source "$stage/current" --crosswalk automation/dii_massey_crosswalk.csv --out "$stage/dii_live.json" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Score complete candidate in protected runtime
+        env:
+          NIL_MODEL_KEY: ${{ secrets.NIL_MODEL_KEY }}
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/dii-publish"
+          python automation/score_sealed.py --source "$stage/current" --seed automation/model/sealed_seed.json.b64 --feed "$stage/dii_live.json" --previous-feed ../public/dii_live.json --source-commit "$GITHUB_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$(wc -c < "$stage/dii_live.json")" -lt 5000000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: consolidated-dii-publication
+          path: ${{ runner.temp }}/dii-publish/
+          retention-days: 7
+  publish:
+    needs: report
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: consolidated-dii-publication
+          path: ${{ runner.temp }}/dii-publish
+      - name: Commit DII-only validated output atomically
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$GITHUB_REF_NAME" in main|dii-consolidation-test-2026-12-10) ;; *) exit 1 ;; esac
+          # No concurrent DII change may have superseded the source snapshot; DI changes are allowed.
+          git diff --exit-code "$GITHUB_SHA" HEAD -- dii_pipeline public/dii_live.json
+          stage="$RUNNER_TEMP/dii-publish"
+          cp "$stage/current/"* dii_pipeline/data/development/current/
+          cp "$stage/partial/"* dii_pipeline/data/development/partial/
+          cp "$stage/dii_live.json" public/dii_live.json
+          git add dii_pipeline/data/development/current dii_pipeline/data/development/partial public/dii_live.json
+          if git diff --cached --quiet; then exit 0; fi
+          git diff --cached --name-only | python -c 'import sys; p=sys.stdin.read().splitlines(); assert p and all(x=="public/dii_live.json" or x.startswith(("dii_pipeline/data/development/current/","dii_pipeline/data/development/partial/")) for x in p)'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh consolidated DII statistics and conservative NIL'
+          for attempt in 1 2 3; do
+            git fetch origin "$GITHUB_REF_NAME"
+            git rebase "origin/$GITHUB_REF_NAME"
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+          done
+          exit 1
