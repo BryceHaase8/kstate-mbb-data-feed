@@ -1,6 +1,6 @@
 # Collective Portal Site — current development checkpoint
-Updated 2026-12-12. Read this file and [AGENTS.md](AGENTS.md) **on research-skill-grades-20261212**, not the older main copy.
-- Active branch: research-skill-grades-20261212. Production main unchanged; no merge/deploy without approval.
-- Latest milestone: [research recovery](research_qa/skill_grades/CHECKPOINT_20261212_RESEARCH_RECOVERY.md). All seven original Phase 1 research files recovered byte-for-byte. [SKILL_GRADES.md](SKILL_GRADES.md) links definitions, 74-metric dictionary, empirical studies, implementation and exact next task. No need to reconstruct past chats.
-- 2/20 experimental grades built and nationally reviewed; remaining 18 models pending. No final calibration or publishing. National full standalone Node run not verified; relevant source coverage/semantics and independent holdouts remain open.
-- Exact next task: implement targeted v0.2 Shooting/Threat context refinement using existing verified Synergy/PBP and original dictionary rows 01–02, compare with v0.1 and review real grades, credibility, evidence and ceiling. Then Finishing and Rim Pressure in subsequent milestones. No website integration yet.
+Updated 2026-12-12. Read this file and [AGENTS.md](AGENTS.md) on research-skill-grades-20261212.
+- Active branch: research-skill-grades-20261212. Main unchanged; no merge/deploy without approval.
+- Latest milestone: [Shooting/Threat v0.2 pilot](research_qa/skill_grades/CHECKPOINT_20261212_SHOOTING_V02.md), implementation 5e5b887601930632a2d9646b21e5e36f705a2791. Actual context-adjusted candidates and credibility diagnostics, with v0.1 comparator; 9 synthetic checks and national ESPN run passed, four PBP shards and three Synergy reports reviewed separately. Tail compression improved; no fresh context holdout or full integrated national run.
+- 2/20 experimental grades developed; remaining 18 pending. Original research recovered; [SKILL_GRADES.md](SKILL_GRADES.md) links all methods. No website integration or final calibration.
+- Exact next task: build experimental Finishing (03), then Rim Pressure (06) in the subsequent milestone. Follow original dictionary and existing extraction; keep v0.2 experimental pending full national context validation and independent calibration.

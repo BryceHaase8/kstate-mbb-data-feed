@@ -10,6 +10,10 @@ Build interpretable skill-specific 0–100 grades for recruiting, then player ar
 - Scale: fixed reference quantile knots from 2024–25 forecast distributions; freeze learned anchors privately before live publishing. Confidence labels are heuristic. Avoid double-counting Synergy/PBP; add contextual measures only with defensible denominators.
 - Existing implementation: research branch research-skill-grades-20261212, entrypoint shooting_grades_v01.cjs, implementation commit 3420b2ed15f5150b83793e942b7005ad1519c7b7.
 
+## v0.2 context pilot (latest)
+- [Checkpoint 9](research_qa/skill_grades/CHECKPOINT_20261212_SHOOTING_V02.md): implemented `shooting_grades_v02.cjs` (commit 5e5b887601930632a2d9646b21e5e36f705a2791). Reconciled PBP zone mix replaces current 3PM evidence for equal-count profiles; no duplicated attempts. Threat uses standardized ability × projected attempts/40, with independent ability and volume evidence labels. Synergy creation splits are descriptive only pending semantics and predictive validation. Provisional tail refinement, not a final calibrated scale.
+- National ESPN coverage unchanged (3,406 Shooting / 4,173 Threat); 100s 25→10 / 43→17. Four PBP shards (68 corrected profiles) and national three-report Synergy evidence (3,494 profiles) reviewed separately. Nine synthetic assertions passed. Full integrated national run and independent holdout unverified; keep v0.1 comparator. See checkpoint for reproduction and caveats.
+
 ## Recorded first-run evidence
 25,553 source rows; 25,457 retained; 5,587 roster keys; 3,406 Shooting grades; 4,173 Threat grades; 3,304 both. Bounds, identity uniqueness, null handling, evidence thresholds and probability sanity assertions passed in a JS isolate. National run reproduced in connected JS isolate. Node review CLI synthetic tests passed; full standalone national CLI still untested. 25 Shooting and 43 Threat grades capped at 100. Historical holdout results are reused, not fresh independent validation. No competition adjustment or standardized shot mix yet.
 
@@ -39,7 +43,8 @@ Recovered from the prior approved research plan on 2026-12-12. This is the categ
 
 ## Delivery order
 1. DONE: national review of first two experimental grades.
-2. NEXT: implement targeted Shooting/Threat v0.2 refinement using verified Synergy/PBP context, original dictionary rows 01–02, evidence/credibility and upper-tail checks; compare with v0.1. Competition context only where defensible. Then Finishing and Rim Pressure in subsequent milestones. No frontend now.
+2. DONE (pilot): targeted Shooting/Threat v0.2 refinement; full integrated national context validation and independent holdout remain release gates.
+   NEXT: build first experimental Finishing (03) model; then Rim Pressure (06) in a subsequent milestone. No frontend now.
 3. Develop and validate all remaining skill models, then national calibration and coach review. Prioritize implementation, not new infrastructure.
 4. Only after skill model development, integrate Skill Grades and automatic updates using the existing site/pipeline, with explicit approval before production. Then develop archetypes and team-building applications.
 
