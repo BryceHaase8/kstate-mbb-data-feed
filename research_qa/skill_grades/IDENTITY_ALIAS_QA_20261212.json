@@ -1,0 +1,479 @@
+{
+  "scope": "Research only; same retrieved report used before and after. No fuzzy player matching, no player alias approval or jersey verification. Results provisional until independently reproduced. School aliases explicitly reviewed against roster labels and corroborating names; not existing website mapping.",
+  "season": 2027,
+  "aliases": 55,
+  "roster_commit": "f83b6961d06270bcdd20068c131fa5a612df60ce",
+  "synergy_commit": "e4d71d726cb5a88cef166ea96064e8c9bde6547c",
+  "reports": [
+    {
+      "path": "Player Offense/Play Types/Cut.csv",
+      "before": {
+        "season": 2027,
+        "rows": 3895,
+        "headers": 31,
+        "denominator": "Poss",
+        "denominator_candidates": [
+          "Poss"
+        ],
+        "matched": 3249,
+        "unmatched": 643,
+        "ambiguous": 3,
+        "invalidIdentity": 0,
+        "duplicates": 0,
+        "badArithmetic": 0,
+        "positive": 3895,
+        "zero": 0,
+        "missingDenom": 0,
+        "invalidDenom": 0,
+        "matchedPositive": 3249,
+        "usable": 3249,
+        "issues": {}
+      },
+      "after": {
+        "season": 2027,
+        "rows": 3895,
+        "headers": 31,
+        "denominator": "Poss",
+        "denominator_candidates": [
+          "Poss"
+        ],
+        "matched": 3823,
+        "unmatched": 69,
+        "ambiguous": 3,
+        "invalidIdentity": 0,
+        "duplicates": 0,
+        "badArithmetic": 0,
+        "positive": 3895,
+        "zero": 0,
+        "missingDenom": 0,
+        "invalidDenom": 0,
+        "matchedPositive": 3823,
+        "usable": 3823,
+        "issues": {}
+      }
+    },
+    {
+      "path": "Player Offense/Shot Creation/Assisted.csv",
+      "before": {
+        "season": 2027,
+        "rows": 5038,
+        "headers": 27,
+        "denominator": "Total Shots",
+        "denominator_candidates": [
+          "Total Shots"
+        ],
+        "matched": 4193,
+        "unmatched": 842,
+        "ambiguous": 3,
+        "invalidIdentity": 0,
+        "duplicates": 2,
+        "badArithmetic": 0,
+        "positive": 4908,
+        "zero": 0,
+        "missingDenom": 130,
+        "invalidDenom": 0,
+        "matchedPositive": 4079,
+        "usable": 4077,
+        "issues": {}
+      },
+      "after": {
+        "season": 2027,
+        "rows": 5038,
+        "headers": 27,
+        "denominator": "Total Shots",
+        "denominator_candidates": [
+          "Total Shots"
+        ],
+        "matched": 4948,
+        "unmatched": 87,
+        "ambiguous": 3,
+        "invalidIdentity": 0,
+        "duplicates": 2,
+        "badArithmetic": 0,
+        "positive": 4908,
+        "zero": 0,
+        "missingDenom": 130,
+        "invalidDenom": 0,
+        "matchedPositive": 4822,
+        "usable": 4820,
+        "issues": {}
+      }
+    },
+    {
+      "path": "Player Offense/Shot Creation/Unassisted.csv",
+      "before": {
+        "season": 2027,
+        "rows": 4912,
+        "headers": 27,
+        "denominator": "Total Shots",
+        "denominator_candidates": [
+          "Total Shots"
+        ],
+        "matched": 4081,
+        "unmatched": 828,
+        "ambiguous": 3,
+        "invalidIdentity": 0,
+        "duplicates": 2,
+        "badArithmetic": 0,
+        "positive": 4802,
+        "zero": 0,
+        "missingDenom": 110,
+        "invalidDenom": 0,
+        "matchedPositive": 4001,
+        "usable": 3999,
+        "issues": {}
+      },
+      "after": {
+        "season": 2027,
+        "rows": 4912,
+        "headers": 27,
+        "denominator": "Total Shots",
+        "denominator_candidates": [
+          "Total Shots"
+        ],
+        "matched": 4823,
+        "unmatched": 86,
+        "ambiguous": 3,
+        "invalidIdentity": 0,
+        "duplicates": 2,
+        "badArithmetic": 0,
+        "positive": 4802,
+        "zero": 0,
+        "missingDenom": 110,
+        "invalidDenom": 0,
+        "matchedPositive": 4717,
+        "usable": 4715,
+        "issues": {}
+      }
+    },
+    {
+      "path": "Player Offense/Shot Creation/Off the Dribble.csv",
+      "before": {
+        "season": 2027,
+        "rows": 4785,
+        "headers": 27,
+        "denominator": "Total Shots",
+        "denominator_candidates": [
+          "Total Shots"
+        ],
+        "matched": 3976,
+        "unmatched": 806,
+        "ambiguous": 3,
+        "invalidIdentity": 0,
+        "duplicates": 2,
+        "badArithmetic": 0,
+        "positive": 4246,
+        "zero": 0,
+        "missingDenom": 539,
+        "invalidDenom": 0,
+        "matchedPositive": 3524,
+        "usable": 3522,
+        "issues": {}
+      },
+      "after": {
+        "season": 2027,
+        "rows": 4785,
+        "headers": 27,
+        "denominator": "Total Shots",
+        "denominator_candidates": [
+          "Total Shots"
+        ],
+        "matched": 4697,
+        "unmatched": 85,
+        "ambiguous": 3,
+        "invalidIdentity": 0,
+        "duplicates": 2,
+        "badArithmetic": 0,
+        "positive": 4246,
+        "zero": 0,
+        "missingDenom": 539,
+        "invalidDenom": 0,
+        "matchedPositive": 4169,
+        "usable": 4167,
+        "issues": {}
+      }
+    },
+    {
+      "path": "Player Offense/Ball Screen Handler/All PnR.csv",
+      "before": {
+        "season": 2027,
+        "rows": 3747,
+        "headers": 41,
+        "denominator": "Total Picks",
+        "denominator_candidates": [
+          "Total Picks"
+        ],
+        "matched": 3114,
+        "unmatched": 631,
+        "ambiguous": 2,
+        "invalidIdentity": 0,
+        "duplicates": 0,
+        "badArithmetic": 0,
+        "positive": 3747,
+        "zero": 0,
+        "missingDenom": 0,
+        "invalidDenom": 0,
+        "matchedPositive": 3114,
+        "usable": 3114,
+        "issues": {}
+      },
+      "after": {
+        "season": 2027,
+        "rows": 3747,
+        "headers": 41,
+        "denominator": "Total Picks",
+        "denominator_candidates": [
+          "Total Picks"
+        ],
+        "matched": 3679,
+        "unmatched": 66,
+        "ambiguous": 2,
+        "invalidIdentity": 0,
+        "duplicates": 0,
+        "badArithmetic": 0,
+        "positive": 3747,
+        "zero": 0,
+        "missingDenom": 0,
+        "invalidDenom": 0,
+        "matchedPositive": 3679,
+        "usable": 3679,
+        "issues": {}
+      }
+    },
+    {
+      "path": "Player Offense/Ball Screen Screener/All Screens.csv",
+      "before": {
+        "season": 2027,
+        "rows": 4314,
+        "headers": 30,
+        "denominator": "Total Picks",
+        "denominator_candidates": [
+          "Total Picks"
+        ],
+        "matched": 3574,
+        "unmatched": 737,
+        "ambiguous": 3,
+        "invalidIdentity": 0,
+        "duplicates": 2,
+        "badArithmetic": 0,
+        "positive": 4314,
+        "zero": 0,
+        "missingDenom": 0,
+        "invalidDenom": 0,
+        "matchedPositive": 3574,
+        "usable": 3572,
+        "issues": {}
+      },
+      "after": {
+        "season": 2027,
+        "rows": 4314,
+        "headers": 30,
+        "denominator": "Total Picks",
+        "denominator_candidates": [
+          "Total Picks"
+        ],
+        "matched": 4233,
+        "unmatched": 78,
+        "ambiguous": 3,
+        "invalidIdentity": 0,
+        "duplicates": 2,
+        "badArithmetic": 0,
+        "positive": 4314,
+        "zero": 0,
+        "missingDenom": 0,
+        "invalidDenom": 0,
+        "matchedPositive": 4233,
+        "usable": 4231,
+        "issues": {}
+      }
+    },
+    {
+      "path": "Player Offense/Drives/All Drives.csv",
+      "before": {
+        "season": 2027,
+        "rows": 4325,
+        "headers": 35,
+        "denominator": "Total Drives",
+        "denominator_candidates": [
+          "Total Drives"
+        ],
+        "matched": 3597,
+        "unmatched": 725,
+        "ambiguous": 3,
+        "invalidIdentity": 0,
+        "duplicates": 0,
+        "badArithmetic": 0,
+        "positive": 4325,
+        "zero": 0,
+        "missingDenom": 0,
+        "invalidDenom": 0,
+        "matchedPositive": 3597,
+        "usable": 3597,
+        "issues": {}
+      },
+      "after": {
+        "season": 2027,
+        "rows": 4325,
+        "headers": 35,
+        "denominator": "Total Drives",
+        "denominator_candidates": [
+          "Total Drives"
+        ],
+        "matched": 4247,
+        "unmatched": 75,
+        "ambiguous": 3,
+        "invalidIdentity": 0,
+        "duplicates": 0,
+        "badArithmetic": 0,
+        "positive": 4325,
+        "zero": 0,
+        "missingDenom": 0,
+        "invalidDenom": 0,
+        "matchedPositive": 4247,
+        "usable": 4247,
+        "issues": {}
+      }
+    },
+    {
+      "path": "Player Offense/Post Ups/All Posts.csv",
+      "before": {
+        "season": 2027,
+        "rows": 2968,
+        "headers": 35,
+        "denominator": "Total Posts",
+        "denominator_candidates": [
+          "Total Posts"
+        ],
+        "matched": 2467,
+        "unmatched": 500,
+        "ambiguous": 1,
+        "invalidIdentity": 0,
+        "duplicates": 0,
+        "badArithmetic": 0,
+        "positive": 2968,
+        "zero": 0,
+        "missingDenom": 0,
+        "invalidDenom": 0,
+        "matchedPositive": 2467,
+        "usable": 2467,
+        "issues": {}
+      },
+      "after": {
+        "season": 2027,
+        "rows": 2968,
+        "headers": 35,
+        "denominator": "Total Posts",
+        "denominator_candidates": [
+          "Total Posts"
+        ],
+        "matched": 2912,
+        "unmatched": 55,
+        "ambiguous": 1,
+        "invalidIdentity": 0,
+        "duplicates": 0,
+        "badArithmetic": 0,
+        "positive": 2968,
+        "zero": 0,
+        "missingDenom": 0,
+        "invalidDenom": 0,
+        "matchedPositive": 2912,
+        "usable": 2912,
+        "issues": {}
+      }
+    },
+    {
+      "path": "Player Defense/Actions/Drives.csv",
+      "before": {
+        "season": 2027,
+        "rows": 4816,
+        "headers": 29,
+        "denominator": "Total Chances",
+        "denominator_candidates": [
+          "Total Chances"
+        ],
+        "matched": 4000,
+        "unmatched": 813,
+        "ambiguous": 3,
+        "invalidIdentity": 0,
+        "duplicates": 0,
+        "badArithmetic": 0,
+        "positive": 4816,
+        "zero": 0,
+        "missingDenom": 0,
+        "invalidDenom": 0,
+        "matchedPositive": 4000,
+        "usable": 4000,
+        "issues": {}
+      },
+      "after": {
+        "season": 2027,
+        "rows": 4816,
+        "headers": 29,
+        "denominator": "Total Chances",
+        "denominator_candidates": [
+          "Total Chances"
+        ],
+        "matched": 4729,
+        "unmatched": 84,
+        "ambiguous": 3,
+        "invalidIdentity": 0,
+        "duplicates": 0,
+        "badArithmetic": 0,
+        "positive": 4816,
+        "zero": 0,
+        "missingDenom": 0,
+        "invalidDenom": 0,
+        "matchedPositive": 4729,
+        "usable": 4729,
+        "issues": {}
+      }
+    },
+    {
+      "path": "Player Defense/Matchups/Bigs.csv",
+      "before": {
+        "season": 2027,
+        "rows": 4484,
+        "headers": 29,
+        "denominator": "Total Chances",
+        "denominator_candidates": [
+          "Total Chances"
+        ],
+        "matched": 3730,
+        "unmatched": 751,
+        "ambiguous": 3,
+        "invalidIdentity": 0,
+        "duplicates": 2,
+        "badArithmetic": 0,
+        "positive": 4484,
+        "zero": 0,
+        "missingDenom": 0,
+        "invalidDenom": 0,
+        "matchedPositive": 3730,
+        "usable": 3728,
+        "issues": {}
+      },
+      "after": {
+        "season": 2027,
+        "rows": 4484,
+        "headers": 29,
+        "denominator": "Total Chances",
+        "denominator_candidates": [
+          "Total Chances"
+        ],
+        "matched": 4403,
+        "unmatched": 78,
+        "ambiguous": 3,
+        "invalidIdentity": 0,
+        "duplicates": 2,
+        "badArithmetic": 0,
+        "positive": 4484,
+        "zero": 0,
+        "missingDenom": 0,
+        "invalidDenom": 0,
+        "matchedPositive": 4403,
+        "usable": 4401,
+        "issues": {}
+      }
+    }
+  ]
+}
