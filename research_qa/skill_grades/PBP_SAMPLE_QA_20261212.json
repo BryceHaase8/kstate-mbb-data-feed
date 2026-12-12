@@ -1,0 +1,115 @@
+{
+  "scope": "Four representative shard indices only, 12 files. Not national QA. No independent checkout or blob verification. Shot counts use verified source events, no attempt to deduplicate identical shot rows lacking unique event IDs. On/off sparse fields remain null. Strict on/off count checks may exclude valid sparse rows. Positions team attribution via single roster team and consistent on/off minutes/games. No causal defensive grades. No player data committed.",
+  "source_commit": "f83b6961d06270bcdd20068c131fa5a612df60ce",
+  "synthetic_tests": "4 synthetic assertions passed",
+  "manifests": {
+    "shots": {
+      "season": 2027,
+      "modulo": 128,
+      "gamesInSource": 1724,
+      "gamesVerified": 1682,
+      "gameCoverage": 0.9756380510440835,
+      "partial": true,
+      "method": "Per-game complete ESPN box validation; unverified games excluded",
+      "limitation": null
+    },
+    "onoff": {
+      "season": 2027,
+      "modulo": 128,
+      "gamesInSource": 1724,
+      "gamesVerified": 1367,
+      "gameCoverage": 0.79292343387471,
+      "partial": true,
+      "method": "Per-game complete ESPN box validation; unverified games excluded",
+      "limitation": "Descriptive lineup-based stats, no causal or opponent adjustment; incomplete game coverage"
+    },
+    "positions": {
+      "season": 2027,
+      "modulo": 128,
+      "gamesInSource": 1724,
+      "gamesVerified": 1367,
+      "gameCoverage": 0.79292343387471,
+      "partial": true,
+      "method": "Per-game complete ESPN box validation; unverified games excluded",
+      "limitation": "Role assigned by position/height/assist hierarchy over validated five-player stints; not tracking-based"
+    }
+  },
+  "results": [
+    {
+      "shard": 0,
+      "rows": 33,
+      "qa": {
+        "shotPlayers": 30,
+        "shotRows": 1013,
+        "acceptedShots": 1013,
+        "unmatchedShots": 0,
+        "invalidShotRows": 0,
+        "quarantinedShotGames": 0,
+        "shotKeys": 30,
+        "onoffPlayers": 33,
+        "onoffKeys": 33,
+        "onoffRejected": 0,
+        "positionPlayers": 24,
+        "positionKeys": 24,
+        "positionRejected": 0
+      }
+    },
+    {
+      "shard": 1,
+      "rows": 46,
+      "qa": {
+        "shotPlayers": 46,
+        "shotRows": 1972,
+        "acceptedShots": 1972,
+        "unmatchedShots": 0,
+        "invalidShotRows": 0,
+        "quarantinedShotGames": 0,
+        "shotKeys": 46,
+        "onoffPlayers": 46,
+        "onoffKeys": 46,
+        "onoffRejected": 0,
+        "positionPlayers": 42,
+        "positionKeys": 42,
+        "positionRejected": 0
+      }
+    },
+    {
+      "shard": 64,
+      "rows": 32,
+      "qa": {
+        "shotPlayers": 28,
+        "shotRows": 1006,
+        "acceptedShots": 1006,
+        "unmatchedShots": 0,
+        "invalidShotRows": 0,
+        "quarantinedShotGames": 0,
+        "shotKeys": 28,
+        "onoffPlayers": 32,
+        "onoffKeys": 32,
+        "onoffRejected": 0,
+        "positionPlayers": 24,
+        "positionKeys": 24,
+        "positionRejected": 0
+      }
+    },
+    {
+      "shard": 127,
+      "rows": 37,
+      "qa": {
+        "shotPlayers": 32,
+        "shotRows": 1149,
+        "acceptedShots": 1149,
+        "unmatchedShots": 0,
+        "invalidShotRows": 0,
+        "quarantinedShotGames": 0,
+        "shotKeys": 32,
+        "onoffPlayers": 36,
+        "onoffKeys": 36,
+        "onoffRejected": 0,
+        "positionPlayers": 25,
+        "positionKeys": 25,
+        "positionRejected": 0
+      }
+    }
+  ]
+}
