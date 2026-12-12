@@ -1,0 +1,109 @@
+{
+  "source": "f83b6961d06270bcdd20068c131fa5a612df60ce",
+  "statsBlob": "934659f06cf9560ff9970d94ef4fe98c8106d688",
+  "rosterBlob": "50c355e11806bfed11fc632ba21887a91d96cb95",
+  "preparation": {
+    "input": 25553,
+    "invalid": 0,
+    "outsideDI": 96,
+    "ambiguousSeason": 0,
+    "retained": 25457
+  },
+  "counts": {
+    "train": 2397,
+    "validation": 2368,
+    "holdout": 2171
+  },
+  "evaluation": [
+    {
+      "label": "all",
+      "shootN": 2032,
+      "volumeN": 2171,
+      "shoot": {
+        "raw": 9.567436073085373,
+        "pooled": 7.667382866376195,
+        "model": 7.310534862480386
+      },
+      "volume": {
+        "raw": 1.1647108813025726,
+        "pooled": 2.4768221472096896,
+        "model": 1.138881253527846
+      }
+    },
+    {
+      "label": "transfer",
+      "shootN": 1018,
+      "volumeN": 1083,
+      "shoot": {
+        "raw": 9.20886234133297,
+        "pooled": 7.553478126389123,
+        "model": 7.240121721973762
+      },
+      "volume": {
+        "raw": 1.2756525443814013,
+        "pooled": 2.5306725069869658,
+        "model": 1.2316715577143822
+      }
+    },
+    {
+      "label": "same_team",
+      "shootN": 1014,
+      "volumeN": 1088,
+      "shoot": {
+        "raw": 9.927424296876247,
+        "pooled": 7.781736934726123,
+        "model": 7.381225766854901
+      },
+      "volume": {
+        "raw": 1.0542790604253884,
+        "pooled": 2.423219261512282,
+        "model": 1.046517375371577
+      }
+    },
+    {
+      "label": "prior_0_49",
+      "shootN": 894,
+      "volumeN": 1033,
+      "shoot": {
+        "raw": 14.555587782306853,
+        "pooled": 11.43882330990533,
+        "model": 10.639655466042788
+      },
+      "volume": {
+        "raw": 0.9944658420006719,
+        "pooled": 2.691978468634188,
+        "model": 0.9535855952001181
+      }
+    },
+    {
+      "label": "prior_50_plus",
+      "shootN": 1138,
+      "volumeN": 1138,
+      "shoot": {
+        "raw": 5.648800196069562,
+        "pooled": 4.704581674359459,
+        "model": 4.695215161615023
+      },
+      "volume": {
+        "raw": 1.3192478985247673,
+        "pooled": 2.281517683210131,
+        "model": 1.3070802122734857
+      }
+    }
+  ],
+  "coverage": {
+    "roster": 5587,
+    "shoot": 5189,
+    "threat": 5388,
+    "both": 5189,
+    "noCurrent": 366,
+    "historyOnly": 167
+  },
+  "limitations": [
+    "No fixed grades or coefficients published",
+    "Next-season validation not an in-season calibration",
+    "Current roster team list filters historical teams; multi-team seasons quarantined",
+    "Candidate grid selected on 2025; 2026 previously studied",
+    "Volume proxy not gravity; no competition or Synergy adjustment"
+  ]
+}
