@@ -1,0 +1,54 @@
+{
+  "pin": "f83b6961d06270bcdd20068c131fa5a612df60ce",
+  "roster": "50c355e11806bfed11fc632ba21887a91d96cb95",
+  "manifest": "48800f4247f3f29e364be83c428fdb955abeca73",
+  "shards": 128,
+  "totals": {
+    "rows": 196958,
+    "invalid": 0,
+    "unmatched": 687,
+    "accepted": 196271,
+    "keys": 4746,
+    "threeA": 80189,
+    "threeM": 26549
+  },
+  "scope": "All 128 shot shards; aggregate validation only. Not player-level ESPN reconciliation, on/off, or positions.",
+  "batches": [
+    [
+      0,
+      14
+    ],
+    [
+      15,
+      29
+    ],
+    [
+      30,
+      44
+    ],
+    [
+      45,
+      59
+    ],
+    [
+      60,
+      74
+    ],
+    [
+      75,
+      89
+    ],
+    [
+      90,
+      104
+    ],
+    [
+      105,
+      119
+    ],
+    [
+      120,
+      127
+    ]
+  ]
+}
