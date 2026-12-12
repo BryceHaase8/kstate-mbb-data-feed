@@ -60,10 +60,10 @@ function adjustment(p,c,family,groups,minimum=100){
  const expected=c.bins.reduce((v,x,i)=>v+x.a*rates[i],0);
  return {delta:n*ref-expected,reference:ref,rates,expected,attempts:n};
 }
-function run(rows,roster,pbp,synergy,base,v01,v02,options={}){
+function run(rows,roster,pbp,synergy,base,v01,v02){
  // v0.2 remains the comparison; never give it a second set of Synergy attempts.
- const old=v02.run(rows,roster,pbp,synergy.filter(s=>CREATION.includes(s.report)),base,v01);
  const baseline=v01.gradeRun(rows,roster,base),{by}=base.prepare(rows,roster),model=baseline.model.shoot;
+ const old=v02.run(rows,roster,pbp,synergy.filter(s=>CREATION.includes(s.report)),base,{...v01,gradeRun:()=>baseline});
  const scale={shoot:v02.tailScale(baseline.scale.shoot,1),threat:v02.tailScale(baseline.scale.threat)};
  const index=new Map();
  for(const s of synergy){
@@ -142,7 +142,21 @@ function selfTest(){
  const hard={...c,bins:[{a:2,k:1},{a:3,k:2},{a:5,k:1}]};
  assert(adjustment(p,hard,'creation',g).delta>0,'difficult mix positive');
  assert(adjustment(q,d,'creation',g)===null,'peer minimum/self exclusion');
- return '10 synthetic assertions passed';
+ // Exercise the entire candidate path with synthetic v0.2 outputs and base evidence.
+ const make=(p,rate)=>({...p,ability:p.current3PM/p.current3PA,rate,currentMinutes:100,shootV02:p.current3PM/p.current3PA,threatV02:p.current3PM/p.current3PA*rate,shootGradeV02:40,threatGradeV02:40,contextApplied:false});
+ const hardP=make(p,4),peerP=make(q,4),absent={...hardP,id:'3',shootV02:null,shootGradeV02:null,threatV02:null,threatGradeV02:null};
+ const inputs=[hardP,peerP,absent],syn=[];
+ for(const [player,bins] of [[hardP,hard.bins],[peerP,d.bins]])for(let i=0;i<CREATION.length;i++)syn.push({season:2027,athlete_id:player.id,team_id:player.teamId,report:CREATION[i],...report(bins[i].a,bins[i].k)});
+ const seasonRows=new Map(inputs.map(x=>[x.id,[{season:2027,team:x.teamId,m:100,a:x.current3PA,k:x.current3PM}]]));
+ const stubBase={prepare:()=>({by:seasonRows}),evidence:ls=>ls[0],predict:(e,m)=>(e.k+m.k*.4)/(e.a+m.k)};
+ const stubV01={gradeRun:()=>({model:{shoot:{k:10,decay:1}},scale:{shoot:{points:[[0,0],[.9,100]]},threat:{points:[[0,0],[10,100]]}}})};
+ const stubV02={run:()=>({players:inputs}),tailScale:x=>x,grade:(x,s)=>x===null?null:Math.round(x/s.points[1][0]*100)};
+ const out=run([],{},[],syn,stubBase,stubV01,stubV02);
+ assert(out.players[0].shootV03>hardP.shootV02&&out.players[0].threatV03>hardP.threatV02,'integrated influence');
+ assert(out.players[1].shootV03===peerP.shootV02&&!out.players[1].synergyApplied,'insufficient peers fallback');
+ assert(out.players[2].shootV03===null&&out.players[2].threatV03===null,'null preservation');
+ assert(out.players[0].contextRoleEvidence.creation.reduce((n,x)=>n+x.attempts,0)===10,'no inflated exposure');
+ return '14 synthetic assertions passed';
 }
 module.exports={run,selfTest,partition,adjustment,benchmark,REPORTS};
 if(require.main===module){
