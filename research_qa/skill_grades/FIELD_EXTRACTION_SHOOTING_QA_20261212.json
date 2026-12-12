@@ -1,0 +1,187 @@
+{
+  "syn": "e4d71d726cb5a88cef166ea96064e8c9bde6547c",
+  "pin": "f83b6961d06270bcdd20068c131fa5a612df60ce",
+  "ref": "b7a0a4c0e893e0d603cff67285623eae29bfbfa3",
+  "totals": {
+    "rows": 41132,
+    "retained": 36364,
+    "unresolved": 735,
+    "duplicate": 14,
+    "missingOpportunity": 4019,
+    "invalidOpportunity": 0,
+    "rowsWithInvalidFields": 0
+  },
+  "reports": [
+    {
+      "path": "Player Offense/3PT Contest/0+ Feet.csv",
+      "sha": "f58b30482e30f649980d68170f9af56c072c57f1",
+      "rows": 4120,
+      "retained": 3120,
+      "unresolved": 72,
+      "duplicate": 2,
+      "missingOpportunity": 926,
+      "invalidOpportunity": 0,
+      "invalidFields": 0,
+      "rowsWithInvalidFields": 0,
+      "excludedFields": [
+        "Rank",
+        "Jersey #",
+        "%Time Percentile",
+        "PPS Percentile"
+      ],
+      "threeCountRows": 1980
+    },
+    {
+      "path": "Player Offense/3PT Contest/4+ Feet.csv",
+      "sha": "f907e1400df30a3a3cbccbc207752092fb04aec0",
+      "rows": 4354,
+      "retained": 3561,
+      "unresolved": 79,
+      "duplicate": 0,
+      "missingOpportunity": 714,
+      "invalidOpportunity": 0,
+      "invalidFields": 0,
+      "rowsWithInvalidFields": 0,
+      "excludedFields": [
+        "Rank",
+        "Jersey #",
+        "%Time Percentile",
+        "PPS Percentile"
+      ],
+      "threeCountRows": 2527
+    },
+    {
+      "path": "Player Offense/3PT Contest/6+ Feet.csv",
+      "sha": "435d0675359401fb22fadffe58c17fbba34859b1",
+      "rows": 4392,
+      "retained": 3701,
+      "unresolved": 79,
+      "duplicate": 2,
+      "missingOpportunity": 610,
+      "invalidOpportunity": 0,
+      "invalidFields": 0,
+      "rowsWithInvalidFields": 0,
+      "excludedFields": [
+        "Rank",
+        "Jersey #",
+        "%Time Percentile",
+        "PPS Percentile"
+      ],
+      "threeCountRows": 2812
+    },
+    {
+      "path": "Player Offense/3PT Contest/10+ Feet.csv",
+      "sha": "2d3ad9e21632ec87e6aacb380366b63181df7832",
+      "rows": 3734,
+      "retained": 3006,
+      "unresolved": 66,
+      "duplicate": 0,
+      "missingOpportunity": 662,
+      "invalidOpportunity": 0,
+      "invalidFields": 0,
+      "rowsWithInvalidFields": 0,
+      "excludedFields": [
+        "Rank",
+        "Jersey #",
+        "%Time Percentile",
+        "PPS Percentile"
+      ],
+      "threeCountRows": 1755
+    },
+    {
+      "path": "Player Offense/Shot Creation/Assisted.csv",
+      "sha": "c65d616e535555ee68b515b49e7d50de28021580",
+      "rows": 5038,
+      "retained": 4820,
+      "unresolved": 90,
+      "duplicate": 2,
+      "missingOpportunity": 126,
+      "invalidOpportunity": 0,
+      "invalidFields": 0,
+      "rowsWithInvalidFields": 0,
+      "excludedFields": [
+        "Rank",
+        "Jersey #",
+        "%Time Percentile",
+        "PPS Percentile"
+      ],
+      "threeCountRows": 3412
+    },
+    {
+      "path": "Player Offense/Shot Creation/Unassisted.csv",
+      "sha": "73bbbf8b89c22efd252bd1edee480c68a6fde879",
+      "rows": 4912,
+      "retained": 4715,
+      "unresolved": 89,
+      "duplicate": 2,
+      "missingOpportunity": 106,
+      "invalidOpportunity": 0,
+      "invalidFields": 0,
+      "rowsWithInvalidFields": 0,
+      "excludedFields": [
+        "Rank",
+        "Jersey #",
+        "%Time Percentile",
+        "PPS Percentile"
+      ],
+      "threeCountRows": 1349
+    },
+    {
+      "path": "Player Offense/Shot Creation/Off the Dribble.csv",
+      "sha": "b76f23d18d545a6dc40b985f0ff42770eae38c77",
+      "rows": 4785,
+      "retained": 4167,
+      "unresolved": 88,
+      "duplicate": 2,
+      "missingOpportunity": 528,
+      "invalidOpportunity": 0,
+      "invalidFields": 0,
+      "rowsWithInvalidFields": 0,
+      "excludedFields": [
+        "Rank",
+        "Jersey #",
+        "%Time Percentile",
+        "PPS Percentile"
+      ],
+      "threeCountRows": 1676
+    },
+    {
+      "path": "Player Offense/Shot Creation/Off of Movement.csv",
+      "sha": "75f67225bb83f1372a1b78f70051e3eca434d464",
+      "rows": 4979,
+      "retained": 4731,
+      "unresolved": 87,
+      "duplicate": 2,
+      "missingOpportunity": 159,
+      "invalidOpportunity": 0,
+      "invalidFields": 0,
+      "rowsWithInvalidFields": 0,
+      "excludedFields": [
+        "Rank",
+        "Jersey #",
+        "%Time Percentile",
+        "PPS Percentile"
+      ],
+      "threeCountRows": 2843
+    },
+    {
+      "path": "Player Offense/Shot Creation/Stationary.csv",
+      "sha": "1347df7eead3cd8e9dd1eb42c704d69152ada42f",
+      "rows": 4818,
+      "retained": 4543,
+      "unresolved": 85,
+      "duplicate": 2,
+      "missingOpportunity": 188,
+      "invalidOpportunity": 0,
+      "invalidFields": 0,
+      "rowsWithInvalidFields": 0,
+      "excludedFields": [
+        "Rank",
+        "Jersey #",
+        "%Time Percentile",
+        "PPS Percentile"
+      ],
+      "threeCountRows": 3072
+    }
+  ]
+}
