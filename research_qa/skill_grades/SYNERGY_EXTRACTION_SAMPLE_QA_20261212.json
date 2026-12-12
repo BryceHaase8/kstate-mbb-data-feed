@@ -1,0 +1,221 @@
+{
+  "scope": "Representative reports only; report denominators retained separately, percentages not converted to inferred counts, SSQ/SSM omitted; rates require semantics review before modeling. No player-level data committed.",
+  "synergy_commit": "e4d71d726cb5a88cef166ea96064e8c9bde6547c",
+  "roster_commit": "f83b6961d06270bcdd20068c131fa5a612df60ce",
+  "tests": "6 synthetic assertions passed",
+  "reports": [
+    {
+      "path": "Player Offense/Play Types/Cut.csv",
+      "blob": "9481eec712d541c3bbeecd92e09e1eb1a875b4f8",
+      "qa": {
+        "rows": 3895,
+        "retained": 3823,
+        "unresolved": 72,
+        "duplicate": 0,
+        "missingOpportunity": 0,
+        "invalidOpportunity": 0,
+        "invalidFields": 0,
+        "rowsWithInvalidFields": 0,
+        "excludedFields": [
+          "Rank",
+          "Jersey #",
+          "SSQ",
+          "SSM"
+        ]
+      },
+      "uniqueKeys": 3823,
+      "shootingCountRows": 3823,
+      "rateRows": 3823
+    },
+    {
+      "path": "Player Offense/Shot Creation/Assisted.csv",
+      "blob": "c65d616e535555ee68b515b49e7d50de28021580",
+      "qa": {
+        "rows": 5038,
+        "retained": 4820,
+        "unresolved": 90,
+        "duplicate": 2,
+        "missingOpportunity": 126,
+        "invalidOpportunity": 0,
+        "invalidFields": 0,
+        "rowsWithInvalidFields": 0,
+        "excludedFields": [
+          "Rank",
+          "Jersey #",
+          "%Time Percentile",
+          "PPS Percentile"
+        ]
+      },
+      "uniqueKeys": 4820,
+      "shootingCountRows": 3412,
+      "rateRows": 4820
+    },
+    {
+      "path": "Player Offense/Shot Creation/Off the Dribble.csv",
+      "blob": "b76f23d18d545a6dc40b985f0ff42770eae38c77",
+      "qa": {
+        "rows": 4785,
+        "retained": 4167,
+        "unresolved": 88,
+        "duplicate": 2,
+        "missingOpportunity": 528,
+        "invalidOpportunity": 0,
+        "invalidFields": 0,
+        "rowsWithInvalidFields": 0,
+        "excludedFields": [
+          "Rank",
+          "Jersey #",
+          "%Time Percentile",
+          "PPS Percentile"
+        ]
+      },
+      "uniqueKeys": 4167,
+      "shootingCountRows": 1676,
+      "rateRows": 4167
+    },
+    {
+      "path": "Player Offense/Ball Screen Handler/All PnR.csv",
+      "blob": "a38e7ef05c953b0f3ac77177c94a6b09f5f17a62",
+      "qa": {
+        "rows": 3747,
+        "retained": 3679,
+        "unresolved": 68,
+        "duplicate": 0,
+        "missingOpportunity": 0,
+        "invalidOpportunity": 0,
+        "invalidFields": 0,
+        "rowsWithInvalidFields": 0,
+        "excludedFields": [
+          "Rank",
+          "Jersey #",
+          "All Pick Ballhandler Outcomes %Time Percentile",
+          "All Pick Ballhandler Outcomes PPC Percentile",
+          "Ball Handler FGA At Rim Freq Percentile",
+          "Ball Handler FGA At Rim PPC Percentile",
+          "Ball Handler FGA Midrange Freq Percentile",
+          "Ball Handler FGA Midrange PPC Percentile",
+          "Ball Handler FGA 3PA Freq Percentile",
+          "Ball Handler FGA 3PA PPC Percentile",
+          "Pass To Screener 2PA Freq Percentile",
+          "Pass To Screener 2PA PPC Percentile",
+          "Pass To Screener 3PA Freq Percentile",
+          "Pass To Screener 3PA PPC Percentile",
+          "Pass To Other 2PA Freq Percentile",
+          "Pass To Other 2PA PPC Percentile",
+          "Pass To Other 3PA Freq Percentile",
+          "Pass To Other 3PA PPC Percentile",
+          "Foul Freq Percentile",
+          "Turnover Freq Percentile"
+        ]
+      },
+      "uniqueKeys": 3679,
+      "shootingCountRows": 0,
+      "rateRows": 3679
+    },
+    {
+      "path": "Player Offense/Drives/All Drives.csv",
+      "blob": "173f7871131c3b2892079c6d9e5286e079f6d216",
+      "qa": {
+        "rows": 4325,
+        "retained": 4247,
+        "unresolved": 78,
+        "duplicate": 0,
+        "missingOpportunity": 0,
+        "invalidOpportunity": 0,
+        "invalidFields": 0,
+        "rowsWithInvalidFields": 0,
+        "excludedFields": [
+          "Rank",
+          "Jersey #",
+          "All Drive Outcomes %Time Percentile",
+          "All Drive Outcomes PPC Percentile",
+          "Ball Handler FGA At Rim Freq Percentile",
+          "Ball Handler FGA At Rim PPC Percentile",
+          "Ball Handler FGA Floater Freq Percentile",
+          "Ball Handler FGA Floater PPC Percentile",
+          "Ball Handler FGA Jumper Freq Percentile",
+          "Ball Handler FGA Jumper PPC Percentile",
+          "Pass To 2PA Freq Percentile",
+          "Pass To 2PA PPC Percentile",
+          "Pass To 3PA Freq Percentile",
+          "Pass To 3PA PPC Percentile",
+          "Foul Freq Percentile",
+          "Foul PPC Percentile",
+          "Turnover Freq Percentile"
+        ]
+      },
+      "uniqueKeys": 4247,
+      "shootingCountRows": 0,
+      "rateRows": 4247
+    },
+    {
+      "path": "Player Offense/Post Ups/All Posts.csv",
+      "blob": "1f4db3cc8af0ad41ca21c50f5a6ea50c80031115",
+      "qa": {
+        "rows": 2968,
+        "retained": 2912,
+        "unresolved": 56,
+        "duplicate": 0,
+        "missingOpportunity": 0,
+        "invalidOpportunity": 0,
+        "invalidFields": 0,
+        "rowsWithInvalidFields": 0,
+        "excludedFields": [
+          "Rank",
+          "Jersey #",
+          "All Post Outcomes %Time Percentile",
+          "All Post Outcomes PPC Percentile",
+          "Ball Handler FGA Layup/Dunk Freq Percentile",
+          "Ball Handler FGA Layup/Dunk PPC Percentile",
+          "Ball Handler FGA Hook Freq Percentile",
+          "Ball Handler FGA Hook PPC Percentile",
+          "Ball Handler FGA Jumper Freq Percentile",
+          "Ball Handler FGA Jumper PPC Percentile",
+          "Pass To 2PA Freq Percentile",
+          "Pass To 2PA PPC Percentile",
+          "Pass To 3PA Freq Percentile",
+          "Pass To 3PA PPC Percentile",
+          "Foul Freq Percentile",
+          "Foul PPC Percentile",
+          "Turnover Freq Percentile"
+        ]
+      },
+      "uniqueKeys": 2912,
+      "shootingCountRows": 0,
+      "rateRows": 2912
+    },
+    {
+      "path": "Player Defense/Actions/Drives.csv",
+      "blob": "cee77b065be841309e5063344e35eda3222cc426",
+      "qa": {
+        "rows": 4816,
+        "retained": 4729,
+        "unresolved": 87,
+        "duplicate": 0,
+        "missingOpportunity": 0,
+        "invalidOpportunity": 0,
+        "invalidFields": 0,
+        "rowsWithInvalidFields": 0,
+        "excludedFields": [
+          "Rank",
+          "Jersey #",
+          "All Outcomes %Time Percentile",
+          "All Outcomes PPC Percentile",
+          "Field Goal Attempts At Rim Freq Percentile",
+          "Field Goal Attempts At Rim PPC Percentile",
+          "Field Goal Attempts Non-Rim Paint Freq Percentile",
+          "Field Goal Attempts Non-Rim Paint PPC Percentile",
+          "Field Goal Attempts Non-Paint 2PA Freq Percentile",
+          "Field Goal Attempts Non-Paint 2PA PPC Percentile",
+          "Field Goal Attempts 3PA Freq Percentile",
+          "Field Goal Attempts 3PA PPC Percentile",
+          "Foul Freq Percentile",
+          "Turnover Freq Percentile"
+        ]
+      },
+      "uniqueKeys": 4729,
+      "shootingCountRows": 0,
+      "rateRows": 4729
+    }
+  ]
+}
