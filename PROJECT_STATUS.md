@@ -1,0 +1,19 @@
+# Collective Portal Site — current development checkpoint
+Updated 2026-12-12. Start with [AGENTS.md](AGENTS.md).
+
+## Repository and safety
+- Repository: BryceHaase8/kstate-mbb-data-feed. Production data branch: main.
+- Observed main on 2026-12-12: f83b6961d06270bcdd20068c131fa5a612df60ce (daily validated basketball facts and NIL estimates). This is an observation, not a fixed production version; refreshes continue.
+- Existing site includes DI/DII, NIL, Impact, Stock Watch, Synergy, team/player/game views and roster tools. Exact deployed frontend version not independently verified in this documentation pass.
+- Preserve all staff Google Sheets edits and existing refresh jobs. No production merge or Netlify deployment without approval.
+
+## Active milestone: Skill Grades
+- Branch: research-skill-grades-20261212; observed checkpoint commit 00998f938babce65bc3093a571a741ea5e807530.
+- Latest verified research checkpoint: [first national grades](https://github.com/BryceHaase8/kstate-mbb-data-feed/blob/research-skill-grades-20261212/research_qa/skill_grades/CHECKPOINT_20261212_FIRST_GRADES.md).
+- First experimental 3PT Shooting and 3PT Threat grades executed nationally; no site integration or scheduled publishing yet. See [SKILL_GRADES.md](SKILL_GRADES.md).
+- No other infrastructure gate is required before reviewing these first grades.
+
+## Exact next task
+Produce a compact, usable DI leaderboard/review of the two current experimental grades from the existing entrypoint: K-State players, national leaders, high-volume low-accuracy cases and low-evidence/newcomer cases. Validate the run in a standalone Node checkout if available, report grade coverage and upper-tail ties, and recommend only targeted adjustments before integrating these two grades into a test website. Keep player-level outputs in an authorized private workspace; do not commit them publicly.
+
+After this task: update the research checkpoint and this status pointer, then proceed to the first working website view and automatic refresh integration in separate milestones. Do not reopen foundational research unless a concrete failure requires it.
