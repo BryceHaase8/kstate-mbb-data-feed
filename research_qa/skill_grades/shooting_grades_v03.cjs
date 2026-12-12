@@ -60,6 +60,35 @@ function adjustment(p,c,family,groups,minimum=100){
  const expected=c.bins.reduce((v,x,i)=>v+x.a*rates[i],0);
  return {delta:n*ref-expected,reference:ref,rates,expected,attempts:n};
 }
+// Alternative marginal view: compare context conversion with the same peer cohort's overall conversion.
+ // Uncovered shots receive no correction; do not assume overlap away.
+function marginalBenchmarks(players,index){
+ const out=new Map();
+ for(const p of players)for(const [r,row] of index.get(key(p))||[]){
+  const x=subset(p,row);if(!x?.a)continue;
+  if(!out.has(r))out.set(r,{context:zero(),overall:zero(),byAthlete:new Map()});
+  const g=out.get(r),full={a:p.current3PA,k:p.current3PM};
+  g.context=add(g.context,x);g.overall=add(g.overall,full);
+  const old=g.byAthlete.get(p.id)||{context:zero(),overall:zero()};
+  g.byAthlete.set(p.id,{context:add(old.context,x),overall:add(old.overall,full)});
+ }
+ return out;
+}
+function marginalAdjustment(p,byReport,family,groups,minimum=100){
+ const parts=[];
+ for(const r of family==='creation'?CREATION:CONTEST){
+  const x=subset(p,byReport.get(r)),g=groups.get(r);
+  if(!x?.a||!g)continue;
+  const own=g.byAthlete.get(p.id);if(!own)continue;
+  const c=sub(g.context,own.context),o=sub(g.overall,own.overall);
+  if(!ok(c)||!ok(o)||c.a<minimum||o.a<minimum)continue;
+  const ref=o.k/o.a,rate=c.k/c.a;
+  parts.push({report:r,attempts:x.a,makes:x.k,peerConversion:rate,reference:ref,delta:x.a*(ref-rate)});
+ }
+ if(!parts.length)return null;
+ const weight=parts.reduce((n,x)=>n+x.attempts,0);
+ return {delta:parts.reduce((n,x)=>n+x.attempts*x.delta,0)/weight,mode:'marginal',parts};
+}
 function run(rows,roster,pbp,synergy,base,v01,v02){
  // v0.2 remains the comparison; never give it a second set of Synergy attempts.
  const baseline=v01.gradeRun(rows,roster,base),{by}=base.prepare(rows,roster),model=baseline.model.shoot;
@@ -74,14 +103,14 @@ function run(rows,roster,pbp,synergy,base,v01,v02){
   index.get(k).set(s.report,s);
  }
  const partitions=new Map(old.players.map(p=>[key(p),Object.fromEntries(['creation','contest'].map(f=>[f,partition(p,index.get(key(p))||new Map(),f)]))]));
- const groups=benchmark(old.players,partitions);
- const summary={roster:old.players.length,partitions:{creation:{},contest:{}},cohorts:{},shoot:{n:0,changed:0,meanAbsChange:0,maxAbsChange:0},threat:{n:0,changed:0,meanAbsChange:0,maxAbsChange:0},applied:{creation:0,contest:0,anySynergy:0}};
+ const groups=benchmark(old.players,partitions),marginals=marginalBenchmarks(old.players,index);
+ const summary={roster:old.players.length,partitions:{creation:{},contest:{}},cohorts:{},shoot:{n:0,changed:0,meanAbsChange:0,maxAbsChange:0},threat:{n:0,changed:0,meanAbsChange:0,maxAbsChange:0},applied:{creation:0,contest:0,anySynergy:0,creationMarginal:0,contestMarginal:0}};
  for(const [g,b] of groups)summary.cohorts[g]={players:b.players,attempts:b.all.map(x=>x.a),conversion:b.all.map(x=>x.a?x.k/x.a:null)};
  const players=old.players.map(p=>{
   const c=partitions.get(key(p)),a={};
   for(const f of ['creation','contest']){
    summary.partitions[f][c[f].status]=(summary.partitions[f][c[f].status]||0)+1;
-   a[f]=adjustment(p,c[f],f,groups);
+   a[f]=adjustment(p,c[f],f,groups)||marginalAdjustment(p,index.get(key(p))||new Map(),f,marginals);
   }
   const candidates=[a.creation?.delta,a.contest?.delta].filter(Number.isFinite);
   const ls=(by.get(p.id)||[]).filter(x=>x.season<2027||x.team===p.teamId),cur=ls.find(x=>x.season===2027);
@@ -96,7 +125,7 @@ function run(rows,roster,pbp,synergy,base,v01,v02){
    const e=base.evidence(ls,2027,model.decay);
    ability=base.predict({...e,k:e.k-cur.k+clamp(cur.k+delta,0,cur.a)},model);
    summary.applied.anySynergy++;
-   for(const f of ['creation','contest'])if(a[f])summary.applied[f]++;
+   for(const f of ['creation','contest'])if(a[f]){summary.applied[f]++;if(a[f].mode==='marginal')summary.applied[f+'Marginal']++;}
   }
   const shoot=p.shootV02===null?null:use?ability:p.shootV02;
   const threat=p.threatV02===null?null:use?ability*p.rate:p.threatV02;
@@ -107,19 +136,19 @@ function run(rows,roster,pbp,synergy,base,v01,v02){
   // existing shooting prior strength; no separate fitted context prior is claimed.
   const contexts=Object.fromEntries(['creation','contest'].map(f=>[f,c[f].bins&&p.currentMinutes>0?c[f].bins.map((b,i)=>{
    const credible=(b.k+model.k*ability)/(b.a+model.k);
-   return {attempts:b.a,makes:b.k,attemptsPer40:40*b.a/p.currentMinutes,credibleMakesPer40:40*b.a/p.currentMinutes*credible,peerConversion:a[f]?.rates[i]??null};
+   return {attempts:b.a,makes:b.k,attemptsPer40:40*b.a/p.currentMinutes,credibleMakesPer40:40*b.a/p.currentMinutes*credible,peerConversion:a[f]?.rates?.[i]??null};
   }):null]));
   for(const [f,g,prev] of [['shoot',shootGrade,p.shootGradeV02],['threat',threatGrade,p.threatGradeV02]]){
    if(g===null)continue;const q=summary[f],d=Math.abs(g-prev);q.n++;q.changed+=Number(d>0);q.meanAbsChange+=d;q.maxAbsChange=Math.max(q.maxAbsChange,d);
   }
-  return {...p,shootV03:shoot,threatV03:threat,shootGradeV03:shootGrade,threatGradeV03:threatGrade,synergyApplied:!!use,ensembleDeltaMakes:delta,contextPartitions:{creation:c.creation.status,contest:c.contest.status},contextRoleEvidence:contexts};
+  return {...p,shootV03:shoot,threatV03:threat,shootGradeV03:shootGrade,threatGradeV03:threatGrade,synergyApplied:!!use,ensembleDeltaMakes:delta,contextPartitions:{creation:c.creation.status,contest:c.contest.status},contextRoleEvidence:contexts,contextMarginalEvidence:Object.fromEntries(['creation','contest'].map(f=>[f,a[f]?.parts??null]))};
  });
  for(const f of ['shoot','threat'])if(summary[f].n)summary[f].meanAbsChange/=summary[f].n;
  for(const f of ['shoot','threat']){
   const field=f+'V03',pool=players.map(p=>p[field]).filter(Number.isFinite).sort((a,b)=>a-b);
   for(const p of players){const x=p[field];if(x===null){p[f+'PercentileV03']=null;continue;}const bound=upper=>{let l=0,h=pool.length;while(l<h){const m=(l+h)>>1;if(pool[m]<x||(upper&&pool[m]===x))l=m+1;else h=m;}return l;};p[f+'PercentileV03']=Math.round(100*(bound(false)+bound(true))/2/pool.length);}
  }
- return {summary,players,scope:'experimental conditional partition pilot; no independently validated context coefficients or direct gravity'};
+ return {summary,players,scope:'experimental partition/marginal pilot; no independently validated context coefficients or direct gravity'};
 }
 function selfTest(){
  const assert=(x,m)=>{if(!x)throw Error(m);};
@@ -156,9 +185,17 @@ function selfTest(){
  assert(out.players[1].shootV03===peerP.shootV02&&!out.players[1].synergyApplied,'insufficient peers fallback');
  assert(out.players[2].shootV03===null&&out.players[2].threatV03===null,'null preservation');
  assert(out.players[0].contextRoleEvidence.creation.reduce((n,x)=>n+x.attempts,0)===10,'no inflated exposure');
- return '14 synthetic assertions passed';
+ const partialIndex=new Map([[key(p),map(CREATION,[[2,0],[3,2],[5,2]])],[key(q),map(CREATION,[[200,50],[300,100],[500,250]])]]);
+ const mg=marginalBenchmarks([p,q],partialIndex);
+ const ma=marginalAdjustment(p,new Map([[CREATION[0],partialIndex.get(key(p)).get(CREATION[0])]]),'creation',mg);
+ assert(ma&&Math.abs(ma.delta-.3)<1e-12,'partial sample correction');
+ const mb=marginalAdjustment(p,partialIndex.get(key(p)),'creation',mg);
+ assert(mb&&mb.delta>=Math.min(...mb.parts.map(x=>x.delta))&&mb.delta<=Math.max(...mb.parts.map(x=>x.delta)),'overlap convex average');
+ assert(marginalAdjustment(q,partialIndex.get(key(q)),'creation',mg)===null,'marginal self exclusion');
+ assert(marginalAdjustment(p,new Map(),'contest',mg)===null,'marginal missing fallback');
+ return '18 synthetic assertions passed';
 }
-module.exports={run,selfTest,partition,adjustment,benchmark,REPORTS};
+module.exports={run,selfTest,partition,adjustment,benchmark,marginalBenchmarks,marginalAdjustment,REPORTS};
 if(require.main===module){
  const [root,synergyRoot,espnPin,synergyPin,...flags]=process.argv.slice(2);
  if(root==='--self-test'){console.log(selfTest());}else{
