@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-11T23:20:58.447334Z",
+  "checkedAt": "2026-12-12T08:47:41.692641Z",
   "completedByDate": {
     "2026-11-01": {
       "401920409": [
@@ -8650,33 +8650,93 @@
       ]
     },
     "2026-12-11": {
+      "401906856": [
+        63,
+        90
+      ],
+      "401909803": [
+        69,
+        75
+      ],
+      "401911402": [
+        78,
+        84
+      ],
+      "401911710": [
+        56,
+        70
+      ],
+      "401912236": [
+        82,
+        88
+      ],
+      "401917566": [
+        66,
+        87
+      ],
+      "401918963": [
+        49,
+        80
+      ],
+      "401924923": [
+        84,
+        88
+      ],
+      "401925016": [
+        90,
+        117
+      ],
+      "401925883": [
+        60,
+        81
+      ],
+      "401925928": [
+        76,
+        82
+      ],
       "401926231": [
         73,
         81
       ],
+      "401926798": [
+        47,
+        118
+      ],
+      "401927355": [
+        67,
+        85
+      ],
       "401927372": [
         62,
         105
+      ],
+      "401927391": [
+        79,
+        89
+      ],
+      "401929375": [
+        71,
+        118
       ]
     }
   },
   "dataIntegrity": "ALREADY_VALIDATED_BY_FACTUAL_QA",
   "duplicateSourceGameIds": [],
   "firstSeasonDate": "2026-11-01",
-  "latestScannedDate": "2026-12-11",
+  "latestScannedDate": "2026-12-12",
   "missingGameIds": [],
   "monitorHealth": {
-    "ageMinutes": 4.5,
-    "healthySchedulers": 1,
-    "lastScheduledAt": "2026-12-11T23:16:26Z",
+    "ageMinutes": 1.1,
+    "healthySchedulers": 2,
+    "lastScheduledAt": "2026-12-12T08:46:38Z",
     "schedulerAgeMinutes": {
-      "espn-game-monitor-backup.yml": 888.4,
-      "espn-game-monitor.yml": 4.5
+      "espn-game-monitor-backup.yml": 1.1,
+      "espn-game-monitor.yml": 4.9
     },
-    "status": "DEGRADED"
+    "status": "HEALTHY"
   },
   "note": "Verified data remains publishable when missing ESPN game boxes are pending.",
-  "publishedTotalGames": 2144,
+  "publishedTotalGames": 2159,
   "routineLookbackDays": 21,
   "schemaVersion": 1,
   "scoreMismatchGameIds": [],
@@ -8685,7 +8745,7 @@
   "sourceDisappearedDates": [],
   "sourceErrors": [],
   "status": "COMPLETE",
-  "totalCompletedGamesObserved": 2144,
+  "totalCompletedGamesObserved": 2159,
   "unresolvedByDate": {},
-  "verifiedCompletedGames": 2144
+  "verifiedCompletedGames": 2159
 }
