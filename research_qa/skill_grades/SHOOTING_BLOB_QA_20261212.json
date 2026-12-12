@@ -1,0 +1,265 @@
+{
+  "scope": "Git blob SHA-1 recalculated over base64-decoded bytes with Git blob length header; roster also verified. Verified byte audit for these nine reports only; no independent checkout, freshness, metric overlap or player alias validation. No source data committed.",
+  "synergy_commit": "e4d71d726cb5a88cef166ea96064e8c9bde6547c",
+  "roster_commit": "f83b6961d06270bcdd20068c131fa5a612df60ce",
+  "roster_blob": "50c355e11806bfed11fc632ba21887a91d96cb95",
+  "reports": [
+    {
+      "path": "Player Offense/3PT Contest/0+ Feet.csv",
+      "blob": "f58b30482e30f649980d68170f9af56c072c57f1",
+      "hashVerified": true,
+      "qa": {
+        "season": 2027,
+        "rows": 4120,
+        "headers": 27,
+        "denominator": "Total Shots",
+        "denominator_candidates": [
+          "Total Shots"
+        ],
+        "matched": 4048,
+        "unmatched": 69,
+        "ambiguous": 3,
+        "invalidIdentity": 0,
+        "duplicates": 2,
+        "badArithmetic": 0,
+        "positive": 3174,
+        "zero": 0,
+        "missingDenom": 946,
+        "invalidDenom": 0,
+        "matchedPositive": 3122,
+        "usable": 3120,
+        "issues": {}
+      },
+      "firstRowCheck": null
+    },
+    {
+      "path": "Player Offense/3PT Contest/4+ Feet.csv",
+      "blob": "f907e1400df30a3a3cbccbc207752092fb04aec0",
+      "hashVerified": true,
+      "qa": {
+        "season": 2027,
+        "rows": 4354,
+        "headers": 27,
+        "denominator": "Total Shots",
+        "denominator_candidates": [
+          "Total Shots"
+        ],
+        "matched": 4275,
+        "unmatched": 76,
+        "ambiguous": 3,
+        "invalidIdentity": 0,
+        "duplicates": 0,
+        "badArithmetic": 0,
+        "positive": 3621,
+        "zero": 0,
+        "missingDenom": 733,
+        "invalidDenom": 0,
+        "matchedPositive": 3561,
+        "usable": 3561,
+        "issues": {}
+      },
+      "firstRowCheck": null
+    },
+    {
+      "path": "Player Offense/3PT Contest/6+ Feet.csv",
+      "blob": "435d0675359401fb22fadffe58c17fbba34859b1",
+      "hashVerified": true,
+      "qa": {
+        "season": 2027,
+        "rows": 4392,
+        "headers": 27,
+        "denominator": "Total Shots",
+        "denominator_candidates": [
+          "Total Shots"
+        ],
+        "matched": 4313,
+        "unmatched": 76,
+        "ambiguous": 3,
+        "invalidIdentity": 0,
+        "duplicates": 2,
+        "badArithmetic": 0,
+        "positive": 3767,
+        "zero": 0,
+        "missingDenom": 625,
+        "invalidDenom": 0,
+        "matchedPositive": 3703,
+        "usable": 3701,
+        "issues": {}
+      },
+      "firstRowCheck": null
+    },
+    {
+      "path": "Player Offense/3PT Contest/10+ Feet.csv",
+      "blob": "2d3ad9e21632ec87e6aacb380366b63181df7832",
+      "hashVerified": true,
+      "qa": {
+        "season": 2027,
+        "rows": 3734,
+        "headers": 27,
+        "denominator": "Total Shots",
+        "denominator_candidates": [
+          "Total Shots"
+        ],
+        "matched": 3668,
+        "unmatched": 65,
+        "ambiguous": 1,
+        "invalidIdentity": 0,
+        "duplicates": 0,
+        "badArithmetic": 0,
+        "positive": 3050,
+        "zero": 0,
+        "missingDenom": 684,
+        "invalidDenom": 0,
+        "matchedPositive": 3006,
+        "usable": 3006,
+        "issues": {}
+      },
+      "firstRowCheck": null
+    },
+    {
+      "path": "Player Offense/Shot Creation/Assisted.csv",
+      "blob": "c65d616e535555ee68b515b49e7d50de28021580",
+      "hashVerified": true,
+      "qa": {
+        "season": 2027,
+        "rows": 5038,
+        "headers": 27,
+        "denominator": "Total Shots",
+        "denominator_candidates": [
+          "Total Shots"
+        ],
+        "matched": 4948,
+        "unmatched": 87,
+        "ambiguous": 3,
+        "invalidIdentity": 0,
+        "duplicates": 2,
+        "badArithmetic": 0,
+        "positive": 4908,
+        "zero": 0,
+        "missingDenom": 130,
+        "invalidDenom": 0,
+        "matchedPositive": 4822,
+        "usable": 4820,
+        "issues": {}
+      },
+      "firstRowCheck": null
+    },
+    {
+      "path": "Player Offense/Shot Creation/Unassisted.csv",
+      "blob": "73bbbf8b89c22efd252bd1edee480c68a6fde879",
+      "hashVerified": true,
+      "qa": {
+        "season": 2027,
+        "rows": 4912,
+        "headers": 27,
+        "denominator": "Total Shots",
+        "denominator_candidates": [
+          "Total Shots"
+        ],
+        "matched": 4823,
+        "unmatched": 86,
+        "ambiguous": 3,
+        "invalidIdentity": 0,
+        "duplicates": 2,
+        "badArithmetic": 0,
+        "positive": 4802,
+        "zero": 0,
+        "missingDenom": 110,
+        "invalidDenom": 0,
+        "matchedPositive": 4717,
+        "usable": 4715,
+        "issues": {}
+      },
+      "firstRowCheck": null
+    },
+    {
+      "path": "Player Offense/Shot Creation/Off the Dribble.csv",
+      "blob": "b76f23d18d545a6dc40b985f0ff42770eae38c77",
+      "hashVerified": true,
+      "qa": {
+        "season": 2027,
+        "rows": 4785,
+        "headers": 27,
+        "denominator": "Total Shots",
+        "denominator_candidates": [
+          "Total Shots"
+        ],
+        "matched": 4697,
+        "unmatched": 85,
+        "ambiguous": 3,
+        "invalidIdentity": 0,
+        "duplicates": 2,
+        "badArithmetic": 0,
+        "positive": 4246,
+        "zero": 0,
+        "missingDenom": 539,
+        "invalidDenom": 0,
+        "matchedPositive": 4169,
+        "usable": 4167,
+        "issues": {}
+      },
+      "firstRowCheck": {
+        "makes": 48,
+        "misses": 52,
+        "attempts": 100,
+        "valid": true
+      }
+    },
+    {
+      "path": "Player Offense/Shot Creation/Off of Movement.csv",
+      "blob": "75f67225bb83f1372a1b78f70051e3eca434d464",
+      "hashVerified": true,
+      "qa": {
+        "season": 2027,
+        "rows": 4979,
+        "headers": 27,
+        "denominator": "Total Shots",
+        "denominator_candidates": [
+          "Total Shots"
+        ],
+        "matched": 4892,
+        "unmatched": 84,
+        "ambiguous": 3,
+        "invalidIdentity": 0,
+        "duplicates": 2,
+        "badArithmetic": 0,
+        "positive": 4817,
+        "zero": 0,
+        "missingDenom": 162,
+        "invalidDenom": 0,
+        "matchedPositive": 4733,
+        "usable": 4731,
+        "issues": {}
+      },
+      "firstRowCheck": null
+    },
+    {
+      "path": "Player Offense/Shot Creation/Stationary.csv",
+      "blob": "1347df7eead3cd8e9dd1eb42c704d69152ada42f",
+      "hashVerified": true,
+      "qa": {
+        "season": 2027,
+        "rows": 4818,
+        "headers": 27,
+        "denominator": "Total Shots",
+        "denominator_candidates": [
+          "Total Shots"
+        ],
+        "matched": 4733,
+        "unmatched": 82,
+        "ambiguous": 3,
+        "invalidIdentity": 0,
+        "duplicates": 2,
+        "badArithmetic": 0,
+        "positive": 4629,
+        "zero": 0,
+        "missingDenom": 189,
+        "invalidDenom": 0,
+        "matchedPositive": 4545,
+        "usable": 4543,
+        "issues": {}
+      },
+      "firstRowCheck": null
+    }
+  ]
+}
