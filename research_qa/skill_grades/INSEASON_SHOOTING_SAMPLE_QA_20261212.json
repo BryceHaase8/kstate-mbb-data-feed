@@ -1,0 +1,134 @@
+{
+  "pin": "f83b6961d06270bcdd20068c131fa5a612df60ce",
+  "sourceShards": [
+    {
+      "index": 0,
+      "sha": "c233b649dc757800c1adbd9ca03262990b447b4b"
+    },
+    {
+      "index": 11,
+      "sha": "ee9de8e98f38b671228080879ba604914da8f817"
+    },
+    {
+      "index": 22,
+      "sha": "a9e63fbe7e33a265f5519643a550b945adf2049d"
+    },
+    {
+      "index": 33,
+      "sha": "f5a9c5b759588ef3762f14dfef485c1f73e62a13"
+    },
+    {
+      "index": 44,
+      "sha": "6a52ff1b1e253539134316184fe57f8a2a50a750"
+    },
+    {
+      "index": 55,
+      "sha": "f53a91f0e5c1f069caea81baa9909e1ca3eaa4f3"
+    },
+    {
+      "index": 66,
+      "sha": "97f5d5524d862f7ca4b707ac757463ca424fa897"
+    },
+    {
+      "index": 77,
+      "sha": "ee0c30e9e082421ce02bcd18b9701de5a877ca8c"
+    },
+    {
+      "index": 88,
+      "sha": "f88b1bbe3b930f71ec43ff163544c72ddaee7ff0"
+    },
+    {
+      "index": 99,
+      "sha": "28fe8aaf9071a820b1b50f8ccd3f7741db4b4615"
+    },
+    {
+      "index": 110,
+      "sha": "e40eaca6575c8dce936c9e7ac28f549248d6d294"
+    },
+    {
+      "index": 121,
+      "sha": "f2eb457e87df1df9a431c57f499844f717bd0594"
+    }
+  ],
+  "qa": {
+    "shards": 12,
+    "players": 484,
+    "unmatched": 2,
+    "rejected": 0,
+    "duplicateGames": 0,
+    "eligible": 432,
+    "returning": 267
+  },
+  "cutoff": "2026-11-21",
+  "train": 205,
+  "test": 227,
+  "groups": [
+    {
+      "label": "all",
+      "players": 227,
+      "shooters": 180,
+      "shoot": {
+        "raw": 20.74365304219727,
+        "prior": 17.11684624642762,
+        "model": 17.086763818338518
+      },
+      "volume": {
+        "raw": 2.120131059143114,
+        "prior": 2.50603578246533,
+        "model": 1.9679238883070749
+      }
+    },
+    {
+      "label": "returning",
+      "players": 140,
+      "shooters": 114,
+      "shoot": {
+        "raw": 17.26490632791903,
+        "prior": 14.919052269217447,
+        "model": 14.789011547931688
+      },
+      "volume": {
+        "raw": 2.015905302457469,
+        "prior": 2.04057696550359,
+        "model": 1.7160709346511436
+      }
+    },
+    {
+      "label": "no_DI_history",
+      "players": 87,
+      "shooters": 66,
+      "shoot": {
+        "raw": 26.752397366859675,
+        "prior": 20.913035843427018,
+        "model": 21.05560864904125
+      },
+      "volume": {
+        "raw": 2.2878506676027768,
+        "prior": 3.2550499706796274,
+        "model": 2.373204503385583
+      }
+    },
+    {
+      "label": "early_under_100_minutes",
+      "players": 127,
+      "shooters": 89,
+      "shoot": {
+        "raw": 25.150774017766185,
+        "prior": 22.590023870537472,
+        "model": 22.453415592570376
+      },
+      "volume": {
+        "raw": 2.708015161265133,
+        "prior": 3.088936953612535,
+        "model": 2.4726536449550567
+      }
+    }
+  ],
+  "limitations": [
+    "12 deterministic shards only; not national",
+    "Train/test separated by athlete shard, early/late by date",
+    "Same 2027 source for model selection and held-out athletes",
+    "No Synergy, shot difficulty, or competition adjustment",
+    "Not a final grade or published weight"
+  ]
+}
