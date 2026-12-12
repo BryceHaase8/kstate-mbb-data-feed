@@ -32,6 +32,37 @@ def test():
         assert month['byESPNId'][ids[1]]==[150000]
         try:record(candidate('2026-11-04',True),p/'stock');assert False,'Backfilled older history'
         except ValueError:pass
+        # A methodology transition cannot replace an existing calendar row.
+        old_path=p/'old.json'
+        old_model=json.loads(candidate('2026-11-05',True).read_text())
+        old_model['release']='old-method'
+        old_path.write_text(json.dumps(old_model))
+        def new_candidate(day,price=210000):
+            target=candidate(day,True)
+            doc=json.loads(target.read_text())
+            doc['release']='new-method'
+            doc['byESPNId'][ids[0]]['value']=price
+            target.write_text(json.dumps(doc))
+            return target
+        stock=p/'stock'
+        snapshot=lambda: {x.name:x.read_bytes() for x in stock.iterdir() if x.is_file()}
+        before=snapshot()
+        try:
+            record(new_candidate('2026-11-05'),stock,previous_model_file=old_path)
+        except ValueError as exc:
+            assert str(exc)=='NIL model transition must begin on a new calendar snapshot date'
+        else:
+            raise AssertionError('Same-day model transition incorrectly accepted')
+        assert snapshot()==before,'Failed transition modified existing history'
+        assert record(new_candidate('2026-11-06'),stock,previous_model_file=old_path)['appended']
+        manifest=json.loads((stock/'manifest_2027.json').read_text())
+        assert manifest['dates']==['2026-11-05','2026-11-06']
+        assert manifest['modelTransitions']==[{'date':'2026-11-06','fromRelease':'old-method','toRelease':'new-method','reason':'IN_SEASON_NIL_MODEL_RECALIBRATION','shortPeriodComparisonPolicy':'NOT_COMPARABLE_ACROSS_VERSION'}]
+        assert json.loads((stock/'2026-11.json').read_text())['byESPNId'][ids[0]]==[170000,210000]
+        assert (stock/'preseason_2027.json').read_bytes()==before['preseason_2027.json']
+        assert record(new_candidate('2026-11-06',215000),stock,previous_model_file=old_path)['appended']
+        assert json.loads((stock/'manifest_2027.json').read_text())['modelTransitions']==manifest['modelTransitions']
+        assert json.loads((stock/'2026-11.json').read_text())['byESPNId'][ids[0]]==[170000,215000]
     print('PASS model evidence weights, shooting stability, immutable stock history, same-day idempotence')
 
 if __name__=='__main__':test()

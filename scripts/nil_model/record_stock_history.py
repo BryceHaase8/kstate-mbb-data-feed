@@ -18,7 +18,7 @@ def save(path,data):
 
 def load(path):return json.loads(path.read_text(encoding='utf-8'))
 
-def record(candidate,root,asof=None):
+def record(candidate,root,asof=None,previous_model_file=None):
  payload=load(pathlib.Path(candidate));root=pathlib.Path(root)
  if payload.get('schemaVersion')!=1 or payload.get('model')!='NIL Estimation Model' or payload.get('season')!=2027 or payload.get('policyVersion')!=3:raise ValueError('Wrong pricing model/schema')
  entries=payload.get('byESPNId',{})
@@ -99,6 +99,31 @@ def record(candidate,root,asof=None):
  try:today=datetime.date.fromisoformat(day)
  except (ValueError,TypeError):raise ValueError('Invalid snapshot date')
  if day!=str(payload.get('generatedAt',''))[:10]:raise ValueError('Snapshot date differs from scored as-of')
+ # Model-policy upgrades are NOT basketball performance. Date them explicitly
+ # so day/week/month Stock Watch does not compare incompatible methods.
+ if previous_model_file:
+  previous=load(pathlib.Path(previous_model_file))
+  old_release=previous.get('release');new_release=payload.get('release')
+  if (previous.get('season')!=2027 or previous.get('model')!='NIL Estimation Model'
+      or str(previous.get('generatedAt') or '')[:10]>day):
+   raise ValueError('Invalid previous NIL model for transition')
+  if old_release and new_release and old_release!=new_release:
+   # Never silently overwrite a dated old-method snapshot on the same day
+   # as a release switch. Recalibration starts on a NEW immutable date.
+   if (manifest.get('dates') or []) and day<=(manifest['dates'][-1]) and not any(
+       x.get('date')==day and x.get('toRelease')==new_release
+       for x in (manifest.get('modelTransitions') or [])):
+    raise ValueError('NIL model transition must begin on a new calendar snapshot date')
+   events=manifest.setdefault('modelTransitions',[])
+   if any(x.get('date')==day and x.get('toRelease')==new_release for x in events):
+    pass # same-day idempotence
+   else:
+    if events and day<=events[-1].get('date',''):
+     raise ValueError('Model transition dates cannot be backfilled')
+    events.append({'date':day,'fromRelease':old_release,'toRelease':new_release,
+                   'reason':'IN_SEASON_NIL_MODEL_RECALIBRATION',
+                   'shortPeriodComparisonPolicy':'NOT_COMPARABLE_ACROSS_VERSION'})
+
  updated=sum(1 for row in entries.values() if row.get('status')=='UPDATED' and int(row.get('games') or 0)>0)
  if day<=anchor['asOf']:
   if updated:raise ValueError('Cannot record season evidence before/at frozen baseline date')
@@ -139,4 +164,4 @@ def record(candidate,root,asof=None):
  return {'appended':True,'date':day,'count':len(entries),'updated':updated}
 
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--new',required=True);p.add_argument('--root',default='published/stock_watch');p.add_argument('--as-of');a=p.parse_args();record(a.new,a.root,a.as_of)
+ p=argparse.ArgumentParser();p.add_argument('--new',required=True);p.add_argument('--root',default='published/stock_watch');p.add_argument('--as-of');p.add_argument('--previous-model');a=p.parse_args();record(a.new,a.root,a.as_of,a.previous_model)

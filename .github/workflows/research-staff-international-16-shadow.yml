@@ -30,14 +30,15 @@ jobs:
         run: |
           set -euo pipefail
           test -n "$NIL_MODEL_KEY"
-          bash scripts/nil_model/refresh_nil.sh
+          bash scripts/nil_model/refresh_nil.sh --shadow
+          git diff --exit-code -- public/
       - name: Verify all source identity and stock guards
         run: |
           python - <<'PY'
-          import json
+          import json, os
           from pathlib import Path
           get=lambda p:json.loads(Path(p).read_text())
-          p=get('public/nil_estimation_model_2027.json')['byESPNId']
+          p=get(Path(os.environ['RUNNER_TEMP'])/'nil_candidate/nil_estimation_model_2027.json')['byESPNId']
           after=get('public/stock_watch/preseason_2027.json')['byESPNId']
           before=get('public/stock_watch/preseason_2027_before_staff_20261027.json')['byESPNId']
           overlay=get('public/stock_watch/international_top100_staff_review_20271027.json')['byESPNId']
@@ -58,7 +59,7 @@ jobs:
           assert all(p[k]['preseason']==v for k,v in anchors.items())
           assert all(p[k]['preseason']==v for k,v in orig.items() if k not in overlay)
           assert all(p[k]['value']==p[k]['preseason'] and p[k]['status']=='PRESEASON_BASELINE' and p[k]['weight']==0
-                     for k in effective if not p[k].get('games'))
+                     for k in effective if not p[k].get('officialESPNGP',p[k].get('games')))
           sw=get('public/stock_watch/manifest_2027.json')
           factual=get('public/portal_factual_qa.json')
           if factual['currentDataSeason']==2026:

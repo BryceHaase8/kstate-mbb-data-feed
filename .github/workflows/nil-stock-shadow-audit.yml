@@ -1,0 +1,116 @@
+name: NIL Stock Watch shadow validation (no publish)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/nil_model/**"
+      - ".github/workflows/nil-stock-shadow-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  shadow:
+    # Only run the owner's same-repo audit branch with private model access.
+    if: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'audit/nil-stock-watch-breakout-reliability-20261206' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout pull-request changes without publishing
+        uses: actions/checkout@v6
+      - name: Install Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install the existing NIL model dependencies
+        run: python -m pip install -r scripts/nil_model/requirements-nil.txt
+      - name: Run frozen-baseline and reliability unit tests
+        run: |
+          python scripts/nil_model/test_safety.py
+          python scripts/nil_model/test_stock_watch_reliability.py
+          python tests/test_stock_watch_d1_evidence.py
+      - name: Validate candidate in a temporary directory only
+        env:
+          NIL_MODEL_KEY: ${{ secrets.NIL_MODEL_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "$NIL_MODEL_KEY" ]; then
+            echo "::error::NIL_MODEL_KEY is unavailable for a private model shadow run"
+            exit 1
+          fi
+          HERE=scripts/nil_model
+          mkdir -p "$RUNNER_TEMP/stock_shadow"
+          trap 'rm -f "$HERE/nil_estimation_model_core_shadow.joblib"' EXIT
+          python "$HERE/decrypt_model.py"
+          curl --fail --retry 3 -L --max-time 90 \
+            -o "$RUNNER_TEMP/stock_shadow/teams.json" \
+            'https://raw.githubusercontent.com/BryceHaase8/kstate-mbb-data-feed/torvik-daily-json-research-2026/research_qa/torvik_team_strength_2027_validated.json'
+          python "$HERE/nil_season_engine.py" \
+            --factual public/portal_factual_data.json \
+            --archived-teams "$HERE/source_data/torvik_team_context.json" \
+            --current-teams "$RUNNER_TEMP/stock_shadow/teams.json" \
+            --as-of "$(date -u +%F)" \
+            --output "$RUNNER_TEMP/stock_shadow/candidate.json" \
+            --preseason-anchor public/stock_watch/preseason_2027.json \
+            --late-entrants public/stock_watch/late_entrant_baselines_2027.json \
+            --opening-corrections public/stock_watch/opening_price_corrections_2027.json \
+            --previous-model public/nil_estimation_model_2027.json \
+            --stock-history-root public/stock_watch \
+            --d1-game-logs-dir public/portal_game_logs_2027 \
+            --min-coverage .50
+          python "$HERE/audit_stock_watch_shadow.py" \
+            --candidate "$RUNNER_TEMP/stock_shadow/candidate.json" \
+            --previous public/nil_estimation_model_2027.json \
+            --factual public/portal_factual_data.json \
+            --opening public/stock_watch/preseason_2027.json \
+            --opening-corrections public/stock_watch/opening_price_corrections_2027.json \
+            --late-entrants public/stock_watch/late_entrant_baselines_2027.json
+          python "$HERE/validate_publish.py" \
+            --new "$RUNNER_TEMP/stock_shadow/candidate.json" \
+            --manifest "$RUNNER_TEMP/stock_shadow/candidate.json.manifest.json" \
+            --previous public/nil_estimation_model_2027.json
+          echo "Shadow-only: no history changes, no public price files changed, no Netlify deploy." >> "$GITHUB_STEP_SUMMARY"
+
+  dii-regression:
+    # Read-only DII validation alongside the Stock Watch shadow; no refresh or publish.
+    if: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'audit/nil-stock-watch-breakout-reliability-20261206' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: dii_pipeline
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt 'cryptography>=44,<48'
+      - name: DII source and automation regression checks
+        run: |
+          python automation/verify_baseline.py
+          python -m unittest discover -s tests -v
+      - name: Reproduce DII scoring using the migrated sealed seed
+        env:
+          NIL_MODEL_KEY: ${{ secrets.NIL_MODEL_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$NIL_MODEL_KEY"
+          python -m unittest discover -s automation -p 'test_*.py' -v
+          cp ../public/dii_live.json "$RUNNER_TEMP/dii_smoke.json"
+          python automation/dii_portal_refresh.py --source data/development/current --crosswalk automation/dii_massey_crosswalk.csv --out "$RUNNER_TEMP/dii_smoke.json"
+          python automation/score_sealed.py --source data/development/current --seed automation/model/sealed_seed.json.b64 --feed "$RUNNER_TEMP/dii_smoke.json" --previous-feed ../public/dii_live.json --source-commit "$GITHUB_SHA"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          p = Path(os.environ['RUNNER_TEMP']) / 'dii_smoke.json'
+          d = json.loads(p.read_text())
+          assert d['valuationFreshCount'] >= 3800
+          assert all(10000 <= p['estimatedNil'] <= 500000 for p in d['players'] if 'estimatedNil' in p)
+          assert not list(Path('automation/model').glob('frozen_v8*'))
+          assert all('prices' not in p and 'probabilities' not in p for p in d['players'])
+          print('Protected DII score verified without publishing.')
+          PY
+          git diff --exit-code -- ../public/ .
