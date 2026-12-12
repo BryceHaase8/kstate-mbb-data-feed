@@ -1,0 +1,72 @@
+{
+  "scope": "Integration smoke test only. One selected PBP shard, 205 ESPN rows, one full Synergy report. Source text retrieved via connector, not independent local checkout. Missing flags are not national availability measures. No raw/player-level output stored.",
+  "tests": {
+    "espn": "8 synthetic assertions passed",
+    "synergy": "6 synthetic assertions passed",
+    "pbp": "4 synthetic assertions passed",
+    "unify": "5 synthetic assertions passed"
+  },
+  "sourceRevisions": {
+    "espn": {
+      "revision": "f83b6961d06270bcdd20068c131fa5a612df60ce",
+      "scope": "205 current-season CSV rows"
+    },
+    "pbp": {
+      "revision": "f83b6961d06270bcdd20068c131fa5a612df60ce",
+      "scope": "one shard, selected for greatest ESPN sample overlap"
+    },
+    "synergy": {
+      "revision": "e4d71d726cb5a88cef166ea96064e8c9bde6547c",
+      "scope": "one assisted shooting report"
+    }
+  },
+  "espnInputRows": 205,
+  "pbpShard": 39,
+  "pbpQA": {
+    "shotPlayers": 37,
+    "shotRows": 1604,
+    "acceptedShots": 1604,
+    "unmatchedShots": 0,
+    "invalidShotRows": 0,
+    "quarantinedShotGames": 0,
+    "shotKeys": 37,
+    "onoffPlayers": 42,
+    "onoffKeys": 42,
+    "onoffRejected": 0,
+    "positionPlayers": 34,
+    "positionKeys": 34,
+    "positionRejected": 0
+  },
+  "synergyQA": {
+    "rows": 5038,
+    "retained": 4820,
+    "unresolved": 90,
+    "duplicate": 2,
+    "missingOpportunity": 126,
+    "invalidOpportunity": 0,
+    "invalidFields": 0,
+    "rowsWithInvalidFields": 0,
+    "excludedFields": [
+      "Rank",
+      "Jersey #",
+      "%Time Percentile",
+      "PPS Percentile"
+    ]
+  },
+  "unifiedQA": {
+    "rosterKeys": 5587,
+    "espnCurrent": 204,
+    "espnHistorical": 0,
+    "pbp": 42,
+    "synergyReportRows": 4820,
+    "synergyPlayers": 4820,
+    "allThree": 4,
+    "shotBoxCompared": 5,
+    "shotBoxExceeds": 0,
+    "shotBoxExact": 2,
+    "shotBoxPartial": 3,
+    "shotBoxUnavailable": 5582,
+    "missingAll": 743
+  },
+  "modelReady": false
+}
