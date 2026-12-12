@@ -1,0 +1,206 @@
+{
+  "syn": "e4d71d726cb5a88cef166ea96064e8c9bde6547c",
+  "pin": "f83b6961d06270bcdd20068c131fa5a612df60ce",
+  "ref": "b7a0a4c0e893e0d603cff67285623eae29bfbfa3",
+  "totals": {
+    "rows": 32879,
+    "retained": 32289,
+    "unresolved": 590,
+    "duplicate": 0,
+    "missingOpportunity": 0,
+    "invalidOpportunity": 0,
+    "rowsWithInvalidFields": 0
+  },
+  "reports": [
+    {
+      "path": "Player Offense/Play Types/Cut.csv",
+      "sha": "9481eec712d541c3bbeecd92e09e1eb1a875b4f8",
+      "rows": 3895,
+      "retained": 3823,
+      "unresolved": 72,
+      "duplicate": 0,
+      "missingOpportunity": 0,
+      "invalidOpportunity": 0,
+      "invalidFields": 0,
+      "rowsWithInvalidFields": 0,
+      "excludedFields": [
+        "Rank",
+        "Jersey #",
+        "SSQ",
+        "SSM"
+      ],
+      "threeCountRows": 3823
+    },
+    {
+      "path": "Player Offense/Play Types/Hand Off.csv",
+      "sha": "8794c437c7eaa43855fb5c3bac857f4028de6074",
+      "rows": 2737,
+      "retained": 2687,
+      "unresolved": 50,
+      "duplicate": 0,
+      "missingOpportunity": 0,
+      "invalidOpportunity": 0,
+      "invalidFields": 0,
+      "rowsWithInvalidFields": 0,
+      "excludedFields": [
+        "Rank",
+        "Jersey #",
+        "SSQ",
+        "SSM"
+      ],
+      "threeCountRows": 2687
+    },
+    {
+      "path": "Player Offense/Play Types/Isolation.csv",
+      "sha": "3c772454f301f8dfa4c39e65d7d4600f5c7c0397",
+      "rows": 2635,
+      "retained": 2586,
+      "unresolved": 49,
+      "duplicate": 0,
+      "missingOpportunity": 0,
+      "invalidOpportunity": 0,
+      "invalidFields": 0,
+      "rowsWithInvalidFields": 0,
+      "excludedFields": [
+        "Rank",
+        "Jersey #",
+        "SSQ",
+        "SSM"
+      ],
+      "threeCountRows": 2586
+    },
+    {
+      "path": "Player Offense/Play Types/Off Screen.csv",
+      "sha": "7fed3edf0495308f3be2567ec577867fd3a51ab9",
+      "rows": 2633,
+      "retained": 2594,
+      "unresolved": 39,
+      "duplicate": 0,
+      "missingOpportunity": 0,
+      "invalidOpportunity": 0,
+      "invalidFields": 0,
+      "rowsWithInvalidFields": 0,
+      "excludedFields": [
+        "Rank",
+        "Jersey #",
+        "SSQ",
+        "SSM"
+      ],
+      "threeCountRows": 2594
+    },
+    {
+      "path": "Player Offense/Play Types/Offensive Rebounds.csv",
+      "sha": "5c6c252fb7a3583770f9f6294490acd5642a003d",
+      "rows": 3863,
+      "retained": 3785,
+      "unresolved": 78,
+      "duplicate": 0,
+      "missingOpportunity": 0,
+      "invalidOpportunity": 0,
+      "invalidFields": 0,
+      "rowsWithInvalidFields": 0,
+      "excludedFields": [
+        "Rank",
+        "Jersey #",
+        "SSQ",
+        "SSM"
+      ],
+      "threeCountRows": 3785
+    },
+    {
+      "path": "Player Offense/Play Types/P&R Ball Handler.csv",
+      "sha": "9299b82f949989b0e597f8e000740da04acd4370",
+      "rows": 3063,
+      "retained": 3011,
+      "unresolved": 52,
+      "duplicate": 0,
+      "missingOpportunity": 0,
+      "invalidOpportunity": 0,
+      "invalidFields": 0,
+      "rowsWithInvalidFields": 0,
+      "excludedFields": [
+        "Rank",
+        "Jersey #",
+        "SSQ",
+        "SSM"
+      ],
+      "threeCountRows": 3011
+    },
+    {
+      "path": "Player Offense/Play Types/P&R Roll Man.csv",
+      "sha": "8b3b1a572cffb954eb40d0906e33372f7f432bab",
+      "rows": 2597,
+      "retained": 2555,
+      "unresolved": 42,
+      "duplicate": 0,
+      "missingOpportunity": 0,
+      "invalidOpportunity": 0,
+      "invalidFields": 0,
+      "rowsWithInvalidFields": 0,
+      "excludedFields": [
+        "Rank",
+        "Jersey #",
+        "SSQ",
+        "SSM"
+      ],
+      "threeCountRows": 2555
+    },
+    {
+      "path": "Player Offense/Play Types/Post-Up.csv",
+      "sha": "00eba3b5dc2e7180c21081670b49b457d45ac6d9",
+      "rows": 2323,
+      "retained": 2279,
+      "unresolved": 44,
+      "duplicate": 0,
+      "missingOpportunity": 0,
+      "invalidOpportunity": 0,
+      "invalidFields": 0,
+      "rowsWithInvalidFields": 0,
+      "excludedFields": [
+        "Rank",
+        "Jersey #",
+        "SSQ",
+        "SSM"
+      ],
+      "threeCountRows": 2279
+    },
+    {
+      "path": "Player Offense/Play Types/Spot Up.csv",
+      "sha": "98dd744d8876902ea4c87d6153b1212cf4308cc9",
+      "rows": 4524,
+      "retained": 4441,
+      "unresolved": 83,
+      "duplicate": 0,
+      "missingOpportunity": 0,
+      "invalidOpportunity": 0,
+      "invalidFields": 0,
+      "rowsWithInvalidFields": 0,
+      "excludedFields": [
+        "Rank",
+        "Jersey #",
+        "SSQ",
+        "SSM"
+      ],
+      "threeCountRows": 4441
+    },
+    {
+      "path": "Player Offense/Play Types/Transition.csv",
+      "sha": "c652dcc8d7fd26aca92cac875d7f52f798e40483",
+      "rows": 4609,
+      "retained": 4528,
+      "unresolved": 81,
+      "duplicate": 0,
+      "missingOpportunity": 0,
+      "invalidOpportunity": 0,
+      "invalidFields": 0,
+      "rowsWithInvalidFields": 0,
+      "excludedFields": [
+        "Rank",
+        "Jersey #",
+        "SSQ",
+        "SSM"
+      ],
+      "threeCountRows": 4528
+    }
+  ]
+}
