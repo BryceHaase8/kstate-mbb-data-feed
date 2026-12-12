@@ -92,13 +92,13 @@ jobs:
         run: |
           python automation/verify_baseline.py
           python -m unittest discover -s tests -v
-          python -m unittest discover -s automation -p 'test_*.py' -v
       - name: Reproduce DII scoring using the migrated sealed seed
         env:
           NIL_MODEL_KEY: ${{ secrets.NIL_MODEL_KEY }}
         run: |
           set -euo pipefail
           test -n "$NIL_MODEL_KEY"
+          python -m unittest discover -s automation -p 'test_*.py' -v
           cp ../public/dii_live.json "$RUNNER_TEMP/dii_smoke.json"
           python automation/dii_portal_refresh.py --source data/development/current --crosswalk automation/dii_massey_crosswalk.csv --out "$RUNNER_TEMP/dii_smoke.json"
           python automation/score_sealed.py --source data/development/current --seed automation/model/sealed_seed.json.b64 --feed "$RUNNER_TEMP/dii_smoke.json" --previous-feed ../public/dii_live.json --source-commit "$GITHUB_SHA"
