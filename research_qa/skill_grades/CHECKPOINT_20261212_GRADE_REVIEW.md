@@ -16,3 +16,5 @@ Exact national repeat in connected JS isolate: 25,457 retained; 96 outside DI ro
 ## Next task — corrected scope
 Refine the first two experimental grades with verified Synergy/PBP context where defensible, evidence credibility, competition context and upper-tail calibration; validate targeted changes against the existing baseline. Then build Finishing and Rim Pressure using the same framework. Continue developing the remaining 18 grades before website integration; do not begin frontend work now.
 Preserve missingness, historical-only/evidence labels, separate grade and percentile, raw tie-breakers and existing validation; freeze parameters privately before publishing. The previous test-site-first recommendation was premature and is superseded. No production or frontend changes.
+
+**Research preservation:** [Checkpoint 8](CHECKPOINT_20261212_RESEARCH_RECOVERY.md) supersedes the next-task pointer and links original metric specifications. No additional grade modeling was performed in that preservation milestone.

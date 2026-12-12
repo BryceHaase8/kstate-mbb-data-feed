@@ -2,7 +2,7 @@
 Updated 2026-12-12. The current first-grade models are experimental, not production-approved. Read the [latest research checkpoint](research_qa/skill_grades/CHECKPOINT_20261212_GRADE_REVIEW.md) for details and limitations.
 
 ## Objective
-Build interpretable skill-specific 0–100 grades for recruiting, then player archetypes, then roster construction applications. Use data already in the site or automatically refreshed. National percentile is separate from the grade; no grades for DII until appropriate coverage/methodology exists. Missing evidence is not a zero grade.
+Build interpretable skill-specific 0–100 grades for recruiting, then player archetypes, then roster construction applications. Use data already in the site or automatically refreshed. National percentile is separate from the grade; Skill Grades are exclusively DI; DII remains independent. Missing evidence is not a zero grade.
 
 ## First two models (v0.1)
 - 3PT Shooting: existing career/FT-adjusted shooting forecast, minimum 10 effective 3PA; confidence based on effective attempts.
@@ -39,11 +39,14 @@ Recovered from the prior approved research plan on 2026-12-12. This is the categ
 
 ## Delivery order
 1. DONE: national review of first two experimental grades.
-2. NEXT: Refine the first two experimental grades with verified Synergy/PBP context where defensible, evidence credibility, competition context and upper-tail calibration; validate targeted changes against the existing baseline. Then build Finishing and Rim Pressure using the same framework. Continue developing the remaining 18 grades before website integration; do not begin frontend work now.
+2. NEXT: implement targeted Shooting/Threat v0.2 refinement using verified Synergy/PBP context, original dictionary rows 01–02, evidence/credibility and upper-tail checks; compare with v0.1. Competition context only where defensible. Then Finishing and Rim Pressure in subsequent milestones. No frontend now.
 3. Develop and validate all remaining skill models, then national calibration and coach review. Prioritize implementation, not new infrastructure.
 4. Only after skill model development, integrate Skill Grades and automatic updates using the existing site/pipeline, with explicit approval before production. Then develop archetypes and team-building applications.
 
-## Research references
-The [research directory](research_qa/skill_grades/) preserves the national ESPN, Synergy, PBP, identity, unified extraction and historical modeling checkpoints and QA. The original comprehensive research document and full candidate-metric specifications were not located in this branch; recover them from the original research artifacts rather than inventing methodology. Do not publish proprietary inputs or private model parameters.
+## Research references — recovered and preserved
+- [Research methods](research_qa/skill_grades/RESEARCH_METHODS.md): all 20 skill definitions, five families, candidate subskills, modeling rules, empirical findings, source caveats, reference links and future design.
+- [Original metric dictionary](research_qa/skill_grades/phase1_research/metric_dictionary.csv): 74 rows with exact sources/fields/denominators/roles/QA. Filter by skill_id before reading; do not dump entire file in chat.
+- [Original research package](research_qa/skill_grades/phase1_research/README.md): all seven files reproduced byte-for-byte including inventory, persistence, translation, shooting holdout and historical study code. Old status in this archive is historical.
+- [Recovery checkpoint](research_qa/skill_grades/CHECKPOINT_20261212_RESEARCH_RECOVERY.md) records exact file hashes and current next task. [Research directory](research_qa/skill_grades/) preserves prior national source and modeling QA. Read relevant sections only.
 
 No production changes until approved. Do not publish proprietary data, private learned parameters or staff/player-level research exports in the public repository.

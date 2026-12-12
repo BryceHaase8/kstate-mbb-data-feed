@@ -1,6 +1,6 @@
 # Collective Portal Site — current development checkpoint
-Updated 2026-12-12. Start with [AGENTS.md](AGENTS.md).
-- Repository: BryceHaase8/kstate-mbb-data-feed; production branch main. Preserve all staff edits, existing UI and automated refreshes. No merge or Netlify deployment without approval.
-- Active development branch: research-skill-grades-20261212. Latest milestone: [national grade review](research_qa/skill_grades/CHECKPOINT_20261212_GRADE_REVIEW.md). Read [SKILL_GRADES.md](SKILL_GRADES.md) for method and delivery order.
-- Two first grades reproduced nationally; private review CLI added and synthetic review tests passed in Node. Full standalone national run not verified. No production changes.
-- Exact next task: Refine the first two experimental grades with verified Synergy/PBP context where defensible, evidence credibility, competition context and upper-tail calibration; validate targeted changes against the existing baseline. Then build Finishing and Rim Pressure using the same framework. Continue developing the remaining 18 grades before website integration; do not begin frontend work now. See checkpoint and the full approved list in SKILL_GRADES.md.
+Updated 2026-12-12. Read this file and [AGENTS.md](AGENTS.md) **on research-skill-grades-20261212**, not the older main copy.
+- Active branch: research-skill-grades-20261212. Production main unchanged; no merge/deploy without approval.
+- Latest milestone: [research recovery](research_qa/skill_grades/CHECKPOINT_20261212_RESEARCH_RECOVERY.md). All seven original Phase 1 research files recovered byte-for-byte. [SKILL_GRADES.md](SKILL_GRADES.md) links definitions, 74-metric dictionary, empirical studies, implementation and exact next task. No need to reconstruct past chats.
+- 2/20 experimental grades built and nationally reviewed; remaining 18 models pending. No final calibration or publishing. National full standalone Node run not verified; relevant source coverage/semantics and independent holdouts remain open.
+- Exact next task: implement targeted v0.2 Shooting/Threat context refinement using existing verified Synergy/PBP and original dictionary rows 01–02, compare with v0.1 and review real grades, credibility, evidence and ceiling. Then Finishing and Rim Pressure in subsequent milestones. No website integration yet.

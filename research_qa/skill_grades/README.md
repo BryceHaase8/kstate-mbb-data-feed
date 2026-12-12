@@ -21,3 +21,6 @@ Extract raw count-backed ESPN indicators (3PT/FT conversion, attempt share, atte
 
 ## Validation performed at initial commit
 8 synthetic assertions passed. Read a pinned 99-row ESPN CSV sample and complete roster from main f83b6961d06270bcdd20068c131fa5a612df60ce; the first sample is historical, not national current-season QA. Full national extraction and Synergy/PBP joining remain outstanding.
+
+## Current source of truth
+Read the research branch root [PROJECT_STATUS.md](../../PROJECT_STATUS.md) and [SKILL_GRADES.md](../../SKILL_GRADES.md). [RESEARCH_METHODS.md](RESEARCH_METHODS.md) preserves definitions and evidence. The exact original seven-file Phase 1 package is under [phase1_research/](phase1_research/). The initial scope/gates above are historical.

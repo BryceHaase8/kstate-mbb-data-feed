@@ -1,7 +1,7 @@
 # Collective Portal Site — development protocol
 
 ## Start here
-Read [PROJECT_STATUS.md](PROJECT_STATUS.md) first. For Skill Grades, then read [SKILL_GRADES.md](SKILL_GRADES.md) and the linked latest checkpoint only if needed. The repository is the technical source of truth; do not reconstruct old chats or re-ingest research attachments unless indispensable. When working on an active research branch, carry these rules forward and update its checkpoint there.
+Read [PROJECT_STATUS.md](PROJECT_STATUS.md) first. For Skill Grades, use the active research branch named in PROJECT_STATUS.md and read that branch's AGENTS.md, PROJECT_STATUS.md and SKILL_GRADES.md. Read only the relevant skill section in RESEARCH_METHODS.md and filter metric_dictionary.csv by skill_id; use linked historical findings/checkpoints rather than recovering old chats. Original Phase 1 research is archived under research_qa/skill_grades/phase1_research/. Historical archive status is not the current checkpoint. The repository is the technical source of truth; do not reconstruct old chats or re-ingest research attachments unless indispensable. When working on an active research branch, carry these rules forward and update its checkpoint there.
 
 ## Execution
 - Deliver one clearly defined, usable milestone per request. "Continue" means the immediate next task in the checkpoint, not a broader research program.
