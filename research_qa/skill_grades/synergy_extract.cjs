@@ -1,5 +1,5 @@
 // Research only. No grades. Output is local/stdout; never commit player-level output.
-function extractReport(csv,path,idx,season,audit){
+function extractReport(csv,path,idx,season,audit,options={}){
  const {headers,rows}=audit.parse(csv);
  const family=path.split("/").slice(0,-1).join("/");
  const denom=family.includes("Play Types")?"Poss":family.includes("3PT Contest")||family.includes("Shot Creation")?"Total Shots":family.includes("Ball Screen")?"Total Picks":family==="Player Offense/Drives"?"Total Drives":family==="Player Offense/Post Ups"?"Total Posts":family.startsWith("Player Defense/")?"Total Chances":null;
@@ -17,7 +17,16 @@ function extractReport(csv,path,idx,season,audit){
   let bad=false;const invalid=()=>{qa.invalidFields++;bad=true;};
   const shooting={};
   for(const [label,p] of [["all",""],["two","2 "],["three","3 "]]){
-   const get=k=>num(r[cols.get(canon(p+k))]);const m=get("FG Made"),a=get("FG Att"),miss=get("FG Miss"),pct=get("FG%");
+   const get=k=>num(r[cols.get(canon(p+k))]);let m=get("FG Made");const a=get("FG Att"),miss=get("FG Miss"),pct=get("FG%");
+   // Opt in only for the selection study. Never infer zero from a blank alone.
+   if(options.proveZeroThree&&family==="Player Offense/3PT Contest"&&label==="three"&&m===null&&a>0&&
+      String(r[cols.get(canon("3 FG Made"))]??"").trim()===""){
+    const field=k=>num(r[cols.get(canon(k))]);
+    const total=field("FG Att"),missed=field("FG Miss"),made=field("FG Made");
+    const allMissed=missed===total&&(made===null||made===0);
+    const twoOnly=shooting.two&&made===shooting.two.makes&&total===a+shooting.two.attempts&&missed===total-made;
+    if(isCount(total)&&a<=total&&(allMissed||twoOnly))m=0;
+   }
    if([m,a,miss].some(n=>n!==null&&!isCount(n))||m!==null&&a!==null&&m>a||miss!==null&&a!==null&&miss>a||m!==null&&a!==null&&miss!==null&&m+miss!==a||pct!==null&&(!Number.isFinite(pct)||pct<0||pct>100)||a>0&&m!==null&&pct!==null&&Math.abs(100*m/a-pct)>.051){invalid();continue;}
    if(a!==null&&m!==null)shooting[label]={makes:m,attempts:a,misses:miss,conversion:a>0?m/a:null};
   }

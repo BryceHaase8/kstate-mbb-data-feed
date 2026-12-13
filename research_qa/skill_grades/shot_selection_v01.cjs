@@ -147,5 +147,5 @@ function run(people){
   personal:sum(late,r=>(r.y-clip(r.q+delta(r,model)))**2)/late.length};
  return {summary,model,players};
 }
-module.exports={load,fit,score,run,stream,evaluate};
+module.exports={load,fit,score,run,stream,evaluate,workload};
 if(require.main===module)console.log(JSON.stringify(run(load(...process.argv.slice(2))).summary));

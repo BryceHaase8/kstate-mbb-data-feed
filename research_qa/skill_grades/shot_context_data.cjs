@@ -52,7 +52,7 @@ function load(root,syn,observer={}){
    if(info.partial&&['creation','assisted'].includes(family))continue;
    const dir=family==='play'?'Play Types':family==='contest'?'3PT Contest':'Shot Creation';
    const path='Player Offense/'+dir+'/'+name+'.csv';
-   const {rows}=extractReport(readGit(syn,info.pin,path).text,path,index,2027,audit);
+   const {rows}=extractReport(readGit(syn,info.pin,path).text,path,index,2027,audit,observer.extractOptions);
    observer.report?.(info,name,rows);
    for(const r of rows){
     const splits=evidence[r.athlete_id+':'+r.team_id].splits;
