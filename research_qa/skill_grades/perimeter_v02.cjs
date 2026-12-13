@@ -8,6 +8,9 @@ const actions=['drive','screen','iso'];
 const scale=[[-3,0],[-2.576,1],[-1.645,20],[-.674,40],[0,55],[.674,70],[1.282,85],[1.881,95],[2.576,99],[3,100]];
 function fit(a){
  const rows=V.sample(a.filter(p=>!held(p)),anchor);
+ return fitActions(rows,actions);
+}
+function fitActions(rows,actions){
  return Object.fromEntries(actions.map(k=>{
   const valid=rows.filter(r=>r.c[k]),total=sum(valid,r=>r.c[k].n);
   const mu=sum(valid,r=>r.c[k].y)/total;
@@ -28,25 +31,10 @@ function fit(a){
  }));
 }
 function score(a,m,date=T.latest.through){
- const rows=V.sample(a,date),teams=new Map();
- // Estimate shared context using precision-weighted teammates, excluding the player.
- for(const {p,c} of rows)for(const k of actions)if(c[k]){
-  const {n,y}=c[k],{individual,noise}=m[k],den=noise+n*individual;
-  const key=p.team+'|'+k,g=teams.get(key)??{n:0,y:0};
-  g.n+=n/den;g.y+=y/den;teams.set(key,g);
- }
- const out=rows.map(({p,c})=>{
-  const parts={};
-  for(const k of actions)if(c[k]){
-   const {n,y}=c[k],{mu,shared,individual,noise}=m[k],den=noise+n*individual;
-   const g=teams.get(p.team+'|'+k),precision=1+shared*(g.n-n/den);
-   const baseline=(mu+shared*(g.y-y/den))/precision;
-   const variance=shared/precision;
-   const reliability=individual*n/(den+variance*n);
-   const effect=reliability*(baseline-y/n);
-   const z=individual>0?effect/Math.sqrt(individual):0;
-   parts[k]={...c[k],baseline,reliability,expected:baseline-effect,z,grade:rating(z,scale)};
-  }
+ const rows=V.sample(a,date);
+ const estimates=estimateActions(rows,actions,m);
+ const out=rows.map(({p,c},i)=>{
+  const parts=estimates[i];
   const keys=['drive','iso'].filter(k=>parts[k]);
   // Blend standardized estimates only. No cross-report possession sums.
   // Balanced two-task reference. Missing tasks stay at the prior.
@@ -65,4 +53,27 @@ function score(a,m,date=T.latest.through){
  }
  return out;
 }
-module.exports={fit,score,actions,load:T.load,gradeZ:z=>rating(z,scale)};
+function estimateActions(rows,actions,m){
+ const teams=new Map();
+ // Estimate shared context using precision-weighted teammates, excluding the player.
+ for(const {p,c} of rows)for(const k of actions)if(c[k]){
+  const {n,y}=c[k],{individual,noise}=m[k],den=noise+n*individual;
+  const key=p.team+'|'+k,g=teams.get(key)??{n:0,y:0};
+  g.n+=n/den;g.y+=y/den;teams.set(key,g);
+ }
+ return rows.map(({p,c})=>{
+  const parts={};
+  for(const k of actions)if(c[k]){
+   const {n,y}=c[k],{mu,shared,individual,noise}=m[k],den=noise+n*individual;
+   const g=teams.get(p.team+'|'+k),precision=1+shared*(g.n-n/den);
+   const baseline=(mu+shared*(g.y-y/den))/precision;
+   const variance=shared/precision;
+   const reliability=individual*n/(den+variance*n);
+   const effect=reliability*(baseline-y/n);
+   const z=individual>0?effect/Math.sqrt(individual):0;
+   parts[k]={...c[k],baseline,reliability,expected:baseline-effect,z,grade:rating(z,scale)};
+  }
+  return parts;
+ });
+}
+module.exports={fitActions,estimateActions,fit,score,actions,load:T.load,gradeZ:z=>rating(z,scale)};
