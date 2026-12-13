@@ -105,7 +105,7 @@ function predict(r,m){
  assert(Number.isInteger(g)&&g>=0&&g<=100);
  return {key:r.p.key,name:r.p.name,team:r.p.team,grade:g,rate:value,baseline:neutral?value:r.b,
   evidence:r.t.min?(r.t.min<100?'limited':'current'):r.p.h?'history':'population',
-  observed:r.t,signals:r.x,terms};
+  recheck:g>=90&&r.t.min<100,observed:r.t,signals:r.x,terms};
 }
 function score(people,m,view=snapshots.at(-1)){
  const players=people.map(p=>predict(row(p,view,m),m));
