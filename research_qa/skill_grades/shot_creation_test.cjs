@@ -1,0 +1,31 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {profile,forecast,score,run}=require('./shot_creation_v01.cjs');
+const model={mu:4,prior:40,cols:[{key:'pull',mean:3,sd:2}],beta:[1],points:[[0,0],[8,100]]};
+const p={min:120,a:30,k:12,reports:{}};
+const shots=(attempts,makes)=>({shots:{attempts,makes}});
+const make=reports=>profile({...p,reports});
+const estimate=reports=>forecast(make(reports),model);
+assert.equal(estimate({}).evidence,'population');
+assert.equal(estimate({solo:shots(0,0)}).evidence,'direct');
+assert.equal(estimate({solo:shots(14,13)}).evidence,'population');
+assert.equal(estimate({solo:shots(19,0)}).evidence,'population');
+assert.equal(estimate({pull:shots(12,4)}).evidence,'indirect');
+assert.equal(estimate({solo:shots(10,1)}).rate,estimate({solo:shots(10,9)}).rate);
+assert(estimate({solo:shots(12,6)}).rate>estimate({solo:shots(9,6)}).rate);
+assert.equal(forecast({...make({}),min:0},model).rate,4);
+assert.equal(make({drive:{n:40,rates:{'Ball Handler FGA At Rim Freq':25}}}).x['drive/At Rim'],10);
+assert.equal(estimate({solo:shots(12,6),pull:shots(12,6)}).raw,4);
+const ties=score([make({}),make({})],model);
+assert.equal(ties[0].percentile,50);
+assert.equal(ties[0].grade,ties[1].grade);
+if(process.argv[2]){
+ const [a,b]=require('./shot_creation_data.cjs').load(...process.argv.slice(2));
+ const r=run([a,b]);assert.equal(r.players.length,5587);
+ const other=run([a,b.slice().reverse()]);
+ assert.deepEqual(other.model,r.model);
+ assert.deepEqual(other.players.reverse(),r.players);
+ assert.equal(r.summary.direct+r.summary.indirect+r.summary.population,5587);
+ console.log(r.summary);
+}
+console.log('Shot Creation checks passed');
