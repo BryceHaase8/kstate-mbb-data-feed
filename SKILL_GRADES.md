@@ -1,5 +1,7 @@
 # Skill Grades — methodology and implementation status
 Updated 2026-12-13. [Full-roster Shooting and Threat v0.5](research_qa/skill_grades/CHECKPOINT_20261213_SHOOTING_V05.md) supersedes earlier eligibility gates. Both grades cover all DI players with separate evidence flags. Research only.
+## 07 Shot Creation v0.2
+[Provisional development lock](research_qa/skill_grades/CHECKPOINT_20261213_CREATION_V02.md) supersedes v0.1. All 5,587 scored. Comprehensive validation after skill 20.
 ## 07 Shot Creation v0.1
 [First research model](research_qa/skill_grades/CHECKPOINT_20261213_CREATION.md) estimates self-generated attempts per 40. Skills 01–06 provisionally locked at the six-grade comparison versions for development. Comprehensive validation deferred until all 20 are built.
 ## Six-grade Synergy comparison
