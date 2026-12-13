@@ -6,4 +6,5 @@ Updated 2026-12-13. Read this file and [AGENTS.md](AGENTS.md) on research-skill-
 - [Midrange & Touch v0.2](research_qa/skill_grades/CHECKPOINT_20261213_MIDRANGE_V02.md) 1891280. 5,587 graded. 89 assertions passed. Five research versions complete. Limited grade separation, no independent new game window or production approval.
 - [Shot Making v0.2](research_qa/skill_grades/CHECKPOINT_20261213_SHOT_MAKING_V02.md) 3fd040e. 19 Synergy reports, 4,617 adjusted, 140 checks passed. No forward gain yet, keep v0.1 comparator. No production approval.
 - [Six-grade Synergy comparison](research_qa/skill_grades/CHECKPOINT_20261213_SYNERGY_PASS.md) 4ea4211. Full coverage, national replay and fold isolation passed. Pressure strongest. Prior grades retained.
-- Next task — replay frozen candidates on new dated games with full creation and assisted coverage.
+- Skills 01–06 provisionally locked at comparison versions for development. Validate together after 20. [07 Shot Creation v0.1](research_qa/skill_grades/CHECKPOINT_20261213_CREATION.md) a44dd26 graded 5,587. National and synthetic checks passed. Feed timing and role bias remain open.
+- Next task — review Shot Creation against contrasting player roles before provisional lock.
