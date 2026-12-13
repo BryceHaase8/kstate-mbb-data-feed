@@ -7,6 +7,7 @@ import numpy as np
 
 
 def replay(pub, events, box, verified, ids, disruption=False, boards=False):
+    defensive = boards=='defensive'
     teams = set(r['team'] for r in box.values())
     active = {t: {p for p,r in box.items() if r['team']==t and r['started']} for t in teams}
     if len(teams)!=2 or any(len(s)!=5 for s in active.values()):
@@ -36,17 +37,18 @@ def replay(pub, events, box, verified, ids, disruption=False, boards=False):
                 return 'board_lineup'
             other, = teams-{t}
             offense,defense = (t,other) if k=='oreb' else (other,t)
-            for pid in active[offense]:
+            sides = (defense,offense) if defensive else (offense,defense)
+            for pid in active[sides[0]]:
                 checks[pid][k]+=1
             # Team rebounds cannot establish an individual winner.
             if not a.isdigit():
                 continue
             if a not in active[t]:
                 return 'rebounder'
-            lineup = [ids.get(pid+':'+side) for side in (offense,defense) for pid in sorted(active[side])]
+            lineup = [ids.get(pid+':'+side) for side in sides for pid in sorted(active[side])]
             if None in lineup or len(set(lineup))!=10:
                 return 'identity'
-            shots.append([*lineup,int(k=='oreb'),ids[a+':'+t]])
+            shots.append([*lineup,int(k==('dreb' if defensive else 'oreb')),ids[a+':'+t]])
             continue
         if disruption and k=='tov' and t in teams:
             if any(len(s)!=5 for s in active.values()):
@@ -77,7 +79,7 @@ def replay(pub, events, box, verified, ids, disruption=False, boards=False):
             shots.append([*lineup,0,0] if disruption else [*lineup,rim,made])
     for p,r in verified.items():
         ref = r['stats']['on']['def']
-        if boards and any(checks[p][k]!=r['stats']['on']['off'].get(k,0) for k in ('oreb','dreb')):
+        if boards and any(checks[p][k]!=r['stats']['on']['def' if defensive else 'off'].get(k,0) for k in ('oreb','dreb')):
             return 'board_totals'
         if disruption and checks[p]['tov']!=ref.get('tov',0):
             return 'turnover_totals'
@@ -99,11 +101,12 @@ def load(root, disruption=False, boards=False):
     names = [(p[1],roster['teams'][str(p[2])]) for p in roster['players']]
     by_team = {(str(p[0]),names[i][1]):i for i,p in enumerate(roster['players'])}
     assert len(ids)==len(keys)==len(by_team)
-    stat = 23 if boards else 13 if disruption else 14
+    assert boards in (False,True,'defensive')
+    stat = 24 if boards=='defensive' else 23 if boards else 13 if disruption else 14
     dates, logs, seen = {}, [], set()
     for f in sorted((root/'public/portal_game_logs_2027').glob('games_*.json')):
         s = json.loads(f.read_text())
-        assert s['season']==2027 and [s['fields'][j] for j in (9,stat,16)]==['minutes','oreb' if boards else 'stl' if disruption else 'blk','pf']
+        assert s['season']==2027 and [s['fields'][j] for j in (9,stat,16)]==['minutes','dreb' if boards=='defensive' else 'oreb' if boards else 'stl' if disruption else 'blk','pf']
         for pid, games in s['players'].items():
             for g in games:
                 i = by_team.get((pid,g[3]))

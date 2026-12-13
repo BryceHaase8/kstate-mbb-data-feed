@@ -75,7 +75,7 @@ def fit(data):
     for penalty in (100,400,1600):
         f = features(data,DEV,penalty,base)
         x = shared.design(a,f)
-        # Shared design receives the rebounding offense first, opposing five second.
+        # First five are the side being graded, opposing five second.
         for name,cols in [('full',[0,1,3,4,5]),('individual',[0,3,4,5]),
                           ('minutes',[2,3,4,5]),('team',[3,4,5])]:
             beta = np.zeros(6)

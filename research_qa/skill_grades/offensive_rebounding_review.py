@@ -3,7 +3,7 @@ import numpy as np
 import offensive_rebounding_v01 as v
 
 
-def review(data,m,day,putbacks):
+def recovery(data,m,day):
     a = v.window(data,v.FREEZE,day)
     y = a[:,-2]
     games,ix = np.unique(a[:,1],return_inverse=True)
@@ -40,10 +40,17 @@ def review(data,m,day,putbacks):
         top[draws].sum(1)/bottom[draws].sum(1),[.025,.975]).tolist()]
     rows = v.score(data,m,day)
     g = [r['grade'] for r in rows]
-    return dict(games=len(games),events=len(y),oreb=int(y.sum()),groups=groups,within=within,
-        loss={k:float(z.mean()) for k,z in losses.items()},vsTeam=interval('team'),vsMinutes=interval('minutes'),
+    return dict(games=len(games),events=len(y),wins=int(y.sum()),groups=groups,within=within,
+        loss={k:float(z.mean()) for k,z in losses.items()},vsTeam=interval('team'),vsIndividual=interval('individual'),vsMinutes=interval('minutes'),
         noData=sum(not r['minutes'] and not r['chances'] for r in rows),
         boxOnly=sum(bool(r['minutes']) and not r['chances'] for r in rows),
         highSparse=sum(r['grade']>=90 and r['minutes']<100 for r in rows),
-        distribution=np.percentile(g,[0,10,50,90,100]).tolist(),ceiling=g.count(100),
-        putbackRows=len(putbacks),highWithoutTag=sum(r['grade']>=65 and r['key'] not in putbacks for r in rows))
+        distribution=np.percentile(g,[0,10,50,90,100]).tolist(),ceiling=g.count(100))
+
+
+def review(data,m,day,putbacks):
+    result = recovery(data,m,day)
+    result['oreb'] = result.pop('wins')
+    rows = v.score(data,m,day)
+    return dict(result,putbackRows=len(putbacks),
+                highWithoutTag=sum(r['grade']>=65 and r['key'] not in putbacks for r in rows))
