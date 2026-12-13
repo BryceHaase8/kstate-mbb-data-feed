@@ -16,7 +16,7 @@ def lineup_features(data, day, outcome, penalty):
     a = shots[shots[:,0]<=day]
     if outcome=='finish':
         a = a[a[:,-2]==1]
-    assert outcome in ('attempt','finish','turnover')
+    assert outcome in ('attempt','finish','turnover','oreb')
     y = a[:,-1 if outcome=='finish' else -2]
     defense,attack = a[:,2:7],a[:,7:12]
     # Separate offense, defense, scheme and opponent team terms. No raw on/off.
