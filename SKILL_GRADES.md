@@ -1,9 +1,7 @@
 # Skill Grades — methodology and implementation status
 Updated 2026-12-13. [Full-roster Shooting and Threat v0.5](research_qa/skill_grades/CHECKPOINT_20261213_SHOOTING_V05.md) supersedes earlier eligibility gates. Both grades cover all DI players with separate evidence flags. Research only.
-## 10 Decision Making • v0.2 review
-[Multi-action and risk trials](research_qa/skill_grades/CHECKPOINT_20261213_DECISION_V02.md) did not outperform v0.1. Retain the breakdown for staff review. No automatic grade.
-## 10 Decision Making • experimental
-[Action evidence and film protocol](research_qa/skill_grades/CHECKPOINT_20261213_DECISION.md). Research proxy only. Full grade pending validation.
+## 10 Decision Making v0.3
+[Automated development lock](research_qa/skill_grades/CHECKPOINT_20261213_DECISION_LOCK.md) supersedes the earlier staff review gate. Measures observed shot and pass destinations. Staff film review optional. Retain evidence flags.
 ## 09 Shot Selection v0.2
 [Provisional development lock](research_qa/skill_grades/CHECKPOINT_20261213_SHOT_SELECTION_LOCK.md) supersedes v0.1. Role and Synergy contest context, with sparse and rim-dependence flags.
 ## 09 Shot Selection v0.1
