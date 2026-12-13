@@ -1,0 +1,12 @@
+# 10 Decision Making • staff review experiment v0.2
+2026-12-13 • research-skill-grades-20261212 • 5a850c6. Same pins and [blinded protocol](CHECKPOINT_20261213_DECISION.md). Use a private copy of [the blank worksheet](decision_film_template.csv). Independently label advantageous, defensible, missed advantage, unclear or no choice before revealing results. Never commit completed reviews. No film or staff validation performed. Keep v0.1 as comparator. Official grade remains null.
+
+Run node decision_v02_test.cjs ../.. ../../../syn and node decision_test.cjs ../.. ../../../syn. Both passed including replay, held athlete exclusion, frozen scoring and invariance to own current PPC and direct turnover penalties. Separate load, fit and score. CLI aggregate only.
+
+Compare exposure-weighted averages of existing family scores. Exposure remains the maximum single family for evidence. 3,870 of 5,587 have multiple contexts, 871 at least two with 20+ approximate outcomes and 147 of these differ by ≥25 points. 991 neutral placeholders. High limited scores 70 → 22. Pooling moves 3,571. Prior shooting moves 606 more versus pooled alone. Use 2025 to 2026 three-point carryover outside held and target folds with 100 prior attempts. Apply 2026 deviation only to explicit ball-handler threes relative to peer mix, never assume generic jumpers are threes.
+
+Separate stress test estimates expected turnover frequency by action using stabilized minutes-based involvement, AST, FGA and FTA. Regress deviations toward zero with 30 neutral opportunities and charge the peer shot outcome value per excess turnover. Absolute shifts ≥15 flag 1,490 profiles, 661 with ≥20 estimated outcomes. Exclude penalty from the candidate. On 1,490 supported profiles the candidate correlates .206 with Playmaking, .460 with Shot Selection and .153 with TOV/40. Turnover trial changes the last correlation to −.303.
+
+Held players, Dec 7–10 approximate action-mix changes. Invert rounded scores on each target action scale. RMSE ordered v0.1, pooled, personalized, turnover trial. Primary action exposure-weighted (242 players) .07457 / .07473 / .07475 / .07744. All eligible contexts with equal player weight (372 players, 466 contexts) .11187 / .11235 / .11238 / .11390. No gain. These checks measure persistence, not missed reads. No production changes.
+
+Next task — compare blinded staff reads with action-specific predictions before a Decision Making lock.
