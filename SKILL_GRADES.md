@@ -1,5 +1,12 @@
 # Skill Grades — methodology and implementation status
 Updated 2026-12-13. [Full-roster Shooting and Threat v0.5](research_qa/skill_grades/CHECKPOINT_20261213_SHOOTING_V05.md) supersedes earlier eligibility gates. Both grades cover all DI players with separate evidence flags. Research only.
+## Required final validation after grade 20
+Review all 20 skills and their components with hierarchical empirical Bayes models. Learn priors and stabilization rates from historical data available before each cutoff. Compare with current versions on later games, including transfers, newcomers, low minutes, sparse opportunities and high minutes with little usage. Distinguish missing coverage from observed low usage. Preserve a common DI scale and a grade for every player. Check calibration, stability and daily refresh behavior before release.
+
+Use uncertainty internally to determine how strongly evidence updates each grade. Staff see a single grade per skill. Do not display confidence labels, intervals, badges, indicators or confidence tooltips. This supersedes earlier display suggestions. Keep diagnostic fields private and verify the staff output contract in final validation.
+
+## 18 Defensive Disruption v0.1
+[Development checkpoint](research_qa/skill_grades/CHECKPOINT_20261213_DISRUPTION.md). Stabilized steals and lineup turnover effects. Separate grade-only output.
 ## 17 Rim Protection v0.1
 [Development checkpoint](research_qa/skill_grades/CHECKPOINT_20261213_RIM_DEFENSE.md). Verified ten-player lineup estimates and stabilized blocks. Review limited high grades.
 ## 16 Interior Defense v0.1
@@ -40,7 +47,7 @@ Build interpretable skill-specific 0–100 grades for recruiting, then player ar
 ## First two models (v0.1)
 - 3PT Shooting: existing career/FT-adjusted shooting forecast, minimum 10 effective 3PA; confidence based on effective attempts.
 - 3PT Threat: projected attempts per 40 × stabilized shooting ability (predicted makes per 40). Provisional historical shrinkage: 100-minute returning/50-minute newcomer prior; historical rate alone when current minutes absent. Require 50 current minutes or 100 effective historical minutes. Production/involvement proxy, not directly measured defensive gravity.
-- Scale: fixed reference quantile knots from 2024–25 forecast distributions; freeze learned anchors privately before live publishing. Confidence labels are heuristic. Avoid double-counting Synergy/PBP; add contextual measures only with defensible denominators.
+- Scale: fixed reference quantile knots from 2024–25 forecast distributions; freeze learned anchors privately before live publishing. Reliability estimates are internal only. Avoid double-counting Synergy/PBP; add contextual measures only with defensible denominators.
 - Existing implementation: research branch research-skill-grades-20261212, entrypoint shooting_grades_v01.cjs, implementation commit 3420b2ed15f5150b83793e942b7005ad1519c7b7.
 
 ## v0.2 context pilot

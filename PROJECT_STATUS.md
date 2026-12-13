@@ -20,4 +20,6 @@ Updated 2026-12-13. Read this file and [AGENTS.md](AGENTS.md) on research-skill-
 - [15 Perimeter Defense v0.2](research_qa/skill_grades/CHECKPOINT_20261213_PERIMETER_V02.md) 51511d3. Descriptive revision, screen results separate. Replay passed. Independent validation pending.
 - [16 Interior Defense v0.1](research_qa/skill_grades/CHECKPOINT_20261213_INTERIOR.md) 3679750. Post containment only. All 5,587 graded, replay and regressions passed. Sixteen of 20 developed.
 - [17 Rim Protection v0.1](research_qa/skill_grades/CHECKPOINT_20261213_RIM_DEFENSE.md) be16d2b. All 5,587 graded. Replay passed on 1,231 games. Increment over blocks with context uncertain. Seventeen of 20 developed.
-- Next task — develop 18 Defensive Disruption.
+- [18 Defensive Disruption v0.1](research_qa/skill_grades/CHECKPOINT_20261213_DISRUPTION.md) 6f28db1. All 5,587 graded. National replay and grade-only output passed. Eighteen of 20 developed.
+- After grade 20, complete the [Bayesian review for all skills](SKILL_GRADES.md#required-final-validation-after-grade-20). Uncertainty stays internal. Staff see only the grade.
+- Next task — develop 19 Offensive Rebounding.
