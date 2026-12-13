@@ -14,4 +14,5 @@ Updated 2026-12-13. Read this file and [AGENTS.md](AGENTS.md) on research-skill-
 - [09 Shot Selection v0.1](research_qa/skill_grades/CHECKPOINT_20261213_SHOT_SELECTION.md) a7c393c. National and leakage checks passed. 5,587 graded. Clock and alternatives unavailable.
 - [09 Shot Selection v0.2](research_qa/skill_grades/CHECKPOINT_20261213_SHOT_SELECTION_LOCK.md) 0002ad2 provisionally locked. National replay passed. Contest gain unproven, rim dependence flagged. Nine of 20 complete for development.
 - [10 Decision Making v0.3](research_qa/skill_grades/CHECKPOINT_20261213_DECISION_LOCK.md) 454750c. Automated development lock. All three suites passed. Missed reads remain unobserved. Ten of 20 locked.
-- Next task — develop 11 Ball Security.
+- [11 Ball Security v0.1](research_qa/skill_grades/CHECKPOINT_20261213_BALL_SECURITY.md) 5634ac1. National and regression tests passed. 5,587 graded. Lost-ball subtype unavailable, Synergy forward gain unconfirmed.
+- Next task — review Ball Security roles, sparse outliers and workload sensitivity before provisional lock.
