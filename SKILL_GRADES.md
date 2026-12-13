@@ -1,5 +1,7 @@
 # Skill Grades — methodology and implementation status
 Updated 2026-12-13. [Full-roster Shooting and Threat v0.5](research_qa/skill_grades/CHECKPOINT_20261213_SHOOTING_V05.md) supersedes earlier eligibility gates. Both grades cover all DI players with separate evidence flags. Research only.
+## 15 Perimeter Defense v0.1
+[Development lock](research_qa/skill_grades/CHECKPOINT_20261213_PERIMETER_LOCK.md). Team-relative containment proxy. Incremental prediction remains uncertain.
 ## 13 Screening & Rolling and 14 Post Scoring v0.2
 [Minutes and usage revision](research_qa/skill_grades/CHECKPOINT_20261213_ROLE_USAGE.md). Use role_usage_v02.cjs for both grades. Retain v0.1 efficiency separately.
 ## 12 Off-Ball Offense v0.2
