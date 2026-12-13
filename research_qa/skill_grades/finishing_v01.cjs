@@ -13,7 +13,7 @@ const add=(x,y)=>({a:x.a+y.a,k:x.k+y.k});
 const pct=x=>x.a?x.k/x.a:null;
 const total=xs=>xs.reduce(add,pair());
 const reports=['Drives/All Drives',...['Cut','P&R Roll Man','Isolation','Offensive Rebounds','Transition'].map(x=>'Play Types/'+x)];
-function load(root,syn){
+function load(root,syn,observer={}){
  const read=f=>readGit(root,ESPN,f).text;
  const roster=JSON.parse(read('data/roster_2027_advanced.json'));
  const people=new Map(roster.players.map(([id,name,t])=>[id+':'+t,{id:String(id),name,teamId:String(t),
@@ -21,6 +21,7 @@ function load(root,syn){
  assert.equal(people.size,roster.players.length);
  const stats=require('./extract.cjs').parseCSV(read('data/current_player_season_stats.csv'));
  const {by}=require('./espn_shooting_research.cjs').prepare(stats,roster);
+ observer.history?.(roster,by);
  const valid=new Set([...by.values()].flat().filter(r=>r.season<2027&&r.m>0).map(r=>[r.id,r.team,r.season].join(':')));
  const histories=new Map();
  for(const r of stats){
@@ -38,6 +39,7 @@ function load(root,syn){
  for(let i=0;i<m.modulo;i++){
    const s=json('game_logs','games_'+String(i).padStart(3,'0'));
    pbp.validShard(s,logs,i);
+   observer.log?.(s);
    assert.deepEqual(s.fields.slice(0,3),['season','gameId','date']);
    for(const rows of Object.values(s.players))for(const [year,g,d] of rows){
      assert.equal(year,2027);assert.match(d,/^2026-\d\d-\d\d$/);
@@ -51,6 +53,7 @@ function load(root,syn){
    const empty={schemaVersion:1,season:2027,shard:i,modulo:m.modulo,players:{}};
    const {rows,qa}=pbp.extractPBP(s,empty,empty,{shots:m,onoff:m,positions:m},roster,i);
    assert.equal(qa.quarantinedShotGames,0);
+   observer.shots?.(s,rows);
    for(const r of rows){
      const p=people.get(r.athlete_id+':'+r.team_id);
      assert.ok(!p.hasPBP);p.hasPBP=true;
@@ -69,6 +72,7 @@ function load(root,syn){
  for(const report of reports){
    const path='Player Offense/'+report+'.csv';
    const {rows}=extractReport(readGit(syn,SYN,path).text,path,idx,2027,audit);
+   observer.report?.(report,rows);
    let used=0;
    for(const r of rows){
      const p=people.get(r.athlete_id+':'+r.team_id);
