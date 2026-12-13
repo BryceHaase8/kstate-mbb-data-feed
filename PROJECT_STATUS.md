@@ -17,4 +17,5 @@ Updated 2026-12-13. Read this file and [AGENTS.md](AGENTS.md) on research-skill-
 - [11 Ball Security v0.2](research_qa/skill_grades/CHECKPOINT_20261213_BALL_SECURITY_LOCK.md) 6faec8b locked for development. Both suites passed. No separate offensive foul attribution. Eleven of 20 complete.
 - [12 Off-Ball Offense v0.2](research_qa/skill_grades/CHECKPOINT_20261213_OFF_BALL_LOCK.md) cc0db2c locked for development. All 5,587 graded. National and extraction tests passed. Twelve of 20 complete.
 - [13 Screening & Rolling v0.1](research_qa/skill_grades/CHECKPOINT_20261213_SCREENING_LOCK.md) 943c71a locked for development. All 5,587 graded. Replay and extractor checks passed. Weak predictive separation. Thirteen of 20 complete.
-- Next task — develop 14 Post Scoring.
+- [14 Post Scoring v0.1](research_qa/skill_grades/CHECKPOINT_20261213_POST_LOCK.md) 6a7e3fb locked for development. All 5,587 graded. Replay and regression checks passed. Sparse later outcomes. Fourteen of 20 complete.
+- Next task — develop 15 Perimeter Defense.
