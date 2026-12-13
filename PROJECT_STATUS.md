@@ -7,4 +7,5 @@ Updated 2026-12-13. Read this file and [AGENTS.md](AGENTS.md) on research-skill-
 - [Shot Making v0.2](research_qa/skill_grades/CHECKPOINT_20261213_SHOT_MAKING_V02.md) 3fd040e. 19 Synergy reports, 4,617 adjusted, 140 checks passed. No forward gain yet, keep v0.1 comparator. No production approval.
 - [Six-grade Synergy comparison](research_qa/skill_grades/CHECKPOINT_20261213_SYNERGY_PASS.md) 4ea4211. Full coverage, national replay and fold isolation passed. Pressure strongest. Prior grades retained.
 - Skills 01–06 provisionally locked at comparison versions for development. Validate together after 20. [07 Shot Creation v0.1](research_qa/skill_grades/CHECKPOINT_20261213_CREATION.md) a44dd26 graded 5,587. National and synthetic checks passed. Feed timing and role bias remain open.
-- Next task — review Shot Creation against contrasting player roles before provisional lock.
+- [Role review](research_qa/skill_grades/CHECKPOINT_20261213_CREATION_REVIEW.md) e648d51. All outputs unchanged. Individual overlap and shot viability unresolved.
+- Next task — review the provisional Shot Creation lock decision with the user.
