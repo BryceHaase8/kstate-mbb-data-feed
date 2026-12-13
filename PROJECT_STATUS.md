@@ -1,6 +1,6 @@
 # Collective Portal Site — current development checkpoint
-Updated 2026-12-12. Read this file and [AGENTS.md](AGENTS.md) on research-skill-grades-20261212.
+Updated 2026-12-13. Read this file and [AGENTS.md](AGENTS.md) on research-skill-grades-20261212.
 - Active branch: research-skill-grades-20261212. Main unchanged; no merge/deploy without approval.
-- Latest milestone: [v0.4 within-player Synergy difficulty recalibration](research_qa/skill_grades/CHECKPOINT_20261212_SHOOTING_V04.md), implementation 2df47e2ab87922f98384fa1b4c1e50dea0668348. National ESPN + seven Synergy reports; 22 new-version synthetic tests passed. Reproduced v0.3 one-way bias; v0.4 Shooting 189 up/322 down, Threat 24 up/41 down vs v0.2; 3,499 adjusted profiles. Directional diagnostic passes; predictive benefit unverified. Contest nesting contradicted, exclusivity/event alignment unresolved.
-- 2/20 experimental skills developed; preserve [methodology](SKILL_GRADES.md), AGENTS context rules and private data safeguards. v0.2 remains comparator; v0.4 not production-approved.
-- Exact next task: full integrated national PBP + Synergy v0.4 vs v0.2 run on identical pinned inputs; verify signed corrections, ensemble and fallback. Historical context holdout and report semantic confirmation remain release gates. Finishing queued after shooting review.
+- [Integrated shooting QA](research_qa/skill_grades/CHECKPOINT_20261212_SHOOTING_V04.md#integrated-national-validation--2026-12-13) at 9ba1682. All 128 shot shards and seven reports. v0.4 vs v0.2 Shooting 184 up/294 down, Threat 26 up/34 down. Coverage unchanged. 61 synthetic assertions passed.
+- 2/20 experimental. Predictive benefit and report semantics unresolved. Preserve SKILL_GRADES.md safeguards.
+- Next task — Review integrated results before deciding on historical context validation. Finishing paused.

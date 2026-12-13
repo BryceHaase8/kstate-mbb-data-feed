@@ -1,5 +1,5 @@
 # Skill Grades — methodology and implementation status
-Updated 2026-12-12. The current first-grade models are experimental, not production-approved. Read the [latest research checkpoint](research_qa/skill_grades/CHECKPOINT_20261212_SHOOTING_V04.md) for details and limitations.
+Updated 2026-12-13. The current first-grade models are experimental, not production-approved. Read the [latest research checkpoint](research_qa/skill_grades/CHECKPOINT_20261212_SHOOTING_V04.md) for details and limitations.
 
 ## Objective
 Build interpretable skill-specific 0–100 grades for recruiting, then player archetypes, then roster construction applications. Use data already in the site or automatically refreshed. National percentile is separate from the grade; Skill Grades are exclusively DI; DII remains independent. Missing evidence is not a zero grade.
@@ -27,7 +27,7 @@ Build interpretable skill-specific 0–100 grades for recruiting, then player ar
 ## v0.4 within-player marginal difficulty (latest)
 - [Checkpoint](research_qa/skill_grades/CHECKPOINT_20261212_SHOOTING_V04.md): `shooting_grades_v04.cjs` (2df47e2ab87922f98384fa1b4c1e50dea0668348). Within-player report vs complement contrast, matched peer reference mix, leave-athlete-out and overlap-safe averaging. Same prior, gates and grading anchors; fixed previous one-way directional bias without forcing symmetry.
 - Same-input national comparison: 3,499 profiles adjusted; Shooting 189 up/322 down, Threat 24 up/41 down vs v0.2; 22 synthetic tests passed. Contest nesting contradicted; report semantics and predictive value unresolved. No PBP in this national comparison; not approved for production.
-- NEXT: integrated full national PBP + Synergy comparison; independent historical context holdout and semantic confirmation remain release gates. Then Finishing after review.
+- Integrated comparison completed 2026-12-13. See latest checkpoint above. Await shooting review. Historical context validation and report semantics remain release gates.
 
 ## Recorded first-run evidence
 25,553 source rows; 25,457 retained; 5,587 roster keys; 3,406 Shooting grades; 4,173 Threat grades; 3,304 both. Bounds, identity uniqueness, null handling, evidence thresholds and probability sanity assertions passed in a JS isolate. National run reproduced in connected JS isolate. Node review CLI synthetic tests passed; full standalone national CLI still untested. 25 Shooting and 43 Threat grades capped at 100. Historical holdout results are reused, not fresh independent validation. No competition adjustment or standardized shot mix yet.
@@ -58,8 +58,8 @@ Recovered from the prior approved research plan on 2026-12-12. This is the categ
 
 ## Delivery order
 1. DONE: national review of first two experimental grades.
-2. DONE (pilot): targeted Shooting/Threat v0.2 refinement; full integrated national context validation and independent holdout remain release gates.
-   DONE (candidate): v0.3 Synergy adjustment implementation. DONE: v0.4 marginal reference recalibration. NEXT: full integrated national PBP + Synergy comparison, then Finishing (03), then Rim Pressure (06) after review. No frontend now.
+2. DONE (pilot): targeted Shooting/Threat v0.2 refinement; independent holdout remains a release gate.
+   DONE (candidate): v0.3 Synergy adjustment implementation. DONE: v0.4 marginal reference recalibration. DONE: integrated national comparison. NEXT: shooting review. No frontend now.
 3. Develop and validate all remaining skill models, then national calibration and coach review. Prioritize implementation, not new infrastructure.
 4. Only after skill model development, integrate Skill Grades and automatic updates using the existing site/pipeline, with explicit approval before production. Then develop archetypes and team-building applications.
 
