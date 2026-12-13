@@ -1,5 +1,7 @@
 # Skill Grades — methodology and implementation status
 Updated 2026-12-13. [Full-roster Shooting and Threat v0.5](research_qa/skill_grades/CHECKPOINT_20261213_SHOOTING_V05.md) supersedes earlier eligibility gates. Both grades cover all DI players with separate evidence flags. Research only.
+## 04 Midrange and Touch v0.1
+[Research checkpoint](research_qa/skill_grades/CHECKPOINT_20261213_MIDRANGE_V01.md). Common shot mix, separate zone forecasts, FT evidence and full DI coverage. Experimental pending further validation.
 ## 03 Finishing and 06 Rim Pressure v0.2
 [Research lock and reproducible diagnostics](research_qa/skill_grades/CHECKPOINT_20261213_RIM_V02.md). Role-specific rim conversion and matched rim attempts per 40. Retain evidence flags and v0.1 comparators. No production approval.
 
@@ -62,7 +64,7 @@ Recovered from the prior approved research plan on 2026-12-12. This is the categ
 ## Delivery order
 1. DONE: national review of first two experimental grades.
 2. DONE (pilot): targeted Shooting/Threat v0.2 refinement; independent holdout remains a release gate.
-   DONE (candidate): v0.3 Synergy adjustment implementation. DONE: v0.4 marginal reference recalibration. DONE: integrated national comparison. Finishing and Rim Pressure v0.2 finalized for research. NEXT: Midrange and Touch after review. No frontend now.
+   DONE (candidate): v0.3 Synergy adjustment implementation. DONE: v0.4 marginal reference recalibration. DONE: integrated national comparison. Finishing and Rim Pressure v0.2 finalized for research. Midrange and Touch v0.1 implemented. NEXT: validate grade separation. No frontend now.
 3. Develop and validate all remaining skill models, then national calibration and coach review. Prioritize implementation, not new infrastructure.
 4. Only after skill model development, integrate Skill Grades and automatic updates using the existing site/pipeline, with explicit approval before production. Then develop archetypes and team-building applications.
 
