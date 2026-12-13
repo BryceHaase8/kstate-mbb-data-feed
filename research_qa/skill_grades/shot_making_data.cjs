@@ -29,7 +29,7 @@ function link(events,shots){
   return g?.length===counts.get(k)&&new Set(g).size===1?g[0]:'unknown';
  });
 }
-function load(root,syn){
+function load(root,syn,observer={}){
  const people=new Map(),dates=new Map(),games=new Map();
  let index,allFga=0;
  require('./finishing_v01.cjs').load(root,syn,{
@@ -42,7 +42,7 @@ function load(root,syn){
     people.set(id+':'+t,{id:String(id),teamId:String(t),name,team:roster.teams[t],h,contest:{},shots:[]});
    }
   },
-  log(s){for(const rows of Object.values(s.players))for(const r of rows)dates.set(r[1],r[2]);},
+  log(s){observer.log?.(s);for(const rows of Object.values(s.players))for(const r of rows)dates.set(r[1],r[2]);},
   shots(s,rows){
    for(const r of rows){
     const p=people.get(r.athlete_id+':'+r.team_id);
@@ -63,6 +63,7 @@ function load(root,syn){
   const shots=games.get(g),types=link(events,shots);
   shots.forEach((s,i)=>{s.type=types[i];});
  }
+ observer.index?.(index);
  for(const path of contest){
   const {rows}=extractReport(readGit(syn,SYN,path).text,path,index,2027,audit);
   for(const r of rows){
