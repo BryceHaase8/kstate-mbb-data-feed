@@ -9,4 +9,5 @@ Updated 2026-12-13. Read this file and [AGENTS.md](AGENTS.md) on research-skill-
 - Skills 01–06 provisionally locked at comparison versions for development. Validate together after 20. [07 Shot Creation v0.1](research_qa/skill_grades/CHECKPOINT_20261213_CREATION.md) a44dd26 graded 5,587. National and synthetic checks passed. Feed timing and role bias remain open.
 - [Role review](research_qa/skill_grades/CHECKPOINT_20261213_CREATION_REVIEW.md) e648d51. All outputs unchanged. Individual overlap and shot viability unresolved.
 - [Shot Creation v0.2](research_qa/skill_grades/CHECKPOINT_20261213_CREATION_V02.md) 6bf8bc1 provisionally locked. Both suites passed. Seven of 20 complete for development. Role and overlap validation deferred.
-- Next task — develop 08 Playmaking.
+- [Playmaking v0.1](research_qa/skill_grades/CHECKPOINT_20261213_PLAYMAKING.md) a9ab813. National and synthetic checks passed. 5,587 graded. Small holdout, no established accuracy gain.
+- Next task — review Playmaking across roles and low-minute outliers before provisional lock.
