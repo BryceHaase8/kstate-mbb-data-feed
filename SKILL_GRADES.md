@@ -1,7 +1,7 @@
 # Skill Grades — methodology and implementation status
 Updated 2026-12-13. [Full-roster Shooting and Threat v0.5](research_qa/skill_grades/CHECKPOINT_20261213_SHOOTING_V05.md) supersedes earlier eligibility gates. Both grades cover all DI players with separate evidence flags. Research only.
-## 11 Ball Security v0.1
-[Workload-adjusted turnover model](research_qa/skill_grades/CHECKPOINT_20261213_BALL_SECURITY.md). Full DI coverage. Pending role and stability review.
+## 11 Ball Security v0.2
+[Development lock](research_qa/skill_grades/CHECKPOINT_20261213_BALL_SECURITY_LOCK.md). Retain workload-adjusted grades with evidence and sensitivity flags.
 ## 10 Decision Making v0.3
 [Automated development lock](research_qa/skill_grades/CHECKPOINT_20261213_DECISION_LOCK.md) supersedes the earlier staff review gate. Measures observed shot and pass destinations. Staff film review optional. Retain evidence flags.
 ## 09 Shot Selection v0.2

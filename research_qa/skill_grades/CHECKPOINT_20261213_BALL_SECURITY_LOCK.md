@@ -1,0 +1,10 @@
+# 11 Ball Security v0.2 • development lock
+2026-12-13 • research-skill-grades-20261212 • 6faec8b. Retains [v0.1 grades and pins](CHECKPOINT_20261213_BALL_SECURITY.md). Use security_data.load and security_v02.fit and score separately. Private outputs only. No site or schedule changes.
+
+Run node security_v02_test.cjs ../.. ../../../syn and node security_test.cjs ../.. ../../../syn. Both passed including reversed replay, 5,587 unchanged grades, independent prior removal and turnover reconciliation. Run node security_review.cjs ../.. ../../../syn for diagnostics. All 831,727 raw events scanned. No explicit offensive foul, charge, charging, illegal screen or player-control foul labels detected. Leave those unclassified and avoid counting personal fouls as turnovers.
+
+Test historical performance contribution at zero, half, existing and 1.5 times, holding shrinkage fixed. Nov 21 to Dec 7 held returners (670) workload-adjusted RMSE 1.1782 / 1.1623 / 1.1587 / 1.1675. Retain existing. Below 100 minutes (283), half performed slightly better than existing (1.5440 vs 1.5525). Flag fewer than 100 minutes and 15+ point shifts from neutral history (596 with current evidence, 435 with 100+ minutes) or omitted Synergy workload (40). 224 neutral 55. Ten sparse grades of 90+.
+
+Among guards with 100+ minutes and recorded pick exposure, use approximate pick pass-to-shot intensity per 40. At least four (521) vs below one (499) median grades 53 vs 61, previously 47 vs 67 without workload adjustment. Among subsets with all turnovers reconciled (242 and 258), explicit bad passes per 40 were 2.56 vs 1.39. No per-pass inference. Median for 20+ post opportunities 44 → 49 and 20+ screens 53 → 53. Same-period workload fit and contextual comparisons favor retaining action volumes. Dec 11 residual forecast for 84 players remains slightly worse with volumes (2.1434 vs 2.1391). Adding direct turnover-rate weights of 5 or 10 to stabilized signals worsened all three workload variants. Keep rates descriptive. Revisit on longer independent windows after skill 20.
+
+Next task — develop 12 Off-Ball Offense.
