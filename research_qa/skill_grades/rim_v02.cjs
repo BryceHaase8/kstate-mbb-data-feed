@@ -81,8 +81,8 @@ function reference(rows,f,m){
  for(let i=1;i<points.length;i++)assert.ok(points[i][0]>points[i-1][0]);
  return {points,n:values.length};
 }
-function run(root,syn){
- const o=observer(root),input=P.load(root,syn,o),context=o.finish(),old=P.run(input);
+function run(root,syn,capture={}){
+ const o=observer(root,capture.onRim),input=P.load(root,syn,{...o,matched:capture.matched}),context=o.finish(),old=P.run(input);
  const result={stats:context.stats,profiles:old.players.length};
  const players=old.players.map((p,i)=>{
   const h=context.people[i];
@@ -108,6 +108,7 @@ function run(root,syn){
    models.noMix=(p,x)=>predict(p,x,plain);
   }
   const changes=[],updated=reference(eligible,f,m);
+  capture.fitted?.(key,rows,m,updated);
   assert.equal(updated.n,scale.n);
   rows.forEach((p,i)=>{
    const x=p.all,r=players[i],v=models.candidate(p,x);

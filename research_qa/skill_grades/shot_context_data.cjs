@@ -21,12 +21,13 @@ function descriptors(){
   (family==='contest'?[3]:[2,3]).map(value=>({family,name,value,key:name+'/'+value}))));
 }
 const key=p=>p.id+':'+p.teamId;
-function load(root,syn){
+function load(root,syn,observer={}){
  let index;
  const logs=[];
  const input=require('./shot_making_data.cjs').load(root,syn,{
   index(i){index=i;},
   log(s){
+   observer.log?.(s);
    assert.deepEqual(s.fields.slice(17,21),['fgm','fga','threePm','threePa']);
    for(const [id,rs] of Object.entries(s.players))for(const r of rs)logs.push({id,team:r[3],date:r[2],game:r[1],
     two:{a:r[18]-r[20],k:r[17]-r[19]},three:{a:r[20],k:r[19]}});
@@ -36,6 +37,7 @@ function load(root,syn){
  assert.equal(ids.size,input.people.length);
  const views=snapshots.map(info=>{
   const evidence={},seen=new Set();
+  observer.snapshot?.(info,index);
   for(const p of input.people)evidence[key(p)]={box:{2:{a:0,k:0},3:{a:0,k:0}},splits:{}};
   for(const r of logs){
    const id=ids.get(r.id+':'+r.team);
@@ -51,6 +53,7 @@ function load(root,syn){
    const dir=family==='play'?'Play Types':family==='contest'?'3PT Contest':'Shot Creation';
    const path='Player Offense/'+dir+'/'+name+'.csv';
    const {rows}=extractReport(readGit(syn,info.pin,path).text,path,index,2027,audit);
+   observer.report?.(info,name,rows);
    for(const r of rows){
     const splits=evidence[r.athlete_id+':'+r.team_id].splits;
     for(const v of family==='contest'?[3]:[2,3]){

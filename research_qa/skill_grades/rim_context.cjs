@@ -27,7 +27,7 @@ function classify(events,verified,rim=true,label=r=>r.type_text){
   return g?.length===counts.get(r.key)&&new Set(g).size===1?g[0]:'unknown';
  });
 }
-function observer(root){
+function observer(root,onRim){
  const dates=new Map(),games=new Map(),people=new Map();
  return {
   log(s){for(const a of Object.values(s.players))for(const r of a)dates.set(r[1],r[2]);},
@@ -52,6 +52,7 @@ function observer(root){
     const date=dates.get(g);assert.ok(date);
     rows.forEach(({player,made},i)=>{
      const p=people.get(player),type=types[i];
+     onRim?.(player,date,type,made);
      const bucket=date<='2026-11-12'?p.first:date<='2026-11-21'?p.second:null;
      for(const x of [stats[type]??={a:0,k:0},p.mix[type]??={a:0,k:0},bucket]){
       if(!x)continue;

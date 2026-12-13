@@ -73,6 +73,7 @@ function load(root,syn,observer={}){
   if(r[9]===0){qa.zeroMinutes++;continue;}
   const x=matched(r,shots.get(key));
   if(!x){qa.invalid++;continue;}
+  observer.matched?.(p,r[2],x);
   qa.matched++;qa.zeroFGA+=Number(!x.fga);
   const field=r[2]<='2026-11-12'?'start':r[2]<='2026-11-21'?'middle':'late';
   p[field]=add(p[field],x);
