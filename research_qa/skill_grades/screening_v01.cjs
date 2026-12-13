@@ -27,7 +27,7 @@ function delta(rows,date){
 const mean=rows=>sum(rows,r=>r.y)/sum(rows,r=>r.n);
 const predict=(r,m)=>(r.y+m.mu*m.k)/(r.n+m.k);
 const loss=(rows,f)=>Math.sqrt(sum(rows,r=>r.w*(f(r)-r.target)**2)/sum(rows,r=>r.w));
-function fit(a){
+function fit(a,minimum=30){
  const train=a.filter(p=>!held(p)),early=sample(train,start),mu=mean(early);
  const dev=delta(early,anchor);
  assert(dev.length>=100);
@@ -35,17 +35,17 @@ function fit(a){
  const k=ks.sort((x,y)=>loss(dev,r=>predict(r,{mu,k:x}))-loss(dev,r=>predict(r,{mu,k:y})))[0];
  const ref=sample(train,anchor),m={mu:mean(ref),k};
  // Approximate underlying spread before shrinkage compresses the reference.
- const knots=scaleFor(ref.filter(r=>r.n>=30).map(r=>(predict(r,m)-m.mu)*Math.sqrt(1+k/r.n)));
+ const knots=scaleFor(ref.filter(r=>r.n>=minimum).map(r=>(predict(r,m)-m.mu)*Math.sqrt(1+k/r.n)));
  const median=knots.find(([,g])=>g===55)[0];
  return {...m,scale:knots.map(([x,g])=>[m.mu+x-median,g])};
 }
-function score(a,m,date=end){
+function score(a,m,date=end,minimum=30){
  const obs=new Map(sample(a,date).map(r=>[r.p.key,r]));
  const out=a.map(({key,name,team})=>{
   const r=obs.get(key),n=r?.n??0,ppc=r?predict(r,m):null;
   const grade=r?rating(ppc,m.scale):55;
   assert(Number.isInteger(grade)&&grade>=0&&grade<=100);
-  return {key,name,team,date,n,ppc,grade,percentile:null,evidence:n>=30?'observed':n?'limited':'population',
+  return {key,name,team,date,n,ppc,grade,percentile:null,evidence:n>=minimum?'observed':n?'limited':'population',
    context:r?.reports??{}};
  });
  const pool=out.filter(r=>r.n).sort((a,b)=>a.ppc-b.ppc);

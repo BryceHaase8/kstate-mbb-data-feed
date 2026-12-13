@@ -70,7 +70,7 @@ function review(a,off,panel){
  return {scores,groups,overlap,full:describe(p),regular:describe(pool),limited:describe(p.filter(r=>r.n&&r.n<30)),
   missing:p.filter(r=>!r.n).length,tiny:describe(p.filter(r=>r.n&&r.n<=5))};
 }
-module.exports={review};
+module.exports={review,teamInterval,corr};
 if(require.main===module){
  const [root,syn]=process.argv.slice(2),O=require('./off_ball_v02.cjs'),a=O.load(root,syn);
  const panel=require('./synergy_panel.cjs').panel(require('./synergy_pass_data.cjs').load(root,syn));
