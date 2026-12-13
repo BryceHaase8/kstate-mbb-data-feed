@@ -5,4 +5,5 @@ Updated 2026-12-13. Read this file and [AGENTS.md](AGENTS.md) on research-skill-
 - [Finishing and Rim Pressure v0.2](research_qa/skill_grades/CHECKPOINT_20261213_RIM_V02.md) at 1de158f. All 5,587 paired. 53 assertions passed. Four of 20 finalized for research only. Independent future games and private anchor freeze remain release gates.
 - [Midrange & Touch v0.2](research_qa/skill_grades/CHECKPOINT_20261213_MIDRANGE_V02.md) 1891280. 5,587 graded. 89 assertions passed. Five research versions complete. Limited grade separation, no independent new game window or production approval.
 - [Shot Making v0.2](research_qa/skill_grades/CHECKPOINT_20261213_SHOT_MAKING_V02.md) 3fd040e. 19 Synergy reports, 4,617 adjusted, 140 checks passed. No forward gain yet, keep v0.1 comparator. No production approval.
-- Next task — validate all four families on additional dated games before selecting a research version.
+- [Six-grade Synergy comparison](research_qa/skill_grades/CHECKPOINT_20261213_SYNERGY_PASS.md) 4ea4211. Full coverage, national replay and fold isolation passed. Pressure strongest. Prior grades retained.
+- Next task — replay frozen candidates on new dated games with full creation and assisted coverage.
