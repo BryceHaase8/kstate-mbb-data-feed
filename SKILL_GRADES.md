@@ -1,5 +1,7 @@
 # Skill Grades — methodology and implementation status
 Updated 2026-12-13. [Full-roster Shooting and Threat v0.5](research_qa/skill_grades/CHECKPOINT_20261213_SHOOTING_V05.md) supersedes earlier eligibility gates. Both grades cover all DI players with separate evidence flags. Research only.
+## 16 Interior Defense v0.1
+[Development checkpoint](research_qa/skill_grades/CHECKPOINT_20261213_INTERIOR.md). Post containment estimate. Big matchup context separate. Points prevention unproven.
 ## 15 Perimeter Defense v0.2
 [Revised descriptive grade](research_qa/skill_grades/CHECKPOINT_20261213_PERIMETER_V02.md). Drive and isolation containment with separate screen report. Independent validation pending.
 ## 13 Screening & Rolling and 14 Post Scoring v0.2
