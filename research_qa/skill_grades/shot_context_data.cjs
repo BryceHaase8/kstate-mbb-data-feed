@@ -66,4 +66,4 @@ function load(root,syn,observer={}){
  });
  return {...input,views};
 }
-module.exports={families,descriptors,load,key};
+module.exports={families,descriptors,load,key,snapshots};
