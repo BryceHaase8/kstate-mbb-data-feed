@@ -13,11 +13,12 @@ const pct=x=>x.a?x.k/x.a:null;
 const period=d=>d<='2026-11-12'?0:d<='2026-11-21'?1:2;
 const label=r=>/\bfloat(?:er|ing)\b/i.test(r.text)?'floating':
  /\bpull[ -]?up\b/i.test(r.text)?'pullup':'other';
-function load(root,syn){
+function load(root,syn,observer={}){
  const players=new Map(),index=new Map(),dates=new Map(),games=new Map(),seen=new Set();
  const qa={unmatchedFT:0};
  require('./finishing_v01.cjs').load(root,syn,{
   history(roster,by){
+   observer.history?.(by);
    for(const [id,name,t] of roster.players){
     const p={id:String(id),teamId:String(t),name,team:roster.teams[t],periods:[blank(),blank(),blank()],
      history:pair(),types:{},floater:null,hasShots:false};
@@ -48,7 +49,7 @@ function load(root,syn){
      assert.ok(v===2&&dates.has(g));
      const q=p.periods[period(dates.get(g))][i];q.a++;q.k+=k;
      if(!games.has(g))games.set(g,[]);
-     games.get(g).push({p,k,key:[p.id,t,k,x,y,assist||''].join(':')});
+     games.get(g).push({p,k,zone:i,distance:Math.hypot(x,y-5.25),key:[p.id,t,k,x,y,assist||''].join(':')});
     }
     for(const [i,z] of zones.entries()){
      const q=r.shots.zones[z];
@@ -69,7 +70,8 @@ function load(root,syn){
  const stats={};
  for(const [g,events] of gameEvents(root,[...games.keys()])){
   const rows=games.get(g),types=classify(events,rows,false,label);
-  rows.forEach(({p,k},i)=>{
+  rows.forEach(({p,k,zone,distance},i)=>{
+   observer.event?.(p,period(dates.get(g)),zone,distance,types[i],k);
    for(const bucket of [stats,p.types]){
     const x=bucket[types[i]]??=pair();x.a++;x.k+=k;
    }
