@@ -44,5 +44,5 @@ function review(a){
  return {checks,groups,all:describe(p),drives:sum(p,r=>r.n),active:Object.keys(m.beta).filter(k=>m.beta[k]>0),
   teamCorrelation:corr(regular,r=>r.grade,r=>r.teamBaseline),volumeCorrelation:corr(regular,r=>r.grade,r=>r.n)};
 }
-module.exports={review};
+module.exports={review,interval};
 if(require.main===module)console.dir(review(V.load(...process.argv.slice(2))),{depth:5});
