@@ -1,7 +1,7 @@
 # Skill Grades — methodology and implementation status
 Updated 2026-12-13. [Full-roster Shooting and Threat v0.5](research_qa/skill_grades/CHECKPOINT_20261213_SHOOTING_V05.md) supersedes earlier eligibility gates. Both grades cover all DI players with separate evidence flags. Research only.
-## 05 Shot Making v0.1
-[Expected points and national validation](research_qa/skill_grades/CHECKPOINT_20261213_SHOT_MAKING_V01.md). Stabilized excess field points per 100 attempts. Experimental, overlapping summary of conversion skills.
+## 05 Shot Making v0.2
+[Synergy context and dated comparison](research_qa/skill_grades/CHECKPOINT_20261213_SHOT_MAKING_V02.md). Adjust v0.1 expected points with creation, assisted, contest and play-type counts. Experimental. Do not stack with overlapping grades.
 ## 04 Midrange and Touch v0.2
 [Research version and validation](research_qa/skill_grades/CHECKPOINT_20261213_MIDRANGE_V02.md). Historical shooting prior, common zone mix and separate zone forecasts. Limited separation. Require independent future calibration before release.
 ## 03 Finishing and 06 Rim Pressure v0.2
@@ -66,7 +66,7 @@ Recovered from the prior approved research plan on 2026-12-12. This is the categ
 ## Delivery order
 1. DONE: national review of first two experimental grades.
 2. DONE (pilot): targeted Shooting/Threat v0.2 refinement; independent holdout remains a release gate.
-   DONE (candidate): v0.3 Synergy adjustment implementation. DONE: v0.4 marginal reference recalibration. DONE: integrated national comparison. Finishing and Rim Pressure v0.2 finalized for research. Midrange and Touch v0.2 research version complete. Shot Making v0.1 implemented. NEXT: review calibration. No frontend now.
+   DONE (candidate): v0.3 Synergy adjustment implementation. DONE: v0.4 marginal reference recalibration. DONE: integrated national comparison. Finishing and Rim Pressure v0.2 finalized for research. Midrange and Touch v0.2 research version complete. Shot Making v0.2 implemented. NEXT: additional dated validation. No frontend now.
 3. Develop and validate all remaining skill models, then national calibration and coach review. Prioritize implementation, not new infrastructure.
 4. Only after skill model development, integrate Skill Grades and automatic updates using the existing site/pipeline, with explicit approval before production. Then develop archetypes and team-building applications.
 
