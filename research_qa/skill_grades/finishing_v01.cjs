@@ -184,5 +184,5 @@ function run(input){
    validation:evaluate(test,m,simple),noEarly:evaluate(test.filter(p=>!p.early.a),m,simple)};
  return {players,summary};
 }
-module.exports={load,run,profile,estimate,fit,evaluate};
+module.exports={load,run,profile,estimate,fit,evaluate,scaleFrom};
 if(require.main===module)console.log(JSON.stringify(run(load(...process.argv.slice(2))).summary,null,2));

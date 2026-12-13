@@ -15,7 +15,7 @@ function matched(r,shot){
  if(s.fgm!==fgm||s.fga!==fga||s.pm!==pm||s.pa!==pa)return null;
  return {min:m,rim:s.rim,fta,fga};
 }
-function load(root,syn){
+function load(root,syn,observer={}){
  const players=new Map(),games=new Set(),shots=new Map(),logs=[];
  const data=fin.load(root,syn,{
   history(roster,by){
@@ -27,10 +27,12 @@ function load(root,syn){
    }
   },
   log(s){
+   observer.log?.(s);
    assert.deepEqual([3,9,17,18,19,20,22].map(i=>s.fields[i]),['team','minutes','fgm','fga','threePm','threePa','fta']);
    for(const [id,rs] of Object.entries(s.players))for(const r of rs)logs.push([id,r]);
   },
   shots(s,rows){
+   observer.shots?.(s,rows);
    for(const row of rows){
     const id=row.athlete_id;
     for(const [g,t,,v,k,,,,z] of s.players[id]){
@@ -78,6 +80,7 @@ function load(root,syn){
  for(const p of players.values()){
   p.early=add(p.start,p.middle);p.all=add(p.early,p.late);
  }
+ observer.finishing?.(data.people);
  return {people:[...players.values()],qa,finishing:fin.run(data)};
 }
 // Poisson log link. Fit early-to-middle forecasts on training athletes only.
@@ -209,5 +212,5 @@ function run(input){
   validation:evaluate(test,models),earlyZero:evaluate(test.filter(p=>p.early.min&&!p.early.rim),models),noEarly:evaluate(test.filter(p=>!p.early.min),models),finishing:finishing.summary};
  return {players,summary};
 }
-module.exports={run,load,matched,features,fit,forecast,loss};
+module.exports={run,load,matched,features,fit,forecast,loss,anchors,select,solve};
 if(require.main===module)console.log(JSON.stringify(run(load(...process.argv.slice(2))).summary,null,2));

@@ -1,0 +1,27 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {classify}=require('./rim_context.cjs');
+const {features,predict}=require('./rim_v02.cjs');
+const raw={type_text:'LayUpShot',score_value:'2',coordinate_x:'40',coordinate_y:'1',
+ athlete_id_1:'12',team_id:'2',athlete_id_2:'3',scoring_play:'TRUE'};
+const shot={key:'12:2:1:1:7:3'};
+const dunk={...raw,type_text:'DunkShot'};
+assert.deepEqual(classify([raw],[shot]),['LayUpShot']);
+assert.deepEqual(classify([dunk],[shot]),['DunkShot']);
+assert.deepEqual(classify([raw,dunk],[shot,shot]),['unknown','unknown']);
+assert.deepEqual(classify([raw,raw],[shot]),['unknown']);
+assert.deepEqual(classify([{...raw,coordinate_x:'30'}],[shot]),['unknown']);
+assert.deepEqual(classify([{...raw,athlete_id_2:'7'}],[shot]),['unknown']);
+const p={history:{a:0,k:0,min:0,fta:0,fga:0}};
+const x={a:4,k:2,known:0,dunks:0};
+const m={f:true,w:10,avg:.5,half:50,mu:.6,share:.1,mix:true,b:[0,1,1,1]};
+assert.equal(features(p,x,m)[3],0);
+assert.equal(features(p,{...x,known:4},m)[3],-.4/14);
+assert.equal(features(p,{...x,known:4,dunks:1},m)[3],.6/14);
+assert.ok(predict(p,{...x,k:3},m)>predict(p,x,m));
+const b={f:false,w:20,mu:4,two:8,ft:2,b:[1,1,1,1,1,-.1]};
+const blank={min:0,rim:0,fta:0};
+assert.deepEqual(features(p,blank,b),[1,0,0,0,0,0]);
+assert.ok(predict(p,{...blank,min:40},b)<predict(p,blank,b));
+assert.equal(predict(p,blank,b),predict({...p,late:x},blank,b));
+console.log('13 joint assertions passed');
