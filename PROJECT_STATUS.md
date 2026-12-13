@@ -10,4 +10,5 @@ Updated 2026-12-13. Read this file and [AGENTS.md](AGENTS.md) on research-skill-
 - [Role review](research_qa/skill_grades/CHECKPOINT_20261213_CREATION_REVIEW.md) e648d51. All outputs unchanged. Individual overlap and shot viability unresolved.
 - [Shot Creation v0.2](research_qa/skill_grades/CHECKPOINT_20261213_CREATION_V02.md) 6bf8bc1 provisionally locked. Both suites passed. Seven of 20 complete for development. Role and overlap validation deferred.
 - [Playmaking v0.1](research_qa/skill_grades/CHECKPOINT_20261213_PLAYMAKING.md) a9ab813. National and synthetic checks passed. 5,587 graded. Small holdout, no established accuracy gain.
-- Next task — review Playmaking across roles and low-minute outliers before provisional lock.
+- [08 Playmaking v0.1 locked for development](research_qa/skill_grades/CHECKPOINT_20261213_PLAYMAKING_LOCK.md) 13b5682. Both suites passed. Flagged 23 high sparse grades. Review teammate effects after 20.
+- Next task — develop 09 Shot Selection.
