@@ -76,7 +76,7 @@ function score(people,m,date=last){
     a.n<20?'small sample':a.actions[a.primary].unclassified>.2?'incomplete outcomes':'film pending'};
  });
 }
-function validate(people,m){
+function validate(people,m,observe){
  const tests=[];
  for(const p of people.filter(p=>fold(p)===3)){
   const q=profile(p,m.models,first),k=q.primary;
@@ -92,6 +92,7 @@ function validate(people,m){
   const w=exposure({n:1,mix});
   if(w<.5||w>b.n-a.n+tolerance*Object.keys(mix).length)continue;
   const ref=m.models[3][k],y=mixValue({n:1,mix},ref.values)-ref.mean;
+  observe?.(p,k,w,y);
   tests.push({w,y,neutral:0,raw:q.actions[k].value-ref.mean,shrunk:q.margin});
  }
  return {n:tests.length,rmse:['neutral','raw','shrunk'].map(k=>
@@ -107,5 +108,5 @@ function run(people){
   test:validate(people,model)};
  return {summary,players,model};
 }
-module.exports={fit,score,run,action,profile,exposure};
+module.exports={fit,score,run,action,profile,exposure,validate};
 if(require.main===module)console.log(run(load(...process.argv.slice(2))).summary);
