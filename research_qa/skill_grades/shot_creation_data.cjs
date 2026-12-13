@@ -9,7 +9,7 @@ const dates=[
 ];
 const paths={solo:'Shot Creation/Unassisted',pull:'Shot Creation/Off the Dribble',
  iso:'Play Types/Isolation',drive:'Drives/All Drives',pick:'Ball Screen Handler/All PnR',post:'Post Ups/Post 12 or Less'};
-function load(root,syn){
+function load(root,syn,extra={}){
  const logs=[],ep=file=>JSON.parse(readGit(root,espn,file).text);
  const roster=ep('data/roster_2027_advanced.json');
  const idx=aliases.aliasIndex(roster,2027,audit.indexRoster,aliases.aliases,audit.norm);
@@ -25,7 +25,7 @@ function load(root,syn){
  return dates.map(([pin,through])=>{
   const rows=new Map(),teams=new Map(),seen=new Set();
   for(const [id,name,t] of roster.players){
-   const p={key:id+':'+t,name,min:0,a:0,k:0,reports:{}};
+   const p={key:id+':'+t,name,team:roster.teams[t],min:0,a:0,k:0,reports:{}};
    rows.set(p.key,p);teams.set(id+':'+roster.teams[t],p);
   }
   for(const {id,r} of logs){
@@ -34,7 +34,7 @@ function load(root,syn){
    const game=p.key+':'+r[1];assert(!seen.has(game));seen.add(game);
    p.min+=r[9];p.k+=r[17];p.a+=r[18];
   }
-  for(const [label,path] of Object.entries(paths)){
+  for(const [label,path] of Object.entries({...extra,...paths})){
    const file='Player Offense/'+path+'.csv';
    for(const r of extractReport(readGit(syn,pin,file).text,file,idx,2027,audit).rows){
     const p=rows.get(r.athlete_id+':'+r.team_id);
