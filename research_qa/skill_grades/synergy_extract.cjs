@@ -32,7 +32,7 @@ function extractReport(csv,path,idx,season,audit,options={}){
   }
   if(shooting.all&&shooting.two&&shooting.three&&(shooting.all.makes!==shooting.two.makes+shooting.three.makes||shooting.all.attempts!==shooting.two.attempts+shooting.three.attempts)){invalid();}
   const rates={};for(const h of headers){if(/Percentile/i.test(h)||/FG%|eFG%|SSQ|SSM/i.test(h))continue;const x=num(r[h]);if(x===null)continue;
-   if(/ Freq$| %Time$|^%Time$|^%SF$|^%BLK$|^TO%$|^%FT$|^Score%$|^2 FG Rate$|^3 FG Rate$|^3PA\/FGA$/i.test(h)){if(!Number.isFinite(x)||x<0||x>100)invalid();else rates[h]={value:x,unit:"reported_percentage",denominator:null};}
+   if((options.includeTouch&&h==="%Time Touch")||/ Freq$| %Time$|^%Time$|^%SF$|^%BLK$|^TO%$|^%FT$|^Score%$|^2 FG Rate$|^3 FG Rate$|^3PA\/FGA$/i.test(h)){if(!Number.isFinite(x)||x<0||x>100)invalid();else rates[h]={value:x,unit:"reported_percentage",denominator:null};}
    else if(/ PPC$|^PPP$|^PPS$|^FTA\/FGA$/i.test(h)){if(!Number.isFinite(x)||x<0)invalid();else rates[h]={value:x,unit:"reported_rate",denominator:null};}
   }
   if(bad){qa.rowsWithInvalidFields++;continue;}
