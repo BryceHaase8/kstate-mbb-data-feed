@@ -72,7 +72,7 @@ function regress(train,date,keys){
 }
 function predict(r,m){
  const {t,actions}=r,x=inputs(r,m),terms={};
- for(const k of m.keys)if(actions[k])terms[k]=x[k]*m.beta[k];
+ for(const k of m.keys)if(actions[k]&&(!m.activeOnly||m.beta[k]>0))terms[k]=x[k]*m.beta[k];
  const base=(40*t.points+m.mu*m.w)/(t.matched+m.w);
  const raw=Math.max(0,m.intercept+sum(Object.values(terms),v=>v));
  const context=(raw*t.min+m.mu*m.w)/(t.min+m.w);
@@ -87,14 +87,14 @@ function compare(people,date,end,after,m){
   return [{...predict(r,m),w:b.matched,y:40*b.points/b.matched}];
  });
 }
-function fit(people,includeMovement=false){
+function fit(people,includeMovement=false,activeOnly=false){
  const train=people.filter(p=>!held(p)),base=prior(train);
  const early={...base,...regress(train,snapshots[0].through,roles.slice(0,4)),weight:0};
  const a=compare(train,snapshots[0].through,'2026-12-10','2026-12-08',early);
  const weight=Math.min(1,Math.max(0,sum(a,r=>r.w*(r.y-r.base)*(r.context-r.base))/
   sum(a,r=>r.w*(r.context-r.base)**2)));
  const date=snapshots[2].through;
- const m={...base,...regress(train,date,includeMovement?roles:roles.slice(0,4)),weight};
+ const m={...(activeOnly?{activeOnly}:{}),...base,...regress(train,date,includeMovement?roles:roles.slice(0,4)),weight};
  const ref=train.map(p=>profile(p,date)).filter(r=>r.t.matched>=100);
  m.points=scaleFor(ref.map(r=>predict(r,m).value));
  return m;
@@ -117,8 +117,8 @@ function score(people,m,date=snapshots.at(-1).through){
  }
  return players;
 }
-function run(people){
- const model=fit(people),players=score(people,model),date=snapshots[2].through;
+function run(people,activeOnly=false){
+ const model=fit(people,false,activeOnly),players=score(people,model),date=snapshots[2].through;
  assert.equal(new Set(players.map(p=>p.key)).size,people.length);
  const test=compare(people.filter(held),date,'2026-12-11','2026-12-10',model);
  const count=f=>players.filter(f).length;
@@ -128,7 +128,7 @@ function run(people){
   const a=players.filter(p=>!p.limited&&p.actions[k]?.n>=10).sort((a,b)=>b.actions[k].n/b.t.min-a.actions[k].n/a.t.min);
   groups[k]=a.slice(0,Math.ceil(a.length/4));
  }
- const trial=fit(people,true);
+ const trial=fit(people,true,activeOnly);
  const movementTest=compare(people.filter(held),date,'2026-12-11','2026-12-10',trial);
  const grades=players.map(p=>p.grade).sort((a,b)=>a-b);
  const summary={movementRMSE:Math.sqrt(sum(movementTest,r=>r.w*(r.y-r.value)**2)/sum(movementTest,r=>r.w)),

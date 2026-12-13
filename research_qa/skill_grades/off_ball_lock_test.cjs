@@ -1,0 +1,13 @@
+'use strict';
+const assert=require('node:assert/strict'),V=require('./off_ball_v02.cjs');
+const a=V.load(...process.argv.slice(2)),m=V.fit(a),p=V.score(a,m);
+assert.equal(p.length,5587);
+assert.equal(new Set(p.map(r=>r.key)).size,p.length);
+const changed=a.map(r=>({...r,logs:r.logs.map(g=>({...g,assisted:g.assistedMakes*3})),reports:{}}));
+assert.deepEqual(V.fit(a.filter(r=>Number(r.key.split(':')[0])%128<96)),m);
+const q=V.score(changed.map((r,i)=>({...r,reports:a[i].reports})),JSON.parse(JSON.stringify(m)));
+assert.deepEqual(p,q);
+const empty={...a[0],logs:[],reports:{}};
+assert.equal(V.score([empty],m)[0].grade,55);
+for(const r of p)if(r.evidence==='population')assert(r.grade===55&&r.limited&&r.percentile===null);
+console.log(V.review(a));
