@@ -1,6 +1,6 @@
 # Collective Portal Site — current development checkpoint
 Updated 2026-12-13. Read this file and [AGENTS.md](AGENTS.md) on research-skill-grades-20261212.
 - Active branch: research-skill-grades-20261212. Main unchanged; no merge/deploy without approval.
-- [Integrated shooting QA](research_qa/skill_grades/CHECKPOINT_20261212_SHOOTING_V04.md#integrated-national-validation--2026-12-13) at 9ba1682. All 128 shot shards and seven reports. v0.4 vs v0.2 Shooting 184 up/294 down, Threat 26 up/34 down. Coverage unchanged. 61 synthetic assertions passed.
-- 2/20 experimental. Predictive benefit and report semantics unresolved. Preserve SKILL_GRADES.md safeguards.
-- Next task — Review integrated results before deciding on historical context validation. Finishing paused.
+- [Shooting and Threat v0.5](research_qa/skill_grades/CHECKPOINT_20261213_SHOOTING_V05.md) at c5355ad covers 5,587/5,587 DI profiles for both skills. Every prior grade preserved. 73 synthetic checks passed.
+- 2/20 finalized for research. Display evidence labels. Independent context validation, report definitions and private reference freeze remain production gates.
+- Next task — 03 Finishing after user go-ahead.
