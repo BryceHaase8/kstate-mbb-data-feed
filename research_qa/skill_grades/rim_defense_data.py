@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 
 
-def replay(pub, events, box, verified, ids):
+def replay(pub, events, box, verified, ids, disruption=False):
     teams = set(r['team'] for r in box.values())
     active = {t: {p for p,r in box.items() if r['team']==t and r['started']} for t in teams}
     if len(teams)!=2 or any(len(s)!=5 for s in active.values()):
@@ -31,6 +31,17 @@ def replay(pub, events, box, verified, ids):
                 s.remove(a)
             else:
                 return 'sub'
+        if disruption and k=='tov' and t in teams:
+            if any(len(s)!=5 for s in active.values()):
+                return 'turnover_lineup'
+            opp, = teams-{t}
+            for pid in active[opp]:
+                checks[pid]['tov']+=1
+            lineup = [ids.get(pid+':'+side) for side in (opp,t) for pid in sorted(active[side])]
+            if None in lineup or len(set(lineup))!=10:
+                return 'identity'
+            shots.append([*lineup,1,0])
+            continue
         if k!='shot':
             continue
         if any(len(s)!=5 for s in active.values()) or a not in active.get(t,set()):
@@ -45,15 +56,17 @@ def replay(pub, events, box, verified, ids):
         lineup = [ids.get(p+':'+side) for side in (opp,t) for p in sorted(active[side])]
         if None in lineup or len(set(lineup))!=10:
             return 'identity'
-        shots.append([*lineup,rim,made])
+        shots.append([*lineup,0,0] if disruption else [*lineup,rim,made])
     for p,r in verified.items():
         ref = r['stats']['on']['def']
+        if disruption and checks[p]['tov']!=ref.get('tov',0):
+            return 'turnover_totals'
         if any(checks[p][k]!=ref.get(k,0) for k in ('fga','rimA','rimM')):
             return 'totals'
     return shots
 
 
-def load(root):
+def load(root, disruption=False):
     root = Path(root)
     spec = importlib.util.spec_from_file_location('publisher',root/'scripts/publish_2027_advanced.py')
     pub = importlib.util.module_from_spec(spec)
@@ -65,10 +78,11 @@ def load(root):
     names = [(p[1],roster['teams'][str(p[2])]) for p in roster['players']]
     by_team = {(str(p[0]),names[i][1]):i for i,p in enumerate(roster['players'])}
     assert len(ids)==len(keys)==len(by_team)
+    stat = 13 if disruption else 14
     dates, logs, seen = {}, [], set()
     for f in sorted((root/'public/portal_game_logs_2027').glob('games_*.json')):
         s = json.loads(f.read_text())
-        assert s['season']==2027 and [s['fields'][j] for j in (9,14,16)]==['minutes','blk','pf']
+        assert s['season']==2027 and [s['fields'][j] for j in (9,stat,16)]==['minutes','stl' if disruption else 'blk','pf']
         for pid, games in s['players'].items():
             for g in games:
                 i = by_team.get((pid,g[3]))
@@ -77,8 +91,8 @@ def load(root):
                 gid, day = str(g[1]), int(g[2].replace('-',''))
                 assert dates.setdefault(gid,day)==day and (gid,i) not in seen
                 seen.add((gid,i))
-                if all(isinstance(g[j],(int,float)) and g[j]>=0 for j in (9,14,16)):
-                    logs.append([day,i,g[9],g[14],g[16]])
+                if all(isinstance(g[j],(int,float)) and g[j]>=0 for j in (9,stat,16)):
+                    logs.append([day,i,g[9],g[stat],g[16]])
     boxes = pub.load_box(data/'advanced_2027_player_box.csv.gz')
     shots,qa = [],Counter()
     for f in sorted((data/'advanced_2027_verified_games').glob('*.json')):
@@ -90,7 +104,7 @@ def load(root):
             qa['unmatched']+=1
             continue
         events = pub.read_csv(data/'advanced_2027_pbp/games'/(gid+'.csv.gz'))
-        rows = replay(pub,events,boxes[gid],game['lineup'],ids)
+        rows = replay(pub,events,boxes[gid],game['lineup'],ids,disruption)
         if isinstance(rows,str):
             qa[rows]+=1
             continue

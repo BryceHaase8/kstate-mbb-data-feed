@@ -8,7 +8,7 @@ from rim_defense_data import load
 DEV, FREEZE = 20261120, 20261130
 
 
-def features(data, day, outcome, penalty):
+def lineup_features(data, day, outcome, penalty):
     keys,names,logs,shots,_ = data
     n = len(keys)
     team = np.unique([k.split(':')[1] for k in keys],return_inverse=True)[1]
@@ -16,7 +16,8 @@ def features(data, day, outcome, penalty):
     a = shots[shots[:,0]<=day]
     if outcome=='finish':
         a = a[a[:,-2]==1]
-    y = a[:,-2 if outcome=='attempt' else -1]
+    assert outcome in ('attempt','finish','turnover')
+    y = a[:,-1 if outcome=='finish' else -2]
     defense,attack = a[:,2:7],a[:,7:12]
     # Separate offense, defense, scheme and opponent team terms. No raw on/off.
     idx = np.column_stack((defense,attack+n,2*n+team[defense[:,0]],2*n+nt+team[attack[:,0]]))
@@ -24,13 +25,19 @@ def features(data, day, outcome, penalty):
     result = lsqr(x,y-y.mean(),damp=np.sqrt(penalty),atol=1e-7,btol=1e-7,iter_lim=300)
     assert result[1] in (1,2)
     b = result[0]
+    return dict(mu=y.mean(),exposure=np.bincount(defense.ravel(),minlength=n),defense=b[:n],
+                attack=b[n:2*n],teams=b[2*n:2*n+nt][team],opponents=b[2*n+nt:][team])
+
+
+def features(data, day, outcome, penalty):
+    f = lineup_features(data,day,outcome,penalty)
+    n,logs = len(data[0]),data[2]
     l = logs[logs[:,0]<=day]
     minutes,blocks,fouls = (np.bincount(l[:,1].astype(int),l[:,j],minlength=n) for j in (2,3,4))
     def rate(total):
         return 40*(total-minutes*total.sum()/minutes.sum())/(minutes+100)
-    return dict(mu=y.mean(),exposure=np.bincount(defense.ravel(),minlength=n),minutes=minutes,
-                blocks=blocks,fouls=fouls,players=np.column_stack((b[:n],rate(blocks),rate(fouls))),
-                attack=b[n:2*n],teams=b[2*n:2*n+nt][team],opponents=b[2*n+nt:][team])
+    return dict(**f,minutes=minutes,blocks=blocks,fouls=fouls,
+                players=np.column_stack((f['defense'],rate(blocks),rate(fouls))))
 
 
 def design(a,f):
