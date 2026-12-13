@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-13T19:13:55.231543Z",
+  "checkedAt": "2026-12-13T21:24:00.779110Z",
   "completedByDate": {
     "2026-11-01": {
       "401920409": [
@@ -9128,6 +9128,56 @@
         74,
         84
       ]
+    },
+    "2026-12-13": {
+      "401906787": [
+        56,
+        92
+      ],
+      "401912218": [
+        42,
+        75
+      ],
+      "401918983": [
+        62,
+        89
+      ],
+      "401920386": [
+        48,
+        86
+      ],
+      "401920432": [
+        54,
+        92
+      ],
+      "401921136": [
+        63,
+        69
+      ],
+      "401921171": [
+        56,
+        89
+      ],
+      "401921246": [
+        73,
+        76
+      ],
+      "401922214": [
+        76,
+        87
+      ],
+      "401924847": [
+        70,
+        96
+      ],
+      "401926832": [
+        57,
+        76
+      ],
+      "401928837": [
+        54,
+        124
+      ]
     }
   },
   "dataIntegrity": "ALREADY_VALIDATED_BY_FACTUAL_QA",
@@ -9136,17 +9186,17 @@
   "latestScannedDate": "2026-12-13",
   "missingGameIds": [],
   "monitorHealth": {
-    "ageMinutes": 742.2,
-    "healthySchedulers": 0,
-    "lastScheduledAt": "2026-12-13T06:51:43Z",
+    "ageMinutes": 4.2,
+    "healthySchedulers": 1,
+    "lastScheduledAt": "2026-12-13T21:19:48Z",
     "schedulerAgeMinutes": {
-      "espn-game-monitor-backup.yml": 742.2,
-      "espn-game-monitor.yml": 743.6
+      "espn-game-monitor-backup.yml": 872.3,
+      "espn-game-monitor.yml": 4.2
     },
-    "status": "STALE"
+    "status": "DEGRADED"
   },
   "note": "Verified data remains publishable when missing ESPN game boxes are pending.",
-  "publishedTotalGames": 2261,
+  "publishedTotalGames": 2273,
   "routineLookbackDays": 21,
   "schemaVersion": 1,
   "scoreMismatchGameIds": [],
@@ -9155,7 +9205,7 @@
   "sourceDisappearedDates": [],
   "sourceErrors": [],
   "status": "COMPLETE",
-  "totalCompletedGamesObserved": 2261,
+  "totalCompletedGamesObserved": 2273,
   "unresolvedByDate": {},
-  "verifiedCompletedGames": 2261
+  "verifiedCompletedGames": 2273
 }
