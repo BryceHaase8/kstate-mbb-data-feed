@@ -5,6 +5,8 @@ Review all 20 skills and their components with hierarchical empirical Bayes mode
 
 Use uncertainty internally to determine how strongly evidence updates each grade. Staff see a single grade per skill. Do not display confidence labels, intervals, badges, indicators or confidence tooltips. This supersedes earlier display suggestions. Keep diagnostic fields private and verify the staff output contract in final validation.
 
+## 19 Offensive Rebounding v0.1
+[Development checkpoint](research_qa/skill_grades/CHECKPOINT_20261213_OFFENSIVE_REBOUNDING.md). Bayesian individual share of offensive rebound opportunities, with box fallback.
 ## 18 Defensive Disruption v0.1
 [Development checkpoint](research_qa/skill_grades/CHECKPOINT_20261213_DISRUPTION.md). Stabilized steals and lineup turnover effects. Separate grade-only output.
 ## 17 Rim Protection v0.1
