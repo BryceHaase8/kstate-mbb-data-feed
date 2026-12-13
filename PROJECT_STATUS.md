@@ -19,4 +19,5 @@ Updated 2026-12-13. Read this file and [AGENTS.md](AGENTS.md) on research-skill-
 - [13–14 Screening & Rolling and Post Scoring v0.2](research_qa/skill_grades/CHECKPOINT_20261213_ROLE_USAGE.md) 4ee6c55. Minutes-based usage adjustment. National and regression checks passed. Fourteen of 20 complete.
 - [15 Perimeter Defense v0.2](research_qa/skill_grades/CHECKPOINT_20261213_PERIMETER_V02.md) 51511d3. Descriptive revision, screen results separate. Replay passed. Independent validation pending.
 - [16 Interior Defense v0.1](research_qa/skill_grades/CHECKPOINT_20261213_INTERIOR.md) 3679750. Post containment only. All 5,587 graded, replay and regressions passed. Sixteen of 20 developed.
-- Next task — develop 17 Rim Protection.
+- [17 Rim Protection v0.1](research_qa/skill_grades/CHECKPOINT_20261213_RIM_DEFENSE.md) be16d2b. All 5,587 graded. Replay passed on 1,231 games. Increment over blocks with context uncertain. Seventeen of 20 developed.
+- Next task — develop 18 Defensive Disruption.
