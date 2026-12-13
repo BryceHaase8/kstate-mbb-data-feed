@@ -22,5 +22,5 @@ Updated 2026-12-13. Read this file and [AGENTS.md](AGENTS.md) on research-skill-
 - [17 Rim Protection v0.1](research_qa/skill_grades/CHECKPOINT_20261213_RIM_DEFENSE.md) be16d2b. All 5,587 graded. Replay passed on 1,231 games. Increment over blocks with context uncertain. Seventeen of 20 developed.
 - [18 Defensive Disruption v0.1](research_qa/skill_grades/CHECKPOINT_20261213_DISRUPTION.md) 6f28db1. All 5,587 graded. National replay and grade-only output passed. Eighteen of 20 developed.
 - [19 Offensive Rebounding v0.1](research_qa/skill_grades/CHECKPOINT_20261213_OFFENSIVE_REBOUNDING.md) d683068. All 5,587 graded. National replay and both regressions passed. Nineteen of 20 developed.
-- After grade 20, complete the [Bayesian review for all skills](SKILL_GRADES.md#required-final-validation-after-grade-20). Uncertainty stays internal. Staff see only the grade.
-- Next task — develop 20 Defensive Rebounding.
+- [20 Defensive Rebounding v0.1](research_qa/skill_grades/CHECKPOINT_20261213_DEFENSIVE_REBOUNDING.md) d8e3e22. All 5,587 graded. Paired replay and regressions passed. All 20 developed, pending final validation.
+- Next task — complete the [internal Bayesian review across all 20 skills](SKILL_GRADES.md#required-final-validation-after-grade-20). Staff see only the grade.
