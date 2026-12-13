@@ -1,5 +1,7 @@
 # Skill Grades — methodology and implementation status
 Updated 2026-12-13. [Full-roster Shooting and Threat v0.5](research_qa/skill_grades/CHECKPOINT_20261213_SHOOTING_V05.md) supersedes earlier eligibility gates. Both grades cover all DI players with separate evidence flags. Research only.
+## 13 Screening & Rolling v0.1
+[Development lock](research_qa/skill_grades/CHECKPOINT_20261213_SCREENING_LOCK.md). Roll & Pop Effectiveness uses all-screen outcomes. Predictive separation remains weak.
 ## 12 Off-Ball Offense v0.2
 [Development lock](research_qa/skill_grades/CHECKPOINT_20261213_OFF_BALL_LOCK.md). Assisted baskets per 40 with Synergy context. Recheck Finishing overlap during validation.
 ## 11 Ball Security v0.2
