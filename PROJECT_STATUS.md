@@ -12,4 +12,5 @@ Updated 2026-12-13. Read this file and [AGENTS.md](AGENTS.md) on research-skill-
 - [Playmaking v0.1](research_qa/skill_grades/CHECKPOINT_20261213_PLAYMAKING.md) a9ab813. National and synthetic checks passed. 5,587 graded. Small holdout, no established accuracy gain.
 - [08 Playmaking v0.1 locked for development](research_qa/skill_grades/CHECKPOINT_20261213_PLAYMAKING_LOCK.md) 13b5682. Both suites passed. Flagged 23 high sparse grades. Review teammate effects after 20.
 - [09 Shot Selection v0.1](research_qa/skill_grades/CHECKPOINT_20261213_SHOT_SELECTION.md) a7c393c. National and leakage checks passed. 5,587 graded. Clock and alternatives unavailable.
-- Next task — review small samples, rim specialists and high-workload perimeter creators before provisional lock.
+- [09 Shot Selection v0.2](research_qa/skill_grades/CHECKPOINT_20261213_SHOT_SELECTION_LOCK.md) 0002ad2 provisionally locked. National replay passed. Contest gain unproven, rim dependence flagged. Nine of 20 complete for development.
+- Next task — assess evidence for 10 Decision Making.
