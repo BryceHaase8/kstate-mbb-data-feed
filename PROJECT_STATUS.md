@@ -15,5 +15,5 @@ Updated 2026-12-13. Read this file and [AGENTS.md](AGENTS.md) on research-skill-
 - [09 Shot Selection v0.2](research_qa/skill_grades/CHECKPOINT_20261213_SHOT_SELECTION_LOCK.md) 0002ad2 provisionally locked. National replay passed. Contest gain unproven, rim dependence flagged. Nine of 20 complete for development.
 - [10 Decision Making v0.3](research_qa/skill_grades/CHECKPOINT_20261213_DECISION_LOCK.md) 454750c. Automated development lock. All three suites passed. Missed reads remain unobserved. Ten of 20 locked.
 - [11 Ball Security v0.2](research_qa/skill_grades/CHECKPOINT_20261213_BALL_SECURITY_LOCK.md) 6faec8b locked for development. Both suites passed. No separate offensive foul attribution. Eleven of 20 complete.
-- [12 Off-Ball Offense v0.1](research_qa/skill_grades/CHECKPOINT_20261213_OFF_BALL.md) b7c0677. 5,587 graded. National and extraction tests passed. Only shot-linked production observed.
-- Next task — review cutter versus shooter balance and overlap with shooting and finishing before provisional lock.
+- [12 Off-Ball Offense v0.2](research_qa/skill_grades/CHECKPOINT_20261213_OFF_BALL_LOCK.md) cc0db2c locked for development. All 5,587 graded. National and extraction tests passed. Twelve of 20 complete.
+- Next task — develop 13 Screening & Rolling.

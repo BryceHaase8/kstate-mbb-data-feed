@@ -1,7 +1,7 @@
 # Skill Grades — methodology and implementation status
 Updated 2026-12-13. [Full-roster Shooting and Threat v0.5](research_qa/skill_grades/CHECKPOINT_20261213_SHOOTING_V05.md) supersedes earlier eligibility gates. Both grades cover all DI players with separate evidence flags. Research only.
-## 12 Off-Ball Offense v0.1
-[First research model](research_qa/skill_grades/CHECKPOINT_20261213_OFF_BALL.md) combines matched assisted field scoring and four Synergy play types. Pending role review.
+## 12 Off-Ball Offense v0.2
+[Development lock](research_qa/skill_grades/CHECKPOINT_20261213_OFF_BALL_LOCK.md). Assisted baskets per 40 with Synergy context. Recheck Finishing overlap during validation.
 ## 11 Ball Security v0.2
 [Development lock](research_qa/skill_grades/CHECKPOINT_20261213_BALL_SECURITY_LOCK.md). Retain workload-adjusted grades with evidence and sensitivity flags.
 ## 10 Decision Making v0.3
