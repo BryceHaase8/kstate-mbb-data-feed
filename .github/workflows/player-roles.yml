@@ -1,0 +1,93 @@
+name: Refresh DI player roles
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '43 15,21 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: publish-di-roles
+  cancel-in-progress: false
+jobs:
+  calculate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 72bd03444b1d3d4138dfb0a196393c509a67cfdb
+          sparse-checkout: research_qa/skill_grades
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compute only from matched snapshots
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          python -m pip install numpy scipy pandas scikit-learn
+          cd "$RUNNER_TEMP"
+          url=https://github.com/BryceHaase8/kstate-mbb-data-feed.git
+          git clone -q --depth=1 -b skill-grades-feed "$url" feed
+          git clone -q --no-checkout --depth=80 --filter=blob:none -b main "$url" espn
+          git clone -q --no-checkout --depth=1 https://github.com/BryceHaase8/synergy-data-feed.git syn
+          git -C espn fetch -q --depth=1 origin staging-seven-year-history-2027-roster-identity
+          roster=$(git -C espn rev-parse FETCH_HEAD)
+          git -C espn fetch -q --depth=1 origin f83b6961d06270bcdd20068c131fa5a612df60ce
+          git -C syn fetch -q --depth=1 origin cd146cfaa274c3e3bba2c4c3067eae1fa1b21dff d38a5bdf82c9f00fb18b07d4f9dc1ed2e08a2db1 c0efe5f9223b52dedc66060a86fdbd369d82bba5 e4d71d726cb5a88cef166ea96064e8c9bde6547c e006e239741996346332f9e7346333bb2e419d51
+          cd "$GITHUB_WORKSPACE/research_qa/skill_grades"
+          OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python daily_roles.py "$RUNNER_TEMP/espn" "$RUNNER_TEMP/syn" HEAD HEAD "$roster" "$RUNNER_TEMP/feed/roles.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: roles-only
+          path: ${{ runner.temp }}/feed/roles.json
+          if-no-files-found: error
+          retention-days: 1
+  publish:
+    needs: calculate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: skill-grades-feed
+      - uses: actions/download-artifact@v4
+        with:
+          name: roles-only
+          path: incoming
+      - name: Advance only the role feed
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, re
+          from pathlib import Path
+          file=Path('incoming/roles.json')
+          new=json.loads(file.read_text())
+          old=json.loads(Path('roles.json').read_text())
+          assert set(new)==set(old) and new['season']==2027 and new['version']==1
+          assert re.fullmatch(r'20[0-9]{2}-[0-9]{2}-[0-9]{2}',new['through'])
+          assert new['count']==len(new['players'])>=max(5500,old['count']*.99)
+          for key,row in new['players'].items():
+              assert re.fullmatch('[0-9]+:[0-9]+',key)
+              assert set(row)=={'primary','secondary','creation','defense','alternate','tags'}
+              for field in ['primary','secondary']:
+                  assert row[field] in [None,'spot_up','pnr_handler','driver','offensive_rebounder','roller','movement_shooter','iso','popper','cutter','post']
+              assert row['creation'] in [None,'primary','secondary','off_ball']
+              for field in ['defense','alternate']:
+                  assert isinstance(row[field],list) and set(row[field]) <= {'guard','wing','big'}
+              assert set(row['tags'])=={'connector','scoring_guard','facilitating_big','frequent_screens'}
+              assert all(v is None or type(v)==bool for v in row['tags'].values())
+          if new['through']>old['through']:
+              file.replace('roles.json')
+          PY
+          git diff --quiet -- roles.json && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- roles.json
+          git commit -m 'Refresh validated DI roles'
+          git push origin HEAD:refs/heads/skill-grades-feed
