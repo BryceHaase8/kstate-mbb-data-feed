@@ -1,5 +1,6 @@
 # Skill Grades — methodology and implementation status
 Updated 2026-12-14. [Full-roster Shooting and Threat v0.5](research_qa/skill_grades/CHECKPOINT_20261213_SHOOTING_V05.md) supersedes earlier eligibility gates. Both grades cover all DI players with separate evidence flags. Research only.
+[Current offensive archetype pilot](research_qa/skill_grades/CHECKPOINT_20261214_ROLES_V02.md) separates cutting and offensive rebounding and retires the handoff label.
 [Archetype research pilot](research_qa/skill_grades/CHECKPOINT_20261214_ARCHETYPES.md) separates usage and assignments from grades. No grading changes.
 [Website staging handoff and refresh replay](research_qa/skill_grades/CHECKPOINT_20261214_REFRESH.md). Freeze the three moderate scales for private staging. No live deployment or scheduled job.
 ## Required final validation after grade 20
