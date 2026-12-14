@@ -1,0 +1,8 @@
+# V8 archetype header integration — TEST candidate
+2026-12-14. Built from previously approved Portal_V8_Skill_Grades_CONNECTED_TEST_WITH_BACKUP.zip. Owner requested header only, immediately after school name. Delivered Portal_V8_ARCHETYPES_CONNECTED_TEST.zip (SHA-256 b2098cc9867f2f9c99f661ca90f5bb727fbb117dbe2ff6feb984413a6a35a369).
+
+Separate small header adapter uses existing exact ESPN athlete/team key and public roles.json. Approved grade adapter, embedded grade backup, performance colors and all other features unchanged. Map published offense, creation, defense/alternate ties, true tags; hide unknown/unmatched/DII. Fetch at drawer open, check 15 minutes while visible, retry failures after one minute, retain validated local cache; no embedded roles backup supplied. No recalculation in browser, no staff edits.
+
+GitHub verification: Dec 13 role batch 5,595 exact roster/grade joins, zero invalid records, 3,409 nonempty records. PR 36 merged and player-roles.yml active (15:43 and 21:43 UTC); first successful hosted publication not verified. 79 Node PASS results, syntax checks, exact release ancestry (424 prior files unchanged, four reviewed edits, six additions), targeted Chromium tests for header, grade layout, headshot fallback and conference/division passed. Browser responses mocked because container cannot resolve raw.githubusercontent.com; hosted TEST and full historical browser suite remain unverified. Detailed QA and release manifest included in ZIP.
+
+Next: upload candidate to TEST and verify live header including Kajus Kublickas, then approve production. No production deployment or merge performed by this task.
