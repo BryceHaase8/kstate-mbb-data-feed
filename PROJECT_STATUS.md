@@ -29,3 +29,4 @@ Updated 2026-12-14. Read this file and [AGENTS.md](AGENTS.md) on research-skill-
 - [Scale and Bayesian review](research_qa/skill_grades/CHECKPOINT_20261214_SCALE.md) 3721751. Moderate display candidates only. Preserve current forecasts.
 - [Private staging handoff](research_qa/skill_grades/CHECKPOINT_20261214_REFRESH.md) 617d748. Archived replay passed. Live scheduling remains untested.
 - Next task — private website staging in ChatGPT, including staff access and grade-only roster joins.
+- [Archetype pilot](research_qa/skill_grades/CHECKPOINT_20261214_ARCHETYPES.md) 0f3fccb. Independent of skill-grade staging. Next research task — compare roles with blind Big 12 staff film labels.
