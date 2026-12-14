@@ -1,3 +1,5 @@
+[Lineup combinations · staff guide and validation](LINEUP_FIT.md) · This cumulative build adds six planning checks under Team Strengths.
+
 [Defensive adjustment and test results](DEFENSE.md) · This cumulative staging build adds a team-only transfer adjustment.
 
 # Transfer estimates for V8 · December 14, 2026

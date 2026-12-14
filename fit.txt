@@ -1,0 +1,41 @@
+  let gradeFloor=65;
+  const opened=new Set();
+  const needs=[
+    ['Primary creator + 3 shooters','primary','threat','threat','threat'],
+    ['Two creators','creator','creator'],
+    ['Creator + roller','creator','roller'],
+    ['2 perimeter defenders + rim protector','perimeter','perimeter','rim'],
+    ['Rim protector + defensive rebounder','rim','dreb'],
+    ['Perimeter defender + rim protector','perimeter','rim']
+  ];
+  function lineupFit(rows,total){
+    const heading='<h4>Lineup combinations</h4>';
+    if(Math.abs(total-200)>1e-7||rows.some(p=>p.min>40))
+      return '<section class="fit-box">'+heading+'Assign 200 minutes with no more than 40 per player to check combinations.</section>';
+    const jobNames={primary:'Primary creator',creator:'Primary or secondary creator',roller:'Roller (either role)',threat:'3PT Threat',perimeter:'Perimeter Defense',rim:'Rim Protection',dreb:'Defensive Rebounding'};
+    function match(p,k){
+      if(k==='primary'||k==='creator')return !p.r?.creation?null:p.r.creation==='primary'||(k==='creator'&&p.r.creation==='secondary');
+      if(k==='roller')return !p.r?.primary?null:[p.r.primary,p.r.secondary].includes('roller');
+      return Number.isFinite(p.g?.[k])?p.g[k]>=gradeFloor:null;
+    }
+    let out='<section class="fit-box"><div class="rs-head">'+heading+'<label>Minimum skill grade <select class="fit-floor">'+
+      [55,60,65,70,75,80].map(n=>'<option '+(gradeFloor===n?'selected':'')+'>'+n+'</option>').join('')+'</select></label></div>'+
+      '<p class="rs-note">Maximum whole minutes together in a 40-minute game using assigned minutes. Each job needs a different player. Each combination is tested separately, without position restrictions. The grade minimum applies only to graded skills.</p><div class="fit-grid">';
+    needs.forEach(([title,...slots],i)=>{
+      const jobs=[...new Set(slots)];
+      const checks=rows.map(p=>({min:p.min,skills:jobs.filter(k=>match(p,k)===true)}));
+      const minutes=overlap(checks,slots);
+      const unknown=rows.filter(p=>jobs.some(k=>match(p,k)===null));
+      const unavailable=jobs.some(k=>rows.every(p=>match(p,k)===null));
+      const value=unavailable?'—':minutes+' min';
+      out+='<details data-fit="'+i+'" '+(opened.has(i)?'open':'')+'><summary><span>'+title+'</span><b>'+value+'</b></summary>';
+      if(!unavailable)out+='<div class="fit-track"><i style="width:'+minutes*2.5+'%"></i></div>';
+      for(const k of jobs){
+        const eligible=rows.filter(p=>match(p,k)===true);
+        out+='<div class="fit-list"><strong>'+jobNames[k]+'</strong> · '+(eligible.map(p=>escape(p.name)+' ('+p.min+'m)').join(', ')||'None confirmed')+'</div>';
+      }
+      if(unknown.length)out+='<p class="rs-note">Missing evidence for at least one job · '+unknown.map(p=>escape(p.name)).join(', ')+'. Only confirmed matches count.</p>';
+      out+='</details>';
+    });
+    return out+'</div><small>Planning only. These combinations do not change projected ratings or wins.</small></section>';
+  }

@@ -15,6 +15,7 @@
       (roles?' · Roles through '+roles.through:' · Roles unavailable')+'</div>';
     if(total!==200)html+='<p>'+total+' of 200 minutes assigned. Averages reflect the current allocation.</p>';
     if(absent.length)html+='<p>Excluded from averages · '+absent.map(p=>escape(p.name)+' ('+p.min+'m)').join(', ')+'</p>';
+    html+=lineupFit(rows,total);
     if(used){
       html+='<div class="rs-grid">';
       cards.forEach((group,i)=>{
@@ -40,7 +41,12 @@
       html+='<div class="rs-player"><div><strong>'+escape(p.name)+'</strong> · '+escape(p.pos)+' · '+p.min+'m<div class="rs-note">'+(line||'No role available')+'</div>'+detail+'</div>'+(sort?'<b>'+(p.g?.[sort]??'—')+'</b>':'')+'</div>';
     }
     mount.innerHTML=html+'</details>';
-    const d=mount.querySelector('details');
+    const d=mount.querySelector(':scope > details');
+    mount.querySelectorAll('[data-fit]').forEach(el=>el.ontoggle=()=>{
+      if(!el.isConnected)return;
+      const i=Number(el.dataset.fit);
+      if(el.open)opened.add(i);else opened.delete(i);
+    });
     d.ontoggle=()=>{if(d.isConnected)expanded=d.open;};
   }
   function attach(container,items){
@@ -48,6 +54,12 @@
     mount=document.createElement('section');
     mount.className='rs-panel';
     container.prepend(mount);
+    mount.onchange=e=>{
+      if(!e.target.matches('.fit-floor'))return;
+      gradeFloor=Number(e.target.value);
+      rotation();
+      mount.querySelector('.fit-floor')?.focus({preventScroll:true});
+    };
     mount.onclick=e=>{
       const btn=e.target.closest('[data-rskill]');
       if(!btn)return;

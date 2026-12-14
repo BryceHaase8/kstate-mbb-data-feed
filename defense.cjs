@@ -18,6 +18,7 @@ const load=dir=>fs.readdirSync(dir).filter(f=>f.startsWith('games_')).map(f=>rea
 const past=load('past'),live=load('public/portal_game_logs_2027'),result=[];
 for(const [y,sun] of [[2022,13],[2023,12],[2024,17],[2025,16],[2026,15],[2027,0]]){
  if(y>Number(process.argv[3]||2027))continue;
+ const lookup=require("./patterns.cjs").profiles(y-1,past);
  const prev=y===2022?[...new Set(past.flatMap(s=>Object.values(s.players).flatMap(rows=>rows.filter(r=>r[0]===2021).map(r=>r[3]))))]:Object.keys(db[(y-1)+'full'].teams);
  const src=build(past,Object.fromEntries(prev.map(n=>[n,n])),(y-1)+'-06-30',y-1),shards=sun?past:live;
  const names=sun?Object.keys(db[y+'full'].teams):Object.values(read('rosterlive').teams);
@@ -44,7 +45,7 @@ for(const [y,sun] of [[2022,13],[2023,12],[2024,17],[2025,16],[2026,15],[2027,0]
   const move=fn=>sum((p,s)=>p.t===t?0:fn(p,s));
   const a=actual.teams[t],b=src.teams[t],n=games[t].length;
   const target=games[t].reduce((s,x)=>s+x.d-(src.teams[x.u].adjO-src.avg),0)/n;
-  result.push({year:y,team:t,avg:src.avg,n,known:items.length,target,D:a.adjD,E:a.adjEM,
+  result.push({...require("./patterns.cjs").patterns(items,m,lookup),year:y,team:t,avg:src.avg,n,known:items.length,target,D:a.adjD,E:a.adjEM,
    candidate:src.avg-sum((p,s,q)=>q.teamD??q.d),share:move(()=>1)/5,old:src.avg-sum((p,s,q)=>q.d),raw:src.avg-sum(p=>p.d),
    offense:src.avg+sum((p,s,q)=>q.o),prior:b.adjD,
    stay:sum(p=>p.t===t?p.d:0),staySolo:sum(p=>p.t===t?p.soloD:0),

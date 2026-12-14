@@ -94,13 +94,13 @@ with zipfile.ZipFile(sys.argv[1]) as src:
     ''')
     app=change(app,'function autoFillRosterMinutes() {',"""function autoFillRosterMinutes() {
   if(!DailyRotation.data){void DailyRotation.refresh();toast('Waiting for verified game data.');return;}""")
-    html=change(html,'</head>','<link rel="stylesheet" href="rotation.css?v=3">\n<script defer src="daily.js?v=4"></script></head>')
+    html=change(html,'</head>','<link rel="stylesheet" href="rotation.css?v=5">\n<script defer src="daily.js?v=4"></script></head>')
     html=html.replace('<script defer src="daily.js?v=4"></script>','')
     html=change(html,'<script src="app.js','<script src="daily.js?v=4"></script>\n  <script src="app.js')
     for name in ['app.js','skill-grades.js','player-archetypes.js','roster-team-profile.js']:
         marker='src="'+name
         prefix,rest=html.split(marker)
-        html=prefix+marker+'?rotation=4'+('&'+rest[1:] if rest.startswith('?') else rest)
+        html=prefix+marker+'?rotation=5'+('&'+rest[1:] if rest.startswith('?') else rest)
     profile=src.read('roster-team-profile.js').decode()
     profile=profile[:profile.index('    return `<div class="roster-profile-compact-head">')]+'    return `'+profile[profile.index('<div class="roster-profile-compact-head roster-finance-title">'):]
     app=app.replace('const tournamentWabBaseline = window.TOURNAMENT_WAB_BASELINE || {};','const tournamentWabBaseline = {summary:{selectionWabCutoff:0},bubbleReferenceRank:51};')
@@ -141,7 +141,7 @@ with zipfile.ZipFile(sys.argv[1]) as src:
       return (k==='d' ? (v?.teamD??v?.d) : v?.[k])??0;
     };
     const weighted=k=>active.reduce""")
-    grades=change(src.read('skill-grades.js').decode(),'  root.PortalSkillGrades=Object.freeze({render,',(base/'rotation.txt').read_text()+'  root.PortalSkillGrades=Object.freeze({attach,render,')
+    grades=change(src.read('skill-grades.js').decode(),'  root.PortalSkillGrades=Object.freeze({render,',(base/'overlap.js').read_text()+(base/'fit.txt').read_text()+(base/'rotation.txt').read_text()+'  root.PortalSkillGrades=Object.freeze({attach,render,')
     roles=change(src.read('player-archetypes.js').decode(),'Object.freeze({render,valid,parts,check})','Object.freeze({refresh,render,valid,parts,check})')
     updates={'app.js':app.encode(),'index.html':html.encode(),'skill-grades.js':grades.encode(),'player-archetypes.js':roles.encode(),'roster-team-profile.js':profile.encode(),'daily.js':(base/'daily.js').read_bytes(),'rotation.css':(base/'rotation.css').read_bytes()}
     with zipfile.ZipFile(sys.argv[2],'x',zipfile.ZIP_DEFLATED) as dst:
