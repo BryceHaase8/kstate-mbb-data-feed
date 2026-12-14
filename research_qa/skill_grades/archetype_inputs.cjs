@@ -13,7 +13,7 @@ const reports={
  dribble:'Shot Creation/Off the Dribble',screen:'Ball Screen Screener/All Screens',
  crash:'Play Types/Offensive Rebounds',transition:'Play Types/Transition'};
 for(const [stamp,ep,sp] of [['10','f83b6961d06270bcdd20068c131fa5a612df60ce','e4d71d726cb5a88cef166ea96064e8c9bde6547c'],
- ['12','18f2a5ae04298512fd460d8a055edeec38719d36','e006e239741996346332f9e7346333bb2e419d51']]){
+ ['12',process.argv[6]||'18f2a5ae04298512fd460d8a055edeec38719d36',process.argv[7]||'e006e239741996346332f9e7346333bb2e419d51']]){
  const read=file=>JSON.parse(readGit(root,ep,file).text);
  const roster=process.argv[5]?JSON.parse(fs.readFileSync(process.argv[5])):read('data/roster_2027_advanced.json');
  const idx=aliases.aliasIndex(roster,2027,audit.indexRoster,aliases.aliases,audit.norm);
