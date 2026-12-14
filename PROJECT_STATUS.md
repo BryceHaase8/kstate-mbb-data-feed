@@ -1,5 +1,5 @@
 # Collective Portal Site — current development checkpoint
-Updated 2026-12-13. Read this file and [AGENTS.md](AGENTS.md) on research-skill-grades-20261212.
+Updated 2026-12-14. Read this file and [AGENTS.md](AGENTS.md) on research-skill-grades-20261212.
 - Active branch: research-skill-grades-20261212. Main unchanged; no merge/deploy without approval.
 - [Shooting and Threat v0.5](research_qa/skill_grades/CHECKPOINT_20261213_SHOOTING_V05.md) at c5355ad covers 5,587/5,587 DI profiles for both skills. Every prior grade preserved. 73 synthetic checks passed.
 - [Finishing and Rim Pressure v0.2](research_qa/skill_grades/CHECKPOINT_20261213_RIM_V02.md) at 1de158f. All 5,587 paired. 53 assertions passed. Four of 20 finalized for research only. Independent future games and private anchor freeze remain release gates.
@@ -23,4 +23,5 @@ Updated 2026-12-13. Read this file and [AGENTS.md](AGENTS.md) on research-skill-
 - [18 Defensive Disruption v0.1](research_qa/skill_grades/CHECKPOINT_20261213_DISRUPTION.md) 6f28db1. All 5,587 graded. National replay and grade-only output passed. Eighteen of 20 developed.
 - [19 Offensive Rebounding v0.1](research_qa/skill_grades/CHECKPOINT_20261213_OFFENSIVE_REBOUNDING.md) d683068. All 5,587 graded. National replay and both regressions passed. Nineteen of 20 developed.
 - [20 Defensive Rebounding v0.1](research_qa/skill_grades/CHECKPOINT_20261213_DEFENSIVE_REBOUNDING.md) d8e3e22. All 5,587 graded. Paired replay and regressions passed. All 20 developed, pending final validation.
-- Next task — complete the [internal Bayesian review across all 20 skills](SKILL_GRADES.md#required-final-validation-after-grade-20). Staff see only the grade.
+- [Bayesian review](research_qa/skill_grades/CHECKPOINT_20261214_BAYES_REVIEW.md) 2cec23b. All 111,740 grade cells passed. Keep current formulas.
+- Next task — validate frozen grades against native outcomes across multiple windows, including calibration and movement by exposure.
