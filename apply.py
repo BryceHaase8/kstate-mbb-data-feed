@@ -44,7 +44,7 @@ with zipfile.ZipFile(sys.argv[1]) as src:
       let offense=0,defense=0;
       for(const p of inputs){
         offense+=(p.o+p.sd*.8*clamp(normalSample(rng),-3,3))*p.minutes;
-        defense+=(p.d+p.sd*.6*clamp(normalSample(rng),-3,3))*p.minutes;
+        defense+=((p.teamD??p.d)+p.sd*.6*clamp(normalSample(rng),-3,3))*p.minutes;
       }
       return {offense:offense/200,defense:defense/200};
     }
@@ -94,13 +94,13 @@ with zipfile.ZipFile(sys.argv[1]) as src:
     ''')
     app=change(app,'function autoFillRosterMinutes() {',"""function autoFillRosterMinutes() {
   if(!DailyRotation.data){void DailyRotation.refresh();toast('Waiting for verified game data.');return;}""")
-    html=change(html,'</head>','<link rel="stylesheet" href="rotation.css?v=3">\n<script defer src="daily.js?v=3"></script></head>')
-    html=html.replace('<script defer src="daily.js?v=3"></script>','')
-    html=change(html,'<script src="app.js','<script src="daily.js?v=3"></script>\n  <script src="app.js')
+    html=change(html,'</head>','<link rel="stylesheet" href="rotation.css?v=3">\n<script defer src="daily.js?v=4"></script></head>')
+    html=html.replace('<script defer src="daily.js?v=4"></script>','')
+    html=change(html,'<script src="app.js','<script src="daily.js?v=4"></script>\n  <script src="app.js')
     for name in ['app.js','skill-grades.js','player-archetypes.js','roster-team-profile.js']:
         marker='src="'+name
         prefix,rest=html.split(marker)
-        html=prefix+marker+'?rotation=3'+('&'+rest[1:] if rest.startswith('?') else rest)
+        html=prefix+marker+'?rotation=4'+('&'+rest[1:] if rest.startswith('?') else rest)
     profile=src.read('roster-team-profile.js').decode()
     profile=profile[:profile.index('    return `<div class="roster-profile-compact-head">')]+'    return `'+profile[profile.index('<div class="roster-profile-compact-head roster-finance-title">'):]
     app=app.replace('const tournamentWabBaseline = window.TOURNAMENT_WAB_BASELINE || {};','const tournamentWabBaseline = {summary:{selectionWabCutoff:0},bubbleReferenceRank:51};')
@@ -135,6 +135,12 @@ with zipfile.ZipFile(sys.argv[1]) as src:
     profile=profile[:profile.index('    const covered=profile.coverage;')]+profile[profile.index('    const plannedBudget='):]
     app=app.replace('const invalid=minutes!==200','const invalid=entries.length!==rosterEntries.length||minutes!==200')
     app=app.replace('function renderRosterTool() {','function renderRosterTool() {')
+    app=change(app,"(DailyRotation.player(x.player)?.[k]??0)","scenarioValue(x.player,k)")
+    app=change(app,"const weighted=k=>active.reduce", """const scenarioValue=(player,k)=>{
+      const v=DailyRotation.player(player);
+      return (k==='d' ? (v?.teamD??v?.d) : v?.[k])??0;
+    };
+    const weighted=k=>active.reduce""")
     grades=change(src.read('skill-grades.js').decode(),'  root.PortalSkillGrades=Object.freeze({render,',(base/'rotation.txt').read_text()+'  root.PortalSkillGrades=Object.freeze({attach,render,')
     roles=change(src.read('player-archetypes.js').decode(),'Object.freeze({render,valid,parts,check})','Object.freeze({refresh,render,valid,parts,check})')
     updates={'app.js':app.encode(),'index.html':html.encode(),'skill-grades.js':grades.encode(),'player-archetypes.js':roles.encode(),'roster-team-profile.js':profile.encode(),'daily.js':(base/'daily.js').read_bytes(),'rotation.css':(base/'rotation.css').read_bytes()}

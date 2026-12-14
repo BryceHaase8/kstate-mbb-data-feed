@@ -2,7 +2,7 @@
 (function(root){
 'use strict';
 const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
-function build(shards,teams,through,year=2027){
+function build(shards,teams,through,year=2027,observe=null){
   const byName=new Map(Object.entries(teams).map(([id,n])=>[n,id]));
   const games=new Map(), people={};
   for(const shard of shards)for(const [id,rows] of Object.entries(shard.players)){
@@ -28,11 +28,13 @@ function build(shards,teams,through,year=2027){
       // Half the venue margin on each side of the ball.
       const home=site==='home'?1.5:site==='away'?-1.5:0;
       const o=100*s.score/poss-home,d=100*s.against/poss+home;
+      if(observe)observe(t,u,d,home);
       team.rows.push({u,o,d});sides.push(o);
       for(const [id,r] of s.rows){
-        const p=team.players[id]??={min:0,gp:0,o:0,d:0};
+        const p=team.players[id]??={min:0,gp:0,o:0,d:0,stl:0,blk:0,dr:0,pf:0};
         p.min+=r[9];p.gp+=Number(r[9]>0);
         p.o+=r[10]-1.05*(r[18]+.475*r[22])+.6*r[12]-.95*r[15]+.85*r[23];
+        p.stl+=r[13];p.blk+=r[14];p.dr+=r[24];p.pf+=r[16];
         p.d+=1.2*r[13]+.75*r[14]+.25*r[24]-.16*r[16];
       }
     }
@@ -51,7 +53,7 @@ function build(shards,teams,through,year=2027){
   for(const [t,x] of Object.entries(teamsById)){
     const players=Object.values(x.players).filter(p=>p.min>0);
     const weighted=k=>players.reduce((s,p)=>s+p[k]*p.min,0)/players.reduce((s,p)=>s+p.min,0);
-    for(const k of ['o','d']){
+    for(const k of ['o','d','stl','blk','dr','pf']){
       const rate=players.reduce((s,p)=>s+p[k],0)/players.reduce((s,p)=>s+p.min,0);
       for(const p of players)p[k]=Math.max(-6,Math.min(6,40*(p[k]-rate*p.min)/(p.min+160)));
       const center=weighted(k);
@@ -62,7 +64,7 @@ function build(shards,teams,through,year=2027){
     for(const [id,p] of Object.entries(x.players)){
       if(!p.min)continue;
       const w=p.min/(p.min+120);
-      people[id+':'+t]={soloO:p.o,soloD:p.d,o:(x.adjO-avg)*w/(5*scale)+p.o,d:(avg-x.adjD)*w/(5*scale)+p.d,mpg:p.min/p.gp,min:p.min,sd:2.3-1.4*w};
+      people[id+':'+t]={stl:p.stl,blk:p.blk,dr:p.dr,pf:p.pf,soloO:p.o,soloD:p.d,o:(x.adjO-avg)*w/(5*scale)+p.o,d:(avg-x.adjD)*w/(5*scale)+p.d,mpg:p.min/p.gp,min:p.min,sd:2.3-1.4*w};
     }
     x.adjEM=x.adjO-x.adjD;
     delete x.players;delete x.rows;
@@ -80,12 +82,14 @@ function translate(p,source,dest,avg){
   const o=.4*p.soloO+.3*p.soloD+.2*so+.1*sd+.35*to+.15*td+.8*(w-.55);
   const d=.1*p.soloO+.7*p.soloD+.1*so+.2*sd+.15*to+.35*td+.4*(w-.55);
   const mpg=Math.min(40,Math.max(0,20+.48*(p.mpg-18)+.30*gap));
-  return {...p,o,d,mpg,sourceMpg:p.mpg,transfer:true,sd:Math.max(1.8,p.sd)};
+  // Scenario-level correction only. Individual impact and minute scores keep d.
+  const teamD=d+.5*(.20*so+.15*sd+.15*to-.35*td);
+  return {...p,o,d,teamD,mpg,sourceMpg:p.mpg,transfer:true,sd:Math.max(1.8,p.sd)};
 }
 build.translate=translate;
 if(typeof module!=='undefined'){module.exports=build;return;}
 let data=null,loading=false,next=0,error=false;
-const key='v8-daily-rotation-4';
+const key='v8-daily-rotation-5';
 function accept(b){
   if(!b||!Number.isFinite(b.avg)||!/^202[67]-\d\d-\d\d$/.test(b.through)||Object.keys(b.teams).length<330||Object.keys(b.people).length<3500)return false;
   if(!Object.values(b.people).every(p=>[p.o,p.d,p.sd,p.mpg,p.soloO,p.soloD,p.min].every(Number.isFinite)&&p.sd>0)||

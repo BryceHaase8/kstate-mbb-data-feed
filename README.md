@@ -1,3 +1,5 @@
+[Defensive adjustment and test results](DEFENSE.md) · This cumulative staging build adds a team-only transfer adjustment.
+
 # Transfer estimates for V8 · December 14, 2026
 
 Use the original Portal_V8_ARCHETYPES_TRAITS_TEST.zip with this cumulative patch. The previous daily patch is included. This is a staging experiment.

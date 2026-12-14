@@ -29,7 +29,7 @@
     }
     const sort=used&&selected;
     if(sort)rows.sort((a,b)=>(b.g?.[sort]??-1)-(a.g?.[sort]??-1));
-    if(rows.some(p=>p.estimate?.transfer))html+='<p class="rs-note">Transfer estimates use current DI games and program strength. Estimated MPG guides auto-fill. Assigned minutes drive the scenario. Positive values help on both ends.</p>';
+    if(rows.some(p=>p.estimate?.transfer))html+='<p class="rs-note">Transfer estimates use current DI games and program strength. Estimated MPG guides auto-fill. Assigned minutes drive the scenario. Team defense includes a separate adjustment for program strength. Positive values help on both ends.</p>';
     html+='<details '+(expanded?'open':'')+'><summary>Rotation & roles · '+rows.length+(sort?' · '+labels[keys.indexOf(sort)]:'')+'</summary>';
     for(const p of rows){
       const r=p.r;
