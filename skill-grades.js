@@ -1,4 +1,4 @@
-// Standalone V8 grade adapter. Uses only the public DI grade feed.
+// Standalone V8 grade adapter. Uses public DI grades and roles.
 (function(root){
   'use strict';
   const keys='shooting threat finishing touch making pressure creation playmaking selection decision security offball screening post perimeter interior rim disruption oreb dreb'.split(' ');
@@ -58,6 +58,50 @@
     })().finally(()=>{pending=null;});
     return pending;
   }
+
+  const names={"offense":{"spot_up":"Spot-Up","pnr_handler":"PnR Handler","driver":"Driver","offensive_rebounder":"Off. Rebounder","roller":"Roller","movement_shooter":"Movement Shooter","iso":"Iso","popper":"Popper","cutter":"Cutter","post":"Post"},"creation":{"primary":"Primary","secondary":"Secondary","off_ball":"Off-Ball"},"matchup":{"guard":"Guard","wing":"Wing","big":"Big"},"tags":{"scoring_guard":"Scoring Guard","connector":"Connector","facilitating_big":"Passing Big","frequent_screens":"Faces Screens Often"}};
+  const known=(group,k)=>typeof k==='string'&&Object.hasOwn(names[group],k);
+  function validRole(r){
+    return r&&[r.primary,r.secondary].every(k=>k===null||known('offense',k))&&
+      (r.creation===null||known('creation',r.creation))&&
+      [r.defense,r.alternate].every(a=>Array.isArray(a)&&a.length<=3&&a.every(k=>known('matchup',k)))&&
+      r.tags&&Object.keys(names.tags).every(k=>[true,false,null].includes(r.tags[k]));
+  }
+  function roleMarkup(key){
+    const r=roles?.players[key];
+    if(!r)return '';
+    const parts=[
+      ['Offense',[r.primary,r.secondary].filter(Boolean).map(k=>names.offense[k]).join(' · ')],
+      ['Creation',names.creation[r.creation]],
+      ['Guards',r.defense.map(k=>names.matchup[k]).join(' / ')],
+      ['Also guards',r.alternate.map(k=>names.matchup[k]).join(' / ')],
+      ['Traits',Object.keys(names.tags).filter(k=>r.tags[k]).map(k=>names.tags[k]).join(' · ')]
+    ].filter(([,v])=>v);
+    if(!parts.length)return '';
+    return '<section class="overview-card"><div class="overview-intro"><strong>Roles</strong><span>Through '+roles.through+'</span></div>'+
+      parts.map(([k,v])=>'<div class="overview-metric-top"><span>'+k+'</span><strong>'+v+'</strong></div>').join('')+'</section>';
+  }
+  const roleUrl=url.replace('grades.json','roles.json');
+  let roles=null,rolePending=null,roleChecked=0;
+  function refreshRoles(){
+    if(rolePending)return rolePending;
+
+    if(roleChecked&&Date.now()-roleChecked<interval)return Promise.resolve(roles);
+    rolePending=(async()=>{
+      const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),12000);
+      try{
+        const res=await fetch(roleUrl,{credentials:'omit',cache:'no-store',signal:ctl.signal});
+        if(!res.ok)throw Error('Unavailable');
+        const batch=await res.json();
+        if(batch.version!==1||batch.season!==2027||!/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/.test(batch.through)||typeof batch.through!=="string"||batch.count<5500||Object.keys(batch.players).length!==batch.count||!Object.entries(batch.players).every(([k,r])=>/^[0-9]+:[0-9]+$/.test(k)&&validRole(r)))throw Error("Invalid roles");
+        if(!roles||batch.through>roles.through||(batch.through===roles.through&&batch.count>=roles.count))roles=batch;
+        roleChecked=Date.now();
+      }catch(_){roleChecked=Date.now()-interval+60000;}
+      finally{clearTimeout(timer);}
+      return roles;
+    })().finally(()=>{rolePending=null;});
+    return rolePending;
+  }
   async function render(p,pane){
     if(!pane)return;
     const token=++serial,key=playerKey(p);
@@ -66,12 +110,14 @@
     function show(batch){
       if(token!==serial||!pane.isConnected||pane.hidden)return;
       const record=batch?.grades[key];
-      pane.innerHTML=valid(record)?markup(record).replace('0–100 scale','0–100 scale · Through '+batch.through):unavailable;
+      pane.innerHTML=valid(record)?roleMarkup(key)+markup(record).replace('0–100 scale','0–100 scale · Through '+batch.through):unavailable;
     }
-    const job=refresh();
+    const job=refresh(), roleJob=refreshRoles();
     if(latest)show(latest);
     else pane.innerHTML='<div class="overview-loading">Loading skill grades…</div>';
     show(await job);
+    await roleJob;
+    if(latest)show(latest);
   }
   if(root.document){
     const tick=()=>{if(active&&!root.document.hidden&&active.pane.isConnected&&!active.pane.hidden)render(active.p,active.pane);};
