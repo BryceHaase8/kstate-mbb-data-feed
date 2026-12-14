@@ -29,4 +29,4 @@ Updated 2026-12-14. Read this file and [AGENTS.md](AGENTS.md) on research-skill-
 - [Scale and Bayesian review](research_qa/skill_grades/CHECKPOINT_20261214_SCALE.md) 3721751. Moderate display candidates only. Preserve current forecasts.
 - [Private staging handoff](research_qa/skill_grades/CHECKPOINT_20261214_REFRESH.md) 617d748. Archived replay passed. Live scheduling remains untested.
 - [Connected V8 grade feed](research_qa/skill_grades/CHECKPOINT_20261214_CONNECTED.md) dc808a9. 5,595 players verified. Next task — activate PR 35 after approval and verify the next hosted publication.
-- [Offensive role pilot v0.2](research_qa/skill_grades/CHECKPOINT_20261214_ROLES_V02.md) b941b1b. Next research task — compare independent staff film labels with frozen assignments.
+- [Two-way role pilot v0.3](research_qa/skill_grades/CHECKPOINT_20261214_ROLES_V03.md) eaed0a2. Next research task — blind staff film review of 12 cases.
