@@ -1,3 +1,5 @@
+[Staging results and tournament benchmark](RELEASE.md)
+
 [Release checklist and future recruiting fit](ROADMAP.md)
 
 [Lineup combinations · staff guide and validation](LINEUP_FIT.md) · This cumulative build adds six planning checks under Team Strengths.

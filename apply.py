@@ -78,10 +78,10 @@ with zipfile.ZipFile(sys.argv[1]) as src:
       ${summaryMetric("Projected WAB",ready?formatSignedDecimal(metrics.projectedWab):'—',projectionTone)}
       ${summaryMetric("Chance of WAB ≥ 0",ready?formatOdds(metrics.ncaaOdds):'—',oddsTone)}
     </div>
-    <p class="roster-scenario-note">Experimental · ${DailyRotation.data?'ESPN games through '+DailyRotation.data.through:'Waiting for current game data'}${DailyRotation.error?' · Update unavailable':''} · WAB compares wins with the current No. 51 team. Selection odds are unavailable.</p>
+    <p class="roster-scenario-note">2026–27 Kansas State schedule · Full-season simulation · ${DailyRotation.data?'ESPN games through '+DailyRotation.data.through:'Waiting for current game data'}${DailyRotation.error?' · Update unavailable':''} · WAB compares wins with the current No. 51 team. This measures bubble performance, not NCAA selection odds. Up to 40 unverified minutes use the DI average.</p>
     <div>
 ''')
-    splice('  if (metrics.incompleteProjection) warnings.push','  if (metrics.nil >', '''  if(metrics.invalid)warnings.push('Assign exactly 200 minutes with up to 40 per player.');
+    splice('  if (metrics.incompleteProjection) warnings.push','  if (metrics.nil >', '''  if(metrics.invalid)warnings.push('Check for missing or duplicate players. Assign 0–40 minutes per player and exactly 200 total.');
   if(metrics.absent&&DailyRotation.data)warnings.push(metrics.absent+' minutes without verified DI game data. Projections paused.');
   if(!metrics.incompleteProjection&&!metrics.simulationProjection)warnings.push('Opponent data incomplete.');
 ''')
@@ -100,7 +100,7 @@ with zipfile.ZipFile(sys.argv[1]) as src:
     for name in ['app.js','skill-grades.js','player-archetypes.js','roster-team-profile.js']:
         marker='src="'+name
         prefix,rest=html.split(marker)
-        html=prefix+marker+'?rotation=5'+('&'+rest[1:] if rest.startswith('?') else rest)
+        html=prefix+marker+'?rotation=6'+('&'+rest[1:] if rest.startswith('?') else rest)
     profile=src.read('roster-team-profile.js').decode()
     profile=profile[:profile.index('    return `<div class="roster-profile-compact-head">')]+'    return `'+profile[profile.index('<div class="roster-profile-compact-head roster-finance-title">'):]
     app=app.replace('const tournamentWabBaseline = window.TOURNAMENT_WAB_BASELINE || {};','const tournamentWabBaseline = {summary:{selectionWabCutoff:0},bubbleReferenceRank:51};')
@@ -133,7 +133,7 @@ with zipfile.ZipFile(sys.argv[1]) as src:
     app=app.replace('depthStatText("Impact", teamImpactDisplay','depthStatText("Est. impact", teamImpactDisplay').replace('stat, "Impact", teamImpactDisplay','stat, "Est. impact", teamImpactDisplay').replace('<span>Impact</span><strong>${coverageLabel}', '<span>Est. impact</span><strong>${coverageLabel}').replace('<th>Impact</th></tr>','<th>Est. impact</th></tr>')
     profile=profile.replace("    const profile=compute(items);","").replace('>Impact</th>','>Est. impact</th>')
     profile=profile[:profile.index('    const covered=profile.coverage;')]+profile[profile.index('    const plannedBudget='):]
-    app=app.replace('const invalid=minutes!==200','const invalid=entries.length!==rosterEntries.length||minutes!==200')
+    app=app.replace('const invalid=minutes!==200','const invalid=entries.length!==rosterEntries.length||new Set(entries.map(x=>String(x.player.id))).size!==entries.length||entries.some(x=>!Number.isFinite(Number(x.entry.minutes))||Number(x.entry.minutes)<0)||minutes!==200')
     app=app.replace('function renderRosterTool() {','function renderRosterTool() {')
     app=change(app,"(DailyRotation.player(x.player)?.[k]??0)","scenarioValue(x.player,k)")
     app=change(app,"const weighted=k=>active.reduce", """const scenarioValue=(player,k)=>{
