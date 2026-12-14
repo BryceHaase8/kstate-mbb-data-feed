@@ -8,6 +8,14 @@ Paired changes in Spearman correlation on the [same later sample](CHECKPOINT_202
 
 |Skill|Change|Range|Blend change|
 |---|---:|---:|---:|
+|finishing|0.0176|-0.0269 to 0.063|0.0057|
+|making|0.0288|-0.016 to 0.0736|0.0117|
+|creation|0.0025|-0.0247 to 0.0291|0.0103|
+|selection|0.1167|0.0787 to 0.1538|0.0396|
+|decision|0.0074|-0.0143 to 0.0287|0.0069|
+|interior|0.0352|0.0044 to 0.0652|0.0079|
+|disruption|0.0057|-0.0397 to 0.0467|0.0024|
+|dreb|0.0161|-0.0203 to 0.0532|0.012|
 
 Shot Selection improved for future zone mix even after removing position means from ranks (.250 to .352). For realized points per attempt over the same 1,597 players, current, candidate and blend correlations were .1197, .1029 and .1211. Retain personal and contest context. Realized efficiency also reflects execution.
 
