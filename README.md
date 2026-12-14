@@ -1,3 +1,5 @@
+For Portal_V8_Daily_Roster_TEST.zip use **Netlify.html**. See [deployment notes](NETLIFY.md).
+
 [Current NCAA Tournament estimate and validation](TOURNAMENT.md)
 
 [Staging results and tournament benchmark](RELEASE.md)
