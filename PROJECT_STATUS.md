@@ -24,4 +24,5 @@ Updated 2026-12-14. Read this file and [AGENTS.md](AGENTS.md) on research-skill-
 - [19 Offensive Rebounding v0.1](research_qa/skill_grades/CHECKPOINT_20261213_OFFENSIVE_REBOUNDING.md) d683068. All 5,587 graded. National replay and both regressions passed. Nineteen of 20 developed.
 - [20 Defensive Rebounding v0.1](research_qa/skill_grades/CHECKPOINT_20261213_DEFENSIVE_REBOUNDING.md) d8e3e22. All 5,587 graded. Paired replay and regressions passed. All 20 developed, pending final validation.
 - [Bayesian review](research_qa/skill_grades/CHECKPOINT_20261214_BAYES_REVIEW.md) 2cec23b. All 111,740 grade cells passed. Keep current formulas.
-- Next task — validate frozen grades against native outcomes across multiple windows, including calibration and movement by exposure.
+- [Further validation](research_qa/skill_grades/CHECKPOINT_20261214_WINDOWS.md) f34c338. Retain current grades. All 12 defensive and rebounding band comparisons ordered.
+- Next task — replay frozen offensive and Synergy grades on the next independent matched shot and action window.
