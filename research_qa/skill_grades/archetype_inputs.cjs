@@ -5,7 +5,7 @@ const {readGit}=require('./national_run.cjs'),audit=require('./synergy_audit.cjs
 const aliases=require('./team_aliases.cjs'),{extractReport}=require('./synergy_extract.cjs');
 const [root,syn,dir]=process.argv.slice(2);
 const reports={
- handler:'Ball Screen Handler/All PnR',roll:'Ball Screen Screener/Screen and Roll',
+ drive:'Drives/All Drives',handler:'Ball Screen Handler/All PnR',roll:'Ball Screen Screener/Screen and Roll',
  pop:'Ball Screen Screener/Screen and Pop',catchDrive:'Drives/Drive Starts Catch',
  iso:'Play Types/Isolation',post:'Post Ups/All Posts',cut:'Play Types/Cut',
  handoff:'Play Types/Hand Off',offScreen:'Play Types/Off Screen',spot:'Play Types/Spot Up',
@@ -42,6 +42,15 @@ for(const [stamp,ep,sp] of [['10','f83b6961d06270bcdd20068c131fa5a612df60ce','e4
    const p=out[r.athlete_id+':'+r.team_id];
    assert(p&&!(label in p));
    p[label]=r.opportunity.count;
+   if(['post','screen','drive','handler'].includes(label)){
+    // Only combine destinations within one report. Missing cells offer no positive evidence.
+    const rates=Object.entries(r.rates).filter(([k])=>/^Pass( To .+)? Freq$/.test(k));
+    const passes=rates.map(([,v])=>p[label]*v.value/100);
+    if(passes.length&&passes.every(v=>Math.abs(v-Math.round(v))<=.000501*p[label])){
+     const n=passes.reduce((s,v)=>s+Math.round(v),0);
+     if(n<=p[label])p[label+'Pass']=n;
+    }
+   }
    if(["stationary","movement","dribble"].includes(label)&&r.shooting?.three)p[label+"3"]=r.shooting.three.attempts;
   }
  }
