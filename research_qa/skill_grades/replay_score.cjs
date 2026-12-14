@@ -2,18 +2,20 @@
 'use strict';
 const fs=require('node:fs'),v8=require('node:v8'),assert=require('node:assert/strict');
 const [dir,group]=process.argv.slice(2);
-const load=(name,newer=false)=>v8.deserialize(fs.readFileSync(dir+(newer?'/refresh/':'/')+name+'.bin'));
-const expected=JSON.parse(fs.readFileSync(dir+'/inputs.json'));
-const dates=['2026-12-10','2026-12-12'];
+const baseline=process.env.GRADE_BASE||dir;
+const load=(name,newer=false)=>v8.deserialize(fs.readFileSync((newer?dir:baseline)+(newer?'/refresh/':'/')+name+'.bin'));
+const expected=JSON.parse(fs.readFileSync(baseline+'/inputs.json'));
+const dates=['2026-12-10',process.env.GRADE_DATE||'2026-12-12'];
 function save(id,a,b,moderate){
  const asMap=rows=>{
   const m=Object.fromEntries(rows.map(p=>[p.key,p.grade]));
-  assert.equal(rows.length,5587);assert.equal(Object.keys(m).length,5587);
-  for(const k of Object.keys(expected))assert(Number.isInteger(m[k])&&m[k]>=0&&m[k]<=100);
+  assert.equal(Object.keys(m).length,rows.length);
+  for(const k of Object.keys(m))assert(Number.isInteger(m[k])&&m[k]>=0&&m[k]<=100);
   return m;
  };
  const old=asMap(a),next=asMap(b);
  const keys=Object.keys(expected);
+ assert.equal(Object.keys(old).length,keys.length);
  const mismatch=keys.filter(k=>old[k]!==expected[k].grades[id-1]).length;
  console.log(id,'baseline differences',mismatch,'changed',keys.filter(k=>next[k]!==old[k]).length);
  assert.equal(mismatch,0);
@@ -32,7 +34,12 @@ if(group==='shots'){
   }
   return out;
  }
- const a=score(old),b=score(load('pass',true));
+ const a=score(old),fresh=load('pass',true);
+ // Retain frozen coefficients. Bring in prior seasons for new roster members.
+ for(const k of ['finishing','pressure','mid']){
+  Object.assign(frozen.models[k].h,fresh.models[k].h);
+ }
+ const b=score(fresh);
  for(const [i,s] of ['shooting','threat','finishing','mid','making','pressure'].entries())save(i+1,a[s],b[s]);
 }
 if(group==='actions'){
@@ -59,6 +66,7 @@ if(group==='roles'){
  save(14,a.post,b.post);
  for(const [id,k,skill,name] of [[15,'pdnew','perimeter','perimeter_v02'],[16,'int','interior','interior_v01']]){
   const mod=require('./'+name+'.cjs'),a=load(k),m=mod.fit(a),c=C.fitCandidate(skill,a);
-  save(id,...dates.map(d=>mod.score(a,m,d)),dates.map(d=>C.scoreCandidate(a,c,d)));
+  const data=[a,process.env.GRADE_DATE?load(k,true):a];
+  save(id,...dates.map((d,j)=>mod.score(data[j],m,d)),dates.map((d,j)=>C.scoreCandidate(data[j],c,d)));
  }
 }
