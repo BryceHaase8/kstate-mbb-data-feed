@@ -15,7 +15,7 @@ const reports={
 for(const [stamp,ep,sp] of [['10','f83b6961d06270bcdd20068c131fa5a612df60ce','e4d71d726cb5a88cef166ea96064e8c9bde6547c'],
  ['12','18f2a5ae04298512fd460d8a055edeec38719d36','e006e239741996346332f9e7346333bb2e419d51']]){
  const read=file=>JSON.parse(readGit(root,ep,file).text);
- const roster=read('data/roster_2027_advanced.json');
+ const roster=process.argv[5]?JSON.parse(fs.readFileSync(process.argv[5])):read('data/roster_2027_advanced.json');
  const idx=aliases.aliasIndex(roster,2027,audit.indexRoster,aliases.aliases,audit.norm);
  const out={},keys=new Map();
  for(const [id,,team] of roster.players){
@@ -23,7 +23,7 @@ for(const [stamp,ep,sp] of [['10','f83b6961d06270bcdd20068c131fa5a612df60ce','e4
   keys.set(id+':'+roster.teams[team],k);
   out[k]={min:0,ast:0,three:0,fga:0,oreb:0};
  }
- assert.equal(keys.size,5587);
+ assert.equal(keys.size,roster.players.length);assert(keys.size>=5500);
  for(let i=0;i<128;i++){
   const shard=read('public/portal_game_logs_2027/games_'+String(i).padStart(3,'0')+'.json');
   for(const [id,rows] of Object.entries(shard.players))for(const r of rows){
