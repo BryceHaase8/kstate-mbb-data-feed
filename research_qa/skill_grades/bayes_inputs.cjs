@@ -2,9 +2,15 @@
 'use strict';
 const [root,syn,cache]=process.argv.slice(2);
 const get=n=>require('./'+n+'.cjs');
-const read=(k,mod,build=()=>mod.load(root,syn))=>cache?
- require('v8').deserialize(require('fs').readFileSync(cache+'/'+k+'.bin')):build();
-const players=get('synergy_pass').run(read('panel',null,()=>get('synergy_panel').panel(get('synergy_pass_data').load(root,syn)))).players;
+const read=(k,mod,build=()=>mod.load(root,syn))=>{
+ if(cache)return require('v8').deserialize(require('fs').readFileSync(cache+'/'+k+'.bin'));
+ const data=build();
+ if(process.env.REPLAY_PRIVATE_DIR)require('fs').writeFileSync(
+  process.env.REPLAY_PRIVATE_DIR+'/'+k+'.bin',require('v8').serialize(data),{mode:0o600});
+ return data;
+};
+const players=get('synergy_pass').run(read('panel',null,()=>get('synergy_panel').panel(
+ read('pass-temp',get('synergy_pass_data'))))).players;
 const out=Object.fromEntries(Object.entries(players).map(([key,p])=>[key,{grades:
  ['shooting','threat','finishing','mid','making','pressure'].map(s=>p[s].grade),series:[],usage:[]}]));
 const append=rows=>{

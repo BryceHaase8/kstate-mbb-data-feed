@@ -14,19 +14,24 @@ function totals(log){
  }
  return t;
 }
-function panel(x){
+function freezePanel(x){
  const {people,views}=x.data,base=A.fitNational(people);
  A.score(people,base);
- const {mid,pressure,finishing}=x.models;
+ return {base,context:B.fit(people,views.at(-1),base).models,models:x.models};
+}
+function panel(x,frozen=null){
+ const {people,views}=x.data,base=frozen?.base??A.fitNational(people);
+ A.score(people,base);
+ const {mid,pressure,finishing}=frozen?.models??x.models;
  assert.equal(mid.fit.m.context,0);
  const {scale}=require('./shooting_grades_v01.cjs').gradeRun(x.rows,x.roster,require('./espn_shooting_research.cjs'));
  const scales={making:base.points,pressure:pressure.scale,finishing:finishing.scale,mid:mid.fit.scale,
   shooting:G.tailScale(scale.shoot,1),threat:G.tailScale(scale.threat)};
  const rows=[];
- for(const v of views){
+ for(const v of frozen?views.slice(-1):views){
   const cut=v.test?v.through:'9999',past=([d])=>d<=cut,future=([d])=>d===v.test;
   const ps=people.map(p=>({...p,shots:p.shots.filter(s=>s.date<=cut)}));
-  const sm=B.score(ps,v,base,B.fit(ps,v,base).models);
+  const sm=B.score(ps,v,base,frozen?.context??B.fit(ps,v,base).models);
   const season=x.rows.filter(r=>+r.season<2027),pbp=[],syn=[];
   const mids=ps.map(p=>{
    const k=key(p),id={season:2027,athlete_id:p.id,team_id:p.teamId};
@@ -87,4 +92,4 @@ function panel(x){
  return {rows,scales};
 }
 function rating(skill,b,scales){return skill==='making'?A.rating(b/100,scales.making):G.grade(b,scales[skill]);}
-module.exports={panel,rating};
+module.exports={panel,rating,freezePanel};
