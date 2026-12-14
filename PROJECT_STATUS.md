@@ -25,4 +25,5 @@ Updated 2026-12-14. Read this file and [AGENTS.md](AGENTS.md) on research-skill-
 - [20 Defensive Rebounding v0.1](research_qa/skill_grades/CHECKPOINT_20261213_DEFENSIVE_REBOUNDING.md) d8e3e22. All 5,587 graded. Paired replay and regressions passed. All 20 developed, pending final validation.
 - [Bayesian review](research_qa/skill_grades/CHECKPOINT_20261214_BAYES_REVIEW.md) 2cec23b. All 111,740 grade cells passed. Keep current formulas.
 - [Further validation](research_qa/skill_grades/CHECKPOINT_20261214_WINDOWS.md) f34c338. Retain current grades. All 12 defensive and rebounding band comparisons ordered.
-- Next task — replay frozen offensive and Synergy grades on the next independent matched shot and action window.
+- [National grade review](research_qa/skill_grades/CHECKPOINT_20261214_NATIONAL.md) 5710d62. All 20 reviewed. No release. Independent shot/action replay and daily refresh checks remain open.
+- Next task — audit common-scale calibration for Screening & Rolling, Perimeter Defense and Interior Defense by exposure.
