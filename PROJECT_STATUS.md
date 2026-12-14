@@ -26,4 +26,5 @@ Updated 2026-12-14. Read this file and [AGENTS.md](AGENTS.md) on research-skill-
 - [Bayesian review](research_qa/skill_grades/CHECKPOINT_20261214_BAYES_REVIEW.md) 2cec23b. All 111,740 grade cells passed. Keep current formulas.
 - [Further validation](research_qa/skill_grades/CHECKPOINT_20261214_WINDOWS.md) f34c338. Retain current grades. All 12 defensive and rebounding band comparisons ordered.
 - [National grade review](research_qa/skill_grades/CHECKPOINT_20261214_NATIONAL.md) 5710d62. All 20 reviewed. No release. Independent shot/action replay and daily refresh checks remain open.
-- Next task — audit common-scale calibration for Screening & Rolling, Perimeter Defense and Interior Defense by exposure.
+- [Scale and Bayesian review](research_qa/skill_grades/CHECKPOINT_20261214_SCALE.md) 3721751. Moderate display candidates only. Preserve current forecasts.
+- Next task — dry-run daily refresh with frozen candidates and benchmarks, including delayed inputs and repeatability.

@@ -4,6 +4,7 @@ Updated 2026-12-14. [Full-roster Shooting and Threat v0.5](research_qa/skill_gra
 [First national comparison](research_qa/skill_grades/CHECKPOINT_20261214_BAYES_REVIEW.md) completed 2026-12-14. Keep the current grades pending multi-window validation.
 [Further validation](research_qa/skill_grades/CHECKPOINT_20261214_WINDOWS.md) retains current grades and isolates two component candidates.
 [National basketball review](research_qa/skill_grades/CHECKPOINT_20261214_NATIONAL.md) covers all 20 grades and flags three compressed scales.
+[Scale and Bayesian review](research_qa/skill_grades/CHECKPOINT_20261214_SCALE.md) retains forecast models and adds three moderate display candidates.
 
 Review all 20 skills and their components with hierarchical empirical Bayes models. Learn priors and stabilization rates from historical data available before each cutoff. Compare with current versions on later games, including transfers, newcomers, low minutes, sparse opportunities and high minutes with little usage. Distinguish missing coverage from observed low usage. Preserve a common DI scale and a grade for every player. Check calibration, stability and daily refresh behavior before release.
 
