@@ -1,0 +1,30 @@
+{
+  "offense": {
+    "spot_up": "Spot-Up",
+    "pnr_handler": "PnR Handler",
+    "driver": "Driver",
+    "offensive_rebounder": "Off. Rebounder",
+    "roller": "Roller",
+    "movement_shooter": "Movement Shooter",
+    "iso": "Iso",
+    "popper": "Popper",
+    "cutter": "Cutter",
+    "post": "Post"
+  },
+  "creation": {
+    "primary": "Primary",
+    "secondary": "Secondary",
+    "off_ball": "Off-Ball"
+  },
+  "matchup": {
+    "guard": "Guard",
+    "wing": "Wing",
+    "big": "Big"
+  },
+  "tags": {
+    "scoring_guard": "Scoring Guard",
+    "connector": "Connector",
+    "facilitating_big": "Passing Big",
+    "frequent_screens": "Faces Screens Often"
+  }
+}

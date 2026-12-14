@@ -72,3 +72,5 @@ def run(d):
 if __name__=='__main__':
     d=Path(sys.argv[1])
     run(d).to_json(d/'roles03.private.json',orient='index')
+    from role_export import export
+    export(d)
