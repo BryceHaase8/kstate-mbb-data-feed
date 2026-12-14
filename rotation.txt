@@ -1,0 +1,67 @@
+  let roles=null,current=[], selected='', expanded=false, mount;
+  const escape=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+  function rotation(){
+    if(!mount?.isConnected)return;
+    const rows=current.map(({entry,player,position})=>{
+      const id=playerKey(player);
+      return {id,name:player.name,pos:position,min:Number(entry.minutes),g:latest?.grades[id],r:roles?.players[id]};
+    }).filter(x=>x.min>0).sort((a,b)=>b.min-a.min);
+    const sum=a=>a.reduce((s,p)=>s+p.min,0);
+    const graded=rows.filter(p=>p.g),total=sum(rows),used=sum(graded);
+    const absent=rows.filter(x=>!x.g);
+    let html='<div class="rs-head"><h3>Team Strengths</h3><b>'+used+' / '+total+' min graded</b></div>';
+    if(!total){mount.innerHTML=html+'Assign minutes to see the rotation’s grades and roles.';return;}
+    html+='<div class="rs-note">Minutes-weighted averages · 0–100 · '+(latest?'Grades through '+latest.through:'Grades unavailable')+
+      (roles?' · Roles through '+roles.through:' · Roles unavailable')+'</div>';
+    if(total!==200)html+='<p>'+total+' of 200 minutes assigned. Averages reflect the current allocation.</p>';
+    if(absent.length)html+='<p>Excluded from averages · '+absent.map(p=>escape(p.name)+' ('+p.min+'m)').join(', ')+'</p>';
+    if(used){
+      html+='<div class="rs-grid">';
+      cards.forEach((group,i)=>{
+        html+='<div><h4>'+group+'</h4>';
+        for(const j of order.slice(i*5,i*5+5)){
+          const k=keys[j],v=Math.round(graded.reduce((s,p)=>s+p.min*p.g[k],0)/used);
+          html+='<button type="button" data-rskill="'+k+'" aria-pressed="'+(k===selected)+'"><span>'+labels[j]+'</span><b style="border-color:'+root.PortalPerformanceColors.color(v)+'">'+v+'</b></button>';
+        }
+        html+='</div>';
+      });
+      html+='</div><small>Select a skill to compare player grades below.</small>';
+    }
+    const sort=used&&selected;
+    if(sort)rows.sort((a,b)=>(b.g?.[sort]??-1)-(a.g?.[sort]??-1));
+    html+='<details '+(expanded?'open':'')+'><summary>Rotation & roles · '+rows.length+(sort?' · '+labels[keys.indexOf(sort)]:'')+'</summary>';
+    for(const p of rows){
+      const r=p.r;
+      const line=r?root.PortalPlayerArchetypes.parts(r).join(' · '):'';
+      html+='<div class="rs-player"><div><strong>'+escape(p.name)+'</strong> · '+escape(p.pos)+' · '+p.min+'m<div class="rs-note">'+(line||'No role available')+'</div></div>'+(sort?'<b>'+(p.g?.[sort]??'—')+'</b>':'')+'</div>';
+    }
+    mount.innerHTML=html+'</details>';
+    const d=mount.querySelector('details');
+    d.ontoggle=()=>{if(d.isConnected)expanded=d.open;};
+  }
+  function attach(container,items){
+    current=items;
+    mount=document.createElement('section');
+    mount.className='rs-panel';
+    container.prepend(mount);
+    mount.onclick=e=>{
+      const btn=e.target.closest('[data-rskill]');
+      if(!btn)return;
+      selected=btn.dataset.rskill===selected?'':btn.dataset.rskill;
+      expanded=true;
+      rotation();
+      mount.querySelector('[data-rskill="'+btn.dataset.rskill+'"]')?.focus({preventScroll:true});
+    };
+    rotation();
+    updateRotation();
+  }
+  function updateRotation(){
+    if(!mount?.isConnected||!mount.getClientRects().length||document.hidden)return;
+    const g=latest,r=roles;
+    refresh().then(()=>{if(g!==latest)rotation();});
+    root.PortalPlayerArchetypes.refresh().then(b=>{if(b&&r!==b){roles=b;rotation();}});
+  }
+  if(root.document){
+    root.setInterval(updateRotation,60000);
+    document.addEventListener('visibilitychange',updateRotation);
+  }
