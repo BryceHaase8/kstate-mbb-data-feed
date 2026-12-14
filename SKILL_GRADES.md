@@ -1,5 +1,6 @@
 # Skill Grades — methodology and implementation status
 Updated 2026-12-14. [Full-roster Shooting and Threat v0.5](research_qa/skill_grades/CHECKPOINT_20261213_SHOOTING_V05.md) supersedes earlier eligibility gates. Both grades cover all DI players with separate evidence flags. Research only.
+[Website staging handoff and refresh replay](research_qa/skill_grades/CHECKPOINT_20261214_REFRESH.md). Freeze the three moderate scales for private staging. No live deployment or scheduled job.
 ## Required final validation after grade 20
 [First national comparison](research_qa/skill_grades/CHECKPOINT_20261214_BAYES_REVIEW.md) completed 2026-12-14. Keep the current grades pending multi-window validation.
 [Further validation](research_qa/skill_grades/CHECKPOINT_20261214_WINDOWS.md) retains current grades and isolates two component candidates.

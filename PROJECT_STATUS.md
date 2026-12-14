@@ -27,4 +27,5 @@ Updated 2026-12-14. Read this file and [AGENTS.md](AGENTS.md) on research-skill-
 - [Further validation](research_qa/skill_grades/CHECKPOINT_20261214_WINDOWS.md) f34c338. Retain current grades. All 12 defensive and rebounding band comparisons ordered.
 - [National grade review](research_qa/skill_grades/CHECKPOINT_20261214_NATIONAL.md) 5710d62. All 20 reviewed. No release. Independent shot/action replay and daily refresh checks remain open.
 - [Scale and Bayesian review](research_qa/skill_grades/CHECKPOINT_20261214_SCALE.md) 3721751. Moderate display candidates only. Preserve current forecasts.
-- Next task — dry-run daily refresh with frozen candidates and benchmarks, including delayed inputs and repeatability.
+- [Private staging handoff](research_qa/skill_grades/CHECKPOINT_20261214_REFRESH.md) 617d748. Archived replay passed. Live scheduling remains untested.
+- Next task — private website staging in ChatGPT, including staff access and grade-only roster joins.
