@@ -4,7 +4,7 @@ const {readGit}=require('./national_run.cjs'),audit=require('./synergy_audit.cjs
 const aliases=require('./team_aliases.cjs'),pbp=require('./pbp_extract.cjs');
 const {snapshots}=require('./shot_context_data.cjs');
 const paths={drive:'Drives/All Drives',pick:'Ball Screen Handler/All PnR',post:'Post Ups/All Posts'};
-function load(root,syn,observer={}){
+function load(root,syn,observer={},versions=[snapshots[0],snapshots.at(-1)]){
  const ep=file=>JSON.parse(readGit(root,'f83b6961d06270bcdd20068c131fa5a612df60ce',file).text);
  const roster=ep('data/roster_2027_advanced.json');
  const idx=aliases.aliasIndex(roster,2027,audit.indexRoster,aliases.aliases,audit.norm);
@@ -28,7 +28,7 @@ function load(root,syn,observer={}){
    observer.game?.(p,r);
   }
  }
- for(const v of [snapshots[0],snapshots.at(-1)])for(const [role,name] of Object.entries(paths)){
+ for(const v of versions)for(const [role,name] of Object.entries(paths)){
   const file='Player Offense/'+name+'.csv';
   const {rows}=require('./synergy_extract.cjs').extractReport(readGit(syn,v.pin,file).text,file,idx,2027,audit);
   for(const r of rows){
