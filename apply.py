@@ -64,7 +64,7 @@ with zipfile.ZipFile(sys.argv[1]) as src:
     Object.assign(result,{adjO,adjD,adjem,adjORank:DailyRotation.rank(adjO,'adjO'),adjDRank:DailyRotation.rank(adjD,'adjD'),adjemRank:DailyRotation.rank(adjem,'adjEM')});
     if(Object.values(scheduleIds).every(id=>b.teams[id])){
       const sim=rosterMonteCarloProjection(active,null,adjO,adjD);
-      Object.assign(result,{simulationProjection:sim,ncaaOdds:sim.ncaaOdds,projectedWab:sim.mean,expectedWins:sim.expectedWins,wabCutoff:sim.cutoff});
+      Object.assign(result,{simulationProjection:sim,bid:rosterBidEstimate(adjem),ncaaOdds:rosterBidEstimate(adjem).total,wabChance:sim.ncaaOdds,projectedWab:sim.mean,expectedWins:sim.expectedWins,wabCutoff:sim.cutoff});
     }
   }
 ''')
@@ -76,9 +76,13 @@ with zipfile.ZipFile(sys.argv[1]) as src:
       ${summaryMetric("Offense Rank",metrics.incompleteProjection?'—':nationalRankDisplay(metrics.adjORank)+' · '+formatDecimal(metrics.adjO)+' AdjO')}
       ${summaryMetric("Defense Rank",metrics.incompleteProjection?'—':nationalRankDisplay(metrics.adjDRank)+' · '+formatDecimal(metrics.adjD)+' AdjD')}
       ${summaryMetric("Projected WAB",ready?formatSignedDecimal(metrics.projectedWab):'—',projectionTone)}
-      ${summaryMetric("Chance of WAB ≥ 0",ready?formatOdds(metrics.ncaaOdds):'—',oddsTone)}
+      ${summaryMetric("NCAA Tournament · Est.",ready?bidDisplay(metrics.ncaaOdds):'—',oddsTone)}
     </div>
-    <p class="roster-scenario-note">2026–27 Kansas State schedule · Full-season simulation · ${DailyRotation.data?'ESPN games through '+DailyRotation.data.through:'Waiting for current game data'}${DailyRotation.error?' · Update unavailable':''} · WAB compares wins with the current No. 51 team. This measures bubble performance, not NCAA selection odds. Up to 40 unverified minutes use the DI average.</p>
+    <p class="roster-scenario-note">2026–27 Kansas State schedule · Full-season simulation · ${DailyRotation.data?'ESPN games through '+DailyRotation.data.through:'Waiting for current game data'}${DailyRotation.error?' · Update unavailable':''} · WAB compares wins with the current No. 51 team. Chance of WAB ≥ 0 · ${ready?formatOdds(metrics.wabChance):'—'}. Up to 40 unverified minutes use the DI average.</p>
+    ${ready?`<details class="roster-scenario-note"><summary>How the NCAA estimate works</summary>
+    <p>Big 12 tournament title · ${bidDisplay(metrics.bid.automatic)} &nbsp; At-large bid without the title · ${bidDisplay(metrics.bid.atLarge)}. Each is a share of all outcomes. Rounding may affect the sum.</p>
+    <p>Estimated from projected efficiency margin and 2023–26 major-conference results. Assumes K-State is eligible. This full-season estimate does not use a live résumé or committee rankings.</p>
+    <p>2027 field · 32 automatic and 44 at-large bids. Expansion is untested. With no extra bids going to comparable leagues the estimate is ${bidDisplay(metrics.bid.historical)}. With all extra bids it is ${bidDisplay(metrics.bid.allExtra)}. The headline assumes 11 of every 16 extra bids go to those leagues.</p></details>`:''}
     <div>
 ''')
     splice('  if (metrics.incompleteProjection) warnings.push','  if (metrics.nil >', '''  if(metrics.invalid)warnings.push('Check for missing or duplicate players. Assign 0–40 minutes per player and exactly 200 total.');
@@ -100,7 +104,7 @@ with zipfile.ZipFile(sys.argv[1]) as src:
     for name in ['app.js','skill-grades.js','player-archetypes.js','roster-team-profile.js']:
         marker='src="'+name
         prefix,rest=html.split(marker)
-        html=prefix+marker+'?rotation=6'+('&'+rest[1:] if rest.startswith('?') else rest)
+        html=prefix+marker+'?rotation=7'+('&'+rest[1:] if rest.startswith('?') else rest)
     profile=src.read('roster-team-profile.js').decode()
     profile=profile[:profile.index('    return `<div class="roster-profile-compact-head">')]+'    return `'+profile[profile.index('<div class="roster-profile-compact-head roster-finance-title">'):]
     app=app.replace('const tournamentWabBaseline = window.TOURNAMENT_WAB_BASELINE || {};','const tournamentWabBaseline = {summary:{selectionWabCutoff:0},bubbleReferenceRank:51};')
@@ -143,6 +147,7 @@ with zipfile.ZipFile(sys.argv[1]) as src:
     const weighted=k=>active.reduce""")
     grades=change(src.read('skill-grades.js').decode(),'  root.PortalSkillGrades=Object.freeze({render,',(base/'overlap.js').read_text()+(base/'fit.txt').read_text()+(base/'rotation.txt').read_text()+'  root.PortalSkillGrades=Object.freeze({attach,render,')
     roles=change(src.read('player-archetypes.js').decode(),'Object.freeze({render,valid,parts,check})','Object.freeze({refresh,render,valid,parts,check})')
+    app=change(app,'function renderRosterSummary() {',(base/'bid.js').read_text()+'function renderRosterSummary() {')
     updates={'app.js':app.encode(),'index.html':html.encode(),'skill-grades.js':grades.encode(),'player-archetypes.js':roles.encode(),'roster-team-profile.js':profile.encode(),'daily.js':(base/'daily.js').read_bytes(),'rotation.css':(base/'rotation.css').read_bytes()}
     with zipfile.ZipFile(sys.argv[2],'x',zipfile.ZIP_DEFLATED) as dst:
         for name in src.namelist():

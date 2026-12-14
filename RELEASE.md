@@ -1,3 +1,5 @@
+> Update — [The separate NCAA estimate](TOURNAMENT.md) is now in staging. The WAB threshold remains a schedule measure.
+
 # Roster projection staging review · December 14, 2026
 
 Use Build.html with the original Portal_V8_ARCHETYPES_TRAITS_TEST.zip. Browser and Python installers produced matching contents for all 440 files. Keep the generated site private.

@@ -1,3 +1,5 @@
+[Current NCAA Tournament estimate and validation](TOURNAMENT.md)
+
 [Staging results and tournament benchmark](RELEASE.md)
 
 [Release checklist and future recruiting fit](ROADMAP.md)
@@ -51,11 +53,11 @@ Each player's offense and defense start from the source team's adjusted efficien
 
 Auto-fill uses translated minutes for incoming players and observed minutes plus production for incumbents. Manual scenarios allow up to 40 unverified minutes at league average with a warning. More than 40 missing minutes or a rotation outside 200 total and 40 per player pauses projections. No stored BPR, recruiting score, staff rating, NIL estimate or old opponent ratings enter the new forecast. Existing descriptive metrics elsewhere remain distinct.
 
-The 10,000 simulations use the included full-season schedule, current opponent estimates, performance variation and the current No. 51 team as a bubble benchmark. WAB ≥ 0 is a threshold frequency. NCAA selection probabilities, remaining-season predictions and transfer-specific calibration remain out of scope for this experiment.
+The 10,000 simulations use the included full-season schedule, current opponent estimates, performance variation and the current No. 51 team as a bubble benchmark. WAB ≥ 0 is a threshold frequency. The separate tournament estimate is described in TOURNAMENT.md.
 
 ## Checks
 
-With the December 13 archive, the model retained 1,848 games, 365 teams and 5,119 players with usable minutes. A December 5 cutoff predicted 208 of 277 subsequent DI game winners through December 13. Brier loss was 0.160 vs 0.211 for venue alone. This small retrospective check tests team strength only. Additional held-out seasons and selection validation remain outstanding.
+With the December 13 archive, the model retained 1,848 games, 365 teams and 5,119 players with usable minutes. A December 5 cutoff predicted 208 of 277 subsequent DI game winners through December 13. Brier loss was 0.160 vs 0.211 for venue alone. This small retrospective check tests team strength only. Expanded-field validation remains outstanding.
 
 Run node PATH/validate.cjs from a fixture directory containing rosterlive (the fast 2027 roster JSON) and public/portal_game_logs_2027 for the December 13 snapshot. Checked date advancement with unchanged minutes, interrupted load, recovery and rollback. Chromium checks used captured feeds and the embedded grade backup. Checked 20 grades, drilldown, missing player minutes, zero minutes, 200-minute auto-fill and roster reordering. Live scheduled grade and role publication remains unverified.
 
