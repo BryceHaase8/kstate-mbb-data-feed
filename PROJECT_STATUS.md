@@ -28,5 +28,5 @@ Updated 2026-12-14. Read this file and [AGENTS.md](AGENTS.md) on research-skill-
 - [National grade review](research_qa/skill_grades/CHECKPOINT_20261214_NATIONAL.md) 5710d62. All 20 reviewed. No release. Independent shot/action replay and daily refresh checks remain open.
 - [Scale and Bayesian review](research_qa/skill_grades/CHECKPOINT_20261214_SCALE.md) 3721751. Moderate display candidates only. Preserve current forecasts.
 - [Private staging handoff](research_qa/skill_grades/CHECKPOINT_20261214_REFRESH.md) 617d748. Archived replay passed. Live scheduling remains untested.
-- [Connected V8 grade feed](research_qa/skill_grades/CHECKPOINT_20261214_CONNECTED.md) dc808a9. 5,595 players verified. Next task — activate PR 35 after approval and verify the next hosted publication.
-- [Website roles v1](research_qa/skill_grades/ROLE_WEBSITE.md) 83fcfac. Next task — stage the role feed and verify roster joins and labels.
+- [Connected V8 grade feed](research_qa/skill_grades/CHECKPOINT_20261214_CONNECTED.md) dc808a9. 5,595 players verified. PR 35 merged. Hosted refresh unverified.
+- [Connected role feed](research_qa/skill_grades/ROLE_WEBSITE.md) 72bd034. Next task — activate PR 36 after approval and verify hosted publication.
