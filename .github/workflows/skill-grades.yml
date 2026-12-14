@@ -40,7 +40,8 @@ jobs:
           git -C espn fetch -q --depth=1 origin f83b6961d06270bcdd20068c131fa5a612df60ce
           git -C syn fetch -q --depth=1 origin cd146cfaa274c3e3bba2c4c3067eae1fa1b21dff d38a5bdf82c9f00fb18b07d4f9dc1ed2e08a2db1 c0efe5f9223b52dedc66060a86fdbd369d82bba5 e4d71d726cb5a88cef166ea96064e8c9bde6547c e006e239741996346332f9e7346333bb2e419d51
           cd "$GITHUB_WORKSPACE/research_qa/skill_grades"
-          python daily_publish.py "$RUNNER_TEMP/espn" "$RUNNER_TEMP/syn" HEAD HEAD "$roster" "$RUNNER_TEMP/feed/grades.json"
+          synpin=$(git -C "$RUNNER_TEMP/syn" rev-parse --verify "HEAD^{commit}")
+          python daily_publish.py "$RUNNER_TEMP/espn" "$RUNNER_TEMP/syn" HEAD "$synpin" "$roster" "$RUNNER_TEMP/feed/grades.json"
       - uses: actions/upload-artifact@v4
         with:
           name: grade-only
@@ -48,6 +49,7 @@ jobs:
           if-no-files-found: error
           retention-days: 1
   publish:
+    if: github.ref == 'refs/heads/main'
     needs: calculate
     runs-on: ubuntu-latest
     permissions:
