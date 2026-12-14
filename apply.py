@@ -89,18 +89,18 @@ with zipfile.ZipFile(sys.argv[1]) as src:
   const projection = seasonScheduleProjection(metrics);""")
     splice('function rosterMinuteScore(', 'function belmontRankMinuteTarget(','''function rosterMinuteScore(player){
       const p=DailyRotation.player(player);
-      return p?Math.max(1,p.mpg*clamp(1+(p.o+p.d)/12,.6,1.4)):1;
+      return p?.transfer?Math.max(1,p.mpg):p?Math.max(1,p.mpg*clamp(1+(p.o+p.d)/12,.6,1.4)):1;
     }
     ''')
     app=change(app,'function autoFillRosterMinutes() {',"""function autoFillRosterMinutes() {
   if(!DailyRotation.data){void DailyRotation.refresh();toast('Waiting for verified game data.');return;}""")
-    html=change(html,'</head>','<link rel="stylesheet" href="rotation.css?v=2">\n<script defer src="daily.js?v=2"></script></head>')
-    html=html.replace('<script defer src="daily.js?v=2"></script>','')
-    html=change(html,'<script src="app.js','<script src="daily.js?v=2"></script>\n  <script src="app.js')
+    html=change(html,'</head>','<link rel="stylesheet" href="rotation.css?v=3">\n<script defer src="daily.js?v=3"></script></head>')
+    html=html.replace('<script defer src="daily.js?v=3"></script>','')
+    html=change(html,'<script src="app.js','<script src="daily.js?v=3"></script>\n  <script src="app.js')
     for name in ['app.js','skill-grades.js','player-archetypes.js','roster-team-profile.js']:
         marker='src="'+name
         prefix,rest=html.split(marker)
-        html=prefix+marker+'?rotation=2'+('&'+rest[1:] if rest.startswith('?') else rest)
+        html=prefix+marker+'?rotation=3'+('&'+rest[1:] if rest.startswith('?') else rest)
     profile=src.read('roster-team-profile.js').decode()
     profile=profile[:profile.index('    return `<div class="roster-profile-compact-head">')]+'    return `'+profile[profile.index('<div class="roster-profile-compact-head roster-finance-title">'):]
     app=app.replace('const tournamentWabBaseline = window.TOURNAMENT_WAB_BASELINE || {};','const tournamentWabBaseline = {summary:{selectionWabCutoff:0},bubbleReferenceRank:51};')

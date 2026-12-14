@@ -4,7 +4,7 @@
     if(!mount?.isConnected)return;
     const rows=current.map(({entry,player,position})=>{
       const id=playerKey(player);
-      return {id,name:player.name,pos:position,min:Number(entry.minutes),g:latest?.grades[id],r:roles?.players[id]};
+      return {id,estimate:root.DailyRotation.player(player),name:player.name,pos:position,min:Number(entry.minutes),g:latest?.grades[id],r:roles?.players[id]};
     }).filter(x=>x.min>0).sort((a,b)=>b.min-a.min);
     const sum=a=>a.reduce((s,p)=>s+p.min,0);
     const graded=rows.filter(p=>p.g),total=sum(rows),used=sum(graded);
@@ -29,11 +29,15 @@
     }
     const sort=used&&selected;
     if(sort)rows.sort((a,b)=>(b.g?.[sort]??-1)-(a.g?.[sort]??-1));
+    if(rows.some(p=>p.estimate?.transfer))html+='<p class="rs-note">Transfer estimates use current DI games and program strength. Estimated MPG guides auto-fill. Assigned minutes drive the scenario. Positive values help on both ends.</p>';
     html+='<details '+(expanded?'open':'')+'><summary>Rotation & roles · '+rows.length+(sort?' · '+labels[keys.indexOf(sort)]:'')+'</summary>';
     for(const p of rows){
       const r=p.r;
       const line=r?root.PortalPlayerArchetypes.parts(r).join(' · '):'';
-      html+='<div class="rs-player"><div><strong>'+escape(p.name)+'</strong> · '+escape(p.pos)+' · '+p.min+'m<div class="rs-note">'+(line||'No role available')+'</div></div>'+(sort?'<b>'+(p.g?.[sort]??'—')+'</b>':'')+'</div>';
+      const v=p.estimate;
+      const signed=n=>(n>0?'+':'')+n.toFixed(1);
+      const detail=v?.transfer?'<div class="rs-projection">K-State estimate · '+v.mpg.toFixed(1)+' MPG (from '+v.sourceMpg.toFixed(1)+') · Off '+signed(v.o)+' · Def '+signed(v.d)+'</div>':'';
+      html+='<div class="rs-player"><div><strong>'+escape(p.name)+'</strong> · '+escape(p.pos)+' · '+p.min+'m<div class="rs-note">'+(line||'No role available')+'</div>'+detail+'</div>'+(sort?'<b>'+(p.g?.[sort]??'—')+'</b>':'')+'</div>';
     }
     mount.innerHTML=html+'</details>';
     const d=mount.querySelector('details');

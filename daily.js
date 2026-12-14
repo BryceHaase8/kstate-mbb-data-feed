@@ -2,13 +2,13 @@
 (function(root){
 'use strict';
 const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
-function build(shards,teams,through){
+function build(shards,teams,through,year=2027){
   const byName=new Map(Object.entries(teams).map(([id,n])=>[n,id]));
   const games=new Map(), people={};
   for(const shard of shards)for(const [id,rows] of Object.entries(shard.players)){
     for(const r of rows){
       const [season,g,date,name,opp,site,score,against]=r,t=byName.get(name),u=byName.get(opp);
-      if(!t||!u||season!==2027||date>through)continue;
+      if(!t||!u||season!==year||date>through)continue;
       if(!games.has(g))games.set(g,new Map());
       const game=games.get(g);
       if(!game.has(t))game.set(t,{t,u,score,against,site,rows:new Map()});
@@ -62,7 +62,7 @@ function build(shards,teams,through){
     for(const [id,p] of Object.entries(x.players)){
       if(!p.min)continue;
       const w=p.min/(p.min+120);
-      people[id+':'+t]={o:(x.adjO-avg)*w/(5*scale)+p.o,d:(avg-x.adjD)*w/(5*scale)+p.d,mpg:p.min/p.gp,min:p.min,sd:2.3-1.4*w};
+      people[id+':'+t]={soloO:p.o,soloD:p.d,o:(x.adjO-avg)*w/(5*scale)+p.o,d:(avg-x.adjD)*w/(5*scale)+p.d,mpg:p.min/p.gp,min:p.min,sd:2.3-1.4*w};
     }
     x.adjEM=x.adjO-x.adjD;
     delete x.players;delete x.rows;
@@ -70,12 +70,25 @@ function build(shards,teams,through){
   list.sort((a,b)=>b.adjEM-a.adjEM).forEach((x,i)=>x.rank=i+1);
   return {teams:teamsById,people,avg,through,games:sides.length/2};
 }
+// Transfer projection for a known destination. Use only source-date information.
+// Preserve source values separately so repeated renders never compound a translation.
+function translate(p,source,dest,avg){
+  if(!p||!source||!dest||source===dest)return p;
+  const w=p.min/(p.min+150), gap=source.adjEM-dest.adjEM;
+  const so=(source.adjO-avg)/5,sd=(avg-source.adjD)/5;
+  const to=(dest.adjO-avg)/5,td=(avg-dest.adjD)/5;
+  const o=.4*p.soloO+.3*p.soloD+.2*so+.1*sd+.35*to+.15*td+.8*(w-.55);
+  const d=.1*p.soloO+.7*p.soloD+.1*so+.2*sd+.15*to+.35*td+.4*(w-.55);
+  const mpg=Math.min(40,Math.max(0,20+.48*(p.mpg-18)+.30*gap));
+  return {...p,o,d,mpg,sourceMpg:p.mpg,transfer:true,sd:Math.max(1.8,p.sd)};
+}
+build.translate=translate;
 if(typeof module!=='undefined'){module.exports=build;return;}
 let data=null,loading=false,next=0,error=false;
-const key='v8-daily-rotation-3';
+const key='v8-daily-rotation-4';
 function accept(b){
   if(!b||!Number.isFinite(b.avg)||!/^202[67]-\d\d-\d\d$/.test(b.through)||Object.keys(b.teams).length<330||Object.keys(b.people).length<3500)return false;
-  if(!Object.values(b.people).every(p=>[p.o,p.d,p.sd,p.mpg].every(Number.isFinite)&&p.sd>0)||
+  if(!Object.values(b.people).every(p=>[p.o,p.d,p.sd,p.mpg,p.soloO,p.soloD,p.min].every(Number.isFinite)&&p.sd>0)||
     !Object.values(b.teams).every(t=>[t.adjO,t.adjD,t.adjEM,t.rank].every(Number.isFinite)))return false;
   if(data&&(b.through<data.through||b.stamp<data.stamp))return false;
   data=b;return true;
@@ -114,7 +127,11 @@ async function refresh(){
   finally{loading=false;if(activeTab==='roster-tool'){rosterMetricsCache.key='';renderRosterTool()}}
 }
 root.DailyRotation={get data(){return data},get error(){return error},refresh,
-  player(p){return data?.people[PortalSkillGrades.playerKey(p)]||null},
+  player(p){
+    const id=PortalSkillGrades.playerKey(p);
+    if(!data||!id||!data.teams[2306])return null;
+    return translate(data.people[id],data.teams[id.split(':')[1]],data.teams[2306],data.avg)||null;
+  },
   rank(v,k){return data?1+Object.entries(data.teams).filter(([id,x])=>id!=='2306'&&(k==='adjD'?x[k]<v:x[k]>v)).length:null}
 };
 setInterval(refresh,60000);
