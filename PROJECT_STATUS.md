@@ -28,5 +28,5 @@ Updated 2026-12-14. Read this file and [AGENTS.md](AGENTS.md) on research-skill-
 - [National grade review](research_qa/skill_grades/CHECKPOINT_20261214_NATIONAL.md) 5710d62. All 20 reviewed. No release. Independent shot/action replay and daily refresh checks remain open.
 - [Scale and Bayesian review](research_qa/skill_grades/CHECKPOINT_20261214_SCALE.md) 3721751. Moderate display candidates only. Preserve current forecasts.
 - [Private staging handoff](research_qa/skill_grades/CHECKPOINT_20261214_REFRESH.md) 617d748. Archived replay passed. Live scheduling remains untested.
-- Next task — private website staging in ChatGPT, including staff access and grade-only roster joins.
+- [Connected V8 grade feed](research_qa/skill_grades/CHECKPOINT_20261214_CONNECTED.md) dc808a9. 5,595 players verified. Next task — activate PR 35 after approval and verify the next hosted publication.
 - [Offensive role pilot v0.2](research_qa/skill_grades/CHECKPOINT_20261214_ROLES_V02.md) b941b1b. Next research task — compare independent staff film labels with frozen assignments.
