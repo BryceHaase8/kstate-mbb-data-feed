@@ -1,15 +1,15 @@
 {
   "directory_teams": 298,
   "validated": 275,
-  "reported_players": 4042,
-  "roster_only": 629,
+  "reported_players": 4044,
+  "roster_only": 627,
   "roster_pages": 280,
   "split_players_gp_gs_unverified": 35,
   "refresh_attempted": 298,
-  "refresh_accepted": 247,
-  "refresh_held": 51,
-  "height_in_count": 3985,
-  "position_count": 4006,
-  "class_count": 3994,
-  "weight_lb_count": 2501
+  "refresh_accepted": 240,
+  "refresh_held": 58,
+  "height_in_count": 3987,
+  "position_count": 4008,
+  "class_count": 3996,
+  "weight_lb_count": 2503
 }

@@ -135,7 +135,7 @@ team_id,team,stats_url,roster_url,stats_status,roster_status,stat_players,roster
 1013,University of Charleston (West Virginia),https://www.ucgoldeneagles.com/sports/mens-basketball/stats/2026-27,https://www.ucgoldeneagles.com/sports/mens-basketball/roster/2026-27,validated,parsed,12,18,,,
 1015,Christian Brothers University,https://www.cbubucs.com/sports/mens-basketball/stats/2026-27,https://www.cbubucs.com/sports/mens-basketball/roster/2026-27,validated,parsed,15,19,,,
 1023,Coker University,https://www.cokercobras.com/sports/mens-basketball/stats/2026-27,https://www.cokercobras.com/sports/mens-basketball/roster/2026-27,failed,failed,0,0,405 Client Error: Not Allowed for url: https://www.cokercobras.com/robots.txt,405 Client Error: Not Allowed for url: https://www.cokercobras.com/robots.txt,
-1028,Concord University,https://www.cumountainlions.com/sports/mens-basketball/stats/2026-27,https://www.cumountainlions.com/sports/mens-basketball/roster/2026-27,validated,parsed,14,23,,,
+1028,Concord University,https://www.cumountainlions.com/sports/mens-basketball/stats/2026-27,https://www.cumountainlions.com/sports/mens-basketball/roster/2026-27,validated,parsed,16,23,,,
 1045,Dallas Baptist University,https://www.dbupatriots.com/sports/mens-basketball/stats/2026-27,https://www.dbupatriots.com/sports/mens-basketball/roster/2026-27,validated,parsed,13,16,,,
 1057,Drury University,https://www.drurypanthers.com/sports/mens-basketball/stats/2026-27,https://www.drurypanthers.com/sports/mens-basketball/roster/2026-27,validated,parsed,15,16,,,
 1059,D'Youville University,https://dyusaints.com/sports/mens-basketball/stats/2026-27,https://dyusaints.com/sports/mens-basketball/roster/2026-27,validated,parsed,12,16,,,
