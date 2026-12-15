@@ -12,7 +12,7 @@
     "roster_without_prior": 21,
     "no_prior_model": 0,
     "current_without_2027": 7754,
-    "bounded_relative_updates": 159,
+    "bounded_relative_updates": 165,
     "held_last_valid": 458
   },
   "d1QA": {
@@ -20,7 +20,7 @@
       "sourcePlayers": 5286,
       "verifiedD1Players": 4795,
       "playersWithNonD1": 2967,
-      "excludedNonD1PlayerGames": 5175
+      "excludedNonD1PlayerGames": 5209
     },
     "rejected": {
       "game_count_mismatch": 350,
@@ -31,7 +31,7 @@
     "policy": "complete_espn_box_D1_only_never_fuzzy_opponents"
   },
   "sha256": {
-    "factual": "22f1eee214f47069082cf9a3f19aa82aed6518174f3fc2612589a6113f071e4a",
+    "factual": "adefb6591ce929db3964fb2a45ca496b9733e8184efa78d9262575dcebc7cb80",
     "historicalTeam": "b15927171d62e48a8f175b96d6461dece650a946027accf856953bde5d44d77c",
     "currentTeam": "ed5134ff70b1d570b6d295dce53448d1dd1978f63c95df12db621329ee207b4b",
     "teamGames": null,
