@@ -19,8 +19,8 @@
     "summary": {
       "sourcePlayers": 5295,
       "verifiedD1Players": 4792,
-      "playersWithNonD1": 2985,
-      "excludedNonD1PlayerGames": 5333
+      "playersWithNonD1": 2987,
+      "excludedNonD1PlayerGames": 5344
     },
     "rejected": {
       "game_count_mismatch": 361,
@@ -31,9 +31,9 @@
     "policy": "complete_espn_box_D1_only_never_fuzzy_opponents"
   },
   "sha256": {
-    "factual": "b746dae9c00ac2b4151078752186bc1c7d1087c7fdd0a0c364cbe817cde105fc",
+    "factual": "84a93bcf31f4ef63fed4c46ba3f858dad1dc4deefe6b46191fd4a691bfa0a222",
     "historicalTeam": "b15927171d62e48a8f175b96d6461dece650a946027accf856953bde5d44d77c",
-    "currentTeam": "d8d1b465ab36bfc708e5302bcea5abe6244020470ebb9a0486ec53bb7a0cca9c",
+    "currentTeam": "1b7eadd5143a856e390a1dbeeed27d2f77df30e9e51e7192fb15121f9146812a",
     "teamGames": null,
     "model": "9f8072f47687f1bc6f13dc6c11a3c5375a3f817615b554c5d6ee7f07425b1cf3",
     "frozenPreseason": "b845bf430d62a8f12ca65afa8ea43419d8fd43e9ccb892f3dc90c191058b274f",
