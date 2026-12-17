@@ -71,7 +71,11 @@ def run(repo,syn,espn,synpin,rosterpin,feed):
     rev,day=select(repo,syn,espn,synpin)
     print('Selected',day,rev,synpin,flush=True)
     research=os.environ.get('OPPORTUNITY_RESEARCH')=='1'
-    if day<prev['through'] or (day==prev['through'] and not research):
+    mode=os.environ.get('OPPORTUNITY_MODE','off')
+    if mode not in ('off','publish','verify') or (research and mode!='off'):
+        raise ValueError('Invalid opportunity mode')
+    enabled=research or mode!='off'
+    if day<prev['through'] or (day==prev['through'] and not research and mode!='verify'):
         print('No newer aligned batch')
         return
     with tempfile.TemporaryDirectory() as tmp:
@@ -84,7 +88,7 @@ def run(repo,syn,espn,synpin,rosterpin,feed):
                 if p.wait():raise ValueError('Archive unavailable')
             (root/'scripts').mkdir()
             (root/'scripts/publish_2027_advanced.py').write_text(git(repo,'show',OLD+':scripts/publish_2027_advanced.py')+'\n')
-        if research:
+        if enabled:
             (new/'data/current_player_season_stats.csv').write_text(git(repo,'show',rev+':data/current_player_season_stats.csv')+'\n')
         verify(new,day)
         roster=read(repo,rosterpin,ROSTER)
@@ -92,6 +96,7 @@ def run(repo,syn,espn,synpin,rosterpin,feed):
         file.write_text(json.dumps(roster))
         tree=overlay(repo,rev,file)
         env=dict(os.environ,REPLAY_PRIVATE_DIR=str(d),OPENBLAS_NUM_THREADS='1',GRADE_ESPN=tree,GRADE_SYN=synpin,GRADE_DATE=day)
+        if enabled: env["OPPORTUNITY_RESEARCH"]="1"
         node=['node','--max-old-space-size=4800']
         def call(args,out=None):
             subprocess.run(args,env=env,check=True,stdout=out)
@@ -103,16 +108,22 @@ def run(repo,syn,espn,synpin,rosterpin,feed):
             call(node+['replay_score.cjs',d,group])
         call([sys.executable,'daily_defense.py',old,new,day,folder/'defense.json'])
         result=assemble(folder,roster,day,prev)
-        if research:
+        if enabled:
             from opportunity_preview import preview
-            if day==prev['through'] and result!=prev:
+            if research and day==prev['through'] and result!=prev:
                 raise ValueError('V1 replay differs from published snapshot')
             with (d/'sy.json').open('w') as out:
                 call(node+['opportunity_counts.cjs',folder,day],out)
             with (d/'opps.json').open('w') as out:
                 call([sys.executable,'opportunity_events.py',new],out)
-            # No production feed writes in research mode.
-            return preview(d,result)
+            candidate,full=preview(d,result)
+            if research:
+                return candidate,full
+            if mode=='verify' and day==prev['through']:
+                if candidate!=prev and result!=prev:
+                    raise ValueError('Unexpected same-date result')
+                print('Verified same-day replay', 'V2' if candidate==prev else 'V1')
+            result=candidate
         stage=feed.with_suffix('.tmp')
         stage.write_text(json.dumps(result,separators=(',',':')))
         stage.replace(feed)
