@@ -1,5 +1,6 @@
 # Skill Grades — methodology and implementation status
-[Opportunity review](research_qa/skill_grades/CHECKPOINT_OPPORTUNITY_V2.md) on skill-opportunity-v2. Private V2 replay, V1 remains live.
+[Battle pilot](research_qa/skill_grades/BATTLES_V01.md) on battle-grades-pilot. Five opportunity adjustments live via PR 38. Battle scores research only.
+[Opportunity review](research_qa/skill_grades/CHECKPOINT_OPPORTUNITY_V2.md) on skill-opportunity-v2. Historical V2 replay, superseded by PR 38.
 Updated 2026-12-14. [Full-roster Shooting and Threat v0.5](research_qa/skill_grades/CHECKPOINT_20261213_SHOOTING_V05.md) supersedes earlier eligibility gates. Both grades cover all DI players with separate evidence flags. Research only.
 [Connected grade feed and V8 patch](research_qa/skill_grades/CHECKPOINT_20261214_CONNECTED.md). Public numeric delivery approved. Supersedes the private fixture handoff for website access.
 [Two-way archetype pilot](research_qa/skill_grades/CHECKPOINT_20261214_ROLES_V03.md) adds defensive matchup roles to v0.2 offense. [Website IDs and labels](research_qa/skill_grades/ROLE_WEBSITE.md).
