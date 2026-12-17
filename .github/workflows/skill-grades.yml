@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: dc808a91c6029fef6e2f843d8d6e523cf14f0ed4
+          ref: 8aacd12652c21434b9a75ba87bea5bcd306f5ae8
           sparse-checkout: research_qa/skill_grades
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -25,6 +25,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Compute only from matched snapshots
+        env:
+          OPPORTUNITY_MODE: ${{ github.ref == 'refs/heads/main' && 'publish' || 'verify' }}
         shell: bash
         run: |
           set -euo pipefail
