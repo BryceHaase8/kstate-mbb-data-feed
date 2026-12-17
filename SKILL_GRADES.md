@@ -1,4 +1,5 @@
 # Skill Grades — methodology and implementation status
+[Possession Battle V1](research_qa/skill_grades/POSSESSION_V1.md) on battle-grades-pilot. One featured individual grade, two team metrics. Private scoring only.
 [Battle pilot](research_qa/skill_grades/BATTLES_V01.md) on battle-grades-pilot. Five opportunity adjustments live via PR 38. Battle scores research only.
 [Opportunity review](research_qa/skill_grades/CHECKPOINT_OPPORTUNITY_V2.md) on skill-opportunity-v2. Historical V2 replay, superseded by PR 38.
 Updated 2026-12-14. [Full-roster Shooting and Threat v0.5](research_qa/skill_grades/CHECKPOINT_20261213_SHOOTING_V05.md) supersedes earlier eligibility gates. Both grades cover all DI players with separate evidence flags. Research only.
