@@ -36,4 +36,4 @@ team_id,source,decision,records
 30051,/home/runner/work/_temp/dii-input/conference-current/conference_partial_players.csv,accepted,18
 30151,/home/runner/work/_temp/dii-input/conference-current/conference_partial_players.csv,accepted,14
 100,/home/runner/work/_temp/dii-input/conference-current/conference_partial_players.csv,accepted,17
-423,/home/runner/work/_temp/dii-input/conference-current/conference_partial_players.csv,accepted,11
+423,/home/runner/work/_temp/dii-input/conference-current/conference_partial_players.csv,count_regression,11
