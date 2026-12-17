@@ -28,10 +28,17 @@ if(group==='shots'){
  const frozen=panel.freezePanel(old);
  function score(x){
   const out={};
+  const prior=process.env.OPPORTUNITY_RESEARCH==='1'?require('./opportunity_shoot.cjs').fit(x.rows,x.roster):null;
+  const preview={};
   for(const r of panel.panel(x,frozen).rows){
    const q=pass.score(r,fit.models[r.skill][r.f]);
+   if(prior&&r.skill==='shooting'&&!r.date){
+    const value=q.value+prior.adjustment(r.k);
+    preview[r.k]=panel.rating(r.skill,value,archive.scales);
+   }
    (out[r.skill]??=[]).push({key:r.k,grade:panel.rating(r.skill,q.value,archive.scales)});
   }
+  if(prior)fs.writeFileSync(dir+'/refresh/'+(x===old?'before':'after')+'.json',JSON.stringify(preview),{mode:0o600});
   return out;
  }
  const a=score(old),fresh=load('pass',true);

@@ -1,4 +1,5 @@
 # Collective Portal Site — current development checkpoint
+[Opportunity review](research_qa/skill_grades/CHECKPOINT_OPPORTUNITY_V2.md) on skill-opportunity-v2. Private V2 replay, V1 remains live.
 Updated 2026-12-14. Read this file and [AGENTS.md](AGENTS.md) on research-skill-grades-20261212.
 - Active branch: research-skill-grades-20261212. Main unchanged; no merge/deploy without approval.
 - [Shooting and Threat v0.5](research_qa/skill_grades/CHECKPOINT_20261213_SHOOTING_V05.md) at c5355ad covers 5,587/5,587 DI profiles for both skills. Every prior grade preserved. 73 synthetic checks passed.

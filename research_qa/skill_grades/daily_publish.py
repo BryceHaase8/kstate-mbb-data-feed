@@ -70,7 +70,8 @@ def run(repo,syn,espn,synpin,rosterpin,feed):
     prev=json.loads(feed.read_text())
     rev,day=select(repo,syn,espn,synpin)
     print('Selected',day,rev,synpin,flush=True)
-    if day<=prev['through']:
+    research=os.environ.get('OPPORTUNITY_RESEARCH')=='1'
+    if day<prev['through'] or (day==prev['through'] and not research):
         print('No newer aligned batch')
         return
     with tempfile.TemporaryDirectory() as tmp:
@@ -83,6 +84,8 @@ def run(repo,syn,espn,synpin,rosterpin,feed):
                 if p.wait():raise ValueError('Archive unavailable')
             (root/'scripts').mkdir()
             (root/'scripts/publish_2027_advanced.py').write_text(git(repo,'show',OLD+':scripts/publish_2027_advanced.py')+'\n')
+        if research:
+            (new/'data/current_player_season_stats.csv').write_text(git(repo,'show',rev+':data/current_player_season_stats.csv')+'\n')
         verify(new,day)
         roster=read(repo,rosterpin,ROSTER)
         file=new/'data/roster_2027_advanced.json'
@@ -100,6 +103,16 @@ def run(repo,syn,espn,synpin,rosterpin,feed):
             call(node+['replay_score.cjs',d,group])
         call([sys.executable,'daily_defense.py',old,new,day,folder/'defense.json'])
         result=assemble(folder,roster,day,prev)
+        if research:
+            from opportunity_preview import preview
+            if day==prev['through'] and result!=prev:
+                raise ValueError('V1 replay differs from published snapshot')
+            with (d/'sy.json').open('w') as out:
+                call(node+['opportunity_counts.cjs',folder,day],out)
+            with (d/'opps.json').open('w') as out:
+                call([sys.executable,'opportunity_events.py',new],out)
+            # No production feed writes in research mode.
+            return preview(d,result)
         stage=feed.with_suffix('.tmp')
         stage.write_text(json.dumps(result,separators=(',',':')))
         stage.replace(feed)

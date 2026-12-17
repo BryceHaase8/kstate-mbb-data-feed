@@ -20,7 +20,7 @@ def staff(inputs, events):
     return out
 
 
-def logs(root, keys, future):
+def logs(root, keys, future, cutoff="2026-12-11", end="2026-12-12"):
     shots = defaultdict(list)
     for f in (root/'public/portal_shots_2027').glob('shots_*.json'):
         for i,rows in json.loads(f.read_text())['players'].items():
@@ -31,9 +31,9 @@ def logs(root, keys, future):
             if i not in keys:
                 continue
             for r in rows:
-                if (r[2]=='2026-12-12') != future:
+                if (r[2]>cutoff) != future or r[2]>end:
                     continue
-                assert r[2]<='2026-12-12'
+
                 idx,t,team = keys[i]
                 if team!=r[3]:
                     continue
@@ -42,10 +42,11 @@ def logs(root, keys, future):
                 yield idx,2 if future else int(r[2]>'2026-11-25'),r,s if ok else None
 
 
-def box(old,new,roster):
+def box(old,new,roster,cutoff='2026-12-11',end='2026-12-12'):
     keys={k.split(':')[0]:(i,k.split(':')[1],team) for i,(k,team) in enumerate(roster.items())}
     assert len(keys)==len(roster)
-    rows=list(logs(old,keys,False))+list(logs(new,keys,True))
+    rows=list(logs(old,keys,False,cutoff,end))
+    if new is not None: rows.extend(logs(new,keys,True,cutoff,end))
     zone=defaultdict(lambda:np.zeros(2))
     for _,d,_,s in rows:
         if d==0 and s:
