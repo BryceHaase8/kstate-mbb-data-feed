@@ -12,7 +12,7 @@
     "roster_without_prior": 22,
     "no_prior_model": 0,
     "current_without_2027": 7764,
-    "bounded_relative_updates": 171,
+    "bounded_relative_updates": 170,
     "held_last_valid": 473
   },
   "d1QA": {
@@ -31,9 +31,9 @@
     "policy": "complete_espn_box_D1_only_never_fuzzy_opponents"
   },
   "sha256": {
-    "factual": "cf2896d19cf8ea430a45b1d81a6f227c7a7e89e194ec46157d7757ae8d978c3d",
+    "factual": "33526b0c6770028f3eda9febf1dcf809bda22847bd2d6e0651fbbfd769e7107d",
     "historicalTeam": "b15927171d62e48a8f175b96d6461dece650a946027accf856953bde5d44d77c",
-    "currentTeam": "922b1efb97fb00097a8b299abcfd1931d7f314fb6d0c3dd7aadc06634e0a961f",
+    "currentTeam": "c2f71d1eb2436280f5ba8df07ce415c242167da038f28084b3194b4f7a651b4b",
     "teamGames": null,
     "model": "9f8072f47687f1bc6f13dc6c11a3c5375a3f817615b554c5d6ee7f07425b1cf3",
     "frozenPreseason": "b845bf430d62a8f12ca65afa8ea43419d8fd43e9ccb892f3dc90c191058b274f",
