@@ -1,0 +1,110 @@
+name: Refresh Player Profiles
+on:
+  push:
+    branches: [daily-profiles-v42]
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Refresh Possession Battle"]
+    branches: [main]
+    types: [completed]
+permissions:
+  contents: read
+concurrency:
+  group: publish-player-profiles
+  cancel-in-progress: false
+jobs:
+  calculate:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.compute.outputs.ready }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bb2b244f0fecd355d784a6667d4439a264625f49
+          sparse-checkout: research_qa/skill_grades
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compute only from matched snapshots
+        id: compute
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          python -m pip install pandas==2.2.3 numpy scipy scikit-learn
+          cd "$RUNNER_TEMP"
+          url=https://github.com/BryceHaase8/kstate-mbb-data-feed.git
+          export OPENBLAS_NUM_THREADS=1
+          git clone -q --depth=100 -b skill-grades-feed "$url" feed
+          git clone -q --no-checkout --depth=80 --filter=blob:none -b main "$url" espn
+          git clone -q --no-checkout --depth=60 https://github.com/BryceHaase8/synergy-data-feed.git syn
+          git -C espn fetch -q --depth=1 origin staging-seven-year-history-2027-roster-identity
+          roster=$(git -C espn rev-parse FETCH_HEAD)
+          git -C espn fetch -q --depth=1 origin f83b6961d06270bcdd20068c131fa5a612df60ce
+          git -C syn fetch -q --depth=1 origin e4d71d726cb5a88cef166ea96064e8c9bde6547c
+          mkdir result
+          cd "$GITHUB_WORKSPACE/research_qa/skill_grades"
+          python profile_stability_test.py
+          python profile_v4_test.py
+          python profile_publish.py "$RUNNER_TEMP/espn" "$RUNNER_TEMP/syn" "$RUNNER_TEMP/feed" "$roster" "$RUNNER_TEMP/result"
+          cd "$RUNNER_TEMP/result"
+          if test -f profiles.json; then
+            sha256sum profiles.json
+            echo 'ready=yes' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: steps.compute.outputs.ready == 'yes'
+        with:
+          name: profiles-only
+          path: |
+            ${{ runner.temp }}/result/profiles.json
+            ${{ runner.temp }}/result/pins
+          if-no-files-found: error
+          retention-days: 1
+  publish:
+    needs: calculate
+    if: github.ref == 'refs/heads/main' && needs.calculate.outputs.ready == 'yes'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: skill-grades-feed
+      - uses: actions/download-artifact@v4
+        with:
+          name: profiles-only
+          path: incoming
+      - name: Publish display fields only
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,re
+          from pathlib import Path
+          assert re.fullmatch('Profiles-v42( [0-9a-f]{40}){3}',Path('incoming/pins').read_text())
+          file=Path('incoming/profiles.json')
+          target=Path('profiles.json')
+          new=json.loads(file.read_text())
+          base=json.loads(Path('grades.json').read_text())
+          battle=json.loads(Path('possession.json').read_text())
+          assert set(new)=={'version','season','count','through','players'} and new['version']==4
+          assert new['season']==base['season']==battle['season']==2027
+          assert new['through']==base['through']==battle['through']
+          assert new['count']==len(new['players'])==base['count']>=5500
+          assert new['players'].keys()==base['grades'].keys()==battle['possessionBattle'].keys()
+          assert all(set(row)=={'position','traits','archetype'} for row in new['players'].values())
+          if not target.exists() or new['through']>json.loads(target.read_text())['through']:
+              file.replace(target)
+          PY
+          git add -- profiles.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -F incoming/pins
+          git push origin HEAD:refs/heads/skill-grades-feed
