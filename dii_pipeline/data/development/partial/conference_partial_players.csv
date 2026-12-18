@@ -1,52 +1,52 @@
 team_id,team,source_url,fetched_at,name,gp,minutes,pts,fgm,fga,fg3m,fg3a,ftm,fta,oreb,dreb,ast,stl,blk,reb,stats_status
-100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-17T17:17:46.221256+00:00,"Fields,Isaiah",7,202,115,44,98,11,43,16,21,4,27,21,9,2,31,partial_unreconciled
-100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-17T17:17:46.221273+00:00,"Mann,Esteban",8,200,111,34,63,7,13,36,50,17,33,4,6,0,50,partial_unreconciled
-100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-17T17:17:46.221277+00:00,"Haire,Jaden",8,198,77,27,57,0,0,23,29,16,22,8,4,1,38,partial_unreconciled
-100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-17T17:17:46.221280+00:00,"Howard,JJ",8,178,69,21,50,3,16,24,36,7,15,14,7,14,22,partial_unreconciled
-100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-17T17:17:46.221283+00:00,"Pearson Jr.,Michael",5,84,42,14,32,10,23,4,5,0,3,4,4,0,3,partial_unreconciled
-100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-17T17:17:46.221285+00:00,"Pouncil,Damarion",8,177,60,27,41,0,1,6,15,19,28,3,1,9,47,partial_unreconciled
-100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-17T17:17:46.221287+00:00,"Ringer,Devin",5,98,35,9,28,3,15,14,17,1,4,12,2,0,5,partial_unreconciled
-100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-17T17:17:46.221290+00:00,"Hart,Jason",7,133,44,15,34,9,20,5,9,3,13,20,7,0,16,partial_unreconciled
-100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-17T17:17:46.221292+00:00,"Parm,Shyheim",4,61,19,6,21,1,9,6,7,0,10,13,4,1,10,partial_unreconciled
-100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-17T17:17:46.221295+00:00,"Scales,Connor",6,57,15,4,15,2,8,5,6,2,4,2,2,1,6,partial_unreconciled
-100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-17T17:17:46.221297+00:00,"Mattera,Nathan",8,87,19,6,15,6,14,1,2,0,12,1,4,1,12,partial_unreconciled
-100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-17T17:17:46.221299+00:00,"Ibeh,Sam",7,56,16,7,15,1,6,1,2,3,4,6,0,0,7,partial_unreconciled
-100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-17T17:17:46.221301+00:00,"Mathews,Brycen",2,13,2,1,2,0,0,0,0,1,1,2,0,0,2,partial_unreconciled
-100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-17T17:17:46.221304+00:00,"Fine,Kaiden",4,48,3,1,4,1,3,0,0,1,3,6,2,0,4,partial_unreconciled
-100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-17T17:17:46.221308+00:00,"Dickens,Nigel",3,12,2,1,2,0,1,0,0,0,0,0,0,0,0,partial_unreconciled
-100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-17T17:17:46.221310+00:00,"Horry,Christian",2,18,0,0,1,0,1,0,0,0,0,1,0,0,0,partial_unreconciled
-100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-17T17:17:46.221312+00:00,"Swist,Camron",1,3,0,0,0,0,0,0,0,0,0,0,0,0,0,partial_unreconciled
-1000,Carson-Newman,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cn,2026-12-17T17:15:21.855950+00:00,"Bilbrey, Matt",11,368,212,79,161,33,72,21,28,8,19,56,4,7,27,partial_unreconciled
-1000,Carson-Newman,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cn,2026-12-17T17:15:21.855969+00:00,"Houston, Jackson",11,314,172,53,106,26,64,40,44,11,49,8,13,9,60,partial_unreconciled
-1000,Carson-Newman,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cn,2026-12-17T17:15:21.855973+00:00,"Smith, Oli",11,338,116,41,88,18,53,16,22,16,69,15,6,14,85,partial_unreconciled
-1000,Carson-Newman,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cn,2026-12-17T17:15:21.855976+00:00,"Asbaty, Carson",11,270,116,44,94,15,42,13,24,11,50,20,8,1,61,partial_unreconciled
-1000,Carson-Newman,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cn,2026-12-17T17:15:21.855979+00:00,"Barton, William",1,14,9,2,4,1,2,4,4,0,2,4,0,1,2,partial_unreconciled
-1000,Carson-Newman,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cn,2026-12-17T17:15:21.855981+00:00,"Lindsay, Sean",10,169,89,30,62,6,15,23,32,4,16,17,7,0,20,partial_unreconciled
-1000,Carson-Newman,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cn,2026-12-17T17:15:21.855984+00:00,"Perez, Sam",10,148,62,22,45,8,21,10,13,7,20,25,4,0,27,partial_unreconciled
-1000,Carson-Newman,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cn,2026-12-17T17:15:21.855986+00:00,"Davis, Parker",2,18,10,5,5,0,0,0,0,1,4,1,0,1,5,partial_unreconciled
-1000,Carson-Newman,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cn,2026-12-17T17:15:21.855989+00:00,"Uosis, Aivaras",11,242,49,17,36,1,5,14,27,24,35,25,6,10,59,partial_unreconciled
-1000,Carson-Newman,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cn,2026-12-17T17:15:21.855994+00:00,"Oliver, Dante",11,183,41,14,39,9,29,4,4,10,27,8,2,1,37,partial_unreconciled
-1000,Carson-Newman,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cn,2026-12-17T17:15:21.855996+00:00,"Stamper, Isaac",5,31,11,4,11,0,5,3,7,2,6,1,0,0,8,partial_unreconciled
-1000,Carson-Newman,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cn,2026-12-17T17:15:21.855999+00:00,"Vaysbakh, Jonah",5,28,8,2,7,2,6,2,2,0,0,1,0,0,0,partial_unreconciled
-1000,Carson-Newman,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cn,2026-12-17T17:15:21.856002+00:00,"Herman, Gaas",5,34,7,2,3,2,2,1,4,0,3,0,2,0,3,partial_unreconciled
-1000,Carson-Newman,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cn,2026-12-17T17:15:21.856004+00:00,"Boswell, Troy",3,15,4,1,2,0,0,2,4,1,2,0,0,1,3,partial_unreconciled
-1000,Carson-Newman,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cn,2026-12-17T17:15:21.856007+00:00,"Barton,Jayden",4,24,4,1,4,1,4,1,2,2,6,2,0,0,8,partial_unreconciled
-1000,Carson-Newman,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cn,2026-12-17T17:15:21.856009+00:00,"McCrary, Will",1,4,0,0,1,0,0,0,0,0,0,0,0,0,0,partial_unreconciled
-1023,Coker,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cok,2026-12-17T17:15:31.824285+00:00,"Rogers,Kenneth",9,264,91,30,81,4,30,27,45,7,35,21,7,1,42,partial_unreconciled
-1023,Coker,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cok,2026-12-17T17:15:31.824305+00:00,"Green,Khalil",8,148,72,20,59,4,25,28,39,5,21,9,3,1,26,partial_unreconciled
-1023,Coker,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cok,2026-12-17T17:15:31.824309+00:00,"Brown Jr,Keshawn",9,186,76,19,59,6,34,32,43,2,11,6,5,0,13,partial_unreconciled
-1023,Coker,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cok,2026-12-17T17:15:31.824312+00:00,"Okwakol,Nigel",9,253,57,18,45,2,11,19,25,11,33,9,4,4,44,partial_unreconciled
-1023,Coker,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cok,2026-12-17T17:15:31.824314+00:00,"Tinsley,Malik",7,133,44,14,46,12,28,4,4,3,9,9,4,0,12,partial_unreconciled
-1023,Coker,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cok,2026-12-17T17:15:31.824317+00:00,"Botts,Caiden",9,164,43,14,34,6,18,9,18,6,12,2,5,0,18,partial_unreconciled
-1023,Coker,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cok,2026-12-17T17:15:31.824320+00:00,"Burgess,Jordan",8,158,35,12,35,10,24,1,1,2,14,12,12,2,16,partial_unreconciled
-1023,Coker,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cok,2026-12-17T17:15:31.824322+00:00,"Enos,Evan",9,97,36,12,39,10,33,2,2,2,4,4,0,2,6,partial_unreconciled
-1023,Coker,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cok,2026-12-17T17:15:31.824325+00:00,"Purnell,Dylan",9,137,30,11,31,2,11,6,11,7,12,7,4,3,19,partial_unreconciled
-1023,Coker,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cok,2026-12-17T17:15:31.824327+00:00,"Lidman,Max",9,181,28,11,32,4,18,2,4,7,17,7,0,2,24,partial_unreconciled
-1023,Coker,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cok,2026-12-17T17:15:31.824330+00:00,"Franz,Brady",8,76,20,8,28,2,14,2,2,5,15,4,0,0,20,partial_unreconciled
-1023,Coker,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cok,2026-12-17T17:15:31.824332+00:00,"Bullock,Carter",6,55,15,4,9,3,7,4,10,0,3,1,0,0,3,partial_unreconciled
-1023,Coker,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cok,2026-12-17T17:15:31.824335+00:00,"Hood,Avantae",1,10,2,1,3,0,0,0,1,0,1,1,1,0,1,partial_unreconciled
-1023,Coker,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cok,2026-12-17T17:15:31.824337+00:00,"Elting Jr,Larry",3,12,4,1,5,1,2,1,2,0,2,1,0,0,2,partial_unreconciled
-1023,Coker,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cok,2026-12-17T17:15:31.824340+00:00,"Burrough,Justin",1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,partial_unreconciled
+100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-18T16:51:02.677633+00:00,"Fields,Isaiah",7,202,115,44,98,11,43,16,21,4,27,21,9,2,31,partial_unreconciled
+100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-18T16:51:02.677650+00:00,"Mann,Esteban",8,200,111,34,63,7,13,36,50,17,33,4,6,0,50,partial_unreconciled
+100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-18T16:51:02.677654+00:00,"Haire,Jaden",8,198,77,27,57,0,0,23,29,16,22,8,4,1,38,partial_unreconciled
+100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-18T16:51:02.677657+00:00,"Howard,JJ",8,178,69,21,50,3,16,24,36,7,15,14,7,14,22,partial_unreconciled
+100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-18T16:51:02.677659+00:00,"Pearson Jr.,Michael",5,84,42,14,32,10,23,4,5,0,3,4,4,0,3,partial_unreconciled
+100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-18T16:51:02.677662+00:00,"Pouncil,Damarion",8,177,60,27,41,0,1,6,15,19,28,3,1,9,47,partial_unreconciled
+100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-18T16:51:02.677664+00:00,"Ringer,Devin",5,98,35,9,28,3,15,14,17,1,4,12,2,0,5,partial_unreconciled
+100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-18T16:51:02.677667+00:00,"Hart,Jason",7,133,44,15,34,9,20,5,9,3,13,20,7,0,16,partial_unreconciled
+100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-18T16:51:02.677669+00:00,"Parm,Shyheim",4,61,19,6,21,1,9,6,7,0,10,13,4,1,10,partial_unreconciled
+100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-18T16:51:02.677672+00:00,"Scales,Connor",6,57,15,4,15,2,8,5,6,2,4,2,2,1,6,partial_unreconciled
+100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-18T16:51:02.677674+00:00,"Mattera,Nathan",8,87,19,6,15,6,14,1,2,0,12,1,4,1,12,partial_unreconciled
+100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-18T16:51:02.677677+00:00,"Ibeh,Sam",7,56,16,7,15,1,6,1,2,3,4,6,0,0,7,partial_unreconciled
+100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-18T16:51:02.677679+00:00,"Mathews,Brycen",2,13,2,1,2,0,0,0,0,1,1,2,0,0,2,partial_unreconciled
+100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-18T16:51:02.677682+00:00,"Fine,Kaiden",4,48,3,1,4,1,3,0,0,1,3,6,2,0,4,partial_unreconciled
+100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-18T16:51:02.677685+00:00,"Dickens,Nigel",3,12,2,1,2,0,1,0,0,0,0,0,0,0,0,partial_unreconciled
+100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-18T16:51:02.677687+00:00,"Horry,Christian",2,18,0,0,1,0,1,0,0,0,0,1,0,0,0,partial_unreconciled
+100,Cal State LA,https://goccaa.org/teamstats.aspx?path=mbball&year=2026&school=csula,2026-12-18T16:51:02.677689+00:00,"Swist,Camron",1,3,0,0,0,0,0,0,0,0,0,0,0,0,0,partial_unreconciled
+1000,Carson-Newman,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cn,2026-12-18T16:48:38.775802+00:00,"Bilbrey, Matt",11,368,212,79,161,33,72,21,28,8,19,56,4,7,27,partial_unreconciled
+1000,Carson-Newman,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cn,2026-12-18T16:48:38.775819+00:00,"Houston, Jackson",11,314,172,53,106,26,64,40,44,11,49,8,13,9,60,partial_unreconciled
+1000,Carson-Newman,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cn,2026-12-18T16:48:38.775822+00:00,"Smith, Oli",11,338,116,41,88,18,53,16,22,16,69,15,6,14,85,partial_unreconciled
+1000,Carson-Newman,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cn,2026-12-18T16:48:38.775825+00:00,"Asbaty, Carson",11,270,116,44,94,15,42,13,24,11,50,20,8,1,61,partial_unreconciled
+1000,Carson-Newman,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cn,2026-12-18T16:48:38.775828+00:00,"Barton, William",1,14,9,2,4,1,2,4,4,0,2,4,0,1,2,partial_unreconciled
+1000,Carson-Newman,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cn,2026-12-18T16:48:38.775831+00:00,"Lindsay, Sean",10,169,89,30,62,6,15,23,32,4,16,17,7,0,20,partial_unreconciled
+1000,Carson-Newman,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cn,2026-12-18T16:48:38.775833+00:00,"Perez, Sam",10,148,62,22,45,8,21,10,13,7,20,25,4,0,27,partial_unreconciled
+1000,Carson-Newman,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cn,2026-12-18T16:48:38.775838+00:00,"Davis, Parker",2,18,10,5,5,0,0,0,0,1,4,1,0,1,5,partial_unreconciled
+1000,Carson-Newman,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cn,2026-12-18T16:48:38.775841+00:00,"Uosis, Aivaras",11,242,49,17,36,1,5,14,27,24,35,25,6,10,59,partial_unreconciled
+1000,Carson-Newman,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cn,2026-12-18T16:48:38.775843+00:00,"Oliver, Dante",11,183,41,14,39,9,29,4,4,10,27,8,2,1,37,partial_unreconciled
+1000,Carson-Newman,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cn,2026-12-18T16:48:38.775846+00:00,"Stamper, Isaac",5,31,11,4,11,0,5,3,7,2,6,1,0,0,8,partial_unreconciled
+1000,Carson-Newman,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cn,2026-12-18T16:48:38.775848+00:00,"Vaysbakh, Jonah",5,28,8,2,7,2,6,2,2,0,0,1,0,0,0,partial_unreconciled
+1000,Carson-Newman,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cn,2026-12-18T16:48:38.775851+00:00,"Herman, Gaas",5,34,7,2,3,2,2,1,4,0,3,0,2,0,3,partial_unreconciled
+1000,Carson-Newman,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cn,2026-12-18T16:48:38.775853+00:00,"Boswell, Troy",3,15,4,1,2,0,0,2,4,1,2,0,0,1,3,partial_unreconciled
+1000,Carson-Newman,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cn,2026-12-18T16:48:38.775855+00:00,"Barton,Jayden",4,24,4,1,4,1,4,1,2,2,6,2,0,0,8,partial_unreconciled
+1000,Carson-Newman,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cn,2026-12-18T16:48:38.775858+00:00,"McCrary, Will",1,4,0,0,1,0,0,0,0,0,0,0,0,0,0,partial_unreconciled
+1023,Coker,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cok,2026-12-18T16:48:48.754244+00:00,"Rogers,Kenneth",9,264,91,30,81,4,30,27,45,7,35,21,7,1,42,partial_unreconciled
+1023,Coker,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cok,2026-12-18T16:48:48.754261+00:00,"Green,Khalil",8,148,72,20,59,4,25,28,39,5,21,9,3,1,26,partial_unreconciled
+1023,Coker,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cok,2026-12-18T16:48:48.754265+00:00,"Brown Jr,Keshawn",9,186,76,19,59,6,34,32,43,2,11,6,5,0,13,partial_unreconciled
+1023,Coker,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cok,2026-12-18T16:48:48.754268+00:00,"Okwakol,Nigel",9,253,57,18,45,2,11,19,25,11,33,9,4,4,44,partial_unreconciled
+1023,Coker,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cok,2026-12-18T16:48:48.754270+00:00,"Tinsley,Malik",7,133,44,14,46,12,28,4,4,3,9,9,4,0,12,partial_unreconciled
+1023,Coker,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cok,2026-12-18T16:48:48.754273+00:00,"Botts,Caiden",9,164,43,14,34,6,18,9,18,6,12,2,5,0,18,partial_unreconciled
+1023,Coker,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cok,2026-12-18T16:48:48.754275+00:00,"Burgess,Jordan",8,158,35,12,35,10,24,1,1,2,14,12,12,2,16,partial_unreconciled
+1023,Coker,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cok,2026-12-18T16:48:48.754278+00:00,"Enos,Evan",9,97,36,12,39,10,33,2,2,2,4,4,0,2,6,partial_unreconciled
+1023,Coker,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cok,2026-12-18T16:48:48.754281+00:00,"Purnell,Dylan",9,137,30,11,31,2,11,6,11,7,12,7,4,3,19,partial_unreconciled
+1023,Coker,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cok,2026-12-18T16:48:48.754283+00:00,"Lidman,Max",9,181,28,11,32,4,18,2,4,7,17,7,0,2,24,partial_unreconciled
+1023,Coker,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cok,2026-12-18T16:48:48.754286+00:00,"Franz,Brady",8,76,20,8,28,2,14,2,2,5,15,4,0,0,20,partial_unreconciled
+1023,Coker,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cok,2026-12-18T16:48:48.754288+00:00,"Bullock,Carter",6,55,15,4,9,3,7,4,10,0,3,1,0,0,3,partial_unreconciled
+1023,Coker,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cok,2026-12-18T16:48:48.754291+00:00,"Hood,Avantae",1,10,2,1,3,0,0,0,1,0,1,1,1,0,1,partial_unreconciled
+1023,Coker,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cok,2026-12-18T16:48:48.754293+00:00,"Elting Jr,Larry",3,12,4,1,5,1,2,1,2,0,2,1,0,0,2,partial_unreconciled
+1023,Coker,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=cok,2026-12-18T16:48:48.754296+00:00,"Burrough,Justin",1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,partial_unreconciled
 1199,Mars Hill,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=mhu,2026-12-13T02:58:04.083455+00:00,Keenan Wilkins,10,311,151,45,116,23,68,38,54,1,25,32,14,2,26,partial_unreconciled
 1199,Mars Hill,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=mhu,2026-12-13T02:58:04.083473+00:00,"Jamie Brooks, IV",8,187,86,36,58,0,0,14,23,26,47,3,11,6,73,partial_unreconciled
 1199,Mars Hill,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=mhu,2026-12-13T02:58:04.083475+00:00,"Brooks, IV,Jamie",2,58,20,8,8,0,0,4,4,0,9,1,1,2,9,partial_unreconciled
@@ -63,129 +63,129 @@ team_id,team,source_url,fetched_at,name,gp,minutes,pts,fgm,fga,fg3m,fg3a,ftm,fta
 1199,Mars Hill,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=mhu,2026-12-13T02:58:04.083497+00:00,Aaron Cuthbertson,2,6,2,1,2,0,0,0,0,0,1,1,0,0,1,partial_unreconciled
 1199,Mars Hill,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=mhu,2026-12-13T02:58:04.083499+00:00,Quentin Blouin,2,4,0,0,0,0,0,0,0,0,0,0,0,0,0,partial_unreconciled
 1199,Mars Hill,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=mhu,2026-12-13T02:58:04.083501+00:00,Jace Mcclain,2,6,0,0,2,0,1,0,1,0,1,0,0,0,1,partial_unreconciled
-12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-17T17:15:51.873644+00:00,"Printup,TJ",11,304,186,57,120,11,34,61,87,24,51,14,19,17,75,partial_unreconciled
-12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-17T17:15:51.873662+00:00,"Allen,Amari",11,328,150,60,116,12,28,18,21,10,50,21,21,3,60,partial_unreconciled
-12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-17T17:15:51.873665+00:00,"Jackson,Bryce",11,350,149,49,122,15,41,36,52,13,43,31,31,5,56,partial_unreconciled
-12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-17T17:15:51.873668+00:00,"Attia,Jordan",11,344,146,53,125,14,43,26,33,3,25,25,17,0,28,partial_unreconciled
-12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-17T17:15:51.873671+00:00,"James,Emmanuel",11,256,88,34,57,0,6,20,31,20,40,13,12,24,60,partial_unreconciled
-12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-17T17:15:51.873674+00:00,"Ownby,Reed",11,149,51,19,41,9,23,4,4,1,12,7,5,1,13,partial_unreconciled
-12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-17T17:15:51.873679+00:00,"Wilson,Jeremiah",11,201,48,18,52,8,30,4,6,5,13,13,7,0,18,partial_unreconciled
-12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-17T17:15:51.873682+00:00,"Greene,Shamar",9,152,30,9,16,0,0,12,19,20,19,3,7,5,39,partial_unreconciled
-12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-17T17:15:51.873684+00:00,"Magok,Gordon",2,17,4,2,7,0,4,0,0,0,2,0,1,0,2,partial_unreconciled
-12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-17T17:15:51.873687+00:00,"Lanier,Kendall",2,12,3,1,2,1,2,0,0,1,1,1,0,0,2,partial_unreconciled
-12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-17T17:15:51.873689+00:00,"Saunders,Zane",3,4,2,1,2,0,1,0,0,0,0,0,0,0,0,partial_unreconciled
-12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-17T17:15:51.873691+00:00,"Murphy,AJ",11,80,7,2,8,2,4,1,2,3,7,4,2,0,10,partial_unreconciled
-12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-17T17:15:51.873694+00:00,"Capshaw,Jayden",7,17,3,1,4,1,4,0,0,0,2,1,0,1,2,partial_unreconciled
-12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-17T17:15:51.873710+00:00,"Sedita,Lorenzo",9,29,2,1,4,0,0,0,0,2,3,0,1,0,5,partial_unreconciled
-12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-17T17:15:51.873713+00:00,"Eleam,Juice",1,1,0,0,1,0,1,0,0,0,0,0,0,0,0,partial_unreconciled
-12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-17T17:15:51.873716+00:00,"Ibroci,Naim",3,4,0,0,0,0,0,0,0,0,0,0,0,0,0,partial_unreconciled
-12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-17T17:15:51.873721+00:00,"Glasper,Ty",4,23,0,0,6,0,4,0,0,0,3,2,0,0,3,partial_unreconciled
-12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-17T17:15:51.873723+00:00,"Taylor,Jordan",2,4,0,0,0,0,0,0,0,0,0,0,0,0,0,partial_unreconciled
-1348,St. Thomas Aquinas,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=st.thomasaquinas,2026-12-17T17:16:34.725331+00:00,"Jamal Hicks, Jr.",1,27,13,4,11,0,2,5,7,0,2,0,1,0,2,partial_unreconciled
-1348,St. Thomas Aquinas,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=st.thomasaquinas,2026-12-17T17:16:34.725347+00:00,"Hicks, Jr.,Jamal",8,191,92,31,68,7,20,23,27,6,10,13,9,0,16,partial_unreconciled
-1348,St. Thomas Aquinas,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=st.thomasaquinas,2026-12-17T17:16:34.725351+00:00,"Kallon,John",10,281,106,48,83,0,2,10,13,25,28,33,10,3,53,partial_unreconciled
-1348,St. Thomas Aquinas,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=st.thomasaquinas,2026-12-17T17:16:34.725354+00:00,"Chatman,Brennan",10,311,104,31,79,24,59,18,22,1,15,12,7,0,16,partial_unreconciled
-1348,St. Thomas Aquinas,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=st.thomasaquinas,2026-12-17T17:16:34.725356+00:00,"Chase,Zyion",10,317,100,34,81,2,8,30,52,22,87,19,21,9,109,partial_unreconciled
-1348,St. Thomas Aquinas,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=st.thomasaquinas,2026-12-17T17:16:34.725359+00:00,"Boutin,Raydelh",10,267,96,29,78,6,23,32,37,3,23,25,11,0,26,partial_unreconciled
-1348,St. Thomas Aquinas,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=st.thomasaquinas,2026-12-17T17:16:34.725361+00:00,"Gonzalez,Igor",10,191,85,33,65,0,0,19,29,35,31,2,1,9,66,partial_unreconciled
-1348,St. Thomas Aquinas,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=st.thomasaquinas,2026-12-17T17:16:34.725363+00:00,"Codio,Cameron",10,150,67,18,40,10,23,21,25,3,11,17,3,1,14,partial_unreconciled
-1348,St. Thomas Aquinas,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=st.thomasaquinas,2026-12-17T17:16:34.725366+00:00,"Daley,Anthony",8,79,41,14,31,9,22,4,6,0,10,0,2,1,10,partial_unreconciled
-1348,St. Thomas Aquinas,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=st.thomasaquinas,2026-12-17T17:16:34.725368+00:00,"Gati,Ibrahim",10,140,47,20,28,0,0,7,17,13,22,6,6,10,35,partial_unreconciled
-1348,St. Thomas Aquinas,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=st.thomasaquinas,2026-12-17T17:16:34.725371+00:00,"Liu,Genghao",3,23,13,4,10,1,5,4,4,1,3,0,1,2,4,partial_unreconciled
-1348,St. Thomas Aquinas,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=st.thomasaquinas,2026-12-17T17:16:34.725373+00:00,"Ficarrotta,Anthony",3,18,10,4,10,2,4,0,3,1,1,1,3,0,2,partial_unreconciled
-1348,St. Thomas Aquinas,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=st.thomasaquinas,2026-12-17T17:16:34.725375+00:00,Federico Longo,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,partial_unreconciled
-1348,St. Thomas Aquinas,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=st.thomasaquinas,2026-12-17T17:16:34.725378+00:00,"Longo,Frederico",2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,partial_unreconciled
-1348,St. Thomas Aquinas,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=st.thomasaquinas,2026-12-17T17:16:34.725380+00:00,"Pavinelli,Joseph",2,2,0,0,0,0,0,0,0,0,0,1,0,0,0,partial_unreconciled
-1460,Wilmington,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=wilmington,2026-12-17T17:17:01.960284+00:00,"Clemmons,John",9,237,163,41,100,22,61,59,65,17,44,5,12,3,61,partial_unreconciled
-1460,Wilmington,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=wilmington,2026-12-17T17:17:01.960300+00:00,"Guy,Jaiden",5,137,63,26,56,6,15,5,13,4,10,15,11,1,14,partial_unreconciled
-1460,Wilmington,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=wilmington,2026-12-17T17:17:01.960303+00:00,"Taylor,Akeem",7,183,77,25,64,2,12,25,43,10,25,17,7,3,35,partial_unreconciled
-1460,Wilmington,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=wilmington,2026-12-17T17:17:01.960306+00:00,"Perkins,Denim",9,282,75,21,65,8,31,25,28,11,15,63,10,0,26,partial_unreconciled
-1460,Wilmington,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=wilmington,2026-12-17T17:17:01.960309+00:00,"Vonhm,Emmanuel",9,157,69,28,36,1,1,12,19,24,32,4,2,0,56,partial_unreconciled
-1460,Wilmington,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=wilmington,2026-12-17T17:17:01.960312+00:00,"Cannon,Hyshon",9,174,68,25,46,6,12,12,19,9,17,8,7,2,26,partial_unreconciled
-1460,Wilmington,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=wilmington,2026-12-17T17:17:01.960314+00:00,"Lane,Bryson",8,91,55,19,47,13,39,4,6,2,8,2,3,1,10,partial_unreconciled
-1460,Wilmington,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=wilmington,2026-12-17T17:17:01.960317+00:00,"Little,Dorell",9,114,51,21,44,0,3,9,16,8,16,5,3,0,24,partial_unreconciled
-1460,Wilmington,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=wilmington,2026-12-17T17:17:01.960319+00:00,"Dispensa,Raijon",9,183,39,17,37,0,5,5,11,15,15,6,2,7,30,partial_unreconciled
-1460,Wilmington,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=wilmington,2026-12-17T17:17:01.960321+00:00,"Shaw,Tyson",9,99,35,13,33,5,14,4,9,6,7,1,5,1,13,partial_unreconciled
-1460,Wilmington,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=wilmington,2026-12-17T17:17:01.960324+00:00,"Larbie,Andrew",2,5,3,1,4,0,1,1,1,3,1,2,1,1,4,partial_unreconciled
-1460,Wilmington,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=wilmington,2026-12-17T17:17:01.960326+00:00,"Sullivan,Chase",8,90,11,3,17,0,6,5,7,0,6,11,1,1,6,partial_unreconciled
-1460,Wilmington,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=wilmington,2026-12-17T17:17:01.960329+00:00,"Bernikow,Jaylen",6,31,6,3,10,0,4,0,0,0,5,0,0,2,5,partial_unreconciled
-1460,Wilmington,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=wilmington,2026-12-17T17:17:01.960331+00:00,"Coleman,Obi",4,15,0,0,2,0,0,0,2,2,0,0,1,0,2,partial_unreconciled
-186,District of Columbia,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=districtofcolumbia,2026-12-17T17:16:24.631123+00:00,"Whitaker,Restia",8,202,109,41,92,10,30,17,25,18,22,14,11,5,40,partial_unreconciled
-186,District of Columbia,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=districtofcolumbia,2026-12-17T17:16:24.631140+00:00,"Rivera Jr,Willie",8,244,88,32,96,10,44,14,18,4,29,26,13,0,33,partial_unreconciled
-186,District of Columbia,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=districtofcolumbia,2026-12-17T17:16:24.631144+00:00,"Johnson,Nehemiah",8,188,72,32,56,0,0,8,21,18,46,5,4,7,64,partial_unreconciled
-186,District of Columbia,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=districtofcolumbia,2026-12-17T17:16:24.631146+00:00,"Hutchinson,Brazil",7,152,58,21,44,10,18,6,8,3,17,11,15,3,20,partial_unreconciled
-186,District of Columbia,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=districtofcolumbia,2026-12-17T17:16:24.631149+00:00,"Roache,Arthur",8,186,62,22,74,3,18,15,17,14,29,8,9,1,43,partial_unreconciled
-186,District of Columbia,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=districtofcolumbia,2026-12-17T17:16:24.631151+00:00,"Dantzler,Darnell",8,132,44,16,46,4,24,8,10,1,5,22,11,0,6,partial_unreconciled
-186,District of Columbia,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=districtofcolumbia,2026-12-17T17:16:24.631154+00:00,"Holley Jr,Charles",8,157,43,15,51,8,27,5,9,6,10,10,4,3,16,partial_unreconciled
-186,District of Columbia,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=districtofcolumbia,2026-12-17T17:16:24.631156+00:00,"Sanni,Alameen",5,98,25,9,17,0,0,7,10,7,15,2,1,3,22,partial_unreconciled
-186,District of Columbia,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=districtofcolumbia,2026-12-17T17:16:24.631158+00:00,Al-Ameen Sanni,3,45,12,6,11,0,0,0,3,2,9,0,0,3,11,partial_unreconciled
-186,District of Columbia,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=districtofcolumbia,2026-12-17T17:16:24.631161+00:00,"Edmonson,Angel",8,147,23,9,23,0,3,5,11,12,19,3,4,4,31,partial_unreconciled
-186,District of Columbia,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=districtofcolumbia,2026-12-17T17:16:24.631163+00:00,"Long,Donovan",3,48,7,3,8,0,2,1,2,0,1,1,0,1,1,partial_unreconciled
-216,Emory & Henry,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=eh,2026-12-17T17:16:01.608054+00:00,"Howard,Nijel",11,363,189,69,174,20,74,31,36,19,49,10,8,2,68,partial_unreconciled
-216,Emory & Henry,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=eh,2026-12-17T17:16:01.608071+00:00,"Hymes,Isaac",10,301,138,50,100,20,51,18,27,14,38,12,8,8,52,partial_unreconciled
-216,Emory & Henry,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=eh,2026-12-17T17:16:01.608075+00:00,"Andrew,Jaden",6,194,65,22,48,5,17,16,19,5,15,30,15,1,20,partial_unreconciled
-216,Emory & Henry,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=eh,2026-12-17T17:16:01.608078+00:00,"Hughes,Melchior",11,382,118,43,117,22,81,10,12,13,24,19,9,5,37,partial_unreconciled
-216,Emory & Henry,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=eh,2026-12-17T17:16:01.608080+00:00,"Glenewinkel,Julian",5,81,32,12,24,0,4,8,10,4,12,2,1,1,16,partial_unreconciled
-216,Emory & Henry,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=eh,2026-12-17T17:16:01.608083+00:00,"Olusakin,Bami",11,186,68,27,44,0,0,14,30,22,24,4,6,6,46,partial_unreconciled
-216,Emory & Henry,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=eh,2026-12-17T17:16:01.608085+00:00,"Smith,Jalen",11,215,65,22,47,3,12,18,32,7,33,24,0,2,40,partial_unreconciled
-216,Emory & Henry,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=eh,2026-12-17T17:16:01.608088+00:00,"Harris,Marquan",11,149,46,16,49,6,23,8,14,10,14,8,4,7,24,partial_unreconciled
-216,Emory & Henry,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=eh,2026-12-17T17:16:01.608091+00:00,"Morris,Donnie",6,159,24,8,32,3,7,5,11,9,22,17,3,6,31,partial_unreconciled
-216,Emory & Henry,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=eh,2026-12-17T17:16:01.608093+00:00,"Morrison,Kobe",1,4,2,0,0,0,0,2,2,0,0,0,0,0,0,partial_unreconciled
-216,Emory & Henry,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=eh,2026-12-17T17:16:01.608096+00:00,"Cubero,Isaac",3,11,6,2,3,1,2,1,1,1,3,1,0,0,4,partial_unreconciled
-216,Emory & Henry,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=eh,2026-12-17T17:16:01.608099+00:00,"Lubowa,Naseef",6,31,5,1,6,0,3,3,3,3,8,2,1,0,11,partial_unreconciled
-216,Emory & Henry,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=eh,2026-12-17T17:16:01.608102+00:00,"Allen,James",9,80,7,2,15,2,14,1,2,1,11,5,5,0,12,partial_unreconciled
-216,Emory & Henry,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=eh,2026-12-17T17:16:01.608104+00:00,"Maria,Andrew",8,31,6,2,8,0,1,2,4,2,3,1,0,0,5,partial_unreconciled
-216,Emory & Henry,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=eh,2026-12-17T17:16:01.608107+00:00,"Steger,Ryan",3,12,2,1,2,0,1,0,0,0,0,0,0,0,0,partial_unreconciled
-216,Emory & Henry,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=eh,2026-12-17T17:16:01.608110+00:00,"Villegas,Mannie",1,1,0,0,0,0,0,0,0,0,1,0,0,0,1,partial_unreconciled
-224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-17T17:15:10.479240+00:00,David Williams,9,242,146,53,110,13,38,27,34,5,31,26,16,0,36,partial_unreconciled
-224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-17T17:15:10.479261+00:00,Merritt Alderink,9,228,117,39,69,3,10,36,49,12,39,19,18,4,51,partial_unreconciled
-224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-17T17:15:10.479265+00:00,Ayden Davis,9,187,115,50,71,0,2,15,26,25,18,5,9,10,43,partial_unreconciled
-224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-17T17:15:10.479268+00:00,Jared Lary,8,161,79,26,65,10,27,17,19,9,28,17,9,2,37,partial_unreconciled
-224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-17T17:15:10.479270+00:00,"Williams,Quron",1,29,8,3,12,0,3,2,4,1,4,0,2,1,5,partial_unreconciled
-224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-17T17:15:10.479272+00:00,Jaylin Cooper,9,160,59,23,53,5,23,8,14,3,19,15,11,0,22,partial_unreconciled
-224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-17T17:15:10.479275+00:00,Tae Boyd,1,12,6,3,7,0,2,0,0,1,1,0,0,0,2,partial_unreconciled
-224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-17T17:15:10.479277+00:00,Ron Rutland,9,210,46,15,30,6,15,10,11,0,18,24,10,0,18,partial_unreconciled
-224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-17T17:15:10.479279+00:00,Owen Hardy,9,143,46,17,23,0,0,12,15,17,26,1,6,9,43,partial_unreconciled
-224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-17T17:15:10.479282+00:00,Donovan Brown-Boyd,9,119,29,10,29,1,12,8,10,8,16,6,5,1,24,partial_unreconciled
-224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-17T17:15:10.479284+00:00,Trey Sagester,7,75,22,7,15,6,14,2,3,6,8,6,5,0,14,partial_unreconciled
-224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-17T17:15:10.479286+00:00,Jovaan Daniels,6,39,15,5,10,2,4,3,4,0,2,10,3,0,2,partial_unreconciled
-224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-17T17:15:10.479291+00:00,Jordan Jasper,6,40,14,6,16,1,4,1,3,0,2,6,4,0,2,partial_unreconciled
-224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-17T17:15:10.479294+00:00,Keandre Burtin,6,43,12,6,7,0,0,0,1,3,5,1,1,4,8,partial_unreconciled
-224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-17T17:15:10.479296+00:00,Jorden Brooks,9,68,17,6,21,5,20,0,0,1,2,8,3,1,3,partial_unreconciled
-224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-17T17:15:10.479299+00:00,Jacob Plamondon,6,25,7,3,5,0,0,1,2,1,4,2,1,0,5,partial_unreconciled
-224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-17T17:15:10.479301+00:00,Keashaun Johnson,5,19,1,0,4,0,1,1,2,1,0,0,0,0,1,partial_unreconciled
-30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-17T17:17:24.679111+00:00,"Brown,Colin",11,332,178,63,114,16,34,36,66,10,26,34,23,1,36,partial_unreconciled
-30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-17T17:17:24.679128+00:00,"Overshown,Vynce",11,344,148,54,115,30,77,10,12,10,32,23,14,4,42,partial_unreconciled
-30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-17T17:17:24.679132+00:00,"Erbeck,Gabriel",11,257,128,41,95,25,69,21,25,15,26,7,4,1,41,partial_unreconciled
-30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-17T17:17:24.679135+00:00,"Merriman,Mica",11,328,110,30,76,11,42,39,60,18,48,33,18,2,66,partial_unreconciled
-30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-17T17:17:24.679137+00:00,"Jenkins,Chase",11,228,87,32,81,1,16,22,46,15,25,16,11,9,40,partial_unreconciled
-30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-17T17:17:24.679140+00:00,"Brown,Brandon",8,174,59,21,47,14,33,3,6,5,23,14,9,2,28,partial_unreconciled
-30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-17T17:17:24.679142+00:00,"Miller,Reed",9,141,48,20,37,5,13,3,5,11,17,7,5,6,28,partial_unreconciled
-30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-17T17:17:24.679145+00:00,"Cotton,Darian",1,7,5,2,4,1,2,0,0,0,1,0,0,0,1,partial_unreconciled
-30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-17T17:17:24.679147+00:00,"Eason Jr,Djae",10,109,41,16,38,5,18,4,8,2,10,5,6,0,12,partial_unreconciled
-30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-17T17:17:24.679150+00:00,"Acevedo,Luis",6,86,21,8,21,1,6,4,8,1,8,4,1,0,9,partial_unreconciled
-30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-17T17:17:24.679152+00:00,"Cotton,Darryl",1,3,2,1,1,0,0,0,0,0,1,0,1,0,1,partial_unreconciled
-30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-17T17:17:24.679155+00:00,"Wood,Charles",4,36,5,2,6,0,0,1,2,2,5,1,0,7,7,partial_unreconciled
-30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-17T17:17:24.679158+00:00,"Eaves,Caleb",4,13,5,2,8,1,5,0,0,1,2,2,1,0,3,partial_unreconciled
-30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-17T17:17:24.679160+00:00,"Knox,Dawson",9,43,11,2,10,0,7,7,9,4,4,2,0,0,8,partial_unreconciled
-30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-17T17:17:24.679163+00:00,"Shaffer,Caleb",6,11,3,0,3,0,2,3,5,0,1,1,0,0,1,partial_unreconciled
-30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-17T17:17:24.679166+00:00,"Barnette,Carl",10,53,3,1,10,1,7,0,0,5,5,2,0,0,10,partial_unreconciled
-30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-17T17:17:24.679169+00:00,"Foster,Aaron",4,16,0,0,6,0,5,0,0,0,2,1,1,0,2,partial_unreconciled
-30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-17T17:17:24.679171+00:00,"Jacobs,Jamal",7,19,0,0,4,0,1,0,2,2,4,1,0,0,6,partial_unreconciled
-30151,Shorter,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=shorter,2026-12-17T17:17:34.490523+00:00,"Bush,Jalien",10,361,173,60,113,21,51,32,40,12,70,38,25,7,82,partial_unreconciled
-30151,Shorter,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=shorter,2026-12-17T17:17:34.490539+00:00,"Callaway,Trevian",8,249,129,48,125,3,24,30,41,2,19,26,8,0,21,partial_unreconciled
-30151,Shorter,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=shorter,2026-12-17T17:17:34.490542+00:00,"De La Cruz,Justine",10,282,125,44,107,21,62,16,22,3,45,24,6,3,48,partial_unreconciled
-30151,Shorter,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=shorter,2026-12-17T17:17:34.490545+00:00,"Holmquist,Axel",5,170,62,27,47,0,1,8,16,12,29,10,7,3,41,partial_unreconciled
-30151,Shorter,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=shorter,2026-12-17T17:17:34.490548+00:00,"Bradley,Gabriel",10,246,105,39,73,0,2,27,42,16,44,14,5,5,60,partial_unreconciled
-30151,Shorter,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=shorter,2026-12-17T17:17:34.490550+00:00,"Smith,Redick",10,233,39,9,28,5,17,16,20,4,14,20,4,0,18,partial_unreconciled
-30151,Shorter,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=shorter,2026-12-17T17:17:34.490552+00:00,"Nematbakhsh,Aiden",9,174,32,14,39,0,2,4,5,11,32,3,3,4,43,partial_unreconciled
-30151,Shorter,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=shorter,2026-12-17T17:17:34.490555+00:00,"Hulsey,Cole",10,133,32,10,36,5,20,7,12,6,17,6,1,5,23,partial_unreconciled
-30151,Shorter,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=shorter,2026-12-17T17:17:34.490557+00:00,"Murphy,Landyn",5,67,14,6,14,1,4,1,3,2,7,6,1,0,9,partial_unreconciled
-30151,Shorter,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=shorter,2026-12-17T17:17:34.490559+00:00,"Turner,Keylson",4,60,10,3,10,2,4,2,5,1,6,1,2,0,7,partial_unreconciled
-30151,Shorter,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=shorter,2026-12-17T17:17:34.490562+00:00,"Noll III,David",2,8,2,0,1,0,1,2,2,0,0,0,0,0,0,partial_unreconciled
-30151,Shorter,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=shorter,2026-12-17T17:17:34.490564+00:00,"Colbert,Jalen",3,8,2,1,1,0,0,0,0,1,0,0,0,0,1,partial_unreconciled
-30151,Shorter,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=shorter,2026-12-17T17:17:34.490566+00:00,"McKinney,Mason",3,23,2,1,5,0,2,0,0,0,1,0,1,0,1,partial_unreconciled
-30151,Shorter,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=shorter,2026-12-17T17:17:34.490569+00:00,"Rowley,Jackson",4,11,0,0,1,0,1,0,0,0,0,0,0,0,0,partial_unreconciled
+12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-18T16:49:08.861943+00:00,"Printup,TJ",11,304,186,57,120,11,34,61,87,24,51,14,19,17,75,partial_unreconciled
+12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-18T16:49:08.861961+00:00,"Allen,Amari",11,328,150,60,116,12,28,18,21,10,50,21,21,3,60,partial_unreconciled
+12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-18T16:49:08.861965+00:00,"Jackson,Bryce",11,350,149,49,122,15,41,36,52,13,43,31,31,5,56,partial_unreconciled
+12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-18T16:49:08.861967+00:00,"Attia,Jordan",11,344,146,53,125,14,43,26,33,3,25,25,17,0,28,partial_unreconciled
+12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-18T16:49:08.861969+00:00,"James,Emmanuel",11,256,88,34,57,0,6,20,31,20,40,13,12,24,60,partial_unreconciled
+12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-18T16:49:08.861972+00:00,"Ownby,Reed",11,149,51,19,41,9,23,4,4,1,12,7,5,1,13,partial_unreconciled
+12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-18T16:49:08.861975+00:00,"Wilson,Jeremiah",11,201,48,18,52,8,30,4,6,5,13,13,7,0,18,partial_unreconciled
+12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-18T16:49:08.861977+00:00,"Greene,Shamar",9,152,30,9,16,0,0,12,19,20,19,3,7,5,39,partial_unreconciled
+12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-18T16:49:08.861980+00:00,"Magok,Gordon",2,17,4,2,7,0,4,0,0,0,2,0,1,0,2,partial_unreconciled
+12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-18T16:49:08.861982+00:00,"Lanier,Kendall",2,12,3,1,2,1,2,0,0,1,1,1,0,0,2,partial_unreconciled
+12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-18T16:49:08.861985+00:00,"Saunders,Zane",3,4,2,1,2,0,1,0,0,0,0,0,0,0,0,partial_unreconciled
+12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-18T16:49:08.861987+00:00,"Murphy,AJ",11,80,7,2,8,2,4,1,2,3,7,4,2,0,10,partial_unreconciled
+12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-18T16:49:08.861992+00:00,"Capshaw,Jayden",7,17,3,1,4,1,4,0,0,0,2,1,0,1,2,partial_unreconciled
+12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-18T16:49:08.861995+00:00,"Sedita,Lorenzo",9,29,2,1,4,0,0,0,0,2,3,0,1,0,5,partial_unreconciled
+12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-18T16:49:08.861997+00:00,"Eleam,Juice",1,1,0,0,1,0,1,0,0,0,0,0,0,0,0,partial_unreconciled
+12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-18T16:49:08.862000+00:00,"Ibroci,Naim",3,4,0,0,0,0,0,0,0,0,0,0,0,0,0,partial_unreconciled
+12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-18T16:49:08.862002+00:00,"Glasper,Ty",4,23,0,0,6,0,4,0,0,0,3,2,0,0,3,partial_unreconciled
+12830,Tusculum,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=tu,2026-12-18T16:49:08.862004+00:00,"Taylor,Jordan",2,4,0,0,0,0,0,0,0,0,0,0,0,0,0,partial_unreconciled
+1348,St. Thomas Aquinas,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=st.thomasaquinas,2026-12-18T16:49:51.282895+00:00,"Jamal Hicks, Jr.",1,27,13,4,11,0,2,5,7,0,2,0,1,0,2,partial_unreconciled
+1348,St. Thomas Aquinas,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=st.thomasaquinas,2026-12-18T16:49:51.282911+00:00,"Hicks, Jr.,Jamal",8,191,92,31,68,7,20,23,27,6,10,13,9,0,16,partial_unreconciled
+1348,St. Thomas Aquinas,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=st.thomasaquinas,2026-12-18T16:49:51.282914+00:00,"Kallon,John",10,281,106,48,83,0,2,10,13,25,28,33,10,3,53,partial_unreconciled
+1348,St. Thomas Aquinas,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=st.thomasaquinas,2026-12-18T16:49:51.282917+00:00,"Chatman,Brennan",10,311,104,31,79,24,59,18,22,1,15,12,7,0,16,partial_unreconciled
+1348,St. Thomas Aquinas,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=st.thomasaquinas,2026-12-18T16:49:51.282920+00:00,"Chase,Zyion",10,317,100,34,81,2,8,30,52,22,87,19,21,9,109,partial_unreconciled
+1348,St. Thomas Aquinas,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=st.thomasaquinas,2026-12-18T16:49:51.282922+00:00,"Boutin,Raydelh",10,267,96,29,78,6,23,32,37,3,23,25,11,0,26,partial_unreconciled
+1348,St. Thomas Aquinas,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=st.thomasaquinas,2026-12-18T16:49:51.282925+00:00,"Gonzalez,Igor",10,191,85,33,65,0,0,19,29,35,31,2,1,9,66,partial_unreconciled
+1348,St. Thomas Aquinas,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=st.thomasaquinas,2026-12-18T16:49:51.282927+00:00,"Codio,Cameron",10,150,67,18,40,10,23,21,25,3,11,17,3,1,14,partial_unreconciled
+1348,St. Thomas Aquinas,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=st.thomasaquinas,2026-12-18T16:49:51.282930+00:00,"Daley,Anthony",8,79,41,14,31,9,22,4,6,0,10,0,2,1,10,partial_unreconciled
+1348,St. Thomas Aquinas,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=st.thomasaquinas,2026-12-18T16:49:51.282932+00:00,"Gati,Ibrahim",10,140,47,20,28,0,0,7,17,13,22,6,6,10,35,partial_unreconciled
+1348,St. Thomas Aquinas,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=st.thomasaquinas,2026-12-18T16:49:51.282935+00:00,"Liu,Genghao",3,23,13,4,10,1,5,4,4,1,3,0,1,2,4,partial_unreconciled
+1348,St. Thomas Aquinas,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=st.thomasaquinas,2026-12-18T16:49:51.282937+00:00,"Ficarrotta,Anthony",3,18,10,4,10,2,4,0,3,1,1,1,3,0,2,partial_unreconciled
+1348,St. Thomas Aquinas,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=st.thomasaquinas,2026-12-18T16:49:51.282940+00:00,Federico Longo,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,partial_unreconciled
+1348,St. Thomas Aquinas,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=st.thomasaquinas,2026-12-18T16:49:51.282942+00:00,"Longo,Frederico",2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,partial_unreconciled
+1348,St. Thomas Aquinas,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=st.thomasaquinas,2026-12-18T16:49:51.282946+00:00,"Pavinelli,Joseph",2,2,0,0,0,0,0,0,0,0,0,1,0,0,0,partial_unreconciled
+1460,Wilmington,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=wilmington,2026-12-18T16:50:18.522193+00:00,"Clemmons,John",9,237,163,41,100,22,61,59,65,17,44,5,12,3,61,partial_unreconciled
+1460,Wilmington,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=wilmington,2026-12-18T16:50:18.522209+00:00,"Guy,Jaiden",5,137,63,26,56,6,15,5,13,4,10,15,11,1,14,partial_unreconciled
+1460,Wilmington,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=wilmington,2026-12-18T16:50:18.522213+00:00,"Taylor,Akeem",7,183,77,25,64,2,12,25,43,10,25,17,7,3,35,partial_unreconciled
+1460,Wilmington,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=wilmington,2026-12-18T16:50:18.522216+00:00,"Perkins,Denim",9,282,75,21,65,8,31,25,28,11,15,63,10,0,26,partial_unreconciled
+1460,Wilmington,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=wilmington,2026-12-18T16:50:18.522218+00:00,"Vonhm,Emmanuel",9,157,69,28,36,1,1,12,19,24,32,4,2,0,56,partial_unreconciled
+1460,Wilmington,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=wilmington,2026-12-18T16:50:18.522221+00:00,"Cannon,Hyshon",9,174,68,25,46,6,12,12,19,9,17,8,7,2,26,partial_unreconciled
+1460,Wilmington,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=wilmington,2026-12-18T16:50:18.522224+00:00,"Lane,Bryson",8,91,55,19,47,13,39,4,6,2,8,2,3,1,10,partial_unreconciled
+1460,Wilmington,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=wilmington,2026-12-18T16:50:18.522226+00:00,"Little,Dorell",9,114,51,21,44,0,3,9,16,8,16,5,3,0,24,partial_unreconciled
+1460,Wilmington,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=wilmington,2026-12-18T16:50:18.522229+00:00,"Dispensa,Raijon",9,183,39,17,37,0,5,5,11,15,15,6,2,7,30,partial_unreconciled
+1460,Wilmington,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=wilmington,2026-12-18T16:50:18.522231+00:00,"Shaw,Tyson",9,99,35,13,33,5,14,4,9,6,7,1,5,1,13,partial_unreconciled
+1460,Wilmington,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=wilmington,2026-12-18T16:50:18.522234+00:00,"Larbie,Andrew",2,5,3,1,4,0,1,1,1,3,1,2,1,1,4,partial_unreconciled
+1460,Wilmington,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=wilmington,2026-12-18T16:50:18.522236+00:00,"Sullivan,Chase",8,90,11,3,17,0,6,5,7,0,6,11,1,1,6,partial_unreconciled
+1460,Wilmington,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=wilmington,2026-12-18T16:50:18.522239+00:00,"Bernikow,Jaylen",6,31,6,3,10,0,4,0,0,0,5,0,0,2,5,partial_unreconciled
+1460,Wilmington,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=wilmington,2026-12-18T16:50:18.522242+00:00,"Coleman,Obi",4,15,0,0,2,0,0,0,2,2,0,0,1,0,2,partial_unreconciled
+186,District of Columbia,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=districtofcolumbia,2026-12-18T16:49:41.378398+00:00,"Whitaker,Restia",8,202,109,41,92,10,30,17,25,18,22,14,11,5,40,partial_unreconciled
+186,District of Columbia,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=districtofcolumbia,2026-12-18T16:49:41.378415+00:00,"Rivera Jr,Willie",8,244,88,32,96,10,44,14,18,4,29,26,13,0,33,partial_unreconciled
+186,District of Columbia,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=districtofcolumbia,2026-12-18T16:49:41.378418+00:00,"Johnson,Nehemiah",8,188,72,32,56,0,0,8,21,18,46,5,4,7,64,partial_unreconciled
+186,District of Columbia,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=districtofcolumbia,2026-12-18T16:49:41.378421+00:00,"Hutchinson,Brazil",7,152,58,21,44,10,18,6,8,3,17,11,15,3,20,partial_unreconciled
+186,District of Columbia,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=districtofcolumbia,2026-12-18T16:49:41.378423+00:00,"Roache,Arthur",8,186,62,22,74,3,18,15,17,14,29,8,9,1,43,partial_unreconciled
+186,District of Columbia,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=districtofcolumbia,2026-12-18T16:49:41.378425+00:00,"Dantzler,Darnell",8,132,44,16,46,4,24,8,10,1,5,22,11,0,6,partial_unreconciled
+186,District of Columbia,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=districtofcolumbia,2026-12-18T16:49:41.378428+00:00,"Holley Jr,Charles",8,157,43,15,51,8,27,5,9,6,10,10,4,3,16,partial_unreconciled
+186,District of Columbia,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=districtofcolumbia,2026-12-18T16:49:41.378430+00:00,"Sanni,Alameen",5,98,25,9,17,0,0,7,10,7,15,2,1,3,22,partial_unreconciled
+186,District of Columbia,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=districtofcolumbia,2026-12-18T16:49:41.378433+00:00,Al-Ameen Sanni,3,45,12,6,11,0,0,0,3,2,9,0,0,3,11,partial_unreconciled
+186,District of Columbia,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=districtofcolumbia,2026-12-18T16:49:41.378435+00:00,"Edmonson,Angel",8,147,23,9,23,0,3,5,11,12,19,3,4,4,31,partial_unreconciled
+186,District of Columbia,https://eccsports.org/teamstats.aspx?path=mbball&year=2026&school=districtofcolumbia,2026-12-18T16:49:41.378437+00:00,"Long,Donovan",3,48,7,3,8,0,2,1,2,0,1,1,0,1,1,partial_unreconciled
+216,Emory & Henry,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=eh,2026-12-18T16:49:18.916433+00:00,"Howard,Nijel",11,363,189,69,174,20,74,31,36,19,49,10,8,2,68,partial_unreconciled
+216,Emory & Henry,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=eh,2026-12-18T16:49:18.916465+00:00,"Hymes,Isaac",10,301,138,50,100,20,51,18,27,14,38,12,8,8,52,partial_unreconciled
+216,Emory & Henry,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=eh,2026-12-18T16:49:18.916469+00:00,"Andrew,Jaden",6,194,65,22,48,5,17,16,19,5,15,30,15,1,20,partial_unreconciled
+216,Emory & Henry,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=eh,2026-12-18T16:49:18.916472+00:00,"Hughes,Melchior",11,382,118,43,117,22,81,10,12,13,24,19,9,5,37,partial_unreconciled
+216,Emory & Henry,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=eh,2026-12-18T16:49:18.916475+00:00,"Glenewinkel,Julian",5,81,32,12,24,0,4,8,10,4,12,2,1,1,16,partial_unreconciled
+216,Emory & Henry,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=eh,2026-12-18T16:49:18.916477+00:00,"Olusakin,Bami",11,186,68,27,44,0,0,14,30,22,24,4,6,6,46,partial_unreconciled
+216,Emory & Henry,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=eh,2026-12-18T16:49:18.916480+00:00,"Smith,Jalen",11,215,65,22,47,3,12,18,32,7,33,24,0,2,40,partial_unreconciled
+216,Emory & Henry,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=eh,2026-12-18T16:49:18.916482+00:00,"Harris,Marquan",11,149,46,16,49,6,23,8,14,10,14,8,4,7,24,partial_unreconciled
+216,Emory & Henry,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=eh,2026-12-18T16:49:18.916484+00:00,"Morris,Donnie",6,159,24,8,32,3,7,5,11,9,22,17,3,6,31,partial_unreconciled
+216,Emory & Henry,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=eh,2026-12-18T16:49:18.916487+00:00,"Morrison,Kobe",1,4,2,0,0,0,0,2,2,0,0,0,0,0,0,partial_unreconciled
+216,Emory & Henry,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=eh,2026-12-18T16:49:18.916489+00:00,"Cubero,Isaac",3,11,6,2,3,1,2,1,1,1,3,1,0,0,4,partial_unreconciled
+216,Emory & Henry,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=eh,2026-12-18T16:49:18.916491+00:00,"Lubowa,Naseef",6,31,5,1,6,0,3,3,3,3,8,2,1,0,11,partial_unreconciled
+216,Emory & Henry,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=eh,2026-12-18T16:49:18.916494+00:00,"Allen,James",9,80,7,2,15,2,14,1,2,1,11,5,5,0,12,partial_unreconciled
+216,Emory & Henry,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=eh,2026-12-18T16:49:18.916497+00:00,"Maria,Andrew",8,31,6,2,8,0,1,2,4,2,3,1,0,0,5,partial_unreconciled
+216,Emory & Henry,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=eh,2026-12-18T16:49:18.916499+00:00,"Steger,Ryan",3,12,2,1,2,0,1,0,0,0,0,0,0,0,0,partial_unreconciled
+216,Emory & Henry,https://thesac.com/teamstats.aspx?path=mbball&year=2026&school=eh,2026-12-18T16:49:18.916502+00:00,"Villegas,Mannie",1,1,0,0,0,0,0,0,0,0,1,0,0,0,1,partial_unreconciled
+224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-18T16:48:27.552462+00:00,David Williams,9,242,146,53,110,13,38,27,34,5,31,26,16,0,36,partial_unreconciled
+224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-18T16:48:27.552482+00:00,Merritt Alderink,9,228,117,39,69,3,10,36,49,12,39,19,18,4,51,partial_unreconciled
+224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-18T16:48:27.552487+00:00,Ayden Davis,9,187,115,50,71,0,2,15,26,25,18,5,9,10,43,partial_unreconciled
+224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-18T16:48:27.552489+00:00,Jared Lary,8,161,79,26,65,10,27,17,19,9,28,17,9,2,37,partial_unreconciled
+224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-18T16:48:27.552492+00:00,"Williams,Quron",1,29,8,3,12,0,3,2,4,1,4,0,2,1,5,partial_unreconciled
+224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-18T16:48:27.552495+00:00,Jaylin Cooper,9,160,59,23,53,5,23,8,14,3,19,15,11,0,22,partial_unreconciled
+224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-18T16:48:27.552500+00:00,Tae Boyd,1,12,6,3,7,0,2,0,0,1,1,0,0,0,2,partial_unreconciled
+224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-18T16:48:27.552502+00:00,Ron Rutland,9,210,46,15,30,6,15,10,11,0,18,24,10,0,18,partial_unreconciled
+224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-18T16:48:27.552505+00:00,Owen Hardy,9,143,46,17,23,0,0,12,15,17,26,1,6,9,43,partial_unreconciled
+224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-18T16:48:27.552507+00:00,Donovan Brown-Boyd,9,119,29,10,29,1,12,8,10,8,16,6,5,1,24,partial_unreconciled
+224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-18T16:48:27.552509+00:00,Trey Sagester,7,75,22,7,15,6,14,2,3,6,8,6,5,0,14,partial_unreconciled
+224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-18T16:48:27.552512+00:00,Jovaan Daniels,6,39,15,5,10,2,4,3,4,0,2,10,3,0,2,partial_unreconciled
+224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-18T16:48:27.552514+00:00,Jordan Jasper,6,40,14,6,16,1,4,1,3,0,2,6,4,0,2,partial_unreconciled
+224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-18T16:48:27.552516+00:00,Keandre Burtin,6,43,12,6,7,0,0,0,1,3,5,1,1,4,8,partial_unreconciled
+224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-18T16:48:27.552519+00:00,Jorden Brooks,9,68,17,6,21,5,20,0,0,1,2,8,3,1,3,partial_unreconciled
+224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-18T16:48:27.552521+00:00,Jacob Plamondon,6,25,7,3,5,0,0,1,2,1,4,2,1,0,5,partial_unreconciled
+224,Ferris State,https://gliac.org/teamstats.aspx?path=mbball&year=2026&school=fsu,2026-12-18T16:48:27.552525+00:00,Keashaun Johnson,5,19,1,0,4,0,1,1,2,1,0,0,0,0,1,partial_unreconciled
+30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-18T16:50:40.945521+00:00,"Brown,Colin",11,332,178,63,114,16,34,36,66,10,26,34,23,1,36,partial_unreconciled
+30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-18T16:50:40.945542+00:00,"Overshown,Vynce",11,344,148,54,115,30,77,10,12,10,32,23,14,4,42,partial_unreconciled
+30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-18T16:50:40.945546+00:00,"Erbeck,Gabriel",11,257,128,41,95,25,69,21,25,15,26,7,4,1,41,partial_unreconciled
+30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-18T16:50:40.945549+00:00,"Merriman,Mica",11,328,110,30,76,11,42,39,60,18,48,33,18,2,66,partial_unreconciled
+30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-18T16:50:40.945551+00:00,"Jenkins,Chase",11,228,87,32,81,1,16,22,46,15,25,16,11,9,40,partial_unreconciled
+30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-18T16:50:40.945554+00:00,"Brown,Brandon",8,174,59,21,47,14,33,3,6,5,23,14,9,2,28,partial_unreconciled
+30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-18T16:50:40.945556+00:00,"Miller,Reed",9,141,48,20,37,5,13,3,5,11,17,7,5,6,28,partial_unreconciled
+30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-18T16:50:40.945558+00:00,"Cotton,Darian",1,7,5,2,4,1,2,0,0,0,1,0,0,0,1,partial_unreconciled
+30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-18T16:50:40.945561+00:00,"Eason Jr,Djae",10,109,41,16,38,5,18,4,8,2,10,5,6,0,12,partial_unreconciled
+30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-18T16:50:40.945563+00:00,"Acevedo,Luis",6,86,21,8,21,1,6,4,8,1,8,4,1,0,9,partial_unreconciled
+30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-18T16:50:40.945566+00:00,"Cotton,Darryl",1,3,2,1,1,0,0,0,0,0,1,0,1,0,1,partial_unreconciled
+30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-18T16:50:40.945569+00:00,"Wood,Charles",4,36,5,2,6,0,0,1,2,2,5,1,0,7,7,partial_unreconciled
+30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-18T16:50:40.945571+00:00,"Eaves,Caleb",4,13,5,2,8,1,5,0,0,1,2,2,1,0,3,partial_unreconciled
+30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-18T16:50:40.945575+00:00,"Knox,Dawson",9,43,11,2,10,0,7,7,9,4,4,2,0,0,8,partial_unreconciled
+30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-18T16:50:40.945577+00:00,"Shaffer,Caleb",6,11,3,0,3,0,2,3,5,0,1,1,0,0,1,partial_unreconciled
+30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-18T16:50:40.945580+00:00,"Barnette,Carl",10,53,3,1,10,1,7,0,0,5,5,2,0,0,10,partial_unreconciled
+30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-18T16:50:40.945582+00:00,"Foster,Aaron",4,16,0,0,6,0,5,0,0,0,2,1,1,0,2,partial_unreconciled
+30051,King,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=king,2026-12-18T16:50:40.945585+00:00,"Jacobs,Jamal",7,19,0,0,4,0,1,0,2,2,4,1,0,0,6,partial_unreconciled
+30151,Shorter,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=shorter,2026-12-18T16:50:50.963834+00:00,"Bush,Jalien",10,361,173,60,113,21,51,32,40,12,70,38,25,7,82,partial_unreconciled
+30151,Shorter,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=shorter,2026-12-18T16:50:50.963851+00:00,"Callaway,Trevian",8,249,129,48,125,3,24,30,41,2,19,26,8,0,21,partial_unreconciled
+30151,Shorter,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=shorter,2026-12-18T16:50:50.963855+00:00,"De La Cruz,Justine",10,282,125,44,107,21,62,16,22,3,45,24,6,3,48,partial_unreconciled
+30151,Shorter,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=shorter,2026-12-18T16:50:50.963858+00:00,"Holmquist,Axel",5,170,62,27,47,0,1,8,16,12,29,10,7,3,41,partial_unreconciled
+30151,Shorter,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=shorter,2026-12-18T16:50:50.963861+00:00,"Bradley,Gabriel",10,246,105,39,73,0,2,27,42,16,44,14,5,5,60,partial_unreconciled
+30151,Shorter,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=shorter,2026-12-18T16:50:50.963863+00:00,"Smith,Redick",10,233,39,9,28,5,17,16,20,4,14,20,4,0,18,partial_unreconciled
+30151,Shorter,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=shorter,2026-12-18T16:50:50.963866+00:00,"Nematbakhsh,Aiden",9,174,32,14,39,0,2,4,5,11,32,3,3,4,43,partial_unreconciled
+30151,Shorter,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=shorter,2026-12-18T16:50:50.963868+00:00,"Hulsey,Cole",10,133,32,10,36,5,20,7,12,6,17,6,1,5,23,partial_unreconciled
+30151,Shorter,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=shorter,2026-12-18T16:50:50.963870+00:00,"Murphy,Landyn",5,67,14,6,14,1,4,1,3,2,7,6,1,0,9,partial_unreconciled
+30151,Shorter,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=shorter,2026-12-18T16:50:50.963873+00:00,"Turner,Keylson",4,60,10,3,10,2,4,2,5,1,6,1,2,0,7,partial_unreconciled
+30151,Shorter,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=shorter,2026-12-18T16:50:50.963876+00:00,"Noll III,David",2,8,2,0,1,0,1,2,2,0,0,0,0,0,0,partial_unreconciled
+30151,Shorter,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=shorter,2026-12-18T16:50:50.963878+00:00,"Colbert,Jalen",3,8,2,1,1,0,0,0,0,1,0,0,0,0,1,partial_unreconciled
+30151,Shorter,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=shorter,2026-12-18T16:50:50.963881+00:00,"McKinney,Mason",3,23,2,1,5,0,2,0,0,0,1,0,1,0,1,partial_unreconciled
+30151,Shorter,https://conferencecarolinas.com/teamstats.aspx?path=mbball&year=2026&school=shorter,2026-12-18T16:50:50.963883+00:00,"Rowley,Jackson",4,11,0,0,1,0,1,0,0,0,0,0,0,0,0,partial_unreconciled
 423,Millersville,https://psacsports.org/teamstats.aspx?path=mbball&year=2026&school=ville,2026-12-16T20:22:10.217468+00:00,"Russell,Brandon",9,261,122,38,79,13,26,33,42,6,14,11,13,2,20,partial_unreconciled
 423,Millersville,https://psacsports.org/teamstats.aspx?path=mbball&year=2026&school=ville,2026-12-16T20:22:10.217487+00:00,"Henderson,Carnell",5,140,67,22,53,8,26,15,22,6,13,10,5,1,19,partial_unreconciled
 423,Millersville,https://psacsports.org/teamstats.aspx?path=mbball&year=2026&school=ville,2026-12-16T20:22:10.217492+00:00,"Holland,Jase",9,256,120,40,84,5,19,35,57,18,60,25,7,9,78,partial_unreconciled
@@ -197,56 +197,57 @@ team_id,team,source_url,fetched_at,name,gp,minutes,pts,fgm,fga,fg3m,fg3a,ftm,fta
 423,Millersville,https://psacsports.org/teamstats.aspx?path=mbball&year=2026&school=ville,2026-12-16T20:22:10.217511+00:00,"Purnell Jr.,Anthony",8,135,45,15,36,5,19,10,15,5,8,10,6,0,13,partial_unreconciled
 423,Millersville,https://psacsports.org/teamstats.aspx?path=mbball&year=2026&school=ville,2026-12-16T20:22:10.217514+00:00,"Edwell,Gerald",4,32,6,3,13,0,2,0,0,6,4,0,3,0,10,partial_unreconciled
 423,Millersville,https://psacsports.org/teamstats.aspx?path=mbball&year=2026&school=ville,2026-12-16T20:22:10.217518+00:00,"Bethea,Shazier",2,4,0,0,2,0,0,0,0,0,0,0,0,0,0,partial_unreconciled
-510,Northwood,https://greatmidwestsports.com/teamstats.aspx?path=mbball&year=2026&school=nu,2026-12-17T17:17:13.320134+00:00,"Eklund,Jamison",11,329,173,63,124,15,41,32,49,17,45,27,19,8,62,partial_unreconciled
-510,Northwood,https://greatmidwestsports.com/teamstats.aspx?path=mbball&year=2026&school=nu,2026-12-17T17:17:13.320153+00:00,"Whitney,Chappelle",11,277,157,60,131,10,42,27,35,13,22,30,20,3,35,partial_unreconciled
-510,Northwood,https://greatmidwestsports.com/teamstats.aspx?path=mbball&year=2026&school=nu,2026-12-17T17:17:13.320157+00:00,"Ritt,Alden",11,302,132,46,93,24,51,16,18,17,48,20,22,7,65,partial_unreconciled
-510,Northwood,https://greatmidwestsports.com/teamstats.aspx?path=mbball&year=2026&school=nu,2026-12-17T17:17:13.320160+00:00,"Eklund,Grady",11,297,122,48,87,3,21,23,31,11,20,25,12,2,31,partial_unreconciled
-510,Northwood,https://greatmidwestsports.com/teamstats.aspx?path=mbball&year=2026&school=nu,2026-12-17T17:17:13.320162+00:00,"Simpson,John",9,226,94,36,58,3,15,19,29,17,31,15,8,5,48,partial_unreconciled
-510,Northwood,https://greatmidwestsports.com/teamstats.aspx?path=mbball&year=2026&school=nu,2026-12-17T17:17:13.320165+00:00,"Watson,Jayden",11,235,90,32,77,4,11,22,32,10,32,13,8,5,42,partial_unreconciled
-510,Northwood,https://greatmidwestsports.com/teamstats.aspx?path=mbball&year=2026&school=nu,2026-12-17T17:17:13.320167+00:00,"Szamrej,Brayden",3,79,22,6,17,4,10,6,9,1,4,14,7,0,5,partial_unreconciled
-510,Northwood,https://greatmidwestsports.com/teamstats.aspx?path=mbball&year=2026&school=nu,2026-12-17T17:17:13.320173+00:00,"Sweeney,John",11,167,62,20,39,1,12,21,29,6,33,9,5,8,39,partial_unreconciled
-510,Northwood,https://greatmidwestsports.com/teamstats.aspx?path=mbball&year=2026&school=nu,2026-12-17T17:17:13.320175+00:00,"Smith,Andrew",11,179,51,17,45,15,42,2,4,1,10,6,5,1,11,partial_unreconciled
-510,Northwood,https://greatmidwestsports.com/teamstats.aspx?path=mbball&year=2026&school=nu,2026-12-17T17:17:13.320178+00:00,"Krynicki,Jaiden",4,26,17,5,9,5,9,2,2,1,1,3,1,0,2,partial_unreconciled
-510,Northwood,https://greatmidwestsports.com/teamstats.aspx?path=mbball&year=2026&school=nu,2026-12-17T17:17:13.320180+00:00,"Pendergrass,Xavier",4,27,9,3,5,0,1,3,4,0,6,0,0,1,6,partial_unreconciled
-510,Northwood,https://greatmidwestsports.com/teamstats.aspx?path=mbball&year=2026&school=nu,2026-12-17T17:17:13.320183+00:00,"Wagner,Cooper",6,35,8,2,6,2,5,2,2,0,2,7,1,2,2,partial_unreconciled
-510,Northwood,https://greatmidwestsports.com/teamstats.aspx?path=mbball&year=2026&school=nu,2026-12-17T17:17:13.320185+00:00,"Burgess,Jacob",3,11,3,1,3,0,1,1,1,1,1,2,1,0,2,partial_unreconciled
-510,Northwood,https://greatmidwestsports.com/teamstats.aspx?path=mbball&year=2026&school=nu,2026-12-17T17:17:13.320187+00:00,"Rossell,Delos",3,10,3,1,4,0,2,1,2,0,1,1,1,0,1,partial_unreconciled
-689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-17T17:16:45.979095+00:00,"Schaeffer,B.J.",13,280,195,78,120,2,9,37,51,15,18,22,19,12,33,partial_unreconciled
-689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-17T17:16:45.979111+00:00,"Lane,Trey",12,358,160,50,134,32,96,28,34,14,31,41,26,1,45,partial_unreconciled
-689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-17T17:16:45.979114+00:00,"McCormick,Camden",13,342,169,55,114,8,28,51,72,11,47,55,17,2,58,partial_unreconciled
-689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-17T17:16:45.979117+00:00,"Pawlikowski,Owen",13,344,159,54,140,27,83,24,31,11,41,22,22,2,52,partial_unreconciled
-689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-17T17:16:45.979120+00:00,"LaFrance,James",13,261,148,47,124,32,87,22,32,5,41,9,17,4,46,partial_unreconciled
-689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-17T17:16:45.979122+00:00,"Taylor,Justin",8,165,78,25,66,19,47,9,15,7,11,11,6,0,18,partial_unreconciled
-689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-17T17:16:45.979125+00:00,"Lamb,Kyler",9,87,57,24,35,0,6,9,17,8,11,4,3,9,19,partial_unreconciled
-689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-17T17:16:45.979127+00:00,"Scott,Trent",13,223,63,22,50,4,7,15,24,24,28,33,17,2,52,partial_unreconciled
-689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-17T17:16:45.979130+00:00,"Lanier,Jordan",6,37,20,8,12,2,4,2,5,1,0,1,7,1,1,partial_unreconciled
-689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-17T17:16:45.979132+00:00,"Martis,Malachi",9,59,30,12,24,3,6,3,6,10,6,3,1,5,16,partial_unreconciled
-689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-17T17:16:45.979134+00:00,"Southerland,Ben",10,97,31,12,32,4,20,3,8,5,15,8,5,4,20,partial_unreconciled
-689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-17T17:16:45.979137+00:00,"Schwartz,Grady",13,95,39,15,25,0,1,9,14,5,10,2,3,2,15,partial_unreconciled
-689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-17T17:16:45.979139+00:00,"Gingeleski,Cole",7,46,17,7,14,1,3,2,4,7,5,1,3,0,12,partial_unreconciled
-689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-17T17:16:45.979142+00:00,"Szpin,Mateusz",5,35,12,6,10,0,1,0,0,0,7,1,1,3,7,partial_unreconciled
-689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-17T17:16:45.979144+00:00,"Higdon,Ian",13,130,30,12,21,0,0,6,10,13,28,8,6,1,41,partial_unreconciled
-689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-17T17:16:45.979146+00:00,"Lopez,Xavier",1,7,2,1,2,0,0,0,0,1,0,0,0,0,1,partial_unreconciled
-689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-17T17:16:45.979148+00:00,"Parker,Carlin",4,29,3,1,8,1,6,0,0,2,0,4,0,0,2,partial_unreconciled
-689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-17T17:16:45.979151+00:00,"Premsukh,Nick",1,5,0,0,2,0,2,0,0,0,0,0,0,0,0,partial_unreconciled
-74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-17T17:16:12.880782+00:00,"Smith,Da'King",9,201,97,32,70,22,49,11,14,4,30,15,9,0,34,partial_unreconciled
-74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-17T17:16:12.880800+00:00,"Delgado,Malikai",9,217,84,33,75,1,9,17,29,14,37,23,15,11,51,partial_unreconciled
-74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-17T17:16:12.880804+00:00,John Dash Jr.,1,24,8,3,10,0,3,2,2,1,2,6,1,0,3,partial_unreconciled
-74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-17T17:16:12.880806+00:00,"Ulysse,Farvens",9,172,70,25,60,4,16,16,25,25,26,7,6,1,51,partial_unreconciled
-74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-17T17:16:12.880809+00:00,"Long,Derek",9,115,57,21,49,9,29,6,6,11,10,5,3,1,21,partial_unreconciled
-74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-17T17:16:12.880811+00:00,"Upchurch,Travis",8,160,47,16,43,3,15,12,18,7,11,27,10,2,18,partial_unreconciled
-74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-17T17:16:12.880814+00:00,"Palmer,Jaden",8,139,46,16,50,9,30,5,7,1,9,15,6,1,10,partial_unreconciled
-74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-17T17:16:12.880816+00:00,"Dash,John",7,141,40,19,45,1,7,1,2,6,11,16,5,1,17,partial_unreconciled
-74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-17T17:16:12.880819+00:00,"Fisher,Eddie",9,92,40,14,32,6,16,6,10,5,8,4,7,2,13,partial_unreconciled
-74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-17T17:16:12.880821+00:00,"Charleston,Gabe",9,122,37,17,40,2,10,1,4,11,21,5,8,7,32,partial_unreconciled
-74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-17T17:16:12.880823+00:00,"Strong,Josh",9,102,29,11,18,0,0,7,15,10,12,4,1,1,22,partial_unreconciled
-74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-17T17:16:12.880826+00:00,"Slade,Jey'Son",5,40,16,5,13,1,2,5,5,1,4,6,1,0,5,partial_unreconciled
-74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-17T17:16:12.880828+00:00,Jeyson Slade,1,9,3,0,2,0,0,3,4,2,0,2,2,0,2,partial_unreconciled
-74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-17T17:16:12.880830+00:00,"Pagliero,Erland",8,58,23,7,22,7,20,2,3,3,9,1,2,0,12,partial_unreconciled
-74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-17T17:16:12.880832+00:00,"Epps,Javelle",9,58,21,10,22,1,7,0,2,2,10,3,2,0,12,partial_unreconciled
-74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-17T17:16:12.880834+00:00,"Smith,Joshua",9,31,19,7,15,3,10,2,3,0,2,1,2,1,2,partial_unreconciled
-74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-17T17:16:12.880837+00:00,"Gray,Amyre",3,34,6,2,8,0,2,2,7,4,1,3,5,0,5,partial_unreconciled
-74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-17T17:16:12.880839+00:00,"Glover,Thomas",6,65,12,5,14,2,6,0,2,4,7,5,4,1,11,partial_unreconciled
-74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-17T17:16:12.880842+00:00,"Stephenson,Jake",4,6,3,1,2,1,2,0,0,0,0,0,1,0,0,partial_unreconciled
-74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-17T17:16:12.880844+00:00,"Manirakiza,Brandon",6,10,0,0,1,0,1,0,0,0,2,0,0,0,2,partial_unreconciled
-74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-17T17:16:12.880847+00:00,"Dorvil,Henry",2,4,0,0,2,0,1,0,0,0,0,0,0,0,0,partial_unreconciled
+510,Northwood,https://greatmidwestsports.com/teamstats.aspx?path=mbball&year=2026&school=nu,2026-12-18T16:50:29.735172+00:00,"Eklund,Jamison",11,329,173,63,124,15,41,32,49,17,45,27,19,8,62,partial_unreconciled
+510,Northwood,https://greatmidwestsports.com/teamstats.aspx?path=mbball&year=2026&school=nu,2026-12-18T16:50:29.735190+00:00,"Whitney,Chappelle",11,277,157,60,131,10,42,27,35,13,22,30,20,3,35,partial_unreconciled
+510,Northwood,https://greatmidwestsports.com/teamstats.aspx?path=mbball&year=2026&school=nu,2026-12-18T16:50:29.735193+00:00,"Ritt,Alden",11,302,132,46,93,24,51,16,18,17,48,20,22,7,65,partial_unreconciled
+510,Northwood,https://greatmidwestsports.com/teamstats.aspx?path=mbball&year=2026&school=nu,2026-12-18T16:50:29.735196+00:00,"Eklund,Grady",11,297,122,48,87,3,21,23,31,11,20,25,12,2,31,partial_unreconciled
+510,Northwood,https://greatmidwestsports.com/teamstats.aspx?path=mbball&year=2026&school=nu,2026-12-18T16:50:29.735199+00:00,"Simpson,John",9,226,94,36,58,3,15,19,29,17,31,15,8,5,48,partial_unreconciled
+510,Northwood,https://greatmidwestsports.com/teamstats.aspx?path=mbball&year=2026&school=nu,2026-12-18T16:50:29.735202+00:00,"Watson,Jayden",11,235,90,32,77,4,11,22,32,10,32,13,8,5,42,partial_unreconciled
+510,Northwood,https://greatmidwestsports.com/teamstats.aspx?path=mbball&year=2026&school=nu,2026-12-18T16:50:29.735204+00:00,"Szamrej,Brayden",3,79,22,6,17,4,10,6,9,1,4,14,7,0,5,partial_unreconciled
+510,Northwood,https://greatmidwestsports.com/teamstats.aspx?path=mbball&year=2026&school=nu,2026-12-18T16:50:29.735207+00:00,"Sweeney,John",11,167,62,20,39,1,12,21,29,6,33,9,5,8,39,partial_unreconciled
+510,Northwood,https://greatmidwestsports.com/teamstats.aspx?path=mbball&year=2026&school=nu,2026-12-18T16:50:29.735209+00:00,"Smith,Andrew",11,179,51,17,45,15,42,2,4,1,10,6,5,1,11,partial_unreconciled
+510,Northwood,https://greatmidwestsports.com/teamstats.aspx?path=mbball&year=2026&school=nu,2026-12-18T16:50:29.735211+00:00,"Krynicki,Jaiden",4,26,17,5,9,5,9,2,2,1,1,3,1,0,2,partial_unreconciled
+510,Northwood,https://greatmidwestsports.com/teamstats.aspx?path=mbball&year=2026&school=nu,2026-12-18T16:50:29.735214+00:00,"Pendergrass,Xavier",4,27,9,3,5,0,1,3,4,0,6,0,0,1,6,partial_unreconciled
+510,Northwood,https://greatmidwestsports.com/teamstats.aspx?path=mbball&year=2026&school=nu,2026-12-18T16:50:29.735216+00:00,"Wagner,Cooper",6,35,8,2,6,2,5,2,2,0,2,7,1,2,2,partial_unreconciled
+510,Northwood,https://greatmidwestsports.com/teamstats.aspx?path=mbball&year=2026&school=nu,2026-12-18T16:50:29.735219+00:00,"Burgess,Jacob",3,11,3,1,3,0,1,1,1,1,1,2,1,0,2,partial_unreconciled
+510,Northwood,https://greatmidwestsports.com/teamstats.aspx?path=mbball&year=2026&school=nu,2026-12-18T16:50:29.735222+00:00,"Rossell,Delos",3,10,3,1,4,0,2,1,2,0,1,1,1,0,1,partial_unreconciled
+689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-18T16:50:02.398257+00:00,"Schaeffer,B.J.",13,280,195,78,120,2,9,37,51,15,18,22,19,12,33,partial_unreconciled
+689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-18T16:50:02.398274+00:00,"Lane,Trey",12,358,160,50,134,32,96,28,34,14,31,41,26,1,45,partial_unreconciled
+689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-18T16:50:02.398277+00:00,"McCormick,Camden",13,342,169,55,114,8,28,51,72,11,47,55,17,2,58,partial_unreconciled
+689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-18T16:50:02.398283+00:00,"Pawlikowski,Owen",13,344,159,54,140,27,83,24,31,11,41,22,22,2,52,partial_unreconciled
+689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-18T16:50:02.398286+00:00,"LaFrance,James",13,261,148,47,124,32,87,22,32,5,41,9,17,4,46,partial_unreconciled
+689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-18T16:50:02.398288+00:00,"Taylor,Justin",8,165,78,25,66,19,47,9,15,7,11,11,6,0,18,partial_unreconciled
+689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-18T16:50:02.398291+00:00,"Lamb,Kyler",9,87,57,24,35,0,6,9,17,8,11,4,3,9,19,partial_unreconciled
+689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-18T16:50:02.398293+00:00,"Scott,Trent",13,223,63,22,50,4,7,15,24,24,28,33,17,2,52,partial_unreconciled
+689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-18T16:50:02.398296+00:00,"Lanier,Jordan",6,37,20,8,12,2,4,2,5,1,0,1,7,1,1,partial_unreconciled
+689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-18T16:50:02.398298+00:00,"Martis,Malachi",9,59,30,12,24,3,6,3,6,10,6,3,1,5,16,partial_unreconciled
+689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-18T16:50:02.398301+00:00,"Southerland,Ben",10,97,31,12,32,4,20,3,8,5,15,8,5,4,20,partial_unreconciled
+689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-18T16:50:02.398303+00:00,"Schwartz,Grady",13,95,39,15,25,0,1,9,14,5,10,2,3,2,15,partial_unreconciled
+689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-18T16:50:02.398306+00:00,"Gingeleski,Cole",7,46,17,7,14,1,3,2,4,7,5,1,3,0,12,partial_unreconciled
+689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-18T16:50:02.398308+00:00,"Szpin,Mateusz",5,35,12,6,10,0,1,0,0,0,7,1,1,3,7,partial_unreconciled
+689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-18T16:50:02.398311+00:00,"Higdon,Ian",13,130,30,12,21,0,0,6,10,13,28,8,6,1,41,partial_unreconciled
+689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-18T16:50:02.398314+00:00,"Lopez,Xavier",1,7,2,1,2,0,0,0,0,1,0,0,0,0,1,partial_unreconciled
+689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-18T16:50:02.398316+00:00,"Parker,Carlin",4,29,3,1,8,1,6,0,0,2,0,4,0,0,2,partial_unreconciled
+689,Tampa,https://sunshinestateconference.com/teamstats.aspx?path=mbball&year=2026&school=tampa,2026-12-18T16:50:02.398318+00:00,"Premsukh,Nick",1,5,0,0,2,0,2,0,0,0,0,0,0,0,0,partial_unreconciled
+74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-18T16:49:30.134354+00:00,"Smith,Da'King",10,228,108,36,81,25,55,11,14,8,33,16,10,0,41,partial_unreconciled
+74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-18T16:49:30.134371+00:00,"Delgado,Malikai",10,242,95,37,81,1,9,20,34,15,40,26,17,11,55,partial_unreconciled
+74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-18T16:49:30.134375+00:00,John Dash Jr.,1,24,8,3,10,0,3,2,2,1,2,6,1,0,3,partial_unreconciled
+74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-18T16:49:30.134378+00:00,"Ulysse,Farvens",10,188,70,25,62,4,16,16,25,25,30,8,7,1,55,partial_unreconciled
+74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-18T16:49:30.134381+00:00,"Collette,Amadin",1,8,6,3,5,0,0,0,0,3,0,0,0,0,3,partial_unreconciled
+74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-18T16:49:30.134383+00:00,"Long,Derek",10,127,59,21,51,9,31,8,9,13,10,5,4,1,23,partial_unreconciled
+74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-18T16:49:30.134386+00:00,"Upchurch,Travis",8,160,47,16,43,3,15,12,18,7,11,27,10,2,18,partial_unreconciled
+74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-18T16:49:30.134388+00:00,"Palmer,Jaden",9,157,48,16,53,9,32,7,9,1,9,16,6,1,10,partial_unreconciled
+74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-18T16:49:30.134391+00:00,"Dash,John",8,155,42,20,49,1,7,1,2,6,12,16,5,1,18,partial_unreconciled
+74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-18T16:49:30.134394+00:00,"Charleston,Gabe",10,143,45,19,44,2,11,5,9,12,26,5,8,10,38,partial_unreconciled
+74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-18T16:49:30.134396+00:00,"Fisher,Eddie",10,101,42,15,36,6,17,6,10,5,8,4,7,2,13,partial_unreconciled
+74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-18T16:49:30.134398+00:00,"Slade,Jey'Son",6,57,24,6,20,1,4,11,12,1,7,8,2,0,8,partial_unreconciled
+74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-18T16:49:30.134401+00:00,Jeyson Slade,1,9,3,0,2,0,0,3,4,2,0,2,2,0,2,partial_unreconciled
+74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-18T16:49:30.134403+00:00,"Strong,Josh",10,115,29,11,19,0,0,7,15,11,15,4,1,1,26,partial_unreconciled
+74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-18T16:49:30.134406+00:00,"Pagliero,Erland",8,58,23,7,22,7,20,2,3,3,9,1,2,0,12,partial_unreconciled
+74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-18T16:49:30.134408+00:00,"Epps,Javelle",10,68,28,13,31,1,9,1,3,4,11,3,2,0,15,partial_unreconciled
+74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-18T16:49:30.134411+00:00,"Smith,Joshua",9,31,19,7,15,3,10,2,3,0,2,1,2,1,2,partial_unreconciled
+74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-18T16:49:30.134413+00:00,"Gray,Amyre",3,34,6,2,8,0,2,2,7,4,1,3,5,0,5,partial_unreconciled
+74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-18T16:49:30.134416+00:00,"Glover,Thomas",6,65,12,5,14,2,6,0,2,4,7,5,4,1,11,partial_unreconciled
+74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-18T16:49:30.134419+00:00,"Stephenson,Jake",5,8,3,1,3,1,2,0,0,0,1,0,1,0,1,partial_unreconciled
+74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-18T16:49:30.134421+00:00,"Manirakiza,Brandon",7,15,1,0,1,0,1,1,2,0,2,1,0,0,2,partial_unreconciled
+74,Bridgeport,https://caccathletics.org/teamstats.aspx?path=mbball&year=2026&school=bridgeport,2026-12-18T16:49:30.134424+00:00,"Dorvil,Henry",3,7,0,0,2,0,1,0,0,0,0,0,0,0,0,partial_unreconciled
