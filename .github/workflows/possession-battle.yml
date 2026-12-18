@@ -63,7 +63,6 @@ jobs:
           if-no-files-found: error
           retention-days: 1
   publish:
-    if: github.ref == 'refs/heads/main'
     needs: calculate
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
