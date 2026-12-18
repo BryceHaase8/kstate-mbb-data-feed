@@ -56,6 +56,7 @@ jobs:
           snapshot=$(git -C syn log HEAD --date=format-local:%Y-%m-%d --format='%cd %H %s' | awk -v day="$day" '$1==day && tolower($0)~/refresh synergy pregame exports/ && !found {print $2;found=1}')
           test -n "$snapshot"
           python "$scripts/possession_daily.py" espn syn HEAD "$snapshot" "$roster" fit result --bootstrap
+          sha256sum result/possession.json
       - uses: actions/upload-artifact@v4
         with:
           name: possession-only
