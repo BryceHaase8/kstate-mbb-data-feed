@@ -65,8 +65,9 @@ class Model:
         self.target=self.y-self.w*self.av[self.idx]
         self.venue=model[1][-1]
 
-    def train(self,end):
+    def train(self,end,steal_cap=np.inf):
         comp,naive,adj,minutes=prior(*self.args,end,self.ctx)
+        comp[:,3]=np.minimum(comp[:,3],steal_cap)
         self.components=comp
         self.minutes=minutes
         X,T,w,h=self.X,self.T,self.w,self.home

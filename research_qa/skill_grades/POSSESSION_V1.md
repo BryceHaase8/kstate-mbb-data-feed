@@ -44,3 +44,9 @@ OPENBLAS_NUM_THREADS=1 python possession_daily.py ESPN_REPO SYNERGY_REPO ESPN_RE
 ```
 
 The calculation emits a separate possession.json, players.csv, teams.csv and sources.json. Publication remains disconnected. Next task is to evaluate this lock on later untouched weeks, especially sparse minutes, high-steal players, transfer roles and team-centered player results.
+
+## Dec 18 release review · battle-grades-pilot from f09a152
+
+Retain V1. Among 2,813 players with 200+ minutes, 13 of the top 20 had over 1.5 estimated net attempts from takeaways before lineup adjustments (12 of 20 among 103 Big 12 regulars). Capping that term and refitting moved 48 grades by at least ten across the roster. Within-team future player correlation changed .035 to .043 (174 games), .021 to .029 (66), .2183 to .2184 (nine new games, 89 players). These small exploratory differences do not establish a threshold. Use for screening, especially cautiously for steal-driven extremes. Dec 7 through 17 test r=.049 for continuous player values and .057 for integer grades. Coverage, determinism, time isolation and neutral fallback passed.
+
+Daily --bootstrap regenerates the Dec 7 scale from pinned sources. Reproduced the original scale, 5,595 Dec 17 scores, 5,007 with lineup evidence and 192 neutral defaults. Publisher rejected a Dec 17/16 date mismatch and accepted matched Dec 16. Candidate workflow on daily-possession-battle writes only possession.json to skill-grades-feed. Hosted run and publication pending at this checkpoint. Next task is verify the first hosted refresh against the existing feed.
