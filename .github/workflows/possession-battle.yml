@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 8aacd12652c21434b9a75ba87bea5bcd306f5ae8
+          ref: 8440d59971ba92fa03e3a6d5fe480d811f259551
           sparse-checkout: research_qa/skill_grades
           persist-credentials: false
       - uses: actions/setup-node@v4
