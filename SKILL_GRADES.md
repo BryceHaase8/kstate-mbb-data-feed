@@ -1,5 +1,5 @@
 # Skill Grades — methodology and implementation status
-[Archetype V4.2 candidate](research_qa/skill_grades/PROFILE_V4.md) on archetypes-v4. 45 roles and 54 traits verified in private replay. Staging pending.
+[Archetype V4.2 website handoff](research_qa/skill_grades/PROFILE_V4.md) on archetypes-v4. PR 40 tested, awaiting approval for publication.
 [Possession Battle V1](research_qa/skill_grades/POSSESSION_V1.md) on battle-grades-pilot. One featured individual grade, two team metrics. Live via PR 39, skill-grades-feed/possession.json. Website pending.
 [Battle pilot](research_qa/skill_grades/BATTLES_V01.md) on battle-grades-pilot. Five opportunity adjustments live via PR 38. Battle scores research only.
 [Opportunity review](research_qa/skill_grades/CHECKPOINT_OPPORTUNITY_V2.md) on skill-opportunity-v2. Historical V2 replay, superseded by PR 38.
