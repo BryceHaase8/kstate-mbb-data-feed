@@ -5,7 +5,9 @@ from pathlib import Path
 from daily_publish import select,git,read,ROSTER
 from archetype_v03 import load_inputs
 
-def profile(row,raw):
+from profile_support import enrich,history,fallback
+
+def profile(row,raw,prior=None,g=None):
     _,_,_,pos,height,*_=row
     sizes=re.findall(r'\d+',height or '')
     h=int(sizes[0])*12+int(sizes[1]) if len(sizes)==2 else 0
@@ -21,7 +23,7 @@ def profile(row,raw):
     role=base+min(1,m/120)*(.96*interior-(.25 if pos=="F" else .64)*lead)
     position=['Guard','Wing','Forward','Big'][sum(role>=x for x in (1.45,2.76,3.68))]
     if m<80 or sum(raw.get(k,0) for k in ('drive','spot','screen','cut','handler','post','transition'))<12:
-        return dict(position=position,archetype=None,traits=[])
+        return dict(position=position,archetype=fallback(position,prior,raw),traits=[])
     labels={}
     def offer(name,strength):
         if strength>=.85:labels[name]=strength
@@ -45,7 +47,7 @@ def profile(row,raw):
             offer('Combo Guard',1.16)
     else:
         if position=='Forward':
-            offer('Point Forward',min(v['handler']/3,v['ast']/3))
+
             offer('Driving Forward',v['drive']/4)
             offer('Scoring Forward',min(v['fga']/11,v['dribble']/3))
             offer('Slashing Forward',v['cut']/2)
@@ -80,37 +82,48 @@ def profile(row,raw):
         for k,label,t,f in [('pnrRim','P&R Rim Attacks',1,.14),('pnrMid','P&R Midrange',1.4,.19),
                             ('pnrThree','P&R Threes',1,.14),('handlerPass','P&R Distributor',3,.49)]:
             tag(label,k,t,6,v[k]>=f*v['handler'])
+    enrich(position,raw,v,g or {},labels,traits)
     name=max(labels,key=labels.get) if labels else None
     duplicates={'Movement Shooter':'Movement Threes','Rolling Big':'Rolls After Screens',
                 'Pick-and-Pop Big':'Pops After Screens','Post Scorer':'Posts Up',
                 'Spot-Up Shooter':'Stationary Threes'}
-    skip={duplicates.get(name)}
+    skip={duplicates.get(name),name}
     if name and name.startswith('Isolation'):skip.add('Attacks in Isolation')
     if name and name.startswith('Driving'):skip.add('Drives Frequently')
     if name and name.startswith('Rebounding'):skip.add('Crashes Offensive Glass')
     return dict(position=position,archetype=name,traits=[t for _,t in sorted(traits,reverse=True) if t not in skip][:6])
 
-def evaluate(d):
+def evaluate(d,day,grades,battle):
     old,new,_=load_inputs(d)
     roster=json.loads((d/'roster.json').read_text())
     rows={str(r[0])+':'+str(r[2]):r for r in roster['players']}
-    def build(x):
-        return {k:profile(rows[k],r.dropna().to_dict()) for k,r in x.iterrows()}
+    if grades['through']!=day or grades['season']!=2027 or grades['grades'].keys()!=rows.keys():
+        raise ValueError('Unmatched grade snapshot')
+    if battle['through']!=day or battle['season']!=2027 or battle['possessionBattle'].keys()!=rows.keys():
+        raise ValueError('Unmatched possession snapshot')
+    skills={k:dict(v,battle=battle['possessionBattle'][k]) for k,v in grades['grades'].items()}
+    with (d/'history.csv').open() as source:
+        hist=history(source)
+    def build(x,skills=None):
+        return {k:profile(rows[k],r.dropna().to_dict(),hist.get(k.split(":")[0]),skills[k] if skills else {}) for k,r in x.iterrows()}
     prior,out=build(old),build(new)
+    full=build(new,skills)
     comparisons=[k for k in out if old.at[k,'min']>=150 and prior[k]['archetype']]
     for field in ('position','archetype'):
         print(field,Counter(p[field] for p in out.values()))
         print('retained',sum(prior[k][field]==out[k][field] for k in comparisons),len(comparisons))
+    out=full
+    print('full',Counter(p['archetype'] for p in out.values()))
     print('traits',Counter(len(p['traits']) for p in out.values()))
     print('eligible',sum(new['min']>=80),'unassigned',sum(new.at[k,'min']>=80 and not p['archetype'] for k,p in out.items()))
     for k,p in out.items():
         assert len(set(p['traits']))==len(p['traits'])<=6
         assert not p['archetype'] or 2<=len(p['archetype'].split())<=3
-        if new.at[k,'min']<80:assert not p['traits'] and not p['archetype']
+        if new.at[k,'min']<80:assert not p['traits']
 
     return out
 
-def run(repo,syn,espn,synergy,rosterpin,output):
+def run(repo,syn,espn,synergy,rosterpin,gradefile,battlefile,output):
     sp=git(syn,'rev-parse',synergy)
     rev,day=select(repo,syn,espn,sp)
     with tempfile.TemporaryDirectory() as tmp:
@@ -118,7 +131,8 @@ def run(repo,syn,espn,synergy,rosterpin,output):
         file=d/'roster.json'
         file.write_text(json.dumps(read(repo,rosterpin,ROSTER)))
         subprocess.run(['node','archetype_inputs.cjs',repo,syn,d,file,rev,sp,day],check=True)
-        players=evaluate(d)
+        (d/'history.csv').write_text(git(repo,'show',rev+':data/current_player_season_stats.csv'))
+        players=evaluate(d,day,json.loads(Path(gradefile).read_text()),json.loads(Path(battlefile).read_text()))
         with open(output,'x') as f:
             json.dump(dict(version=4,season=2027,through=day,count=len(players),players=players),f)
 

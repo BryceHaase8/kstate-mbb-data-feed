@@ -17,6 +17,9 @@ for(const [stamp,ep,sp] of [['10','f83b6961d06270bcdd20068c131fa5a612df60ce','e4
  const read=file=>JSON.parse(readGit(root,ep,file).text);
  const roster=process.argv[5]?JSON.parse(fs.readFileSync(process.argv[5])):read('data/roster_2027_advanced.json');
  const v4=process.argv[8];
+ if(v4)Object.assign(reports,{rejectL:'Ball Screen Handler/Rejects Left',rejectR:'Ball Screen Handler/Rejects Right',left:'Drives/Left Drives',right:'Drives/Right Drives'});
+ const box={min:9,ast:12,three:20,fga:18,oreb:23};
+ if(v4)Object.assign(box,{stl:13,blk:14,tov:15,pf:16,fta:22,dreb:24});
  const cutoff=v4&&stamp==='12'?v4:'2026-12-'+stamp;
  if(v4&&stamp==='12')assert.equal(read('public/portal_game_logs_2027/manifest.json').latestGameDate,cutoff);
  const idx=aliases.aliasIndex(roster,2027,audit.indexRoster,aliases.aliases,audit.norm);
@@ -24,7 +27,7 @@ for(const [stamp,ep,sp] of [['10','f83b6961d06270bcdd20068c131fa5a612df60ce','e4
  for(const [id,,team] of roster.players){
   const k=id+':'+team;
   keys.set(id+':'+roster.teams[team],k);
-  out[k]={min:0,ast:0,three:0,fga:0,oreb:0};
+  out[k]=Object.fromEntries(Object.keys(box).map(k=>[k,0]));
  }
  assert.equal(keys.size,roster.players.length);assert(keys.size>=5500);
  for(let i=0;i<128;i++){
@@ -32,7 +35,7 @@ for(const [stamp,ep,sp] of [['10','f83b6961d06270bcdd20068c131fa5a612df60ce','e4
   for(const [id,rows] of Object.entries(shard.players))for(const r of rows){
    const p=out[keys.get(id+':'+r[3])];
    if(!p||r[2]>cutoff||!r[9])continue;
-   for(const [k,j] of Object.entries({min:9,ast:12,three:20,fga:18,oreb:23}))p[k]+=r[j];
+   for(const [k,j] of Object.entries(box))p[k]+=r[j];
   }
  }
  const defense={guard:'Matchups/Guards',wing:'Matchups/Wings',big:'Matchups/Bigs',
