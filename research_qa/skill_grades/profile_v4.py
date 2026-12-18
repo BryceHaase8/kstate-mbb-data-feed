@@ -5,9 +5,11 @@ from pathlib import Path
 from daily_publish import select,git,read,ROSTER
 from archetype_v03 import load_inputs
 
-from profile_support import enrich,history,fallback
+from profile_support import enrich,history,fallback,shot_traits
+from profile_events import extract
+from profile_stability import choose,validate
 
-def profile(row,raw,prior=None,g=None):
+def profile(row,raw,prior=None,g=None,previous=None,state=None):
     _,_,_,pos,height,*_=row
     sizes=re.findall(r'\d+',height or '')
     h=int(sizes[0])*12+int(sizes[1]) if len(sizes)==2 else 0
@@ -23,7 +25,10 @@ def profile(row,raw,prior=None,g=None):
     role=base+min(1,m/120)*(.96*interior-(.25 if pos=="F" else .64)*lead)
     position=['Guard','Wing','Forward','Big'][sum(role>=x for x in (1.45,2.76,3.68))]
     if m<80 or sum(raw.get(k,0) for k in ('drive','spot','screen','cut','handler','post','transition'))<12:
-        return dict(position=position,archetype=fallback(position,prior,raw),traits=[])
+        name=fallback(position,prior,raw)
+        if state is not None:
+            state.update(position=position,role=name,minutes=m,pending=None)
+        return dict(position=position,archetype=name,traits=[])
     labels={}
     def offer(name,strength):
         if strength>=.85:labels[name]=strength
@@ -83,7 +88,9 @@ def profile(row,raw,prior=None,g=None):
                             ('pnrThree','P&R Threes',1,.14),('handlerPass','P&R Distributor',3,.49)]:
             tag(label,k,t,6,v[k]>=f*v['handler'])
     enrich(position,raw,v,g or {},labels,traits)
-    name=max(labels,key=labels.get) if labels else None
+    shot_traits(raw,traits)
+    (position,name),record=choose(position,labels,m,previous)
+    if state is not None:state.update(record)
     duplicates={'Movement Shooter':'Movement Threes','Rolling Big':'Rolls After Screens',
                 'Pick-and-Pop Big':'Pops After Screens','Post Scorer':'Posts Up',
                 'Spot-Up Shooter':'Stationary Threes'}
@@ -93,7 +100,7 @@ def profile(row,raw,prior=None,g=None):
     if name and name.startswith('Rebounding'):skip.add('Crashes Offensive Glass')
     return dict(position=position,archetype=name,traits=[t for _,t in sorted(traits,reverse=True) if t not in skip][:6])
 
-def evaluate(d,day,grades,battle):
+def evaluate(d,day,grades,battle,previous=None,state=None):
     old,new,_=load_inputs(d)
     roster=json.loads((d/'roster.json').read_text())
     rows={str(r[0])+':'+str(r[2]):r for r in roster['players']}
@@ -107,7 +114,13 @@ def evaluate(d,day,grades,battle):
     def build(x,skills=None):
         return {k:profile(rows[k],r.dropna().to_dict(),hist.get(k.split(":")[0]),skills[k] if skills else {}) for k,r in x.iterrows()}
     prior,out=build(old),build(new)
-    full=build(new,skills)
+    records=validate(previous,day)
+    events=json.loads((d/'events.json').read_text())
+    full={}
+    for k,r in new.iterrows():
+        record={}
+        full[k]=profile(rows[k],{**r.dropna().to_dict(),**events.get(k,{})},hist.get(k.split(':')[0]),skills[k],records.get(k),record)
+        if state is not None:state[k]=record
     comparisons=[k for k in out if old.at[k,'min']>=150 and prior[k]['archetype']]
     for field in ('position','archetype'):
         print(field,Counter(p[field] for p in out.values()))
@@ -123,7 +136,7 @@ def evaluate(d,day,grades,battle):
 
     return out
 
-def run(repo,syn,espn,synergy,rosterpin,gradefile,battlefile,output):
+def run(repo,syn,espn,synergy,rosterpin,gradefile,battlefile,output,previous=None):
     sp=git(syn,'rev-parse',synergy)
     rev,day=select(repo,syn,espn,sp)
     with tempfile.TemporaryDirectory() as tmp:
@@ -132,8 +145,16 @@ def run(repo,syn,espn,synergy,rosterpin,gradefile,battlefile,output):
         file.write_text(json.dumps(read(repo,rosterpin,ROSTER)))
         subprocess.run(['node','archetype_inputs.cjs',repo,syn,d,file,rev,sp,day],check=True)
         (d/'history.csv').write_text(git(repo,'show',rev+':data/current_player_season_stats.csv'))
-        players=evaluate(d,day,json.loads(Path(gradefile).read_text()),json.loads(Path(battlefile).read_text()))
+        extract(repo,rev,d)
+        state={}
+        old=json.loads(Path(previous).read_text()) if previous else None
+        players=evaluate(d,day,json.loads(Path(gradefile).read_text()),json.loads(Path(battlefile).read_text()),old,state)
+        with open(str(output)+'.private','x') as f:
+            json.dump(dict(version=42,season=2027,through=day,state=state),f)
         with open(output,'x') as f:
             json.dump(dict(version=4,season=2027,through=day,count=len(players),players=players),f)
 
-if __name__=='__main__':run(*sys.argv[1:])
+if __name__=='__main__':
+    import os
+    os.umask(0o077)
+    run(*sys.argv[1:])

@@ -17,3 +17,15 @@ Dec 16 end-to-end replay (f671586, 9e69bc5) equaled cached evaluation. Dec 17 (4
 45 roles and 46 traits observed. Dec 17 assigned 3,328 roles, 3,120 players with traits. 104 roles under 80 minutes including 21 without minutes rely on previous season. At 80+ minutes 3,224/3,538 national, 101/106 on conference review list, 10/10 K-State. Only two Point Forwards. A trial prioritizing them over all competing labels overrode clearly stronger driving profiles and was discarded. Defensive thresholds reflect narrower grade distributions. No scheduled run or website change.
 
 Next task is to replay a role-change threshold across multiple dated snapshots with particular attention to close competing labels and players crossing the 80-minute boundary.
+
+## Dec 18 · V4.2 candidate on archetypes-v4 from d141cab
+
+Use the V4.1 command with a new private output path and append the previous successful output's .private path after the initial run. Keep the state file private between runs. State keys include team, season and athlete. Same or future dates are rejected. The public-facing candidate still uses the V4 player schema. Existing matchup data remains separate. Never serve the .private file.
+
+An established role changes on a clear same-position lead or a repeated candidate on two updates with added minutes. No change on idle dates. Position switches and losing a label require confirmation. Roles below 80 minutes yield immediately to current evidence at the threshold. Traits refresh separately. Thresholds are heuristic. A first update from empty history delays many changes. Evaluate continued operation separately.
+
+Reproduce with profile_replay.py CACHE_PARENT using a12, a16 and a17 extraction folders and v41/scores as the baseline. Dec 10 comes from the frozen reference inside a12. Inputs are 18f2a5a/e006e23, f671586/9e69bc5 and 459791a/cbef0e4, roster 6a37b6f. Full matched Dec 16–17 test reduced changes from 36 to 3 among 258 previously labeled players with 80+ minutes who played. The separate four-date behavior-only replay excludes grade-dependent rules. Its final update had 21 changes among 260, 19 confirmed from earlier observations. These overlapping windows measure stability, not accuracy. No film review.
+
+Reviewed changed roles, positional boundaries, Kansas State, Big 12 and national examples using action evidence. A single-game cross-position switch motivated requiring confirmation. See PROFILE_CATALOG.md for remaining limitations.
+
+Dec 17 release candidate has 5,595 rows, 3,332 roles and 3,159 players with traits. At 80+ minutes, 3,228/3,538 have roles, including 10/10 Kansas State and 101/106 conference review players. Full CLI export matched replay after rebuilding with the position rule. Missing FGA synthetic test initially failed, fixed with an early return. Both profile_v4_test.py and profile_stability_test.py passed. No main, schedule or site changes. Next task is a staging workflow that persists protected state and publishes display fields separately after approval.

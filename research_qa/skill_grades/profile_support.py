@@ -90,3 +90,31 @@ def enrich(position,r,v,g,labels,traits):
         if position!='Big' and v['fga']<8 and good('interior' if position=='Forward' else 'perimeter',72 if position=='Forward' else 74):
             if (v['big']>=3 if position=='Forward' else v['guard']+v['wing']>=6):
                 labels['Defensive '+position]=1.4
+
+def shot_traits(r,traits):
+    """Use verified charts with conservative volume and coverage floors."""
+    if not r.get("fga"):return
+    def add(name,priority):
+        traits.append((priority,name))
+    if r.get('floaters',0)>=max(9,.1*r['fga']):add('Floater Game',1.7)
+    if r.get('lobs',0)>=4:add('Lob Threat',1.8)
+    if r.get('dunks',0)>=max(9,.15*r['fga']):add('Above-Rim Finisher',1.6)
+    threes=r.get('located3',0)
+    attempts=r.get('located',0)
+    if 30<=attempts<=r['fga'] and attempts>=.7*r['fga']:
+        if 18<=threes<=r['three'] and threes>=.7*r['three']:
+            if r.get('corner',0)>=max(10,.45*threes):add('Corner Shooter',1.65)
+            if r.get('above',0)>=max(18,.78*threes):add('Above-Break Threes',1.35)
+            if r.get('deep',0)>=max(10,.22*threes) and r.get('deepMade',0)>=.33*r['deep']:
+                add('Deep Range',1.8)
+        if r.get('mid',0)>=max(18,.22*attempts) and r.get('midMade',0)>=.4*r['mid']:
+            add('Midrange Scorer',1.55)
+    bins=['tight','gap4','gap6','gap10']
+    if (all(b+'3' in r and b+'Made' in r for b in bins)
+        and sum(r[b+'3'] for b in bins)==r['three']
+        and sum(r[b+'Made'] for b in bins)==r['threeMade']
+        and 16<=r['tight3']<r['three'] and r['tightMade']>=.4*r['tight3']):
+        add('Contested Three Maker',1.8)
+    if r.get('breakShots',0)>=16 and r.get('breakMade',0)>=.65*r['breakShots']:
+        traits[:]=[t for t in traits if t[1]!='Runs in Transition']
+        add('Transition Finisher',1.55)
