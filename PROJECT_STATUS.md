@@ -1,4 +1,5 @@
 # Collective Portal Site — current development checkpoint
+[Archetype V4 pilot](research_qa/skill_grades/PROFILE_V4.md) on archetypes-v4. Private national replay only.
 [Possession Battle V1](research_qa/skill_grades/POSSESSION_V1.md) on battle-grades-pilot. One featured individual grade, two team metrics. Live via PR 39, skill-grades-feed/possession.json. Website pending.
 [Battle pilot](research_qa/skill_grades/BATTLES_V01.md) on battle-grades-pilot. Five opportunity adjustments live via PR 38. Battle scores research only.
 [Opportunity review](research_qa/skill_grades/CHECKPOINT_OPPORTUNITY_V2.md) on skill-opportunity-v2. Historical V2 replay, superseded by PR 38.

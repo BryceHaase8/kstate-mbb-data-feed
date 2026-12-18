@@ -16,6 +16,9 @@ for(const [stamp,ep,sp] of [['10','f83b6961d06270bcdd20068c131fa5a612df60ce','e4
  ['12',process.argv[6]||'18f2a5ae04298512fd460d8a055edeec38719d36',process.argv[7]||'e006e239741996346332f9e7346333bb2e419d51']]){
  const read=file=>JSON.parse(readGit(root,ep,file).text);
  const roster=process.argv[5]?JSON.parse(fs.readFileSync(process.argv[5])):read('data/roster_2027_advanced.json');
+ const v4=process.argv[8];
+ const cutoff=v4&&stamp==='12'?v4:'2026-12-'+stamp;
+ if(v4&&stamp==='12')assert.equal(read('public/portal_game_logs_2027/manifest.json').latestGameDate,cutoff);
  const idx=aliases.aliasIndex(roster,2027,audit.indexRoster,aliases.aliases,audit.norm);
  const out={},keys=new Map();
  for(const [id,,team] of roster.players){
@@ -28,7 +31,7 @@ for(const [stamp,ep,sp] of [['10','f83b6961d06270bcdd20068c131fa5a612df60ce','e4
   const shard=read('public/portal_game_logs_2027/games_'+String(i).padStart(3,'0')+'.json');
   for(const [id,rows] of Object.entries(shard.players))for(const r of rows){
    const p=out[keys.get(id+':'+r[3])];
-   if(!p||r[2]>'2026-12-'+stamp||!r[9])continue;
+   if(!p||r[2]>cutoff||!r[9])continue;
    for(const [k,j] of Object.entries({min:9,ast:12,three:20,fga:18,oreb:23}))p[k]+=r[j];
   }
  }
@@ -49,6 +52,12 @@ for(const [stamp,ep,sp] of [['10','f83b6961d06270bcdd20068c131fa5a612df60ce','e4
     if(passes.length&&passes.every(v=>Math.abs(v-Math.round(v))<=.000501*p[label])){
      const n=passes.reduce((s,v)=>s+Math.round(v),0);
      if(n<=p[label])p[label+'Pass']=n;
+    }
+   }
+   if(v4&&label==='handler'){
+    for(const [key,zone] of Object.entries({pnrRim:'At Rim',pnrMid:'Midrange',pnrThree:'3PA'})){
+     const n=p.handler*r.rates['Ball Handler FGA '+zone+' Freq']?.value/100;
+     if(Math.abs(n-Math.round(n))<=.000501*p.handler)p[key]=Math.round(n);
     }
    }
    if(["stationary","movement","dribble"].includes(label)&&r.shooting?.three)p[label+"3"]=r.shooting.three.attempts;
