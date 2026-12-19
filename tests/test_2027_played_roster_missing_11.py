@@ -15,7 +15,16 @@ class VerifiedGameLogAdditions(unittest.TestCase):
    self.assertEqual(prices[id]["value"],PRICES[id])
    self.assertEqual(prices[id]["effectiveDate"],"2026-11-06")
    self.assertIn("2026-11-06",prices[id]["approvedBy"])
-  self.assertEqual(len(prices),46)
+  # Preserve the November 6 cohort; November 14 added five explicitly approved priors.
+  nov14={"5243279":32900,"5311920":59800,"5461298":62800,"5461310":58700,"5461315":53000}
+  self.assertFalse(set(nov14) & set(original))
+  self.assertFalse(set(nov14) & IDS)
+  self.assertEqual({id for id,row in prices.items() if row["effectiveDate"]=="2026-11-14"},set(nov14))
+  for id,value in nov14.items():
+   self.assertEqual(prices[id]["value"],value)
+   self.assertIn("2026-11-14",prices[id]["approvedBy"])
+  self.assertEqual(len(set(prices)-set(nov14)),46)
+  self.assertEqual(len(prices),51)
   self.assertEqual(len(original),6057)
  def test_players_have_matching_2027_espn_id_and_school(self):
   roster=load("data/roster_2027_advanced.json")
