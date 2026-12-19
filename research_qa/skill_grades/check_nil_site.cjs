@@ -20,7 +20,19 @@ console.log('changed and matched',changed.length,players.filter(p=>p.nil===model
 const call=async q=>JSON.parse((await fn('nil-stock-watch')({queryStringParameters:q})).body);
 for(const period of ['day','week','month','season']){
  const d=await call({period});console.log(period,d.status,d.rows?.length)
- if(period==='day')assert.equal(d.status,'model_recalibration')
+ if(period==='day'){
+   const m=json(stage+'/stock_watch/manifest_2027.json')
+   const switching=m.modelTransitions.some(t=>t.date===m.latestDate)
+   assert.equal(d.status,switching?'model_recalibration':'ready')
+   if(!switching){
+     const history=json(stage+'/stock_watch/'+m.latestDate.slice(0,7)+'.json')
+     assert(d.rows.length>0)
+     for(const row of d.rows){
+       assert.equal(row.current,model.byESPNId[row.id].value)
+       if(history.dates.length>1)assert.equal(row.previous,history.byESPNId[row.id].at(-2))
+     }
+   }
+ }
  if(period==='season')assert.equal(d.status,'ready')
 }
 const a=await call({mode:'player',playerId:changed[0]});assert.equal(a.series.at(-1).value,model.byESPNId[changed[0]].value)
