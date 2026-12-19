@@ -1,0 +1,35 @@
+name: One-time bulk hoopR roster review 20261219
+on:
+  push:
+    branches: [roster-pass-20261219-review]
+    paths: ['.github/workflows/roster-hoopr-bulk-review-20261219.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: roster-hoopr-bulk-review-20261219
+  cancel-in-progress: false
+jobs:
+  review:
+    if: github.ref == 'refs/heads/roster-pass-20261219-review'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/roster_hoopr_bulk_review_20261219.py
+            research_data/staged
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --quiet pyarrow
+      - run: python -m py_compile scripts/roster_hoopr_bulk_review_20261219.py && python -u scripts/roster_hoopr_bulk_review_20261219.py
+      - name: Record review only
+        run: |
+          git add research_data/staged/roster_2027_fast_ready.json research_data/staged/roster_2027_site_compact_ready.json research_data/staged/roster_2027_hoopr_20261219_audit.json
+          git diff --cached --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Audit December 19 bulk hoopR roster changes (review only)"
+          git push origin HEAD:refs/heads/roster-pass-20261219-review
