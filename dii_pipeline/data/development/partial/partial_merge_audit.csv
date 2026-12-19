@@ -20,7 +20,7 @@ team_id,source,decision,records
 423,data/development/partial/conference_partial_players.csv,accepted,11
 510,data/development/partial/conference_partial_players.csv,accepted,14
 689,data/development/partial/conference_partial_players.csv,accepted,18
-74,data/development/partial/conference_partial_players.csv,accepted,21
+74,data/development/partial/conference_partial_players.csv,accepted,22
 224,/home/runner/work/_temp/dii-input/conference-current/conference_partial_players.csv,accepted,17
 1000,/home/runner/work/_temp/dii-input/conference-current/conference_partial_players.csv,accepted,16
 1023,/home/runner/work/_temp/dii-input/conference-current/conference_partial_players.csv,accepted,15
