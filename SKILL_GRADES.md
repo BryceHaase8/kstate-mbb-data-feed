@@ -1,4 +1,5 @@
 # Skill Grades — methodology and implementation status
+[Stock Watch valuation pilot](research_qa/skill_grades/NIL_PILOT.md) on stock-valuation-pilot. Dec 19 historical benchmark and next-games tests only. Live pricing unchanged.
 [Archetype V4.2 website handoff](research_qa/skill_grades/PROFILE_V4.md) on archetypes-v4. PR 40 tested, awaiting approval for publication.
 [Possession Battle V1](research_qa/skill_grades/POSSESSION_V1.md) on battle-grades-pilot. One featured individual grade, two team metrics. Live via PR 39, skill-grades-feed/possession.json. Website pending.
 [Battle pilot](research_qa/skill_grades/BATTLES_V01.md) on battle-grades-pilot. Five opportunity adjustments live via PR 38. Battle scores research only.

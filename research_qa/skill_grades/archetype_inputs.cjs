@@ -17,6 +17,7 @@ for(const [stamp,ep,sp] of [['10','f83b6961d06270bcdd20068c131fa5a612df60ce','e4
  const read=file=>JSON.parse(readGit(root,ep,file).text);
  const roster=process.argv[5]?JSON.parse(fs.readFileSync(process.argv[5])):read('data/roster_2027_advanced.json');
  const v4=process.argv[8];
+ if(v4==='2026-12-07'&&stamp==='12')for(const k of ['stationary','movement','dribble'])delete reports[k];
  if(v4)Object.assign(reports,{gap4:'3PT Contest/4+ Feet',gap6:'3PT Contest/6+ Feet',gap10:'3PT Contest/10+ Feet',tight:'3PT Contest/0+ Feet',rejectL:'Ball Screen Handler/Rejects Left',rejectR:'Ball Screen Handler/Rejects Right',left:'Drives/Left Drives',right:'Drives/Right Drives'});
  const box={min:9,ast:12,three:20,fga:18,oreb:23};
  if(v4)Object.assign(box,{threeMade:19,stl:13,blk:14,tov:15,pf:16,fta:22,dreb:24});
