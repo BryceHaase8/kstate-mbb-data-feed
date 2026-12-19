@@ -2,36 +2,35 @@
   "release": "nil-v4-relative-v3-adaptive-guard-d1-verified-v1-2026-12-06",
   "asOf": "2026-12-19",
   "count": 12745,
-  "baseCoverage": 0.9982507752246164,
+  "baseCoverage": 0.9982509142948004,
   "stats": {
     "2026_based": 5019,
-    "rookie_frozen_without_box": 115,
-    "older_season_based": 7536,
-    "current_updated": 4719,
+    "rookie_frozen_without_box": 114,
+    "older_season_based": 7537,
+    "current_updated": 4721,
     "current_missing_context": 0,
     "roster_without_prior": 22,
     "no_prior_model": 0,
-    "current_without_2027": 7766,
-    "bounded_relative_updates": 177,
-    "held_last_valid": 481
+    "current_without_2027": 7763,
+    "bounded_relative_updates": 179,
+    "held_last_valid": 480
   },
   "d1QA": {
     "summary": {
-      "sourcePlayers": 5312,
-      "verifiedD1Players": 4791,
-      "playersWithNonD1": 3021,
-      "excludedNonD1PlayerGames": 5558
+      "sourcePlayers": 5315,
+      "verifiedD1Players": 4795,
+      "playersWithNonD1": 3023,
+      "excludedNonD1PlayerGames": 5585
     },
     "rejected": {
-      "game_count_mismatch": 379,
-      "no_di_games": 141,
-      "no_di_minutes": 1
+      "game_count_mismatch": 381,
+      "no_di_games": 139
     },
     "d1Teams": 365,
     "policy": "complete_espn_box_D1_only_never_fuzzy_opponents"
   },
   "sha256": {
-    "factual": "7e9545a48b0ae3e26f74d9c67f4a2fc8321a7d9907503143f6e4eb9dc13db4f4",
+    "factual": "6a932a0ae2b5b206815c4e236aa1d506d6c826f6e0c7137e2be8bdf2ae7dae79",
     "historicalTeam": "b15927171d62e48a8f175b96d6461dece650a946027accf856953bde5d44d77c",
     "currentTeam": "c2f71d1eb2436280f5ba8df07ce415c242167da038f28084b3194b4f7a651b4b",
     "teamGames": null,
