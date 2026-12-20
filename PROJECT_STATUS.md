@@ -1,4 +1,5 @@
 # Collective Portal Site — current development checkpoint
+[Stock Watch V5.5 activation](scripts/nil_model/V55.md) • December 20, 2026. Switch on the next new validated UTC snapshot. Follow-up forecast comparison pending.
 Updated 2026-12-12. Start with [AGENTS.md](AGENTS.md).
 
 ## Repository and safety
