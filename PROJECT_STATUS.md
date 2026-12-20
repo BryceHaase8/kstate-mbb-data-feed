@@ -1,5 +1,5 @@
 # Collective Portal Site — current development checkpoint
-[Stock Watch V5.7 role sensitivity](research_qa/skill_grades/NIL_V57.md) • Dec 20 research only. V5.5 launch and [frozen validation](research_qa/skill_grades/NIL_HOLDOUT.md) unchanged.
+[Stock Watch V5.8 three estimates](research_qa/skill_grades/NIL_V58.md) • Dec 20 research only. V5.5 launch and [frozen validation](research_qa/skill_grades/NIL_HOLDOUT.md) unchanged.
 [Archetype V4.2 website handoff](research_qa/skill_grades/PROFILE_V4.md) on archetypes-v4. PR 40 tested, awaiting approval for publication.
 [Possession Battle V1](research_qa/skill_grades/POSSESSION_V1.md) on battle-grades-pilot. One featured individual grade, two team metrics. Live via PR 39, skill-grades-feed/possession.json. Website pending.
 [Battle pilot](research_qa/skill_grades/BATTLES_V01.md) on battle-grades-pilot. Five opportunity adjustments live via PR 38. Battle scores research only.
