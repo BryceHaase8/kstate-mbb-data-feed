@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-20T21:44:16.440047Z",
+  "checkedAt": "2026-12-20T23:54:49.376812Z",
   "completedByDate": {
     "2026-11-01": {
       "401920409": [
@@ -10340,6 +10340,10 @@
         50,
         71
       ],
+      "401906858": [
+        33,
+        62
+      ],
       "401909560": [
         46,
         82
@@ -10352,6 +10356,10 @@
         57,
         75
       ],
+      "401911259": [
+        63,
+        79
+      ],
       "401912237": [
         54,
         85
@@ -10360,13 +10368,33 @@
         59,
         113
       ],
+      "401918062": [
+        57,
+        101
+      ],
       "401919045": [
         71,
+        96
+      ],
+      "401919766": [
+        57,
+        99
+      ],
+      "401920163": [
+        74,
         96
       ],
       "401920243": [
         63,
         89
+      ],
+      "401920360": [
+        58,
+        66
+      ],
+      "401920433": [
+        59,
+        70
       ],
       "401920699": [
         43,
@@ -10404,6 +10432,22 @@
         76,
         79
       ],
+      "401925835": [
+        62,
+        66
+      ],
+      "401925891": [
+        44,
+        92
+      ],
+      "401925920": [
+        76,
+        86
+      ],
+      "401926014": [
+        49,
+        97
+      ],
       "401926760": [
         71,
         93
@@ -10414,19 +10458,21 @@
   "duplicateSourceGameIds": [],
   "firstSeasonDate": "2026-11-01",
   "latestScannedDate": "2026-12-20",
-  "missingGameIds": [],
+  "missingGameIds": [
+    "401920163"
+  ],
   "monitorHealth": {
-    "ageMinutes": 69.4,
-    "healthySchedulers": 0,
-    "lastScheduledAt": "2026-12-20T20:34:50Z",
+    "ageMinutes": 2.0,
+    "healthySchedulers": 2,
+    "lastScheduledAt": "2026-12-20T23:52:50Z",
     "schedulerAgeMinutes": {
-      "espn-game-monitor-backup.yml": 69.4,
-      "espn-game-monitor.yml": 70.9
+      "espn-game-monitor-backup.yml": 2.0,
+      "espn-game-monitor.yml": 5.3
     },
-    "status": "STALE"
+    "status": "HEALTHY"
   },
   "note": "Verified data remains publishable when missing ESPN game boxes are pending.",
-  "publishedTotalGames": 2577,
+  "publishedTotalGames": 2587,
   "routineLookbackDays": 21,
   "schemaVersion": 1,
   "scoreMismatchGameIds": [],
@@ -10434,8 +10480,12 @@
   "sourceDaysChecked": 21,
   "sourceDisappearedDates": [],
   "sourceErrors": [],
-  "status": "COMPLETE",
-  "totalCompletedGamesObserved": 2577,
-  "unresolvedByDate": {},
-  "verifiedCompletedGames": 2577
+  "status": "INCOMPLETE",
+  "totalCompletedGamesObserved": 2588,
+  "unresolvedByDate": {
+    "2026-12-20": [
+      "401920163"
+    ]
+  },
+  "verifiedCompletedGames": 2587
 }
