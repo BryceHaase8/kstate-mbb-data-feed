@@ -26,7 +26,7 @@ team_id,source,decision,records
 1023,/home/runner/work/_temp/dii-input/conference-current/conference_partial_players.csv,accepted,15
 1199,/home/runner/work/_temp/dii-input/conference-current/conference_partial_players.csv,count_regression,16
 12830,/home/runner/work/_temp/dii-input/conference-current/conference_partial_players.csv,accepted,18
-216,/home/runner/work/_temp/dii-input/conference-current/conference_partial_players.csv,accepted,16
+216,/home/runner/work/_temp/dii-input/conference-current/conference_partial_players.csv,accepted,17
 74,/home/runner/work/_temp/dii-input/conference-current/conference_partial_players.csv,accepted,22
 186,/home/runner/work/_temp/dii-input/conference-current/conference_partial_players.csv,accepted,11
 1348,/home/runner/work/_temp/dii-input/conference-current/conference_partial_players.csv,accepted,15
@@ -35,5 +35,5 @@ team_id,source,decision,records
 510,/home/runner/work/_temp/dii-input/conference-current/conference_partial_players.csv,accepted,14
 30051,/home/runner/work/_temp/dii-input/conference-current/conference_partial_players.csv,accepted,18
 30151,/home/runner/work/_temp/dii-input/conference-current/conference_partial_players.csv,accepted,14
-100,/home/runner/work/_temp/dii-input/conference-current/conference_partial_players.csv,accepted,17
+100,/home/runner/work/_temp/dii-input/conference-current/conference_partial_players.csv,count_regression,17
 423,/home/runner/work/_temp/dii-input/conference-current/conference_partial_players.csv,count_regression,11
