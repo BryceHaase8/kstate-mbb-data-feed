@@ -49,10 +49,11 @@ def regress(f):
     a['posterior']=post
     return a
 
-def signals(x,d,past,v,h):
+def signals(x,d,past,v,h,train=None):
     folder=d/'public/portal_game_logs_2027'
     day=load(folder/'manifest.json')['latestGameDate']
-    train=features(past,2026,'2025-12-'+day[-2:])[0]
+    if train is None:
+        train=features(past,2026,'2025-12-'+day[-2:])[0]
     now=features(folder,2027,day)[0]
     reg=regress(now)
     a=x.join(h)
