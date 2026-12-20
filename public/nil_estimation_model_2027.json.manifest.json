@@ -17,20 +17,20 @@
   },
   "d1QA": {
     "summary": {
-      "sourcePlayers": 5322,
+      "sourcePlayers": 5323,
       "verifiedD1Players": 4806,
-      "playersWithNonD1": 3029,
-      "excludedNonD1PlayerGames": 5614
+      "playersWithNonD1": 3038,
+      "excludedNonD1PlayerGames": 5623
     },
     "rejected": {
       "game_count_mismatch": 385,
-      "no_di_games": 131
+      "no_di_games": 132
     },
     "d1Teams": 365,
     "policy": "complete_espn_box_D1_only_never_fuzzy_opponents"
   },
   "sha256": {
-    "factual": "a7abff9e09189033d7e65ef1d67d38533275037b995794df83e393f01a9845c3",
+    "factual": "6df629241285839c286a2800bc351ba19db98ed12bce0907ad9e8828741991c7",
     "historicalTeam": "b15927171d62e48a8f175b96d6461dece650a946027accf856953bde5d44d77c",
     "currentTeam": "c2f71d1eb2436280f5ba8df07ce415c242167da038f28084b3194b4f7a651b4b",
     "teamGames": null,
