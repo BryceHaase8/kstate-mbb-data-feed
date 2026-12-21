@@ -1,4 +1,5 @@
 # Skill Grades — methodology and implementation status
+[Stock Watch V6.0](scripts/nil_model/V60.md) • Daily release and rollback rehearsed December 21, 2026.
 Updated 2026-12-12. The current first-grade models are experimental, not production-approved. Read the [latest research checkpoint](https://github.com/BryceHaase8/kstate-mbb-data-feed/blob/research-skill-grades-20261212/research_qa/skill_grades/CHECKPOINT_20261212_FIRST_GRADES.md) for details and limitations.
 
 ## Objective
