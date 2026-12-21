@@ -267,8 +267,10 @@ def run(d,public,past):
     stock=public/'stock_watch'
     history=load(stock/'manifest_2027.json')
     day=model['generatedAt'][:10]
-    check(model['release']==audit['release']==BASE and old['release'] in (BASE,RELEASE),'Release mismatch')
+    check(model['release']==audit['release']==BASE and old['release'] in (BASE,RELEASE,BASE+'-calibrated-v60'),'Release mismatch')
     check(day==audit['asOf'] and day>=history['latestDate']==old['generatedAt'][:10],'Invalid dates')
+    if old['release'].endswith('-calibrated-v60'):
+        check(day>history['latestDate'],'Rollback needs new UTC date')
     if old['release']==BASE and day==history['latestDate']:
         print('V5.5 armed for next new UTC snapshot. Keeping existing release today.')
         return

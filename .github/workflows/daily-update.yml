@@ -116,6 +116,7 @@ jobs:
         if: ${{ steps.nil_secret.outputs.ready == 'true' }}
         env:
           NIL_MODEL_KEY: ${{ secrets.NIL_MODEL_KEY }}
+          STOCK_WATCH_RELEASE: ${{ vars.STOCK_WATCH_RELEASE || 'v60' }}
         run: |
           set -euo pipefail
           python3 -m venv "$RUNNER_TEMP/nil-venv"
