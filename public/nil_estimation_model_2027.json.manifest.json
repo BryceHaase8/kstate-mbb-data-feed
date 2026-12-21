@@ -7,20 +7,20 @@
     "2026_based": 5019,
     "rookie_frozen_without_box": 112,
     "older_season_based": 7541,
-    "current_updated": 4729,
+    "current_updated": 4733,
     "current_missing_context": 0,
     "roster_without_prior": 22,
     "no_prior_model": 0,
-    "current_without_2027": 7757,
-    "bounded_relative_updates": 185,
+    "current_without_2027": 7756,
+    "bounded_relative_updates": 183,
     "held_last_valid": 479
   },
   "d1QA": {
     "summary": {
-      "sourcePlayers": 5326,
-      "verifiedD1Players": 4805,
-      "playersWithNonD1": 3047,
-      "excludedNonD1PlayerGames": 5679
+      "sourcePlayers": 5327,
+      "verifiedD1Players": 4806,
+      "playersWithNonD1": 3065,
+      "excludedNonD1PlayerGames": 5750
     },
     "rejected": {
       "game_count_mismatch": 393,
@@ -30,16 +30,16 @@
     "policy": "complete_espn_box_D1_only_never_fuzzy_opponents"
   },
   "sha256": {
-    "factual": "27714b911ecedca59b27d7df48635c1e1074cf0a3fbf3f68cccd95060204a860",
+    "factual": "5fe5208b189ce28353b740d3699ea3d66c74e900e4540344fef6aed830a704e4",
     "historicalTeam": "b15927171d62e48a8f175b96d6461dece650a946027accf856953bde5d44d77c",
-    "currentTeam": "c2f71d1eb2436280f5ba8df07ce415c242167da038f28084b3194b4f7a651b4b",
+    "currentTeam": "aa8001f40989fb74114b95e415c34c13a968ec32caa5660579053a6e51469cbd",
     "teamGames": null,
     "model": "9f8072f47687f1bc6f13dc6c11a3c5375a3f817615b554c5d6ee7f07425b1cf3",
     "frozenPreseason": "b845bf430d62a8f12ca65afa8ea43419d8fd43e9ccb892f3dc90c191058b274f",
     "lateEntrants": "82ca0e6b740682e12f9a60ee9e5ffc4a089f21f403616fe987de952045a3fd10",
     "openingCorrections": "9dcb00d3595b8d20a111795cd44e8aa79518fd1b1e2518eadfeb5a937fa0dd2a",
-    "upstreamFeed": "09159a123230196b33e5956811ffcd3b9cf04cdebf061432969b8cadae088207",
-    "candidateFeed": "01e38530e821d1324dde74f03e97ae7225278ee1d0d25a2bebe97158ff9c75ba"
+    "upstreamFeed": "087d8921999d788e68afe0e6c9f2d84925c3330c160d2953d953bfba2011030d",
+    "candidateFeed": "60fc731d2046d486d0fb4a09898dbbf2d66cbf08e9b943a649cdd7b99a1d5925"
   },
   "safety": {
     "joins": "ESPN-ID only",
