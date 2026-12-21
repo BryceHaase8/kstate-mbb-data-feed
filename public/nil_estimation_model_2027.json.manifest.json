@@ -19,8 +19,8 @@
     "summary": {
       "sourcePlayers": 5326,
       "verifiedD1Players": 4805,
-      "playersWithNonD1": 3037,
-      "excludedNonD1PlayerGames": 5654
+      "playersWithNonD1": 3047,
+      "excludedNonD1PlayerGames": 5679
     },
     "rejected": {
       "game_count_mismatch": 393,
@@ -30,7 +30,7 @@
     "policy": "complete_espn_box_D1_only_never_fuzzy_opponents"
   },
   "sha256": {
-    "factual": "ddc2c34672a79059dcee7398c82ec3dbbc501496597ee4fd89d038a742717492",
+    "factual": "27714b911ecedca59b27d7df48635c1e1074cf0a3fbf3f68cccd95060204a860",
     "historicalTeam": "b15927171d62e48a8f175b96d6461dece650a946027accf856953bde5d44d77c",
     "currentTeam": "c2f71d1eb2436280f5ba8df07ce415c242167da038f28084b3194b4f7a651b4b",
     "teamGames": null,
@@ -38,8 +38,8 @@
     "frozenPreseason": "b845bf430d62a8f12ca65afa8ea43419d8fd43e9ccb892f3dc90c191058b274f",
     "lateEntrants": "82ca0e6b740682e12f9a60ee9e5ffc4a089f21f403616fe987de952045a3fd10",
     "openingCorrections": "9dcb00d3595b8d20a111795cd44e8aa79518fd1b1e2518eadfeb5a937fa0dd2a",
-    "upstreamFeed": "c26a79e9b7176eae5043bab9bb455d1a66734a2294daf777bd05b75c136813bc",
-    "candidateFeed": "da15e2364c3b57399c3dc53e4db7f42ad267dd5a84b8368b54269741661c6f9a"
+    "upstreamFeed": "09159a123230196b33e5956811ffcd3b9cf04cdebf061432969b8cadae088207",
+    "candidateFeed": "01e38530e821d1324dde74f03e97ae7225278ee1d0d25a2bebe97158ff9c75ba"
   },
   "safety": {
     "joins": "ESPN-ID only",
