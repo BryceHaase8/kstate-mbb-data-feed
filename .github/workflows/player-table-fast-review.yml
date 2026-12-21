@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout-cone: false
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
             /scripts/player_table_inputs/
             /public/portal_factual_data.json
