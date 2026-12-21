@@ -43,7 +43,7 @@ jobs:
       - name: Publish only validated review snapshot
         run: |
           set -euo pipefail
-          git add public/player_table_inputs_2027.json
+          git add --sparse public/player_table_inputs_2027.json
           git diff --cached --check
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
