@@ -1,0 +1,62 @@
+name: Refresh optional Players table inputs
+on:
+  workflow_run:
+    workflows: ["Update basketball factual feed + NIL Stock Watch"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: compact-player-table-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/player_table_inputs/
+            /public/portal_factual_data.json
+            /public/portal_onoff_2027/
+            /public/portal_shots_2027/
+            /public/portal_game_logs_2027/
+            /public/player_table_inputs_2027.json
+            /data/advanced_2027_verified_games/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/cache@v4
+        with:
+          path: .cache/player-table-boxes
+          key: player-table-boxes-live-${{ github.run_id }}
+          restore-keys: |
+            player-table-boxes-live-
+            player-table-boxes-
+      - name: Build and validate optional compact feed
+        run: |
+          set -euo pipefail
+          for f in scripts/player_table_inputs/*.cjs; do node --check "$f"; done
+          node scripts/player_table_inputs/build.cjs . "$RUNNER_TEMP/player_table_inputs_2027.json" .cache/player-table-boxes
+      - name: Publish only the optional feed from this exact source revision
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+            echo "::warning::Source changed during build. Keep previous compact feed; next refresh will retry."
+            exit 0
+          fi
+          cp "$RUNNER_TEMP/player_table_inputs_2027.json" public/player_table_inputs_2027.json
+          git add --sparse public/player_table_inputs_2027.json
+          git diff --cached --check
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh optional compact Players table inputs"
+          # No force or rebase: a concurrent source update must win.
+          git push origin HEAD:main
