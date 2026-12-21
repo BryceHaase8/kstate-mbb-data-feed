@@ -27,8 +27,9 @@ class TestV60(TestCase):
 
     def test_switch(self):
         from select_release import choose
+        self.assertEqual(choose('v60','2026-12-21','2026-12-21','v55'),'v60')
         for prior,target in [('v55','v60'),('v60','v55')]:
-            self.assertEqual(choose(target,'2026-12-21','2026-12-21',prior),prior)
+            self.assertEqual(choose(target,'2026-12-22','2026-12-22',prior),prior)
             self.assertEqual(choose(target,'2026-12-22','2026-12-21',prior),target)
         with self.assertRaises(ValueError):
             choose('v60','2026-12-20','2026-12-21','v55')
@@ -41,6 +42,9 @@ class TestV60(TestCase):
             row=dict(anchorType='FRESHMAN_HS',value=90000,status='UPDATED')
             overlay(x,{'byESPNId':{'1':row}},old,{'1':seen},{'1':now})
             self.assertEqual(row['value'],expected)
+            row['value']=90000
+            overlay(x,{'byESPNId':{'1':row}},old,{'1':seen},{'1':now},rebase=True)
+            self.assertEqual(row['value'],800000)
 
 if __name__=='__main__':
     import unittest

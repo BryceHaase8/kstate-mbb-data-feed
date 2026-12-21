@@ -150,7 +150,7 @@ def appearances(folder):
         out.setdefault(i,set()).update(r[1] for r in rows)
     return out
 
-def overlay(x,model,old,seen,now):
+def overlay(x,model,old,seen,now,*,rebase=False):
     held=played=0
     for i,r in x[x.active & x.source.ne('protected')].iterrows():
         row=model['byESPNId'][i]
@@ -162,7 +162,7 @@ def overlay(x,model,old,seen,now):
         prior=seen.get(i,set())
         fresh=bool(now[i]-prior) or len(now[i])>prev.get('v60GP',len(prior))
         row['v60GP']=len(now[i])
-        if prev and not fresh:
+        if prev and not fresh and not rebase:
             held+=1
             value=prev['value']
             if 'calibration' in prev:row['calibration']=prev['calibration']
@@ -184,8 +184,9 @@ def run(d,public,past,prior_logs):
     day=model['generatedAt'][:10]
     last=load(stock/'manifest_2027.json')['latestDate']
     check(model['release']==audit['release']==BASE and old['release'] in (V55,RELEASE),'Release mismatch')
+    immediate=day==last=='2026-12-21' and (old['release']==V55 or old.get('historyPendingFrom')==V55)
     check(day==audit['asOf'] and day>=last==old['generatedAt'][:10] and
-          (old['release']==RELEASE or day>last),'Invalid transition date')
+          (immediate or old['release']==RELEASE or day>last),'Invalid transition date')
     info=load(d/'logs/manifest.json')
     check(info['season']==2027 and info['shards']==128 and info['latestGameDate']<=day and
           info['generatedAt'][:10]==day==model['factualGeneratedAt'][:10],'Wrong logs')
@@ -194,7 +195,9 @@ def run(d,public,past,prior_logs):
     check(x.index.is_unique and len(x)>=max(1000,.95*info['playersWithGames']),'Panel loss')
     seen=appearances(prior_logs)
     check(len(seen)>=1000,'Missing prior evidence')
-    overlay(x,model,old,seen,appearances(d/'logs'))
+    overlay(x,model,old,seen,appearances(d/'logs'),rebase=immediate and old['release']==V55)
+    if immediate:
+        model['historyPendingFrom']=V55
     audit['release']=RELEASE
     audit['sha256']['upstreamFeed']=sha256(path.read_bytes()).hexdigest()
     encoded=json.dumps(model,separators=(',',':'),allow_nan=False).encode()

@@ -1,4 +1,4 @@
-"""Keep the already recorded method through the end of a UTC date."""
+"""Choose the current quote method independently of the frozen transition snapshot."""
 import json
 import sys
 from pathlib import Path
@@ -8,6 +8,8 @@ def choose(target,day,last,prior):
         raise ValueError('Invalid release request or stale day')
     if prior not in ('v55','v60'):
         raise ValueError('Unknown prior release')
+    if day==last=='2026-12-21' and prior=='v55' and target=='v60':
+        return target
     return prior if day==last else target
 
 if __name__=='__main__':
