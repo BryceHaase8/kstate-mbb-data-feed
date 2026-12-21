@@ -101,12 +101,43 @@ def record(candidate,root,asof=None,previous_model_file=None):
  if day!=str(payload.get('generatedAt',''))[:10]:raise ValueError('Snapshot date differs from scored as-of')
  # Model-policy upgrades are NOT basketball performance. Date them explicitly
  # so day/week/month Stock Watch does not compare incompatible methods.
+ if 'historyPendingFrom' in payload and not previous_model_file:
+  raise ValueError('Current-only quote needs the previous release')
  if previous_model_file:
   previous=load(pathlib.Path(previous_model_file))
   old_release=previous.get('release');new_release=payload.get('release')
   if (previous.get('season')!=2027 or previous.get('model')!='NIL Estimation Model'
       or str(previous.get('generatedAt') or '')[:10]>day):
    raise ValueError('Invalid previous NIL model for transition')
+  # Dec 21 only. Keep the V5.5 history matrix immutable while the current
+  # player endpoint quotes V6. The next dated comparison starts from V5.5.
+  if 'historyPendingFrom' in payload or 'historyPendingFrom' in previous:
+   base='nil-v4-relative-v3-adaptive-guard-d1-verified-v1-2026-12-06-calibrated-'
+   v55,v60=base+'v55',base+'v60'
+   frozen='2026-12-21'
+   event=manifest['modelTransitions'][-1]
+   if not (manifest['latestDate']==manifest['dates'][-1]==event['date']==frozen
+           and event['toRelease']==v55 and previous['generatedAt'][:10]==frozen):
+    raise ValueError('Unexpected frozen history')
+   if 'historyPendingFrom' in previous:
+    if old_release!=v60 or previous['historyPendingFrom']!=v55:
+     raise ValueError('Invalid pending transition')
+    old_release=v55
+   if 'historyPendingFrom' in payload:
+    if not (day==frozen and new_release==v60 and old_release==payload['historyPendingFrom']==v55):
+     raise ValueError('Invalid current-only quote')
+    matrix=load(root/'2026-12.json')
+    if (matrix['dates'][-1]!=frozen or set(matrix['byESPNId'])!=set(entries)
+        or any(len(v)!=len(matrix['dates']) or not is_price(v[-1])
+               for v in matrix['byESPNId'].values())):
+     raise ValueError('Invalid frozen price matrix')
+    if 'historyPendingFrom' not in previous and any(
+        previous['byESPNId'][i]['value']!=v[-1] for i,v in matrix['byESPNId'].items()):
+     raise ValueError('Previous price differs from frozen matrix')
+    print('Current V6.0 quotes validated. Retained December 21 V5.5 history.')
+    return {'appended':False,'updated':0}
+   if day<=frozen:
+    raise ValueError('NIL model transition must begin on a new calendar snapshot date')
   if old_release and new_release and old_release!=new_release:
    # Never silently overwrite a dated old-method snapshot on the same day
    # as a release switch. Recalibration starts on a NEW immutable date.

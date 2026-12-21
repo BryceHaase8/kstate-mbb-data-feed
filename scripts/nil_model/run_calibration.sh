@@ -4,7 +4,7 @@ set -euo pipefail
 candidate="${RUNNER_TEMP:?}/nil_candidate"
 public="$PWD/public"
 here="$PWD/scripts/nil_model"
-# Same-day calls always continue the recorded release, including on rollback.
+# The quote selector preserves the dated history policy during the V6 rollout.
 version=$(python "$here/select_release.py" "$candidate" "$public" "${STOCK_WATCH_RELEASE:-v60}")
 # No runner secret or GitHub token is required for this public historical input.
 unset NIL_MODEL_KEY
