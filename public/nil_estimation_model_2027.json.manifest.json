@@ -11,35 +11,35 @@
     "current_missing_context": 0,
     "roster_without_prior": 22,
     "no_prior_model": 0,
-    "current_without_2027": 7755,
+    "current_without_2027": 7756,
     "bounded_relative_updates": 187,
-    "held_last_valid": 481
+    "held_last_valid": 482
   },
   "d1QA": {
     "summary": {
       "sourcePlayers": 5334,
-      "verifiedD1Players": 4810,
-      "playersWithNonD1": 3093,
-      "excludedNonD1PlayerGames": 5955
+      "verifiedD1Players": 4809,
+      "playersWithNonD1": 3092,
+      "excludedNonD1PlayerGames": 5953
     },
     "rejected": {
-      "game_count_mismatch": 398,
-      "no_di_games": 126
+      "game_count_mismatch": 401,
+      "no_di_games": 124
     },
     "d1Teams": 365,
     "policy": "complete_espn_box_D1_only_never_fuzzy_opponents"
   },
   "sha256": {
-    "factual": "b2c0dceb8739f015f96b8fcbff719de065ec8a4393b3bb03ac7c24973ef28167",
+    "factual": "fa132a71186a223fb8ca487b282b90a7c93b66abf9c5b99b31732438f276fc56",
     "historicalTeam": "b15927171d62e48a8f175b96d6461dece650a946027accf856953bde5d44d77c",
-    "currentTeam": "aa8001f40989fb74114b95e415c34c13a968ec32caa5660579053a6e51469cbd",
+    "currentTeam": "e8356e901d089444a3632c8751b08a73b4670dc09ddcd5cee5249dd5fb60f1bb",
     "teamGames": null,
     "model": "9f8072f47687f1bc6f13dc6c11a3c5375a3f817615b554c5d6ee7f07425b1cf3",
     "frozenPreseason": "b845bf430d62a8f12ca65afa8ea43419d8fd43e9ccb892f3dc90c191058b274f",
     "lateEntrants": "82ca0e6b740682e12f9a60ee9e5ffc4a089f21f403616fe987de952045a3fd10",
     "openingCorrections": "9dcb00d3595b8d20a111795cd44e8aa79518fd1b1e2518eadfeb5a937fa0dd2a",
-    "upstreamFeed": "50d85ccfcc6682523c6451ede34f70677b02eaf7ac1d1cd64ebeedf5618b6b0c",
-    "candidateFeed": "3fbc40c2872fb317ec11213cdc4073049dd383870547a4559bd7cd17a72c4385"
+    "upstreamFeed": "d4c5352d07080c4df69bfcc2505adf96e77ee1a47b504a194bf35496ec4c086c",
+    "candidateFeed": "714cf35323d4bc02a18cfb97300b5a5e1b4d1941d15f1124040b97338e9b9ee0"
   },
   "safety": {
     "joins": "ESPN-ID only",
