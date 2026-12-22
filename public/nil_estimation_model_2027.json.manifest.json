@@ -2,35 +2,35 @@
   "release": "nil-v4-relative-v3-adaptive-guard-d1-verified-v1-2026-12-06-calibrated-v60",
   "asOf": "2026-12-22",
   "count": 12745,
-  "baseCoverage": 0.9982514703544747,
+  "baseCoverage": 0.998251609314154,
   "stats": {
     "2026_based": 5019,
-    "rookie_frozen_without_box": 112,
-    "older_season_based": 7541,
-    "current_updated": 4733,
+    "rookie_frozen_without_box": 111,
+    "older_season_based": 7542,
+    "current_updated": 4735,
     "current_missing_context": 0,
     "roster_without_prior": 22,
     "no_prior_model": 0,
-    "current_without_2027": 7756,
-    "bounded_relative_updates": 183,
-    "held_last_valid": 479
+    "current_without_2027": 7758,
+    "bounded_relative_updates": 184,
+    "held_last_valid": 483
   },
   "d1QA": {
     "summary": {
-      "sourcePlayers": 5327,
-      "verifiedD1Players": 4806,
+      "sourcePlayers": 5331,
+      "verifiedD1Players": 4805,
       "playersWithNonD1": 3065,
-      "excludedNonD1PlayerGames": 5750
+      "excludedNonD1PlayerGames": 5834
     },
     "rejected": {
-      "game_count_mismatch": 393,
+      "game_count_mismatch": 398,
       "no_di_games": 128
     },
     "d1Teams": 365,
     "policy": "complete_espn_box_D1_only_never_fuzzy_opponents"
   },
   "sha256": {
-    "factual": "25f204ac94eaf2561bae15af64dfe4c4b2197ed06360d1dae0254ef8daad491d",
+    "factual": "40a19e0837329114d7fa5a57888dda10db7b9b8758e928337d73cb249bcfc23f",
     "historicalTeam": "b15927171d62e48a8f175b96d6461dece650a946027accf856953bde5d44d77c",
     "currentTeam": "aa8001f40989fb74114b95e415c34c13a968ec32caa5660579053a6e51469cbd",
     "teamGames": null,
@@ -38,8 +38,8 @@
     "frozenPreseason": "b845bf430d62a8f12ca65afa8ea43419d8fd43e9ccb892f3dc90c191058b274f",
     "lateEntrants": "82ca0e6b740682e12f9a60ee9e5ffc4a089f21f403616fe987de952045a3fd10",
     "openingCorrections": "9dcb00d3595b8d20a111795cd44e8aa79518fd1b1e2518eadfeb5a937fa0dd2a",
-    "upstreamFeed": "17842d572a6211176dd9e438e5222504fc1308182d3c23e062d6bfa14a29bf16",
-    "candidateFeed": "649b02103339deee4c1dd9d9cc46f3c183a139eb4bde3cc9369c7ec606c44b35"
+    "upstreamFeed": "d48eda35795eb99e3d3c34e1ea13f4cb6d2f4caca0c35d8b578e386812698ca2",
+    "candidateFeed": "a6d2cdd99a31a57f119c7da6ea384e2c8ce185910855753069e5698e40912cb8"
   },
   "safety": {
     "joins": "ESPN-ID only",
