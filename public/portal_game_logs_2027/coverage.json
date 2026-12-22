@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-22T11:56:55.318163Z",
+  "checkedAt": "2026-12-22T21:59:37.166462Z",
   "completedByDate": {
     "2026-11-01": {
       "401920409": [
@@ -10742,19 +10742,121 @@
         56,
         121
       ]
+    },
+    "2026-12-22": {
+      "401909769": [
+        58,
+        106
+      ],
+      "401911061": [
+        54,
+        102
+      ],
+      "401911387": [
+        78,
+        98
+      ],
+      "401918082": [
+        61,
+        72
+      ],
+      "401918460": [
+        80,
+        88
+      ],
+      "401918965": [
+        42,
+        88
+      ],
+      "401919013": [
+        88,
+        93
+      ],
+      "401920295": [
+        44,
+        108
+      ],
+      "401921040": [
+        52,
+        65
+      ],
+      "401921103": [
+        79,
+        83
+      ],
+      "401921759": [
+        48,
+        83
+      ],
+      "401921807": [
+        66,
+        91
+      ],
+      "401923314": [
+        66,
+        70
+      ],
+      "401925635": [
+        57,
+        70
+      ],
+      "401925778": [
+        79,
+        98
+      ],
+      "401925836": [
+        54,
+        116
+      ],
+      "401925885": [
+        50,
+        115
+      ],
+      "401926072": [
+        42,
+        112
+      ],
+      "401926156": [
+        65,
+        87
+      ],
+      "401929451": [
+        62,
+        94
+      ],
+      "401929453": [
+        66,
+        78
+      ],
+      "401929619": [
+        59,
+        94
+      ],
+      "401929623": [
+        62,
+        107
+      ]
     }
   },
   "dataIntegrity": "ALREADY_VALIDATED_BY_FACTUAL_QA",
   "duplicateSourceGameIds": [],
   "firstSeasonDate": "2026-11-01",
   "latestScannedDate": "2026-12-22",
-  "missingGameIds": [],
+  "missingGameIds": [
+    "401921040"
+  ],
   "monitorHealth": {
-    "lastScheduledAt": null,
-    "status": "OUTSIDE_GAME_WINDOW"
+    "ageMinutes": 0.8,
+    "healthySchedulers": 2,
+    "lastScheduledAt": "2026-12-22T21:58:52Z",
+    "schedulerAgeMinutes": {
+      "espn-game-monitor-backup.yml": 0.8,
+      "espn-game-monitor.yml": 6.2
+    },
+    "status": "HEALTHY"
   },
   "note": "Verified data remains publishable when missing ESPN game boxes are pending.",
-  "publishedTotalGames": 2660,
+  "publishedTotalGames": 2682,
   "routineLookbackDays": 21,
   "schemaVersion": 1,
   "scoreMismatchGameIds": [],
@@ -10762,8 +10864,12 @@
   "sourceDaysChecked": 21,
   "sourceDisappearedDates": [],
   "sourceErrors": [],
-  "status": "COMPLETE",
-  "totalCompletedGamesObserved": 2660,
-  "unresolvedByDate": {},
-  "verifiedCompletedGames": 2660
+  "status": "INCOMPLETE",
+  "totalCompletedGamesObserved": 2683,
+  "unresolvedByDate": {
+    "2026-12-22": [
+      "401921040"
+    ]
+  },
+  "verifiedCompletedGames": 2682
 }
