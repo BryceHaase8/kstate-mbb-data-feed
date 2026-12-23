@@ -1,4 +1,4 @@
-import unittest
+import unittest,copy
 from unittest.mock import patch
 import stage_recovery as s
 
@@ -28,7 +28,7 @@ class RecoveryTests(unittest.TestCase):
     def test_append_only(self):
         before={k:({'gamesVerified':1},{}) for k in s.KINDS}
         after={k:({'gamesVerified':1},{}) for k in s.KINDS}
-        after['shots']=({'gamesVerified':2},self.shots)
+        after['shots']=({'gamesVerified':2},copy.deepcopy(self.shots))
         expected={self.gid:{'shots':self.shots,'lineup':None}}
         result=s.check_shards(before,after,expected,{self.gid:{}})
         self.assertEqual(result['shots'],1)
