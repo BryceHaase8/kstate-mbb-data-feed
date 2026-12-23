@@ -58,7 +58,7 @@ def fit(a,b,y,w,f,early):
             'forward':prior,'updated':prior+residual(y-L@prior.ravel()),'quarter':base*.25,
             'box':base,'lineup':residual(y),'blend':base+residual(y-X@ridge.coef_)}
 
-def panel(root,day,all_rows):
+def panel(root,day,all_rows,extension=None):
     stamp=f'2026-12-{day:02}'
     cut=stamp
     end='2026-12-13' if day==7 else '2026-12-22'
@@ -99,12 +99,15 @@ def panel(root,day,all_rows):
         out.loc[out.total.isna(),['offense','defense']]=np.nan
         return out
     scores['hybrid']=(scores['site']+scores['quarter'])/2
+    if extension is not None:
+        extension(day,box,train,ids,f,scores)
+        if day==7:test=test[test.date>"2026-12-08"]
     print('cut',day,'players',len(ids),'games',train.gameId.nunique(),test.gameId.nunique(),'poss',round(test.poss.sum()))
     a,b,y,w=design(test,ids)
     # Stress test identical player forecasts against efficiency per scoring
     # opportunity, counting second chances separately on the same sample.
     ca,cb,cy,cw=design(test.assign(poss=test.chances),ids)
-    rows=pd.DataFrame({'game':test.gameId.values,'weight':w,'null':w*y*y})
+    rows={'game':test.gameId.values,'weight':w,'null':w*y*y}
     rows['chance_null']=cw*cy*cy
     for name,(off,deff) in scores.items():
         cp=ca@off-cb@deff
@@ -122,7 +125,7 @@ def panel(root,day,all_rows):
         for label,score in scores.items():
             v=score[0 if side=='o' else 1]
             players[label+side]=v-(m*v).groupby(team).sum().div(m.groupby(team).sum()).reindex(team).values
-    return rows.groupby('game').sum(),players
+    return pd.DataFrame(rows).groupby('game').sum(),players
 
 def report(t):
     rng=np.random.default_rng(42)
