@@ -1,0 +1,64 @@
+name: Morning PBP recovery report
+on:
+  schedule:
+    - cron: '23 8 * * *'
+      timezone: America/Chicago
+  workflow_dispatch:
+  push:
+    branches: [pbp-morning-report-20261223]
+    paths: ['.github/workflows/pbp-morning-report.yml']
+permissions:
+  contents: read
+concurrency:
+  group: pbp-morning-report-only
+  cancel-in-progress: false
+jobs:
+  report:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/pbp-morning-report-20261223'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      AUDIT_DIR: ${{ runner.temp }}/pbp-morning-report
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research_qa/pbp_recovery/
+            /scripts/publish_2027_advanced.py
+            /scripts/collect_2027_advanced.R
+            /data/advanced_2027_player_box.csv.gz
+            /data/advanced_2027_pbp/games/
+            /data/advanced_2027_verified_games/
+            /data/roster_2027_advanced.json
+            /public/portal_game_logs_2027/
+      - name: Validate report logic and select unresolved games
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s research_qa/pbp_recovery -p test_morning_report.py -v
+          python research_qa/pbp_recovery/morning_report.py prepare "$AUDIT_DIR"
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: |
+            any::hoopR
+            any::jsonlite
+      - name: Retrieve with existing hoopR collector into temporary directory
+        run: Rscript research_qa/pbp_recovery/recollect.R
+      - name: Validate and report only
+        run: python research_qa/pbp_recovery/morning_report.py report "$AUDIT_DIR"
+      - name: Verify no tracked source or data changes
+        if: always()
+        run: git diff --exit-code HEAD
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pbp-recovery-report
+          path: |
+            ${{ env.AUDIT_DIR }}/report.json
+            ${{ env.AUDIT_DIR }}/selection.json
+          if-no-files-found: warn
+          retention-days: 30
