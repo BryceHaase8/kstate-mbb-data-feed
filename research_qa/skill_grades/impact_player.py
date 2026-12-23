@@ -94,6 +94,8 @@ def panel(root,day,all_rows,extension=None):
     scores['split']=split_total(total,*scores['quarter'])
     assert np.allclose(scores['split'].sum(axis=0),total)
     if day==22:
+        if extension is not None:
+            extension(day,box,train,ids,f,scores)
         out=pd.DataFrame(dict(minutes=m,position=pos,team=team,total=site.reindex(ids)))
         out['offense'],out['defense']=scores['split']
         out.loc[out.total.isna(),['offense','defense']]=np.nan
