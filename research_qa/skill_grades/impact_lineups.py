@@ -4,7 +4,8 @@ import json,sys
 from pathlib import Path
 import pandas as pd
 
-def extract(root):
+def extract(root, zones=False):
+    extra = ['rimA','rimM','fga','fta','oreb','paintA','midA','threeA'] if zones else []
     sys.path.insert(0,str(root/'scripts'))
     import publish_2027_advanced as p
     data=root/'data'
@@ -34,9 +35,9 @@ def extract(root):
         for (t,o,d),s in counts.items():
             assert len(set(o+d))==10
             poss=s['fga']+.44*s['fta']+s['tov']-s['oreb']
-            rows.append((gid,t,o,d,poss,s['pts'],s['fga']+.44*s['fta']+s['tov']))
+            rows.append((gid,t,o,d,poss,s['pts'],s['fga']+.44*s['fta']+s['tov'],*(s[k] for k in extra)))
     print(audit)
-    return pd.DataFrame(rows,columns=['gameId','teamId','o','d','poss','pts','chances'])
+    return pd.DataFrame(rows,columns=['gameId','teamId','o','d','poss','pts','chances']+extra)
 
 if __name__=='__main__':
-    extract(Path(sys.argv[1])).to_json(sys.argv[2],orient='records',lines=True)
+    extract(Path(sys.argv[1]), '--zones' in sys.argv).to_json(sys.argv[2],orient='records',lines=True)
