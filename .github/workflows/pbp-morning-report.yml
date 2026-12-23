@@ -17,8 +17,6 @@ jobs:
     if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/pbp-morning-report-20261223'
     runs-on: ubuntu-latest
     timeout-minutes: 35
-    env:
-      AUDIT_DIR: ${{ runner.temp }}/pbp-morning-report
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,6 +31,8 @@ jobs:
             /data/advanced_2027_verified_games/
             /data/roster_2027_advanced.json
             /public/portal_game_logs_2027/
+      - name: Configure isolated scratch directory
+        run: echo "AUDIT_DIR=$RUNNER_TEMP/pbp-morning-report" >> "$GITHUB_ENV"
       - name: Validate report logic and select unresolved games
         run: |
           set -euo pipefail
