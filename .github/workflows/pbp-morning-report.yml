@@ -116,7 +116,7 @@ jobs:
           retention-days: 1
   publish:
     needs: report
-    if: github.ref == 'refs/heads/main' && needs.report.outputs.ready == 'true' && vars.PBP_RECOVERY_PUBLISH == 'enabled'
+    if: github.ref == 'refs/heads/main' && needs.report.outputs.ready == 'true' && vars.PBP_RECOVERY_PUBLISH != 'disabled'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
