@@ -30,7 +30,7 @@
     "policy": "complete_espn_box_D1_only_never_fuzzy_opponents"
   },
   "sha256": {
-    "factual": "18331d6aed27d60eef34f3146bdda0184edbe5d4932a8a2464641d6eafc0842c",
+    "factual": "80c281cc936fc4986fc68356702987f97023a3b839f639362eed1d9fe4fa52e1",
     "historicalTeam": "b15927171d62e48a8f175b96d6461dece650a946027accf856953bde5d44d77c",
     "currentTeam": "e8356e901d089444a3632c8751b08a73b4670dc09ddcd5cee5249dd5fb60f1bb",
     "teamGames": null,
@@ -38,8 +38,8 @@
     "frozenPreseason": "b845bf430d62a8f12ca65afa8ea43419d8fd43e9ccb892f3dc90c191058b274f",
     "lateEntrants": "82ca0e6b740682e12f9a60ee9e5ffc4a089f21f403616fe987de952045a3fd10",
     "openingCorrections": "9dcb00d3595b8d20a111795cd44e8aa79518fd1b1e2518eadfeb5a937fa0dd2a",
-    "upstreamFeed": "8059b85c1808cf91928061bebb918d9582772149e3f98baed915a6a2786ccc9e",
-    "candidateFeed": "ba930613ecad86c6f272e3eaec65b95ac6e070e5280c631b3e3044ab8757ef0f"
+    "upstreamFeed": "c95c3a27ea489314c8d3bae5ba1517f2e4c6eed1d7d356aeacd1c818b176626d",
+    "candidateFeed": "9ca65a5d2a1237ef0e083898d5e99f4d2c1cbbc3b85b29b543fa9a4eadc90e40"
   },
   "safety": {
     "joins": "ESPN-ID only",
