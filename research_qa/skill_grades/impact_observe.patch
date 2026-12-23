@@ -1,0 +1,19 @@
+--- a/scripts/publish_2027_advanced.py
++++ b/scripts/publish_2027_advanced.py
+@@ -188,7 +188,7 @@
+   return out
+  if k=='ft':return {'fta':1,**({'ftm':1,'pts':1} if made else {})}
+  return {k:1}
+-def lineup_game(gid,events,box,shots,roster):
++def lineup_game(gid,events,box,shots,roster,observe=None):
+  teams=sorted(set(r['team'] for r in box.values()))
+  if len(teams)!=2:return None,'not_two_teams'
+  if shots is None:return None,'unverified_box_shots'
+@@ -254,6 +254,7 @@
+   if not stats or team not in teams:continue
+   if any(len(active[side_team])!=5 for side_team in teams):
+    return None,'incomplete_substitution_batch'
++  if observe:observe(team,active,stats)
+   for side_team in teams:
+    # A defensive rebound, steal, block or defensive foul belongs on the
+    # defending side. Offense-side DREB are the OPPONENT's defensive boards.

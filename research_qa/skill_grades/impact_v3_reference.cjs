@@ -9,16 +9,16 @@ const ctx={window:{PortalImpact2027:require(path.join(site,'research/impact-blen
   impactV3QualifiedReference:prior.filter(a=>a[2]).map(a=>a[1]).sort((a,b)=>a-b),
   liveSeasonYear:r=>+r.season};
 vm.runInNewContext(app.slice(app.indexOf('function impactV3ReferencePercentile'),app.indexOf('function impactV3Display')),ctx);
-for(const day of ['07','13']){
-  const data=json('f'+day+'.json'),scores=[];
-  if(data.generatedAt.slice(0,10)!=='2026-12-'+day)throw Error('Wrong snapshot');
+for(const day of ['07','13','22']){
+  const data=json(day==='22'?'current.json':'f'+day+'.json'),scores=[];
+  if(data.generatedAt.slice(0,10)!=='2026-12-'+(day==='22'?'23':day))throw Error('Wrong snapshot');
   for(const [i,t] of Object.entries(data.players)){
     const c=t.seasons.find(s=>s.season===2027);
     if(!c||!c.minutes)continue;
     const p={liveFactual:t,espnAthleteId:i,hasLastSeasonStats:false};
     ctx.applyCachedImpactV3(p);
     if(!Number.isFinite(p.impactV3))throw Error('Missing V3');
-    scores.push({team:c.team,min:c.minutes,val:p.impactV3});
+    scores.push({id:i,team:c.team,min:c.minutes,val:p.impactV3});
   }
   fs.writeFileSync(path.join(folder,'v3'+day+'.json'),JSON.stringify(scores),{mode:0o600});
 }
