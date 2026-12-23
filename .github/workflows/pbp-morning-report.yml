@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [pbp-recovery-publish-20261223]
-    paths: ['.github/workflows/pbp-morning-report.yml']
+    paths: ['.github/workflows/pbp-morning-report.yml', 'research_qa/pbp_recovery/*.py', 'research_qa/pbp_recovery/*.R']
 permissions:
   contents: read
 concurrency:
