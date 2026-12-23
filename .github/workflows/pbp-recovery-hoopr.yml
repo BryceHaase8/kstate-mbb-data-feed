@@ -1,0 +1,178 @@
+name: Exact hoopR PBP recovery audit
+on:
+  push:
+    branches: [pbp-recovery-audit-20261223]
+    paths: ['.github/workflows/pbp-recovery-hoopr.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/pbp-recovery-audit-20261223'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/publish_2027_advanced.py
+            /scripts/collect_2027_advanced.R
+            /data/advanced_2027_player_box.csv.gz
+            /data/advanced_2027_pbp/games/
+            /data/roster_2027_advanced.json
+          persist-credentials: false
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: |
+            any::hoopR
+            any::jsonlite
+      - name: Recollect same sampled games with production hoopR and normalization
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch="$RUNNER_TEMP/pbp-audit"
+          mkdir -p "$scratch"
+          export AUDIT_DIR="$scratch"
+          cat > "$scratch/sample.csv" <<'CSV'
+          group,id,date
+          lineup_rejected,401929374,2026-12-05
+          lineup_rejected,401924951,2026-11-07
+          lineup_rejected,401922264,2026-11-27
+          lineup_rejected,401929284,2026-11-27
+          lineup_rejected,401909746,2026-12-12
+          lineup_rejected,401925079,2026-11-14
+          lineup_rejected,401911047,2026-12-09
+          lineup_rejected,401911043,2026-12-05
+          lineup_rejected,401911231,2026-11-14
+          lineup_rejected,401913532,2026-12-04
+          lineup_rejected,401925049,2026-11-21
+          lineup_rejected,401928796,2026-11-24
+          lineup_rejected,401919759,2026-11-11
+          lineup_rejected,401922512,2026-12-15
+          lineup_rejected,401909506,2026-11-26
+          lineup_rejected,401920512,2026-11-17
+          lineup_rejected,401909549,2026-12-12
+          lineup_rejected,401928354,2026-11-19
+          lineup_rejected,401920158,2026-11-18
+          lineup_rejected,401922291,2026-11-07
+          missing,401918987,2026-11-10
+          missing,401929413,2026-11-28
+          missing,401928791,2026-11-24
+          missing,401929182,2026-11-29
+          missing,401928625,2026-11-30
+          missing,401920378,2026-11-10
+          missing,401929181,2026-11-27
+          shots_rejected,401909701,2026-12-12
+          shots_rejected,401912713,2026-12-15
+          shots_rejected,401918995,2026-11-21
+          shots_rejected,401920748,2026-12-02
+          shots_rejected,401919786,2026-11-27
+          shots_rejected,401921084,2026-11-05
+          shots_rejected,401906850,2026-11-13
+          shots_rejected,401909730,2026-11-21
+          shots_rejected,401921012,2026-12-08
+          shots_rejected,401930177,2026-11-11
+          shots_rejected,401920891,2026-12-12
+          shots_rejected,401902277,2026-11-08
+          shots_rejected,401925014,2026-11-24
+          shots_rejected,401921286,2026-11-11
+          shots_rejected,401917566,2026-12-11
+          shots_rejected,401919761,2026-11-23
+          shots_rejected,401929390,2026-12-01
+          shots_rejected,401920299,2026-11-25
+          shots_rejected,401924736,2026-11-20
+          shots_rejected,401920514,2026-11-18
+          verified_control,401919783,2026-11-17
+          verified_control,401925811,2026-11-02
+          verified_control,401918950,2026-11-19
+          verified_control,401911038,2026-12-02
+          verified_control,401909711,2026-12-05
+          verified_control,401906848,2026-11-03
+          verified_control,401924922,2026-11-17
+          verified_control,401919830,2026-12-01
+          CSV
+          Rscript - <<'RS'
+          d <- Sys.getenv("AUDIT_DIR")
+          sample <- read.csv(file.path(d,"sample.csv"),colClasses="character")
+          src <- readLines("scripts/collect_2027_advanced.R")
+          first <- grep("getfield <- function",src,fixed=TRUE)
+          last <- grep("coordinate_y=getfield",src,fixed=TRUE)
+          stopifnot(length(first)==1,length(last)==1,last>first)
+          normalize <- parse(text=src[first:last])
+          print(packageVersion("hoopR"))
+          one <- function(i) {
+            gid <- sample$id[i]
+            tryCatch({
+              old <- file.path("data/advanced_2027_pbp/games",paste0(gid,".csv.gz"))
+              p <- hoopR::espn_mbb_pbp(game_id=as.numeric(gid))
+              if(is.null(p)||!is.data.frame(p)||nrow(p)<50L) {
+                writeLines(if(is.data.frame(p)) as.character(nrow(p)) else "0",file.path(d,paste0(gid,".missing")))
+                return(NULL)
+              }
+              if(file.exists(old)) {
+                a <- read.csv(gzfile(old),nrows=1,colClasses="character")
+                home <- a$home_team_id[1]; away <- a$away_team_id[1]
+              } else {
+                raw <- jsonlite::fromJSON(paste0("https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=",gid),simplifyVector=FALSE)
+                comp <- raw$header$competitions[[1]]
+                stopifnot(as.character(comp$id)==gid,isTRUE(comp$status$type$completed))
+                home <- comp$competitors[[which(vapply(comp$competitors,function(x)x$homeAway=="home",logical(1)))]]$team$id
+                away <- comp$competitors[[which(vapply(comp$competitors,function(x)x$homeAway=="away",logical(1)))]]$team$id
+              }
+              eval(normalize)
+              stopifnot(nrow(pick)==nrow(p))
+              if(any(is.na(pick$period_number))||all(is.na(pick$type_text))||all(is.na(pick$clock_display_value))||length(unique(pick$period_number))<2L) {
+                writeLines("collector_rejected",file.path(d,paste0(gid,".missing")))
+              } else {
+                con<-gzfile(file.path(d,paste0(gid,".csv.gz")),"wt");write.csv(pick,con,row.names=FALSE,na="");close(con)
+              }
+            },error=function(e)writeLines(conditionMessage(e),file.path(d,paste0(gid,".error"))))
+            NULL
+          }
+          invisible(parallel::mclapply(seq_len(nrow(sample)),one,mc.cores=3L))
+          RS
+          python - <<'PY'
+          import sys,os,csv,json,collections,pathlib,decimal
+          sys.path.insert(0,'scripts')
+          import publish_2027_advanced as p
+          d=pathlib.Path(os.environ['AUDIT_DIR'])
+          root=pathlib.Path('data')
+          boxes=p.load_box(root/'advanced_2027_player_box.csv.gz')
+          roster={str(r[0]):r for r in json.loads((root/'roster_2027_advanced.json').read_text())['players']}
+          sample=list(csv.DictReader((d/'sample.csv').open()))
+          def val(gid,rows):
+              if len(rows)<50:return (False,False,'missing_or_short','not_tested')
+              try:
+                  s,sr=p.shot_game(gid,rows,boxes[gid])
+                  l,lr=p.lineup_game(gid,rows,boxes[gid],s,roster) if s is not None else (None,'shot_unverified')
+                  return s is not None,l is not None,sr,lr
+              except Exception as e:return False,False,type(e).__name__,'exception'
+          keys=('period_number','clock_display_value','type_text','text','team_id','athlete_id_1','athlete_id_2','score_value','coordinate_x','coordinate_y')
+          def canon(k,v):
+              v=str(v or '').strip()
+              if v.lower() in ('na','nan','none','null'):return ''
+              if k in ('period_number','team_id','athlete_id_1','athlete_id_2','score_value','coordinate_x','coordinate_y') and v:
+                  try:return str(decimal.Decimal(v).normalize())
+                  except decimal.InvalidOperation:pass
+              return v
+          def sig(row):return tuple(canon(k,row.get(k)) for k in keys)
+          results=[]
+          for r in sample:
+              gid=r['id'];old=root/'advanced_2027_pbp/games'/(gid+'.csv.gz');new=d/(gid+'.csv.gz')
+              a=p.read_csv(old) if old.exists() else []
+              r.update(oldRows=len(a),old=val(gid,a))
+              if (d/(gid+'.error')).exists():r['error']=(d/(gid+'.error')).read_text()[:180]
+              else:
+                  b=p.read_csv(new) if new.exists() else []
+                  o,n=collections.Counter(map(sig,a)),collections.Counter(map(sig,b))
+                  r.update(newRows=len(b),new=val(gid,b),added=sum((n-o).values()),removed=sum((o-n).values()),sameOrdered=list(map(sig,a))==list(map(sig,b)))
+              results.append(r);print('GAME',json.dumps(r),flush=True)
+          for group in sorted({r['group'] for r in sample}):
+              allr=[r for r in results if r['group']==group];ok=[r for r in allr if 'new' in r]
+              print('SUMMARY',group,json.dumps(dict(sample=len(allr),retrieved=len(ok),old_shots_pass=sum(r['old'][0] for r in ok),new_shots_pass=sum(r['new'][0] for r in ok),old_lineup_pass=sum(r['old'][1] for r in ok),new_lineup_pass=sum(r['new'][1] for r in ok),shots_recovered=sum(not r['old'][0] and r['new'][0] for r in ok),lineup_recovered=sum(not r['old'][1] and r['new'][1] for r in ok),changed_content=sum(bool(r['added'] or r['removed']) for r in ok),same_ordered=sum(r['sameOrdered'] for r in ok))),flush=True)
+          print('Read-only exact collector comparison; no data written outside runner temporary directory.')
+          PY
