@@ -1,0 +1,106 @@
+name: Read-only ESPN PBP recovery audit
+on:
+  push:
+    branches: [pbp-recovery-audit-20261223]
+    paths: ['.github/workflows/pbp-recovery-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/pbp-recovery-audit-20261223'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/publish_2027_advanced.py
+            /data/advanced_2027_player_box.csv.gz
+            /data/advanced_2027_pbp/games/
+            /data/advanced_2027_verified_games/
+            /data/roster_2027_advanced.json
+            /public/portal_game_logs_2027/
+          persist-credentials: false
+      - name: Compare archived and freshly retrieved ESPN play-by-play
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import sys,json,random,collections,urllib.request,datetime,concurrent.futures,time,pathlib
+          sys.path.insert(0,'scripts')
+          import publish_2027_advanced as p
+          root=pathlib.Path('data')
+          boxes=p.load_box(root/'advanced_2027_player_box.csv.gz')
+          roster={str(r[0]):r for r in json.loads((root/'roster_2027_advanced.json').read_text())['players']}
+          dates={}
+          for file in pathlib.Path('public/portal_game_logs_2027').glob('games_*.json'):
+              for rows in json.loads(file.read_text())['players'].values():
+                  for row in rows: dates[str(row[1])]=row[2]
+          cutoff=(datetime.date.fromisoformat(max(dates.values()))-datetime.timedelta(days=7)).isoformat()
+          archive=root/'advanced_2027_pbp/games'
+          verified=root/'advanced_2027_verified_games'
+          groups=collections.defaultdict(list)
+          for gid in sorted(boxes):
+              if not dates.get(gid) or dates[gid]>cutoff: continue
+              old=archive/(gid+'.csv.gz')
+              saved=verified/(gid+'.json')
+              v=json.loads(saved.read_text()) if saved.exists() else {}
+              group='missing' if not old.exists() else 'shots_rejected' if v.get('shots') is None else 'lineup_rejected' if v.get('lineup') is None else 'verified_control'
+              groups[group].append(gid)
+          rng=random.Random(20261223)
+          print('POPULATION',json.dumps({k:len(v) for k,v in groups.items()}),'cutoff',cutoff,flush=True)
+          sample=[(g,i) for g,ids in sorted(groups.items()) for i in rng.sample(ids,min(len(ids),8 if g=='verified_control' else 20))]
+          def canon(v):
+              if v is None or str(v).strip().lower() in ('','na','nan','none','null'): return ''
+              return str(v).strip()
+          def normalized(play,home,away):
+              part=play.get('participants') or []
+              def athlete(i):
+                  return canon((part[i].get('athlete') or {}).get('id')) if i<len(part) else ''
+              coord=play.get('coordinate') or {}
+              return {'sequence_number':canon(play.get('sequenceNumber',play.get('id'))),'period_number':canon((play.get('period') or {}).get('number')),'clock_display_value':canon((play.get('clock') or {}).get('displayValue')),'type_text':canon((play.get('type') or {}).get('text')),'text':canon(play.get('text')),'team_id':canon((play.get('team') or {}).get('id')),'athlete_id_1':athlete(0),'athlete_id_2':athlete(1),'scoring_play':canon(play.get('scoringPlay')),'score_value':canon(play.get('scoreValue')),'home_team_id':home,'away_team_id':away,'coordinate_x':canon(coord.get('x')),'coordinate_y':canon(coord.get('y'))}
+          def validate(gid,rows):
+              if not rows or len(rows)<50:return False,False,'missing_or_short','not_tested'
+              try:
+                  shots,sr=p.shot_game(gid,rows,boxes[gid])
+                  lineup,lr=p.lineup_game(gid,rows,boxes[gid],shots,roster) if shots is not None else (None,'shot_unverified')
+                  return shots is not None,lineup is not None,sr,lr
+              except Exception as e:return False,False,type(e).__name__,'exception'
+          keys=('period_number','clock_display_value','type_text','text','team_id','athlete_id_1','athlete_id_2','score_value','coordinate_x','coordinate_y')
+          def signature(row):
+              return tuple(canon(row.get(k)) for k in keys)
+          def compare(item):
+              group,gid=item
+              oldfile=archive/(gid+'.csv.gz')
+              old=p.read_csv(oldfile) if oldfile.exists() else []
+              a=validate(gid,old)
+              row={'group':group,'id':gid,'date':dates[gid],'oldRows':len(old),'old':a}
+              url='https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event='+gid
+              try:
+                  for attempt in range(2):
+                      try:
+                          with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=20) as f: raw=json.load(f)
+                          break
+                      except Exception:
+                          if attempt:raise
+                          time.sleep(1)
+                  comp=raw['header']['competitions'][0]
+                  assert str(comp['id'])==gid and comp['status']['type']['completed']
+                  sides={r['homeAway']:str(r['team']['id']) for r in comp['competitors']}
+                  new=[normalized(q,sides['home'],sides['away']) for q in raw.get('plays') or []]
+                  b=validate(gid,new)
+                  o,n=collections.Counter(map(signature,old)),collections.Counter(map(signature,new))
+                  row.update(newRows=len(new),new=b,removed=sum((o-n).values()),added=sum((n-o).values()),sameOrdered=[signature(q) for q in old]==[signature(q) for q in new])
+              except Exception as e:row['error']=str(e)[:180]
+              return row
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex: result=list(ex.map(compare,sample))
+          for row in result:print('GAME',json.dumps(row),flush=True)
+          for group in sorted(groups):
+              allrows=[r for r in result if r['group']==group]
+              ok=[r for r in allrows if 'new' in r]
+              counts={'sample':len(allrows),'retrieved':len(ok),'old_shots_pass':sum(r['old'][0] for r in ok),'new_shots_pass':sum(r['new'][0] for r in ok),'old_lineup_pass':sum(r['old'][1] for r in ok),'new_lineup_pass':sum(r['new'][1] for r in ok),'shots_recovered':sum(not r['old'][0] and r['new'][0] for r in ok),'lineup_recovered':sum(not r['old'][1] and r['new'][1] for r in ok),'changed_content':sum(bool(r['added'] or r['removed']) for r in ok),'same_ordered':sum(r['sameOrdered'] for r in ok)}
+              print('SUMMARY',group,json.dumps(counts),flush=True)
+          print('Read-only: no cached files, feeds, or production code changed.')
+          PY
