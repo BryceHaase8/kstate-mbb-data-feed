@@ -1,0 +1,164 @@
+name: Morning PBP recovery report
+on:
+  schedule:
+    - cron: '23 8 * * *'
+      timezone: America/Chicago
+  workflow_dispatch:
+  push:
+    branches: [pbp-recovery-publish-20261223]
+    paths: ['.github/workflows/pbp-morning-report.yml', 'research_qa/pbp_recovery/*.py', 'research_qa/pbp_recovery/*.R']
+permissions:
+  contents: read
+concurrency:
+  group: pbp-morning-report-only
+  cancel-in-progress: false
+jobs:
+  report:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/pbp-recovery-publish-20261223'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    outputs:
+      ready: ${{ steps.candidate.outputs.ready }}
+      source: ${{ steps.candidate.outputs.source }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research_qa/pbp_recovery/
+            /scripts/publish_2027_advanced.py
+            /scripts/collect_2027_advanced.R
+            /scripts/player_table_inputs/
+            /data/advanced_2027_player_box.csv.gz
+            /data/advanced_2027_pbp/games/
+            /data/advanced_2027_verified_games/
+            /data/roster_2027_advanced.json
+            /public/portal_game_logs_2027/
+            /public/portal_shots_2027/
+            /public/portal_onoff_2027/
+            /public/portal_positions_2027/
+            /public/portal_factual_data.json
+            /public/player_table_inputs_2027.json
+      - name: Configure isolated scratch directory
+        run: echo "AUDIT_DIR=$RUNNER_TEMP/pbp-morning-report" >> "$GITHUB_ENV"
+      - name: Validate report logic and select unresolved games
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s research_qa/pbp_recovery -p 'test_*.py' -v
+          python research_qa/pbp_recovery/morning_report.py prepare "$AUDIT_DIR"
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: |
+            any::hoopR
+            any::jsonlite
+      - name: Retrieve with existing hoopR collector into temporary directory
+        run: Rscript research_qa/pbp_recovery/recollect.R
+      - name: Validate and report only
+        run: python research_qa/pbp_recovery/morning_report.py report "$AUDIT_DIR"
+      - name: Stage strictly additive recovery in isolated checkout
+        id: stage
+        run: |
+          set -euo pipefail
+          python research_qa/pbp_recovery/stage_recovery.py stage "$AUDIT_DIR"
+          echo "count=$(python -c 'import json,os;print(len(json.load(open(os.environ["AUDIT_DIR"]+"/staged.json"))["games"]))')" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        if: steps.stage.outputs.count != '0'
+        with:
+          node-version: '22'
+      - uses: actions/cache/restore@v4
+        if: steps.stage.outputs.count != '0'
+        with:
+          path: .cache/player-table-boxes
+          key: player-table-boxes-recovery-${{ github.run_id }}
+          restore-keys: |
+            player-table-boxes-live-
+            player-table-boxes-
+      - name: Rebuild compact Players feed and verify full transaction
+        if: steps.stage.outputs.count != '0'
+        id: candidate
+        run: |
+          set -euo pipefail
+          node scripts/player_table_inputs/build.cjs . "$AUDIT_DIR/compact.json" .cache/player-table-boxes
+          cp "$AUDIT_DIR/compact.json" public/player_table_inputs_2027.json
+          python research_qa/pbp_recovery/stage_recovery.py patch "$AUDIT_DIR"
+          # Exercise the exact patch application on the same immutable source.
+          git reset --hard HEAD
+          git apply --index --binary "$AUDIT_DIR/recovery.patch"
+          python research_qa/pbp_recovery/stage_recovery.py verify "$AUDIT_DIR"
+          git reset --hard HEAD
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+          echo "source=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Verify no tracked source or data changes remain
+        if: always()
+        run: git diff --exit-code HEAD
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pbp-recovery-report
+          path: |
+            ${{ env.AUDIT_DIR }}/report.json
+            ${{ env.AUDIT_DIR }}/selection.json
+            ${{ env.AUDIT_DIR }}/staged.json
+          if-no-files-found: warn
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: steps.candidate.outputs.ready == 'true'
+        with:
+          name: pbp-recovery-transaction
+          path: |
+            ${{ env.AUDIT_DIR }}/staged.json
+            ${{ env.AUDIT_DIR }}/recovery.patch
+          if-no-files-found: error
+          retention-days: 1
+  publish:
+    needs: report
+    if: github.ref == 'refs/heads/main' && needs.report.outputs.ready == 'true' && vars.PBP_RECOVERY_PUBLISH == 'enabled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    # Same write gate as existing factual workflow; no cancellation of running
+    # or pending regular refreshes by this recovery job.
+    concurrency:
+      group: basketball-factual-feed
+      cancel-in-progress: false
+      queue: max
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.report.outputs.source }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research_qa/pbp_recovery/
+            /scripts/publish_2027_advanced.py
+            /data/advanced_2027_pbp/games/
+            /data/advanced_2027_verified_games/
+            /public/portal_shots_2027/
+            /public/portal_onoff_2027/
+            /public/portal_positions_2027/
+            /public/player_table_inputs_2027.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: pbp-recovery-transaction
+          path: ${{ runner.temp }}/pbp-transaction
+      - name: Publish exact validated transaction or defer
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+            echo "Source revision changed; recovery deferred to next morning." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          d="$RUNNER_TEMP/pbp-transaction"
+          git apply --index --binary "$d/recovery.patch"
+          python research_qa/pbp_recovery/stage_recovery.py verify "$d"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Recover verified ESPN PBP and rebuild dependent feeds"
+          # No rebase, force push, or partial feed update.
+          git push origin HEAD:main
+          echo "Verified PBP and compact table feeds published atomically." >> "$GITHUB_STEP_SUMMARY"
