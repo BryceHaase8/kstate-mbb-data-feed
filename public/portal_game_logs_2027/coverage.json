@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-23T03:26:24.993611Z",
+  "checkedAt": "2026-12-23T08:54:51.835776Z",
   "completedByDate": {
     "2026-11-01": {
       "401920409": [
@@ -10744,6 +10744,10 @@
       ]
     },
     "2026-12-22": {
+      "401906813": [
+        51,
+        73
+      ],
       "401909511": [
         44,
         81
@@ -10804,6 +10808,10 @@
         67,
         83
       ],
+      "401911529": [
+        71,
+        85
+      ],
       "401911830": [
         84,
         86
@@ -10839,6 +10847,14 @@
       "401917584": [
         72,
         76
+      ],
+      "401917585": [
+        72,
+        87
+      ],
+      "401917586": [
+        75,
+        83
       ],
       "401917587": [
         75,
@@ -10892,6 +10908,10 @@
         63,
         77
       ],
+      "401920127": [
+        89,
+        92
+      ],
       "401920208": [
         71,
         100
@@ -10900,13 +10920,25 @@
         44,
         108
       ],
+      "401920303": [
+        74,
+        90
+      ],
       "401920314": [
         74,
         84
       ],
+      "401920574": [
+        65,
+        71
+      ],
       "401920575": [
         64,
         73
+      ],
+      "401920725": [
+        59,
+        65
       ],
       "401920804": [
         59,
@@ -10936,6 +10968,10 @@
         70,
         89
       ],
+      "401921745": [
+        49,
+        78
+      ],
       "401921751": [
         55,
         73
@@ -10943,6 +10979,10 @@
       "401921759": [
         48,
         83
+      ],
+      "401921762": [
+        58,
+        68
       ],
       "401921807": [
         66,
@@ -10960,6 +11000,10 @@
         70,
         79
       ],
+      "401922520": [
+        75,
+        82
+      ],
       "401923314": [
         66,
         70
@@ -10971,6 +11015,10 @@
       "401925635": [
         57,
         70
+      ],
+      "401925666": [
+        67,
+        79
       ],
       "401925759": [
         57,
@@ -11008,6 +11056,10 @@
         65,
         87
       ],
+      "401926775": [
+        62,
+        82
+      ],
       "401928355": [
         56,
         68
@@ -11019,6 +11071,10 @@
       "401929402": [
         57,
         105
+      ],
+      "401929446": [
+        50,
+        101
       ],
       "401929451": [
         62,
@@ -11041,24 +11097,20 @@
   "dataIntegrity": "ALREADY_VALIDATED_BY_FACTUAL_QA",
   "duplicateSourceGameIds": [],
   "firstSeasonDate": "2026-11-01",
-  "latestScannedDate": "2026-12-22",
-  "missingGameIds": [
-    "401920804",
-    "401928355",
-    "401929402"
-  ],
+  "latestScannedDate": "2026-12-23",
+  "missingGameIds": [],
   "monitorHealth": {
-    "ageMinutes": 73.9,
-    "healthySchedulers": 0,
-    "lastScheduledAt": "2026-12-23T02:12:30Z",
+    "ageMinutes": 0.1,
+    "healthySchedulers": 2,
+    "lastScheduledAt": "2026-12-23T08:54:45Z",
     "schedulerAgeMinutes": {
-      "espn-game-monitor-backup.yml": 77.7,
-      "espn-game-monitor.yml": 73.9
+      "espn-game-monitor-backup.yml": 5.9,
+      "espn-game-monitor.yml": 0.1
     },
-    "status": "STALE"
+    "status": "HEALTHY"
   },
   "note": "Verified data remains publishable when missing ESPN game boxes are pending.",
-  "publishedTotalGames": 2730,
+  "publishedTotalGames": 2747,
   "routineLookbackDays": 21,
   "schemaVersion": 1,
   "scoreMismatchGameIds": [],
@@ -11066,14 +11118,8 @@
   "sourceDaysChecked": 21,
   "sourceDisappearedDates": [],
   "sourceErrors": [],
-  "status": "INCOMPLETE",
-  "totalCompletedGamesObserved": 2733,
-  "unresolvedByDate": {
-    "2026-12-22": [
-      "401920804",
-      "401928355",
-      "401929402"
-    ]
-  },
-  "verifiedCompletedGames": 2730
+  "status": "COMPLETE",
+  "totalCompletedGamesObserved": 2747,
+  "unresolvedByDate": {},
+  "verifiedCompletedGames": 2747
 }

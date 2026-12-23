@@ -7,30 +7,30 @@
     "2026_based": 5019,
     "rookie_frozen_without_box": 105,
     "older_season_based": 7549,
-    "current_updated": 4748,
+    "current_updated": 4749,
     "current_missing_context": 0,
     "roster_without_prior": 23,
     "no_prior_model": 0,
-    "current_without_2027": 7755,
+    "current_without_2027": 7754,
     "bounded_relative_updates": 193,
     "held_last_valid": 486
   },
   "d1QA": {
     "summary": {
-      "sourcePlayers": 5345,
-      "verifiedD1Players": 4816,
-      "playersWithNonD1": 3091,
-      "excludedNonD1PlayerGames": 5953
+      "sourcePlayers": 5346,
+      "verifiedD1Players": 4817,
+      "playersWithNonD1": 3092,
+      "excludedNonD1PlayerGames": 5973
     },
     "rejected": {
-      "game_count_mismatch": 407,
-      "no_di_games": 122
+      "game_count_mismatch": 409,
+      "no_di_games": 120
     },
     "d1Teams": 365,
     "policy": "complete_espn_box_D1_only_never_fuzzy_opponents"
   },
   "sha256": {
-    "factual": "d53a4ad4a70aaf32ff08b56e69bb84ba5acdf54a47b31da52411c413e758e8be",
+    "factual": "40e470201e03767f331184900130909665e086a8b886834c626875ce7580414a",
     "historicalTeam": "b15927171d62e48a8f175b96d6461dece650a946027accf856953bde5d44d77c",
     "currentTeam": "e8356e901d089444a3632c8751b08a73b4670dc09ddcd5cee5249dd5fb60f1bb",
     "teamGames": null,
@@ -38,8 +38,8 @@
     "frozenPreseason": "b845bf430d62a8f12ca65afa8ea43419d8fd43e9ccb892f3dc90c191058b274f",
     "lateEntrants": "82ca0e6b740682e12f9a60ee9e5ffc4a089f21f403616fe987de952045a3fd10",
     "openingCorrections": "9dcb00d3595b8d20a111795cd44e8aa79518fd1b1e2518eadfeb5a937fa0dd2a",
-    "upstreamFeed": "f954f3e1ec2215f3235053ba3d06cb2f2167a086170942454b951805c9df5803",
-    "candidateFeed": "3dfa52616cc6b0807ce55bddef833058da006264a7669a9c119563d569bdcd08"
+    "upstreamFeed": "aa9830a7d44b0f16f2b782bc11a589d4b32089ee859cf434f24a9d3600545dff",
+    "candidateFeed": "82ed8426e1c07b406d22c8f4622424e3efe7befc6384aa68ce5c4f3f82153d91"
   },
   "safety": {
     "joins": "ESPN-ID only",
