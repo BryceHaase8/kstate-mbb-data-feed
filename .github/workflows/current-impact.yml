@@ -1,7 +1,8 @@
 name: Refresh Current Impact RC2
 on:
   push:
-    branches: [daily-impact-rc2]
+    branches: [daily-impact-rc2, main]
+    paths: ['.github/workflows/current-impact.yml']
   workflow_dispatch:
   workflow_run:
     workflows: ["Refresh DI skill grades"]
@@ -52,7 +53,7 @@ jobs:
           bash "$scripts/impact_daily.sh" espn syn build HEAD "$pin"
           sha256sum build/impact.json
       - uses: actions/upload-artifact@v4
-        if: github.ref == 'refs/heads/main' && vars.IMPACT_RC2_PUBLISH == 'enabled'
+        if: github.ref == 'refs/heads/main' && vars.IMPACT_RC2_PUBLISH != 'disabled'
         with:
           name: impact-numeric
           path: ${{ runner.temp }}/build/impact.json
@@ -60,7 +61,7 @@ jobs:
           retention-days: 1
   publish:
     needs: calculate
-    if: github.ref == 'refs/heads/main' && vars.IMPACT_RC2_PUBLISH == 'enabled'
+    if: github.ref == 'refs/heads/main' && vars.IMPACT_RC2_PUBLISH != 'disabled'
     runs-on: ubuntu-latest
     permissions:
       contents: write
