@@ -23,8 +23,9 @@ for script in impact_offense impact_matchups; do
 done
 python impact_lineups.py "$root" "$root/lineups.jsonl"
 if [[ ${9:-} == --current ]]; then
+  node impact_history.cjs "$site" "$root" 00
   python impact_current.py "$root" "$archive" "$day"
-  node impact_current.cjs "$root/impact-current.json"
+  node impact_current.cjs "$root/impact-current-rc2.json"
 else
   python impact_stage.py "$root" "$archive" "$conference" "$day" "${9:-}"
 fi

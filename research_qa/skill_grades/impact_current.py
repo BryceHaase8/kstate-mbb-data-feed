@@ -92,6 +92,13 @@ def audit(root,inputs):
               *np.quantile(boot,[.025,.975])],5))
 
 
+def role_change(h,field='clean'):
+    # Same gate for all counterfactuals, so only the evidence path changes.
+    weight = h.provisional.astype(float)*((18-h.mpg)/8).clip(0,1)
+    eligible = (h.old.fillna(0)>0)&(h.clean<h.val)
+    return (weight*eligible*(h[field]-h.val)).values*SCALE/2
+
+
 def release(root,archive,syn):
     logs = load(root/'public/portal_game_logs_2027')
     data = verified(root)
@@ -107,7 +114,14 @@ def release(root,archive,syn):
             raise ValueError('Incomplete Synergy')
     x = current_scores(root,data,logs,load(archive))
     raw = x[['off','defense']].values.T
-    z = smooth(raw,x.minutes.values,120,1)
+    h = pd.read_json(root/'history00.json',dtype={'id':str}).set_index('id').loc[x.index]
+    baseline = pd.read_json(root/'v300.json',dtype={'id':str}).set_index('id')
+    if not h.minutes.eq(x.minutes).all() or not np.allclose(h.val,baseline.loc[x.index,'val']):
+        raise ValueError('Stale historical evidence')
+    prev = smooth(raw,x.minutes.values,120,1)
+    z = smooth(center(raw+role_change(h),x.minutes.values),x.minutes.values,120,1)
+    for mask in [h.mpg<18,(h.mpg<18)&(h.pos=='C'),role_change(h)!=0]:
+        print('group',mask.sum(),[(v.sum(0)[mask]>=3).sum().item() for v in [prev,z]])
     if not np.isfinite(z).all() or not np.allclose(z@x.minutes.values,0,atol=1e-6):
         raise ValueError('Invalid scale')
     info = json.loads((root/'f00.json').read_text())['players']
@@ -118,10 +132,10 @@ def release(root,archive,syn):
             raise ValueError('Team mismatch')
         a,b = round(float(o),2),round(float(d),2)
         rows[i+':'+str(t['teamId'])] = [a,b,round(a+b,2)]
-    doc = dict(schema=1,model='current-v4-rc1',season=2027,status='research-only',
+    doc = dict(schema=1,model='current-v4-rc2',season=2027,status='research-only',
                through=through,synergySnapshot=syn,components=['offense','defense','total'],players=rows)
-    stage(root/'impact-current.json',doc)
-    x['previous'] = x.total
+    stage(root/'impact-current-rc2.json',doc)
+    x['previous'] = prev.sum(0)
     x[['off','defense','total']] = list(rows.values())
     x['name'] = [info[i]['latest']['name'] for i in x.index]
     x['v3'] = pd.read_json(root/'v300.json',dtype={'id':str}).set_index('id').val

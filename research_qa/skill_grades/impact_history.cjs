@@ -17,7 +17,8 @@ for(const {id,val} of read('v3'+day+'.json')){
  ctx.applyCachedImpactV3(p);
  if(p.impactV3!==val) throw Error('reference mismatch');
  const clean=blend.decide({liveFactual:{seasons:[c]}});
- rows.push({id,name:c.name,mpg:c.minutes/c.gp,old:p.impactV3Historical,weight:p.impact2027Weight,
+ const original=blend.decide(p,p.impactV3Historical===null?null:{score:p.impactV3Historical});
+ rows.push({id,minutes:c.minutes,pos:c.position,resetScore:clean.weight*original.currentOnly,resetBox:val+p.impact2027Weight*(clean.currentOnly-original.currentOnly),name:c.name,mpg:c.minutes/c.gp,old:p.impactV3Historical,weight:p.impact2027Weight,
   provisional:ctx.impactV3ByESPNID.get(id)?.qualified===false,val,clean:clean.impact});
 }
 fs.writeFileSync(path.join(root,'history'+day+'.json'),JSON.stringify(rows),{mode:0o600});

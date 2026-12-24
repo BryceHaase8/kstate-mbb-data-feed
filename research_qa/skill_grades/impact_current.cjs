@@ -1,6 +1,6 @@
 // Current Impact candidate reader. Return null for untrusted or unavailable rows.
 function currentImpact(doc, athlete, team, through) {
-  if (doc?.schema!==1 || doc.model!=='current-v4-rc1' || doc.season!==2027 ||
+  if (doc?.schema!==1 || doc.model!=='current-v4-rc2' || doc.season!==2027 ||
       doc.status!=='research-only' || !through || doc.through!==through ||
       !Array.isArray(doc.components) || doc.components.join(',')!=='offense,defense,total') return null;
   const v=doc.players?.[String(athlete)+':'+String(team)];
