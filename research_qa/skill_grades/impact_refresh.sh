@@ -22,4 +22,9 @@ for script in impact_offense impact_matchups; do
   node "$script.cjs" "$repo" "$syn" "$root" "$rev" "$pin" "$deadline"
 done
 python impact_lineups.py "$root" "$root/lineups.jsonl"
-python impact_stage.py "$root" "$archive" "$conference" "$day" "${9:-}"
+if [[ ${9:-} == --current ]]; then
+  python impact_current.py "$root" "$archive" "$day"
+  node impact_current.cjs "$root/impact-current.json"
+else
+  python impact_stage.py "$root" "$archive" "$conference" "$day" "${9:-}"
+fi
