@@ -81,7 +81,7 @@ for(const [id,t] of Object.entries(read('f00.json').players)){
  const clean=decide({liveFactual:{seasons:[c]}});
  if(!Number.isFinite(v?.impact)||!Number.isFinite(clean?.impact))throw Error('Invalid anchor');
  scores.push({id,team:c.team,min:c.minutes,val:v.impact});
- rows.push({id,minutes:c.minutes,mpg:c.minutes/c.gp,old:prior,
+ rows.push({id,pos:c.position,minutes:c.minutes,mpg:c.minutes/c.gp,old:prior,
    provisional:!!h&&!h.q,val:v.impact,clean:clean.impact});
 }
 for(const [file,v] of [['v300.json',scores],['history00.json',rows]])
