@@ -9,9 +9,9 @@ const ctx={window:{PortalImpact2027:require(path.join(site,'research/impact-blen
   impactV3QualifiedReference:prior.filter(a=>a[2]).map(a=>a[1]).sort((a,b)=>a-b),
   liveSeasonYear:r=>+r.season};
 vm.runInNewContext(app.slice(app.indexOf('function impactV3ReferencePercentile'),app.indexOf('function impactV3Display')),ctx);
-for(const day of ['07','13','22']){
+for(const day of process.argv[4]?['00']:['07','13','22']){
   const data=json(day==='22'?'current.json':'f'+day+'.json'),scores=[];
-  if(data.generatedAt.slice(0,10)!=='2026-12-'+(day==='22'?'23':day))throw Error('Wrong snapshot');
+  if(day==='00'?data.generatedAt.slice(0,10)!==process.argv[4]:data.generatedAt.slice(0,10)!=='2026-12-'+(day==='22'?'23':day))throw Error('Wrong snapshot');
   for(const [i,t] of Object.entries(data.players)){
     const c=t.seasons.find(s=>s.season===2027);
     if(!c||!c.minutes)continue;

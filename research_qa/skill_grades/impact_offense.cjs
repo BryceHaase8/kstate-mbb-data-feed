@@ -6,7 +6,7 @@ const [root,syn,out]=process.argv.slice(2);
 const paths={drive:'Drives/All Drives',pick:'Ball Screen Handler/All PnR',
  iso:'Play Types/Isolation',cut:'Play Types/Cut',screen:'Play Types/Off Screen',
  spot:'Play Types/Spot Up',open:'3PT Contest/6+ Feet'};
-for(const [day,espn,pin,deadline] of [
+for(const [day,espn,pin,deadline] of process.argv[5] ? [['00', ...process.argv.slice(5,8)]] : [
  ['07','c18863ee847ea422b360d2f277c45ede16b832db','cd146cfaa274c3e3bba2c4c3067eae1fa1b21dff','2026-12-09'],
  ['13','f58924d2a6974c7024edf73d74c2e8efebdb9901','e006e239741996346332f9e7346333bb2e419d51','2026-12-14'],
  ['21','f38f9a09618d8a74f0cc043a3a99fbd4edda9925','d622cc32e1d9aa725c96d65c346a45d10853cd8e','2026-12-22']
