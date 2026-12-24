@@ -1,5 +1,5 @@
 # Skill Grades — methodology and implementation status
-[Current Impact daily workflow and website handoff](research_qa/skill_grades/IMPACT_DAILY.md) • Dec 24, impact-v4-audit. Branch verification passed. V3 remains live.
+[Current Impact RC2 live numeric feed](research_qa/skill_grades/IMPACT_DAILY.md) • Dec 24, impact-v4-audit. [Website handoff](research_qa/skill_grades/IMPACT_SITE_PROMPT.md). Site integration pending.
 [Stock Watch V6.0 release candidate](research_qa/skill_grades/NIL_V60.md) • Dec 20 offline staging. V5.5 and [frozen validation](research_qa/skill_grades/NIL_HOLDOUT.md) unchanged.
 [Archetype V4.2 website handoff](research_qa/skill_grades/PROFILE_V4.md) on archetypes-v4. PR 40 tested, awaiting approval for publication.
 [Possession Battle V1](research_qa/skill_grades/POSSESSION_V1.md) on battle-grades-pilot. One featured individual grade, two team metrics. Live via PR 39, skill-grades-feed/possession.json. Website pending.
