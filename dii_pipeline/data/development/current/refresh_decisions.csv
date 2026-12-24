@@ -1,299 +1,299 @@
 team_id,team,decision,attempt_status,attempt_error,attempted_at
-70,Bowie State University,accepted,validated,,2026-12-23T18:49:50.083953+00:00
-36,Assumption University,accepted,validated,,2026-12-23T18:49:50.084172+00:00
-3,Adelphi University,accepted,validated,,2026-12-23T18:49:50.084400+00:00
-103,"California State University, Stanislaus",accepted,validated,,2026-12-23T18:49:50.084635+00:00
-174,Davis & Elkins College,accepted,validated,,2026-12-23T18:49:50.084826+00:00
-210,Elizabeth City State University,player_record_count_regression,validated,,2026-12-23T18:49:50.084841+00:00
-241,Franklin Pierce University,accepted,validated,,2026-12-23T18:49:50.085046+00:00
-405,Menlo College,accepted,validated,,2026-12-23T18:49:50.085223+00:00
-356,Lincoln University (Missouri),cumulative_player_count_regression:gp,validated,,2026-12-23T18:49:50.085352+00:00
-510,Northwood University,source_failed,failed,"('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",2026-12-23T18:49:50.085382+00:00
-323,Johnson C. Smith University,accepted,validated,,2026-12-23T18:49:50.085585+00:00
-584,Rollins College,accepted,validated,,2026-12-23T18:49:50.085761+00:00
-634,Seattle Pacific University,cumulative_player_count_regression:tov,validated,,2026-12-23T18:49:50.085838+00:00
-435,Missouri University of Science and Technology,accepted,validated,,2026-12-23T18:49:50.086015+00:00
-1000,Carson-Newman University,source_failed,failed,405 Client Error: Not Allowed for url: https://cneagles.com/robots.txt,2026-12-23T18:49:50.086028+00:00
-720,Tuskegee University,accepted,validated,,2026-12-23T18:49:50.086312+00:00
-790,Winona State University,cumulative_team_count_regression:dreb,validated,,2026-12-23T18:49:50.086537+00:00
-1028,Concord University,accepted,validated,,2026-12-23T18:49:50.086769+00:00
-1083,Fort Lewis College,accepted,validated,,2026-12-23T18:49:50.086975+00:00
-1156,University of Nebraska at Kearney,accepted,validated,,2026-12-23T18:49:50.087150+00:00
-1245,University of Mount Olive,accepted,validated,,2026-12-23T18:49:50.087375+00:00
-1334,St. Edward's University,accepted,validated,,2026-12-23T18:49:50.087568+00:00
-1462,Wingate University,accepted,validated,,2026-12-23T18:49:50.087755+00:00
-2755,Southwest Baptist University,existing_player_missing,validated,,2026-12-23T18:49:50.087912+00:00
-1403,Tiffin University,demographic_regression:height_in,validated,,2026-12-23T18:49:50.088072+00:00
-8744,Southwestern Oklahoma State University,accepted,validated,,2026-12-23T18:49:50.088259+00:00
-9013,Missouri Western State University,demographic_regression:height_in,validated,,2026-12-23T18:49:50.088398+00:00
-11403,Colorado Christian University,accepted,validated,,2026-12-23T18:49:50.088614+00:00
-19117,Salem University (West Virginia),accepted,validated,,2026-12-23T18:49:50.088825+00:00
-27854,"University of Minnesota, Crookston",cumulative_player_count_regression:fga,validated,,2026-12-23T18:49:50.088984+00:00
-30127,Simon Fraser University,accepted,validated,,2026-12-23T18:49:50.089170+00:00
-30052,University of North Georgia,accepted,validated,,2026-12-23T18:49:50.089392+00:00
-30092,Flagler College,cumulative_player_count_regression:gp,validated,,2026-12-23T18:49:50.089484+00:00
-30149,Point Loma Nazarene University,accepted,validated,,2026-12-23T18:49:50.089681+00:00
-30178,Northwestern Oklahoma State University,accepted,validated,,2026-12-23T18:49:50.089886+00:00
-30259,University of South Carolina Beaufort,accepted,validated,,2026-12-23T18:49:50.090070+00:00
-30199,Concordia University Irvine,cumulative_player_count_regression:fta,validated,,2026-12-23T18:49:50.090142+00:00
-30284,Shawnee State University ,accepted,validated,,2026-12-23T18:49:50.090309+00:00
-74,University of Bridgeport,source_failed,failed,405 Client Error: Not Allowed for url: https://www.ubknights.com/robots.txt,2026-12-23T18:49:50.090323+00:00
-10,University of Alabama in Huntsville,accepted,validated,,2026-12-23T18:49:50.090507+00:00
-39,Augusta University,accepted,validated,,2026-12-23T18:49:50.090663+00:00
-216,Emory & Henry University,source_failed,failed,405 Client Error: Not Allowed for url: https://www.gowasps.com/robots.txt,2026-12-23T18:49:50.090677+00:00
-106,"Pennsylvania Western University, California",accepted,validated,,2026-12-23T18:49:50.090849+00:00
-181,Delta State University,accepted,validated,,2026-12-23T18:49:50.091014+00:00
-332,Kentucky State University,player_record_count_regression,validated,,2026-12-23T18:49:50.091027+00:00
-243,Frostburg State University,player_record_count_regression,validated,,2026-12-23T18:49:50.091037+00:00
-357,Lincoln University (Pennsylvania),accepted,validated,,2026-12-23T18:49:50.091222+00:00
-436,University of Missouri-St. Louis,accepted,validated,,2026-12-23T18:49:50.091419+00:00
-407,Mercy University,accepted,validated,,2026-12-23T18:49:50.091691+00:00
-533,Pace University,accepted,validated,,2026-12-23T18:49:50.091930+00:00
-591,Saginaw Valley State University,accepted,validated,,2026-12-23T18:49:50.092182+00:00
-728,Upper Iowa University,accepted,validated,,2026-12-23T18:49:50.092456+00:00
-636,Shaw University,accepted,validated,,2026-12-23T18:49:50.092705+00:00
-791,Winston-Salem State University,accepted,validated,,2026-12-23T18:49:50.092976+00:00
-1001,Catawba College,accepted,validated,,2026-12-23T18:49:50.093214+00:00
-1085,Francis Marion University,accepted,validated,,2026-12-23T18:49:50.093474+00:00
-1045,Dallas Baptist University,accepted,validated,,2026-12-23T18:49:50.093721+00:00
-1167,Lander University,accepted,validated,,2026-12-23T18:49:50.093992+00:00
-1257,Newberry College,accepted,validated,,2026-12-23T18:49:50.094243+00:00
-2682,"University of Puerto Rico, Bayamon",source_failed,failed,404 Client Error: Not Found for url: https://www.uprb.edu/sports/mens-basketball/stats/2026-27,2026-12-23T18:49:50.094261+00:00
-1343,Saint Martin's University,accepted,validated,,2026-12-23T18:49:50.094504+00:00
-1433,Wayne State College (Nebraska),player_record_count_regression,validated,,2026-12-23T18:49:50.094522+00:00
-2759,Western Colorado University,accepted,validated,,2026-12-23T18:49:50.094784+00:00
-9081,"Concordia University, St. Paul",accepted,validated,,2026-12-23T18:49:50.095048+00:00
-8875,Chowan University,existing_player_missing,validated,,2026-12-23T18:49:50.095246+00:00
-11416,Colorado Mesa University,accepted,validated,,2026-12-23T18:49:50.095498+00:00
-20576,Clayton State University,accepted,validated,,2026-12-23T18:49:50.095715+00:00
-30002,Trevecca Nazarene University,player_record_count_regression,validated,,2026-12-23T18:49:50.095727+00:00
-30054,Newman University,accepted,validated,,2026-12-23T18:49:50.095997+00:00
-30093,Auburn University at Montgomery,accepted,validated,,2026-12-23T18:49:50.096223+00:00
-30128,University of Sioux Falls,accepted,validated,,2026-12-23T18:49:50.096436+00:00
-30150,Roberts Wesleyan University,accepted,validated,,2026-12-23T18:49:50.096653+00:00
-30260,Westmont College,accepted,validated,,2026-12-23T18:49:50.096864+00:00
-30285,Texas A&M University-Texarkana,source_failed,failed,no athletics website,2026-12-23T18:49:50.096875+00:00
-30179,Oklahoma Christian University,cumulative_player_count_regression:gp,validated,,2026-12-23T18:49:50.096961+00:00
-30202,Oklahoma Baptist University,accepted,validated,,2026-12-23T18:49:50.097220+00:00
-11,University of Alaska Anchorage,accepted,validated,,2026-12-23T18:49:50.097422+00:00
-91,"California State Polytechnic University, Pomona",accepted,validated,,2026-12-23T18:49:50.097595+00:00
-41,Augustana University (South Dakota),cumulative_team_count_regression:dreb,validated,,2026-12-23T18:49:50.097765+00:00
-186,University of the District of Columbia,source_failed,failed,405 Client Error: Not Allowed for url: https://www.udcfirebirds.com/robots.txt,2026-12-23T18:49:50.097777+00:00
-223,Fayetteville State University,accepted,validated,,2026-12-23T18:49:50.097946+00:00
-130,University of Central Missouri,accepted,validated,,2026-12-23T18:49:50.098123+00:00
-333,Kentucky Wesleyan College,accepted,validated,,2026-12-23T18:49:50.098301+00:00
-246,Gannon University,accepted,validated,,2026-12-23T18:49:50.098510+00:00
-413,Metropolitan State University of Denver,accepted,validated,,2026-12-23T18:49:50.098706+00:00
-358,University of West Alabama,accepted,validated,,2026-12-23T18:49:50.098899+00:00
-437,Molloy University,accepted,validated,,2026-12-23T18:49:50.099100+00:00
-537,University of North Carolina at Pembroke,accepted,validated,,2026-12-23T18:49:50.099288+00:00
-593,Saint Anselm College,accepted,validated,,2026-12-23T18:49:50.099476+00:00
-638,Shippensburg University of Pennsylvania,accepted,validated,,2026-12-23T18:49:50.099633+00:00
-734,Valdosta State University,accepted,validated,,2026-12-23T18:49:50.099786+00:00
-799,University of Wisconsin-Parkside,accepted,validated,,2026-12-23T18:49:50.099953+00:00
-1009,University of Central Oklahoma,accepted,validated,,2026-12-23T18:49:50.100126+00:00
-1057,Drury University,accepted,validated,,2026-12-23T18:49:50.100301+00:00
-1096,Georgia College,accepted,validated,,2026-12-23T18:49:50.100517+00:00
-1266,Northern State University,accepted,validated,,2026-12-23T18:49:50.100694+00:00
-1170,Lenoir-Rhyne University,accepted,validated,,2026-12-23T18:49:50.100874+00:00
-1346,St. Mary's University (Texas),accepted,validated,,2026-12-23T18:49:50.101069+00:00
-1438,West Liberty University,accepted,validated,,2026-12-23T18:49:50.101267+00:00
-2683,Belmont Abbey College,accepted,validated,,2026-12-23T18:49:50.101479+00:00
-8935,Converse University,accepted,validated,,2026-12-23T18:49:50.101677+00:00
-9223,North Greenville University,accepted,validated,,2026-12-23T18:49:50.101882+00:00
-2807,Roosevelt University,accepted,validated,,2026-12-23T18:49:50.102053+00:00
-12799,Wheeling University,accepted,validated,,2026-12-23T18:49:50.102262+00:00
-20794,Lynn University,accepted,validated,,2026-12-23T18:49:50.102450+00:00
-30013,Lee University,accepted,validated,,2026-12-23T18:49:50.102622+00:00
-30055,"California State University, Monterey Bay",accepted,validated,,2026-12-23T18:49:50.102775+00:00
-30134,Black Hills State University,accepted,validated,,2026-12-23T18:49:50.102931+00:00
-30105,"University of Arkansas, Fort Smith",accepted,validated,,2026-12-23T18:49:50.103108+00:00
-30151,Shorter University,accepted,validated,,2026-12-23T18:49:50.103279+00:00
-30180,Rogers State University,accepted,validated,,2026-12-23T18:49:50.103470+00:00
-30262,Jessup University,cumulative_player_count_regression:gp,validated,,2026-12-23T18:49:50.103594+00:00
-30209,Westminster University (Utah),accepted,validated,,2026-12-23T18:49:50.103751+00:00
-12,University of Alaska Fairbanks,accepted,validated,,2026-12-23T18:49:50.103917+00:00
-49,Barry University,cumulative_player_count_regression:gp,validated,,2026-12-23T18:49:50.103969+00:00
-133,Chaminade University,accepted,validated,,2026-12-23T18:49:50.104155+00:00
-197,East Stroudsburg University of Pennsylvania,accepted,validated,,2026-12-23T18:49:50.104435+00:00
-224,Ferris State University,source_failed,failed,405 Client Error: Not Allowed for url: https://www.ferrisstatebulldogs.com/robots.txt,2026-12-23T18:49:50.104450+00:00
-92,"California State University, Dominguez Hills",accepted,validated,,2026-12-23T18:49:50.104683+00:00
-262,Grand Valley State University,accepted,validated,,2026-12-23T18:49:50.104882+00:00
-359,Livingstone College,demographic_regression:height_in,validated,,2026-12-23T18:49:50.104969+00:00
-339,Kutztown University of Pennsylvania,accepted,validated,,2026-12-23T18:49:50.105214+00:00
-417,Michigan Technological University,accepted,validated,,2026-12-23T18:49:50.105418+00:00
-543,Thomas Jefferson University,accepted,validated,,2026-12-23T18:49:50.105639+00:00
-445,Morehouse College,accepted,validated,,2026-12-23T18:49:50.105837+00:00
-643,Slippery Rock University of Pennsylvania,accepted,validated,,2026-12-23T18:49:50.106004+00:00
-743,Virginia State University,accepted,validated,,2026-12-23T18:49:50.106206+00:00
-1010,Central Washington University,accepted,validated,,2026-12-23T18:49:50.106401+00:00
-1059,D'Youville University,accepted,validated,,2026-12-23T18:49:50.106556+00:00
-929,Adams State University,accepted,validated,,2026-12-23T18:49:50.106729+00:00
-598,St. Cloud State University,accepted,validated,,2026-12-23T18:49:50.106906+00:00
-1097,Georgia Southwestern State University,accepted,validated,,2026-12-23T18:49:50.107075+00:00
-1176,Lincoln Memorial University,accepted,validated,,2026-12-23T18:49:50.107250+00:00
-1348,St. Thomas Aquinas College,source_failed,failed,405 Client Error: Not Allowed for url: https://www.stacathletics.com/robots.txt,2026-12-23T18:49:50.107263+00:00
-1274,Northwest Nazarene University,accepted,validated,,2026-12-23T18:49:50.107471+00:00
-1439,West Virginia State University,accepted,validated,,2026-12-23T18:49:50.107672+00:00
-8956,Dominican University New York,source_failed,failed,405 Client Error: Not Allowed for url: https://www.chargerathletics.com/robots.txt,2026-12-23T18:49:50.107684+00:00
-2814,Washburn University,accepted,validated,,2026-12-23T18:49:50.107864+00:00
-2696,Hawaii Pacific University,accepted,validated,,2026-12-23T18:49:50.108050+00:00
-9630,West Virginia Wesleyan College,accepted,validated,,2026-12-23T18:49:50.108244+00:00
-12810,Northeastern State University,accepted,validated,,2026-12-23T18:49:50.108432+00:00
-21323,Chestnut Hill College,accepted,validated,,2026-12-23T18:49:50.108589+00:00
-30028,The University of Texas at Tyler,accepted,validated,,2026-12-23T18:49:50.108757+00:00
-30058,Claflin University,accepted,validated,,2026-12-23T18:49:50.108943+00:00
-30152,Southern Nazarene University,accepted,validated,,2026-12-23T18:49:50.109095+00:00
-30118,Dominican University of California,accepted,validated,,2026-12-23T18:49:50.109306+00:00
-30137,Malone University,accepted,validated,,2026-12-23T18:49:50.109529+00:00
-30220,Biola University,demographic_regression:height_in,validated,,2026-12-23T18:49:50.109611+00:00
-30181,The University of Virginia's College at Wise,accepted,validated,,2026-12-23T18:49:50.109808+00:00
-30263,Vanguard University,accepted,validated,,2026-12-23T18:49:50.110079+00:00
-54,Bemidji State University,accepted,validated,,2026-12-23T18:49:50.110318+00:00
-93,"California State University, San Bernardino",accepted,validated,,2026-12-23T18:49:50.110484+00:00
-13,Albany State University (Georgia),accepted,validated,,2026-12-23T18:49:50.110733+00:00
-143,"Pennsylvania Western University, Clarion",accepted,validated,,2026-12-23T18:49:50.110978+00:00
-205,Montana State University Billings,accepted,validated,,2026-12-23T18:49:50.111224+00:00
-225,Ferrum College,accepted,validated,,2026-12-23T18:49:50.111493+00:00
-345,Lake Superior State University,accepted,validated,,2026-12-23T18:49:50.111745+00:00
-360,Lock Haven University of Pennsylvania,accepted,validated,,2026-12-23T18:49:50.112019+00:00
-422,Miles College,player_record_count_regression,validated,,2026-12-23T18:49:50.112033+00:00
-280,Hillsdale College,accepted,validated,,2026-12-23T18:49:50.112301+00:00
-546,"University of Pittsburgh, Johnstown",accepted,validated,,2026-12-23T18:49:50.112561+00:00
-468,Southern New Hampshire University,demographic_regression:height_in,validated,,2026-12-23T18:49:50.112704+00:00
-658,Southern Connecticut State University,accepted,validated,,2026-12-23T18:49:50.112946+00:00
-608,Saint Leo University,accepted,validated,,2026-12-23T18:49:50.113207+00:00
-744,Virginia Union University,accepted,validated,,2026-12-23T18:49:50.113471+00:00
-947,Arkansas Tech University,accepted,validated,,2026-12-23T18:49:50.113714+00:00
-1012,Chadron State College,accepted,validated,,2026-12-23T18:49:50.113961+00:00
-1071,Emporia State University,accepted,validated,,2026-12-23T18:49:50.114190+00:00
-1199,Mars Hill University,source_failed,failed,405 Client Error: Not Allowed for url: https://www.marshilllions.com/robots.txt,2026-12-23T18:49:50.114202+00:00
-1098,Glenville State University,accepted,validated,,2026-12-23T18:49:50.114497+00:00
-1289,Ouachita Baptist University,accepted,validated,,2026-12-23T18:49:50.114711+00:00
-1371,Southeastern Oklahoma State University,accepted,validated,,2026-12-23T18:49:50.114933+00:00
-1445,Western New Mexico University,accepted,validated,,2026-12-23T18:49:50.115168+00:00
-2697,University of Hawaii at Hilo,accepted,validated,,2026-12-23T18:49:50.115413+00:00
-8366,Goldey-Beacom College,accepted,validated,,2026-12-23T18:49:50.115632+00:00
-12830,Tusculum University,source_failed,failed,405 Client Error: Not Allowed for url: https://www.tusculumpioneers.com/robots.txt,2026-12-23T18:49:50.115645+00:00
-8965,East Central University,accepted,validated,,2026-12-23T18:49:50.115895+00:00
-23121,University of Texas at Dallas,cumulative_player_count_regression:gp,validated,,2026-12-23T18:49:50.115935+00:00
-9680,Embry-Riddle Aeronautical University (Florida),accepted,validated,,2026-12-23T18:49:50.116184+00:00
-30063,Seton Hill University,accepted,validated,,2026-12-23T18:49:50.116471+00:00
-30045,Palm Beach Atlantic University,accepted,validated,,2026-12-23T18:49:50.116701+00:00
-30119,Ohio Dominican University,accepted,validated,,2026-12-23T18:49:50.116926+00:00
-30138,McKendree University,cumulative_player_count_regression:dreb,validated,,2026-12-23T18:49:50.116988+00:00
-30153,Union University,accepted,validated,,2026-12-23T18:49:50.117236+00:00
-30221,Davenport University,cumulative_player_count_regression:ftm,validated,,2026-12-23T18:49:50.117311+00:00
-30191,Spring Hill College,accepted,validated,,2026-12-23T18:49:50.117576+00:00
-30266,"University of California, Merced",accepted,validated,,2026-12-23T18:49:50.117760+00:00
-55,Benedict College,accepted,validated,,2026-12-23T18:49:50.117926+00:00
-22,American International College,accepted,validated,,2026-12-23T18:49:50.118134+00:00
-95,"California State University, Chico",accepted,validated,,2026-12-23T18:49:50.118297+00:00
-206,Eastern New Mexico University,player_record_count_regression,validated,,2026-12-23T18:49:50.118309+00:00
-230,Florida Institute of Technology,accepted,validated,,2026-12-23T18:49:50.118499+00:00
-144,Clark Atlanta University,cumulative_player_count_regression:gp,validated,,2026-12-23T18:49:50.118536+00:00
-291,"California State Polytechnic University, Humboldt",accepted,validated,,2026-12-23T18:49:50.118693+00:00
-347,Lane College,accepted,validated,,2026-12-23T18:49:50.118894+00:00
-383,"Minnesota State University, Mankato",demographic_regression:height_in,validated,,2026-12-23T18:49:50.119061+00:00
-423,Millersville University of Pennsylvania,source_failed,failed,box score totals do not match scoreboard,2026-12-23T18:49:50.119074+00:00
-499,Truman State University,player_record_count_regression,validated,,2026-12-23T18:49:50.119085+00:00
-560,Queens College (New York),accepted,validated,,2026-12-23T18:49:50.119369+00:00
-613,Saint Michael's College,accepted,validated,,2026-12-23T18:49:50.119578+00:00
-757,Wayne State University (Michigan),accepted,validated,,2026-12-23T18:49:50.119774+00:00
-985,Bluefield State University,accepted,validated,,2026-12-23T18:49:50.119980+00:00
-675,College of Staten Island,accepted,validated,,2026-12-23T18:49:50.120165+00:00
-1116,Harding University,accepted,validated,,2026-12-23T18:49:50.120393+00:00
-1013,University of Charleston (West Virginia),accepted,validated,,2026-12-23T18:49:50.120580+00:00
-1072,Erskine College,accepted,validated,,2026-12-23T18:49:50.120836+00:00
-1222,Midwestern State University,accepted,validated,,2026-12-23T18:49:50.121025+00:00
-1314,Pittsburg State University,accepted,validated,,2026-12-23T18:49:50.121221+00:00
-2716,"University of Puerto Rico, Rio Piedras",source_failed,failed,404 Client Error: Not Found for url: https://estudiantes.uprrp.edu/desarollo-estudiantil/departamento-atletico/sports/mens-basketball/stats/2026-27,2026-12-23T18:49:50.121234+00:00
-1376,Southern Arkansas University,accepted,validated,,2026-12-23T18:49:50.121420+00:00
-1446,Western Oregon University,cumulative_player_count_regression:ast,validated,,2026-12-23T18:49:50.121551+00:00
-8411,"University of Arkansas, Monticello",accepted,validated,,2026-12-23T18:49:50.121792+00:00
-9004,Georgian Court University,demographic_regression:height_in,validated,,2026-12-23T18:49:50.121947+00:00
-9754,University of Colorado Colorado Springs,accepted,validated,,2026-12-23T18:49:50.122166+00:00
-13028,Anderson University (South Carolina),accepted,validated,,2026-12-23T18:49:50.122399+00:00
-23157,Felician University,accepted,validated,,2026-12-23T18:49:50.122608+00:00
-30049,Central State University,cumulative_player_count_regression:gp,validated,,2026-12-23T18:49:50.122772+00:00
-30075,University of Mary,cumulative_player_count_regression:oreb,validated,,2026-12-23T18:49:50.122914+00:00
-30139,South Dakota School of Mines & Technology,accepted,validated,,2026-12-23T18:49:50.123135+00:00
-30192,Southern Wesleyan University,accepted,validated,,2026-12-23T18:49:50.123378+00:00
-30120,William Jewell College,accepted,validated,,2026-12-23T18:49:50.123597+00:00
-30154,Young Harris College,player_record_count_regression,validated,,2026-12-23T18:49:50.123612+00:00
-30267,University of Jamestown,accepted,validated,,2026-12-23T18:49:50.123860+00:00
-30222,Purdue University Northwest,accepted,validated,,2026-12-23T18:49:50.124075+00:00
-56,Bentley University,accepted,validated,,2026-12-23T18:49:50.124276+00:00
-155,Colorado School of Mines,cumulative_player_count_regression:fga,validated,,2026-12-23T18:49:50.124303+00:00
-25,Angelo State University,accepted,validated,,2026-12-23T18:49:50.124558+00:00
-98,"California State University, East Bay",accepted,validated,,2026-12-23T18:49:50.124805+00:00
-307,Indiana University of Pennsylvania,accepted,validated,,2026-12-23T18:49:50.125013+00:00
-208,Eckerd College,existing_player_missing,validated,,2026-12-23T18:49:50.125196+00:00
-233,Florida Southern College,accepted,validated,,2026-12-23T18:49:50.125481+00:00
-350,LeMoyne-Owen College,accepted,validated,,2026-12-23T18:49:50.125707+00:00
-427,University of Minnesota Duluth,cumulative_player_count_regression:oreb,validated,,2026-12-23T18:49:50.125755+00:00
-561,Quincy University,accepted,validated,,2026-12-23T18:49:50.126005+00:00
-384,Mansfield University of Pennsylvania,demographic_regression:height_in,validated,,2026-12-23T18:49:50.126107+00:00
-689,University of Tampa,source_failed,failed,405 Client Error: Not Allowed for url: https://tampaspartans.com/robots.txt,2026-12-23T18:49:50.126119+00:00
-506,Northern Michigan University,accepted,validated,,2026-12-23T18:49:50.126289+00:00
-628,San Francisco State University,accepted,validated,,2026-12-23T18:49:50.126488+00:00
-765,West Chester University of Pennsylvania,accepted,validated,,2026-12-23T18:49:50.126663+00:00
-995,Caldwell University,player_record_count_regression,validated,,2026-12-23T18:49:50.126675+00:00
-1015,Christian Brothers University,accepted,validated,,2026-12-23T18:49:50.126848+00:00
-1123,Henderson State University,accepted,validated,,2026-12-23T18:49:50.127019+00:00
-1076,Fairmont State University,accepted,validated,,2026-12-23T18:49:50.127191+00:00
-1238,University of Montevallo,accepted,validated,,2026-12-23T18:49:50.127413+00:00
-1318,Post University,accepted,validated,,2026-12-23T18:49:50.127608+00:00
-1390,Sul Ross State University,accepted,validated,,2026-12-23T18:49:50.127777+00:00
-1448,Western Washington University,accepted,validated,,2026-12-23T18:49:50.127957+00:00
-2720,Colorado State University Pueblo,accepted,validated,,2026-12-23T18:49:50.128125+00:00
-10870,Shepherd University,accepted,validated,,2026-12-23T18:49:50.128274+00:00
-8577,New Mexico Highlands University,cumulative_player_count_regression:dreb,validated,,2026-12-23T18:49:50.128367+00:00
-24361,"University of Puerto Rico, Mayaguez",source_failed,failed,404 Client Error: Not Found for url: https://www.uprm.edu/actividadesatleticas/sports/mens-basketball/stats/2026-27,2026-12-23T18:49:50.128382+00:00
-13302,Lees-McRae College,accepted,validated,,2026-12-23T18:49:50.128578+00:00
-9011,Fort Hays State University,accepted,validated,,2026-12-23T18:49:50.128725+00:00
-30050,University of Illinois Springfield,accepted,validated,,2026-12-23T18:49:50.128902+00:00
-30088,The University of Texas Permian Basin,demographic_regression:height_in,validated,,2026-12-23T18:49:50.129037+00:00
-30141,Walsh University,accepted,validated,,2026-12-23T18:49:50.129222+00:00
-30124,Cedarville University,accepted,validated,,2026-12-23T18:49:50.129421+00:00
-30174,Daemen University,player_record_count_regression,validated,,2026-12-23T18:49:50.129434+00:00
-30240,Allen University,demographic_regression:height_in,validated,,2026-12-23T18:49:50.129624+00:00
-30193,Emmanuel University (Georgia),accepted,validated,,2026-12-23T18:49:50.129834+00:00
-30268,Point Park University,accepted,validated,,2026-12-23T18:49:50.130054+00:00
-35,Ashland University,accepted,validated,,2026-12-23T18:49:50.130256+00:00
-65,Bloomsburg University of Pennsylvania,accepted,validated,,2026-12-23T18:49:50.130469+00:00
-100,"California State University, Los Angeles",source_failed,failed,"expected 10 completed games, found 0 unique box scores",2026-12-23T18:49:50.130483+00:00
-159,Columbus State University,accepted,validated,,2026-12-23T18:49:50.130768+00:00
-309,University of Indianapolis,accepted,validated,,2026-12-23T18:49:50.130995+00:00
-237,Fort Valley State University,source_failed,failed,"expected 10 completed games, found 11 unique box scores",2026-12-23T18:49:50.131008+00:00
-209,"Pennsylvania Western University, Edinboro",accepted,validated,,2026-12-23T18:49:50.131280+00:00
-429,Mississippi Christian University,player_record_count_regression,validated,,2026-12-23T18:49:50.131296+00:00
-354,Lewis University,accepted,validated,,2026-12-23T18:49:50.131590+00:00
-395,Maryville University of Saint Louis,accepted,validated,,2026-12-23T18:49:50.131870+00:00
-507,Northwest Missouri State University,accepted,validated,,2026-12-23T18:49:50.132100+00:00
-632,Savannah State University,accepted,validated,,2026-12-23T18:49:50.132362+00:00
-568,Regis University (Colorado),accepted,validated,,2026-12-23T18:49:50.132603+00:00
-696,Texas A&M University-Kingsville,accepted,validated,,2026-12-23T18:49:50.132837+00:00
-1023,Coker University,source_failed,failed,405 Client Error: Not Allowed for url: https://www.cokercobras.com/robots.txt,2026-12-23T18:49:50.132850+00:00
-996,Cameron University,accepted,validated,,2026-12-23T18:49:50.133095+00:00
-1079,University of Findlay,accepted,validated,,2026-12-23T18:49:50.133352+00:00
-767,West Texas A&M University,accepted,validated,,2026-12-23T18:49:50.133580+00:00
-1126,Holy Family University,demographic_regression:height_in,validated,,2026-12-23T18:49:50.133668+00:00
-1240,Minnesota State University Moorhead,accepted,validated,,2026-12-23T18:49:50.133912+00:00
-1460,Wilmington University (Delaware),source_failed,failed,405 Client Error: Not Allowed for url: https://wildcats.athletics.wilmu.edu/robots.txt,2026-12-23T18:49:50.133924+00:00
-1328,Rockhurst University,accepted,validated,,2026-12-23T18:49:50.134206+00:00
-1402,Thomas More University,accepted,validated,,2026-12-23T18:49:50.134454+00:00
-9012,Missouri Southern State University,accepted,validated,,2026-12-23T18:49:50.134675+00:00
-2746,Lake Erie College,accepted,validated,,2026-12-23T18:49:50.134975+00:00
-8736,Southwest Minnesota State University,accepted,validated,,2026-12-23T18:49:50.135181+00:00
-24639,Nova Southeastern University,accepted,validated,,2026-12-23T18:49:50.135416+00:00
-11276,University of South Carolina Aiken,accepted,validated,,2026-12-23T18:49:50.135648+00:00
-15646,Barton College,accepted,validated,,2026-12-23T18:49:50.135879+00:00
-30090,Texas A&M International University,accepted,validated,,2026-12-23T18:49:50.136094+00:00
-30147,Fresno Pacific University,cumulative_player_count_regression:tov,validated,,2026-12-23T18:49:50.136235+00:00
-30125,Minot State University,accepted,validated,,2026-12-23T18:49:50.136473+00:00
-30051,King University,source_failed,failed,500 Server Error: Internal Server Error for url: https://kingtornado.com/sorry.ashx,2026-12-23T18:49:50.136486+00:00
-30198,"California State University, San Marcos",accepted,validated,,2026-12-23T18:49:50.136736+00:00
-30272,Middle Georgia State University,accepted,validated,,2026-12-23T18:49:50.136966+00:00
-30177,Lubbock Christian University,accepted,validated,,2026-12-23T18:49:50.137180+00:00
-30244,Edward Waters University,source_failed,failed,"expected 11 completed games, found 0 unique box scores",2026-12-23T18:49:50.137192+00:00
+70,Bowie State University,accepted,validated,,2026-12-24T18:40:14.247509+00:00
+3,Adelphi University,accepted,validated,,2026-12-24T18:40:14.247678+00:00
+36,Assumption University,accepted,validated,,2026-12-24T18:40:14.247840+00:00
+103,"California State University, Stanislaus",accepted,validated,,2026-12-24T18:40:14.247999+00:00
+174,Davis & Elkins College,accepted,validated,,2026-12-24T18:40:14.248148+00:00
+210,Elizabeth City State University,player_record_count_regression,validated,,2026-12-24T18:40:14.248161+00:00
+241,Franklin Pierce University,accepted,validated,,2026-12-24T18:40:14.248323+00:00
+405,Menlo College,accepted,validated,,2026-12-24T18:40:14.248471+00:00
+356,Lincoln University (Missouri),cumulative_player_count_regression:gp,validated,,2026-12-24T18:40:14.248570+00:00
+510,Northwood University,source_failed,failed,"('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",2026-12-24T18:40:14.248584+00:00
+323,Johnson C. Smith University,accepted,validated,,2026-12-24T18:40:14.248717+00:00
+584,Rollins College,accepted,validated,,2026-12-24T18:40:14.248884+00:00
+634,Seattle Pacific University,cumulative_player_count_regression:tov,validated,,2026-12-24T18:40:14.248946+00:00
+435,Missouri University of Science and Technology,accepted,validated,,2026-12-24T18:40:14.249128+00:00
+1000,Carson-Newman University,source_failed,failed,405 Client Error: Not Allowed for url: https://cneagles.com/robots.txt,2026-12-24T18:40:14.249142+00:00
+720,Tuskegee University,accepted,validated,,2026-12-24T18:40:14.249321+00:00
+790,Winona State University,cumulative_team_count_regression:dreb,validated,,2026-12-24T18:40:14.249483+00:00
+1028,Concord University,accepted,validated,,2026-12-24T18:40:14.249685+00:00
+1083,Fort Lewis College,accepted,validated,,2026-12-24T18:40:14.249851+00:00
+1156,University of Nebraska at Kearney,accepted,validated,,2026-12-24T18:40:14.250018+00:00
+1245,University of Mount Olive,accepted,validated,,2026-12-24T18:40:14.250186+00:00
+1334,St. Edward's University,accepted,validated,,2026-12-24T18:40:14.250356+00:00
+1462,Wingate University,accepted,validated,,2026-12-24T18:40:14.250528+00:00
+2755,Southwest Baptist University,existing_player_missing,validated,,2026-12-24T18:40:14.250643+00:00
+1403,Tiffin University,demographic_regression:height_in,validated,,2026-12-24T18:40:14.250790+00:00
+8744,Southwestern Oklahoma State University,accepted,validated,,2026-12-24T18:40:14.250979+00:00
+9013,Missouri Western State University,demographic_regression:height_in,validated,,2026-12-24T18:40:14.251073+00:00
+11403,Colorado Christian University,accepted,validated,,2026-12-24T18:40:14.251257+00:00
+19117,Salem University (West Virginia),accepted,validated,,2026-12-24T18:40:14.251430+00:00
+27854,"University of Minnesota, Crookston",cumulative_player_count_regression:fga,validated,,2026-12-24T18:40:14.251552+00:00
+30127,Simon Fraser University,accepted,validated,,2026-12-24T18:40:14.251725+00:00
+30052,University of North Georgia,accepted,validated,,2026-12-24T18:40:14.251903+00:00
+30092,Flagler College,cumulative_player_count_regression:gp,validated,,2026-12-24T18:40:14.251957+00:00
+30149,Point Loma Nazarene University,accepted,validated,,2026-12-24T18:40:14.252157+00:00
+30178,Northwestern Oklahoma State University,accepted,validated,,2026-12-24T18:40:14.252344+00:00
+30259,University of South Carolina Beaufort,accepted,validated,,2026-12-24T18:40:14.252512+00:00
+30199,Concordia University Irvine,cumulative_player_count_regression:fta,validated,,2026-12-24T18:40:14.252568+00:00
+30284,Shawnee State University ,accepted,validated,,2026-12-24T18:40:14.252696+00:00
+74,University of Bridgeport,source_failed,failed,404 Client Error: Not Found for url: https://www.ubknights.com/sports/mens-basketball/stats/2026-27,2026-12-24T18:40:14.252707+00:00
+10,University of Alabama in Huntsville,accepted,validated,,2026-12-24T18:40:14.252861+00:00
+39,Augusta University,accepted,validated,,2026-12-24T18:40:14.253021+00:00
+216,Emory & Henry University,source_failed,failed,404 Client Error: Not Found for url: https://www.gowasps.com/sports/mens-basketball/stats/2026-27,2026-12-24T18:40:14.253034+00:00
+106,"Pennsylvania Western University, California",accepted,validated,,2026-12-24T18:40:14.253186+00:00
+181,Delta State University,accepted,validated,,2026-12-24T18:40:14.253331+00:00
+332,Kentucky State University,player_record_count_regression,validated,,2026-12-24T18:40:14.253345+00:00
+243,Frostburg State University,player_record_count_regression,validated,,2026-12-24T18:40:14.253353+00:00
+357,Lincoln University (Pennsylvania),accepted,validated,,2026-12-24T18:40:14.253496+00:00
+436,University of Missouri-St. Louis,accepted,validated,,2026-12-24T18:40:14.253629+00:00
+407,Mercy University,accepted,validated,,2026-12-24T18:40:14.253775+00:00
+533,Pace University,accepted,validated,,2026-12-24T18:40:14.253913+00:00
+591,Saginaw Valley State University,accepted,validated,,2026-12-24T18:40:14.254068+00:00
+728,Upper Iowa University,accepted,validated,,2026-12-24T18:40:14.254222+00:00
+791,Winston-Salem State University,accepted,validated,,2026-12-24T18:40:14.254404+00:00
+636,Shaw University,accepted,validated,,2026-12-24T18:40:14.254557+00:00
+1001,Catawba College,accepted,validated,,2026-12-24T18:40:14.254698+00:00
+1085,Francis Marion University,accepted,validated,,2026-12-24T18:40:14.254856+00:00
+1045,Dallas Baptist University,accepted,validated,,2026-12-24T18:40:14.255007+00:00
+1167,Lander University,accepted,validated,,2026-12-24T18:40:14.255148+00:00
+1257,Newberry College,accepted,validated,,2026-12-24T18:40:14.255311+00:00
+2682,"University of Puerto Rico, Bayamon",source_failed,failed,404 Client Error: Not Found for url: https://www.uprb.edu/sports/mens-basketball/stats/2026-27,2026-12-24T18:40:14.255324+00:00
+1343,Saint Martin's University,accepted,validated,,2026-12-24T18:40:14.255447+00:00
+1433,Wayne State College (Nebraska),player_record_count_regression,validated,,2026-12-24T18:40:14.255460+00:00
+2759,Western Colorado University,accepted,validated,,2026-12-24T18:40:14.255641+00:00
+9081,"Concordia University, St. Paul",accepted,validated,,2026-12-24T18:40:14.255815+00:00
+8875,Chowan University,existing_player_missing,validated,,2026-12-24T18:40:14.255956+00:00
+11416,Colorado Mesa University,accepted,validated,,2026-12-24T18:40:14.256106+00:00
+20576,Clayton State University,accepted,validated,,2026-12-24T18:40:14.256250+00:00
+30002,Trevecca Nazarene University,player_record_count_regression,validated,,2026-12-24T18:40:14.256261+00:00
+30054,Newman University,accepted,validated,,2026-12-24T18:40:14.256412+00:00
+30093,Auburn University at Montgomery,accepted,validated,,2026-12-24T18:40:14.256564+00:00
+30128,University of Sioux Falls,accepted,validated,,2026-12-24T18:40:14.256701+00:00
+30150,Roberts Wesleyan University,accepted,validated,,2026-12-24T18:40:14.256855+00:00
+30260,Westmont College,accepted,validated,,2026-12-24T18:40:14.257017+00:00
+30285,Texas A&M University-Texarkana,source_failed,failed,no athletics website,2026-12-24T18:40:14.257035+00:00
+30179,Oklahoma Christian University,cumulative_player_count_regression:gp,validated,,2026-12-24T18:40:14.257091+00:00
+30202,Oklahoma Baptist University,accepted,validated,,2026-12-24T18:40:14.257237+00:00
+41,Augustana University (South Dakota),cumulative_team_count_regression:dreb,validated,,2026-12-24T18:40:14.257383+00:00
+11,University of Alaska Anchorage,accepted,validated,,2026-12-24T18:40:14.257531+00:00
+91,"California State Polytechnic University, Pomona",accepted,validated,,2026-12-24T18:40:14.257681+00:00
+186,University of the District of Columbia,source_failed,failed,405 Client Error: Not Allowed for url: https://www.udcfirebirds.com/robots.txt,2026-12-24T18:40:14.257694+00:00
+223,Fayetteville State University,accepted,validated,,2026-12-24T18:40:14.257834+00:00
+130,University of Central Missouri,accepted,validated,,2026-12-24T18:40:14.257983+00:00
+333,Kentucky Wesleyan College,accepted,validated,,2026-12-24T18:40:14.258136+00:00
+246,Gannon University,accepted,validated,,2026-12-24T18:40:14.258283+00:00
+413,Metropolitan State University of Denver,accepted,validated,,2026-12-24T18:40:14.258438+00:00
+358,University of West Alabama,accepted,validated,,2026-12-24T18:40:14.258580+00:00
+437,Molloy University,accepted,validated,,2026-12-24T18:40:14.258743+00:00
+537,University of North Carolina at Pembroke,accepted,validated,,2026-12-24T18:40:14.258922+00:00
+593,Saint Anselm College,accepted,validated,,2026-12-24T18:40:14.259074+00:00
+638,Shippensburg University of Pennsylvania,accepted,validated,,2026-12-24T18:40:14.259215+00:00
+734,Valdosta State University,accepted,validated,,2026-12-24T18:40:14.259351+00:00
+799,University of Wisconsin-Parkside,accepted,validated,,2026-12-24T18:40:14.259498+00:00
+1009,University of Central Oklahoma,accepted,validated,,2026-12-24T18:40:14.259645+00:00
+1057,Drury University,accepted,validated,,2026-12-24T18:40:14.259796+00:00
+1096,Georgia College,accepted,validated,,2026-12-24T18:40:14.259968+00:00
+1266,Northern State University,accepted,validated,,2026-12-24T18:40:14.260114+00:00
+1170,Lenoir-Rhyne University,accepted,validated,,2026-12-24T18:40:14.260270+00:00
+1346,St. Mary's University (Texas),accepted,validated,,2026-12-24T18:40:14.260427+00:00
+1438,West Liberty University,accepted,validated,,2026-12-24T18:40:14.260569+00:00
+2683,Belmont Abbey College,accepted,validated,,2026-12-24T18:40:14.260739+00:00
+8935,Converse University,accepted,validated,,2026-12-24T18:40:14.260932+00:00
+9223,North Greenville University,accepted,validated,,2026-12-24T18:40:14.261077+00:00
+2807,Roosevelt University,accepted,validated,,2026-12-24T18:40:14.261216+00:00
+12799,Wheeling University,accepted,validated,,2026-12-24T18:40:14.261376+00:00
+20794,Lynn University,accepted,validated,,2026-12-24T18:40:14.261516+00:00
+30013,Lee University,accepted,validated,,2026-12-24T18:40:14.261665+00:00
+30055,"California State University, Monterey Bay",accepted,validated,,2026-12-24T18:40:14.261803+00:00
+30134,Black Hills State University,accepted,validated,,2026-12-24T18:40:14.261952+00:00
+30105,"University of Arkansas, Fort Smith",accepted,validated,,2026-12-24T18:40:14.262103+00:00
+30151,Shorter University,accepted,validated,,2026-12-24T18:40:14.262241+00:00
+30180,Rogers State University,accepted,validated,,2026-12-24T18:40:14.262384+00:00
+30262,Jessup University,cumulative_player_count_regression:gp,validated,,2026-12-24T18:40:14.262497+00:00
+30209,Westminster University (Utah),accepted,validated,,2026-12-24T18:40:14.262642+00:00
+12,University of Alaska Fairbanks,accepted,validated,,2026-12-24T18:40:14.262783+00:00
+49,Barry University,cumulative_player_count_regression:gp,validated,,2026-12-24T18:40:14.262819+00:00
+133,Chaminade University,accepted,validated,,2026-12-24T18:40:14.262980+00:00
+197,East Stroudsburg University of Pennsylvania,accepted,validated,,2026-12-24T18:40:14.263128+00:00
+224,Ferris State University,source_failed,failed,405 Client Error: Not Allowed for url: https://www.ferrisstatebulldogs.com/robots.txt,2026-12-24T18:40:14.263143+00:00
+92,"California State University, Dominguez Hills",accepted,validated,,2026-12-24T18:40:14.263269+00:00
+262,Grand Valley State University,accepted,validated,,2026-12-24T18:40:14.263422+00:00
+359,Livingstone College,demographic_regression:height_in,validated,,2026-12-24T18:40:14.263485+00:00
+339,Kutztown University of Pennsylvania,accepted,validated,,2026-12-24T18:40:14.263666+00:00
+417,Michigan Technological University,accepted,validated,,2026-12-24T18:40:14.263847+00:00
+543,Thomas Jefferson University,accepted,validated,,2026-12-24T18:40:14.264109+00:00
+445,Morehouse College,accepted,validated,,2026-12-24T18:40:14.264323+00:00
+643,Slippery Rock University of Pennsylvania,accepted,validated,,2026-12-24T18:40:14.264504+00:00
+743,Virginia State University,accepted,validated,,2026-12-24T18:40:14.264717+00:00
+1010,Central Washington University,accepted,validated,,2026-12-24T18:40:14.264899+00:00
+1059,D'Youville University,accepted,validated,,2026-12-24T18:40:14.265078+00:00
+929,Adams State University,accepted,validated,,2026-12-24T18:40:14.265217+00:00
+598,St. Cloud State University,accepted,validated,,2026-12-24T18:40:14.265374+00:00
+1097,Georgia Southwestern State University,accepted,validated,,2026-12-24T18:40:14.265512+00:00
+1348,St. Thomas Aquinas College,source_failed,failed,405 Client Error: Not Allowed for url: https://www.stacathletics.com/robots.txt,2026-12-24T18:40:14.265524+00:00
+1176,Lincoln Memorial University,accepted,validated,,2026-12-24T18:40:14.265672+00:00
+1274,Northwest Nazarene University,accepted,validated,,2026-12-24T18:40:14.265849+00:00
+1439,West Virginia State University,accepted,validated,,2026-12-24T18:40:14.266036+00:00
+8956,Dominican University New York,source_failed,failed,405 Client Error: Not Allowed for url: https://www.chargerathletics.com/robots.txt,2026-12-24T18:40:14.266051+00:00
+2814,Washburn University,accepted,validated,,2026-12-24T18:40:14.266183+00:00
+2696,Hawaii Pacific University,accepted,validated,,2026-12-24T18:40:14.266345+00:00
+9630,West Virginia Wesleyan College,accepted,validated,,2026-12-24T18:40:14.266506+00:00
+12810,Northeastern State University,accepted,validated,,2026-12-24T18:40:14.266658+00:00
+21323,Chestnut Hill College,accepted,validated,,2026-12-24T18:40:14.266797+00:00
+30028,The University of Texas at Tyler,accepted,validated,,2026-12-24T18:40:14.266963+00:00
+30058,Claflin University,accepted,validated,,2026-12-24T18:40:14.267115+00:00
+30152,Southern Nazarene University,accepted,validated,,2026-12-24T18:40:14.267256+00:00
+30118,Dominican University of California,accepted,validated,,2026-12-24T18:40:14.267442+00:00
+30137,Malone University,accepted,validated,,2026-12-24T18:40:14.267641+00:00
+30220,Biola University,demographic_regression:height_in,validated,,2026-12-24T18:40:14.267701+00:00
+30181,The University of Virginia's College at Wise,accepted,validated,,2026-12-24T18:40:14.267900+00:00
+30263,Vanguard University,accepted,validated,,2026-12-24T18:40:14.268042+00:00
+54,Bemidji State University,accepted,validated,,2026-12-24T18:40:14.268173+00:00
+93,"California State University, San Bernardino",accepted,validated,,2026-12-24T18:40:14.268288+00:00
+13,Albany State University (Georgia),accepted,validated,,2026-12-24T18:40:14.268410+00:00
+143,"Pennsylvania Western University, Clarion",accepted,validated,,2026-12-24T18:40:14.268547+00:00
+205,Montana State University Billings,accepted,validated,,2026-12-24T18:40:14.268670+00:00
+225,Ferrum College,accepted,validated,,2026-12-24T18:40:14.268885+00:00
+345,Lake Superior State University,accepted,validated,,2026-12-24T18:40:14.269080+00:00
+360,Lock Haven University of Pennsylvania,accepted,validated,,2026-12-24T18:40:14.269245+00:00
+422,Miles College,player_record_count_regression,validated,,2026-12-24T18:40:14.269261+00:00
+280,Hillsdale College,accepted,validated,,2026-12-24T18:40:14.269439+00:00
+546,"University of Pittsburgh, Johnstown",accepted,validated,,2026-12-24T18:40:14.269628+00:00
+468,Southern New Hampshire University,demographic_regression:height_in,validated,,2026-12-24T18:40:14.269716+00:00
+658,Southern Connecticut State University,accepted,validated,,2026-12-24T18:40:14.269850+00:00
+608,Saint Leo University,accepted,validated,,2026-12-24T18:40:14.270066+00:00
+744,Virginia Union University,accepted,validated,,2026-12-24T18:40:14.270256+00:00
+947,Arkansas Tech University,accepted,validated,,2026-12-24T18:40:14.270430+00:00
+1012,Chadron State College,accepted,validated,,2026-12-24T18:40:14.270603+00:00
+1071,Emporia State University,accepted,validated,,2026-12-24T18:40:14.270776+00:00
+1199,Mars Hill University,source_failed,failed,405 Client Error: Not Allowed for url: https://www.marshilllions.com/robots.txt,2026-12-24T18:40:14.270788+00:00
+1098,Glenville State University,accepted,validated,,2026-12-24T18:40:14.270991+00:00
+1289,Ouachita Baptist University,accepted,validated,,2026-12-24T18:40:14.271152+00:00
+1371,Southeastern Oklahoma State University,accepted,validated,,2026-12-24T18:40:14.271312+00:00
+2697,University of Hawaii at Hilo,accepted,validated,,2026-12-24T18:40:14.271488+00:00
+1445,Western New Mexico University,accepted,validated,,2026-12-24T18:40:14.271648+00:00
+8366,Goldey-Beacom College,accepted,validated,,2026-12-24T18:40:14.271812+00:00
+12830,Tusculum University,source_failed,failed,405 Client Error: Not Allowed for url: https://www.tusculumpioneers.com/robots.txt,2026-12-24T18:40:14.271827+00:00
+8965,East Central University,accepted,validated,,2026-12-24T18:40:14.272001+00:00
+23121,University of Texas at Dallas,cumulative_player_count_regression:gp,validated,,2026-12-24T18:40:14.272036+00:00
+9680,Embry-Riddle Aeronautical University (Florida),accepted,validated,,2026-12-24T18:40:14.272214+00:00
+30063,Seton Hill University,accepted,validated,,2026-12-24T18:40:14.272422+00:00
+30045,Palm Beach Atlantic University,accepted,validated,,2026-12-24T18:40:14.272574+00:00
+30119,Ohio Dominican University,accepted,validated,,2026-12-24T18:40:14.272694+00:00
+30138,McKendree University,cumulative_player_count_regression:dreb,validated,,2026-12-24T18:40:14.272740+00:00
+30153,Union University,accepted,validated,,2026-12-24T18:40:14.272861+00:00
+30221,Davenport University,cumulative_player_count_regression:ftm,validated,,2026-12-24T18:40:14.272917+00:00
+30191,Spring Hill College,accepted,validated,,2026-12-24T18:40:14.273045+00:00
+30266,"University of California, Merced",accepted,validated,,2026-12-24T18:40:14.273177+00:00
+55,Benedict College,accepted,validated,,2026-12-24T18:40:14.273292+00:00
+22,American International College,accepted,validated,,2026-12-24T18:40:14.273420+00:00
+95,"California State University, Chico",accepted,validated,,2026-12-24T18:40:14.273528+00:00
+206,Eastern New Mexico University,player_record_count_regression,validated,,2026-12-24T18:40:14.273541+00:00
+230,Florida Institute of Technology,accepted,validated,,2026-12-24T18:40:14.273664+00:00
+144,Clark Atlanta University,cumulative_player_count_regression:gp,validated,,2026-12-24T18:40:14.273696+00:00
+291,"California State Polytechnic University, Humboldt",accepted,validated,,2026-12-24T18:40:14.273809+00:00
+383,"Minnesota State University, Mankato",demographic_regression:height_in,validated,,2026-12-24T18:40:14.273934+00:00
+347,Lane College,accepted,validated,,2026-12-24T18:40:14.274084+00:00
+423,Millersville University of Pennsylvania,source_failed,failed,box score totals do not match scoreboard,2026-12-24T18:40:14.274097+00:00
+499,Truman State University,player_record_count_regression,validated,,2026-12-24T18:40:14.274105+00:00
+560,Queens College (New York),accepted,validated,,2026-12-24T18:40:14.274252+00:00
+613,Saint Michael's College,accepted,validated,,2026-12-24T18:40:14.274442+00:00
+757,Wayne State University (Michigan),accepted,validated,,2026-12-24T18:40:14.274612+00:00
+985,Bluefield State University,accepted,validated,,2026-12-24T18:40:14.274791+00:00
+675,College of Staten Island,accepted,validated,,2026-12-24T18:40:14.274972+00:00
+1116,Harding University,accepted,validated,,2026-12-24T18:40:14.275145+00:00
+1013,University of Charleston (West Virginia),accepted,validated,,2026-12-24T18:40:14.275314+00:00
+1072,Erskine College,accepted,validated,,2026-12-24T18:40:14.275534+00:00
+1222,Midwestern State University,accepted,validated,,2026-12-24T18:40:14.275699+00:00
+1314,Pittsburg State University,accepted,validated,,2026-12-24T18:40:14.275898+00:00
+2716,"University of Puerto Rico, Rio Piedras",source_failed,failed,404 Client Error: Not Found for url: https://estudiantes.uprrp.edu/desarollo-estudiantil/departamento-atletico/sports/mens-basketball/stats/2026-27,2026-12-24T18:40:14.275914+00:00
+1376,Southern Arkansas University,accepted,validated,,2026-12-24T18:40:14.276062+00:00
+1446,Western Oregon University,cumulative_player_count_regression:ast,validated,,2026-12-24T18:40:14.276159+00:00
+8411,"University of Arkansas, Monticello",accepted,validated,,2026-12-24T18:40:14.276340+00:00
+9004,Georgian Court University,demographic_regression:height_in,validated,,2026-12-24T18:40:14.276460+00:00
+9754,University of Colorado Colorado Springs,accepted,validated,,2026-12-24T18:40:14.276609+00:00
+13028,Anderson University (South Carolina),accepted,validated,,2026-12-24T18:40:14.276759+00:00
+23157,Felician University,accepted,validated,,2026-12-24T18:40:14.276922+00:00
+30049,Central State University,cumulative_player_count_regression:gp,validated,,2026-12-24T18:40:14.277040+00:00
+30075,University of Mary,cumulative_player_count_regression:oreb,validated,,2026-12-24T18:40:14.277160+00:00
+30139,South Dakota School of Mines & Technology,accepted,validated,,2026-12-24T18:40:14.277327+00:00
+30192,Southern Wesleyan University,accepted,validated,,2026-12-24T18:40:14.277484+00:00
+30120,William Jewell College,accepted,validated,,2026-12-24T18:40:14.277639+00:00
+30154,Young Harris College,player_record_count_regression,validated,,2026-12-24T18:40:14.277652+00:00
+30267,University of Jamestown,accepted,validated,,2026-12-24T18:40:14.277825+00:00
+30222,Purdue University Northwest,accepted,validated,,2026-12-24T18:40:14.277995+00:00
+56,Bentley University,accepted,validated,,2026-12-24T18:40:14.278144+00:00
+155,Colorado School of Mines,cumulative_player_count_regression:fga,validated,,2026-12-24T18:40:14.278167+00:00
+25,Angelo State University,accepted,validated,,2026-12-24T18:40:14.278304+00:00
+98,"California State University, East Bay",accepted,validated,,2026-12-24T18:40:14.278446+00:00
+307,Indiana University of Pennsylvania,accepted,validated,,2026-12-24T18:40:14.278574+00:00
+208,Eckerd College,existing_player_missing,validated,,2026-12-24T18:40:14.278683+00:00
+233,Florida Southern College,accepted,validated,,2026-12-24T18:40:14.278833+00:00
+350,LeMoyne-Owen College,accepted,validated,,2026-12-24T18:40:14.278995+00:00
+427,University of Minnesota Duluth,cumulative_player_count_regression:oreb,validated,,2026-12-24T18:40:14.279037+00:00
+561,Quincy University,accepted,validated,,2026-12-24T18:40:14.279170+00:00
+384,Mansfield University of Pennsylvania,demographic_regression:height_in,validated,,2026-12-24T18:40:14.279230+00:00
+689,University of Tampa,source_failed,failed,405 Client Error: Not Allowed for url: https://tampaspartans.com/robots.txt,2026-12-24T18:40:14.279237+00:00
+506,Northern Michigan University,accepted,validated,,2026-12-24T18:40:14.279342+00:00
+628,San Francisco State University,accepted,validated,,2026-12-24T18:40:14.279463+00:00
+765,West Chester University of Pennsylvania,accepted,validated,,2026-12-24T18:40:14.279578+00:00
+995,Caldwell University,player_record_count_regression,validated,,2026-12-24T18:40:14.279581+00:00
+1015,Christian Brothers University,accepted,validated,,2026-12-24T18:40:14.279757+00:00
+1123,Henderson State University,accepted,validated,,2026-12-24T18:40:14.279924+00:00
+1076,Fairmont State University,accepted,validated,,2026-12-24T18:40:14.280057+00:00
+1238,University of Montevallo,accepted,validated,,2026-12-24T18:40:14.280215+00:00
+1318,Post University,accepted,validated,,2026-12-24T18:40:14.280390+00:00
+1390,Sul Ross State University,accepted,validated,,2026-12-24T18:40:14.280592+00:00
+1448,Western Washington University,accepted,validated,,2026-12-24T18:40:14.280779+00:00
+2720,Colorado State University Pueblo,accepted,validated,,2026-12-24T18:40:14.280974+00:00
+10870,Shepherd University,accepted,validated,,2026-12-24T18:40:14.281139+00:00
+8577,New Mexico Highlands University,cumulative_player_count_regression:dreb,validated,,2026-12-24T18:40:14.281197+00:00
+24361,"University of Puerto Rico, Mayaguez",source_failed,failed,404 Client Error: Not Found for url: https://www.uprm.edu/actividadesatleticas/sports/mens-basketball/stats/2026-27,2026-12-24T18:40:14.281209+00:00
+13302,Lees-McRae College,accepted,validated,,2026-12-24T18:40:14.281365+00:00
+9011,Fort Hays State University,accepted,validated,,2026-12-24T18:40:14.281470+00:00
+30050,University of Illinois Springfield,accepted,validated,,2026-12-24T18:40:14.281589+00:00
+30088,The University of Texas Permian Basin,demographic_regression:height_in,validated,,2026-12-24T18:40:14.281675+00:00
+30141,Walsh University,accepted,validated,,2026-12-24T18:40:14.281791+00:00
+30124,Cedarville University,accepted,validated,,2026-12-24T18:40:14.281920+00:00
+30174,Daemen University,player_record_count_regression,validated,,2026-12-24T18:40:14.281934+00:00
+30240,Allen University,demographic_regression:height_in,validated,,2026-12-24T18:40:14.282049+00:00
+30193,Emmanuel University (Georgia),accepted,validated,,2026-12-24T18:40:14.282171+00:00
+30268,Point Park University,accepted,validated,,2026-12-24T18:40:14.282285+00:00
+35,Ashland University,accepted,validated,,2026-12-24T18:40:14.282392+00:00
+65,Bloomsburg University of Pennsylvania,accepted,validated,,2026-12-24T18:40:14.282506+00:00
+100,"California State University, Los Angeles",source_failed,failed,"expected 10 completed games, found 0 unique box scores",2026-12-24T18:40:14.282510+00:00
+159,Columbus State University,accepted,validated,,2026-12-24T18:40:14.282627+00:00
+309,University of Indianapolis,accepted,validated,,2026-12-24T18:40:14.282723+00:00
+237,Fort Valley State University,source_failed,failed,"expected 10 completed games, found 11 unique box scores",2026-12-24T18:40:14.282727+00:00
+209,"Pennsylvania Western University, Edinboro",accepted,validated,,2026-12-24T18:40:14.282850+00:00
+429,Mississippi Christian University,player_record_count_regression,validated,,2026-12-24T18:40:14.282857+00:00
+354,Lewis University,accepted,validated,,2026-12-24T18:40:14.282996+00:00
+395,Maryville University of Saint Louis,accepted,validated,,2026-12-24T18:40:14.283121+00:00
+507,Northwest Missouri State University,accepted,validated,,2026-12-24T18:40:14.283231+00:00
+632,Savannah State University,accepted,validated,,2026-12-24T18:40:14.283343+00:00
+568,Regis University (Colorado),accepted,validated,,2026-12-24T18:40:14.283453+00:00
+696,Texas A&M University-Kingsville,accepted,validated,,2026-12-24T18:40:14.283571+00:00
+1023,Coker University,source_failed,failed,405 Client Error: Not Allowed for url: https://www.cokercobras.com/robots.txt,2026-12-24T18:40:14.283575+00:00
+996,Cameron University,accepted,validated,,2026-12-24T18:40:14.283678+00:00
+1079,University of Findlay,accepted,validated,,2026-12-24T18:40:14.283797+00:00
+767,West Texas A&M University,accepted,validated,,2026-12-24T18:40:14.283945+00:00
+1126,Holy Family University,demographic_regression:height_in,validated,,2026-12-24T18:40:14.284014+00:00
+1240,Minnesota State University Moorhead,accepted,validated,,2026-12-24T18:40:14.284137+00:00
+1460,Wilmington University (Delaware),source_failed,failed,405 Client Error: Not Allowed for url: https://wildcats.athletics.wilmu.edu/robots.txt,2026-12-24T18:40:14.284151+00:00
+1328,Rockhurst University,accepted,validated,,2026-12-24T18:40:14.284284+00:00
+1402,Thomas More University,accepted,validated,,2026-12-24T18:40:14.284405+00:00
+9012,Missouri Southern State University,accepted,validated,,2026-12-24T18:40:14.284516+00:00
+2746,Lake Erie College,accepted,validated,,2026-12-24T18:40:14.284685+00:00
+8736,Southwest Minnesota State University,accepted,validated,,2026-12-24T18:40:14.284793+00:00
+24639,Nova Southeastern University,accepted,validated,,2026-12-24T18:40:14.284925+00:00
+11276,University of South Carolina Aiken,accepted,validated,,2026-12-24T18:40:14.285047+00:00
+15646,Barton College,accepted,validated,,2026-12-24T18:40:14.285187+00:00
+30090,Texas A&M International University,accepted,validated,,2026-12-24T18:40:14.285336+00:00
+30147,Fresno Pacific University,cumulative_player_count_regression:tov,validated,,2026-12-24T18:40:14.285437+00:00
+30125,Minot State University,accepted,validated,,2026-12-24T18:40:14.285574+00:00
+30051,King University,source_failed,failed,500 Server Error: Internal Server Error for url: https://kingtornado.com/sorry.ashx,2026-12-24T18:40:14.285585+00:00
+30198,"California State University, San Marcos",accepted,validated,,2026-12-24T18:40:14.285727+00:00
+30272,Middle Georgia State University,accepted,validated,,2026-12-24T18:40:14.285880+00:00
+30177,Lubbock Christian University,accepted,validated,,2026-12-24T18:40:14.286012+00:00
+30244,Edward Waters University,source_failed,failed,"expected 11 completed games, found 0 unique box scores",2026-12-24T18:40:14.286025+00:00
