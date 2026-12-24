@@ -19,3 +19,8 @@ Regenerate the 07 and 13 extracts per IMPACT_HISTORY.md. Run python impact_prior
 395 reused games. Paired game bootstrap 95% interval for RC2 minus RC1 was −.01862 to +.00330 percentage points. Center test versus RC2 was −.00603 to +.00518. These tests establish neither improved prediction nor a systematic center bias. RC2 is a role-sensitive alternative. Independent test pending. 35 unit tests and the 5,334-row candidate reader passed. Refresh wrapper syntax checked.
 
 **Next task** — Compare RC2 with RC1 prospectively on new games, separately tracking the directly affected group.
+
+## Prospective comparison • Dec 24, impact-v4-audit from b0dc22d
+Locked the Dec 23 private forecasts, 5,334 IDs and 332 affected players. Use impact_prospective.py freeze PRIVATE_DEC23 PRIVATE_LOCK once and evaluate UPDATED_EXPORT PRIVATE_LOCK on refreshed verified lineup fixtures. Retain the original lock outside Git. Digest pinned in code. First 400 verified games after Dec 23 by date then game ID. Primary metric is RC2 minus RC1 reduction in weighted within-game squared error. Secondary checks include V3 split evenly and games with affected players on court. Do not infer individual effects from this subgroup. Separate from the older Dec 22 comparison. Six earlier games used for functional checks only. No eligible new games at feed 6d68db3. No production changes.
+
+Next task remains the prospective comparison above.
