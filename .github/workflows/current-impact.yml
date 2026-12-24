@@ -1,0 +1,108 @@
+name: Refresh Current Impact RC2
+on:
+  push:
+    branches: [daily-impact-rc2, main]
+    paths: ['.github/workflows/current-impact.yml']
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Refresh DI skill grades"]
+    branches: [main]
+    types: [completed]
+  schedule:
+    - cron: '27 23 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: current-impact-rc2
+  cancel-in-progress: false
+env:
+  RESEARCH: 9f2d8d822b8295c98787abcb2232fc96de7f8859
+jobs:
+  calculate:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.RESEARCH }}
+          sparse-checkout: research_qa/skill_grades
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compute and verify without publishing raw inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          python -m pip install numpy==2.3.5 pandas==2.2.3 scipy==1.17.0 scikit-learn==1.8.0
+          scripts="$GITHUB_WORKSPACE/research_qa/skill_grades"
+          cd "$scripts"
+          python -m unittest discover -p 'test_impact*.py'
+          cd "$RUNNER_TEMP"
+          git clone -q --no-checkout --filter=blob:none --depth=1 -b main https://github.com/BryceHaase8/kstate-mbb-data-feed.git espn
+          git -C espn fetch -q --depth=1 --filter=blob:none origin e5a1de3462c0ef506874190a1366c67633c3eabd 2237af96182e43e3c1718f5859e7bd2a9c96708a
+          git clone -q --no-checkout --depth=20 --filter=blob:none https://github.com/BryceHaase8/synergy-data-feed.git syn
+          through=$(git -C espn show HEAD:public/portal_game_logs_2027/manifest.json | jq -er .latestGameDate)
+          pin=$(git -C syn log --format='%cs %H %s' | awk -v d="$through" '$1<=d && /Refresh Synergy pregame exports/ && !seen {print $2;seen=1}')
+          test -n "$pin"
+          bash "$scripts/impact_daily.sh" espn syn build HEAD "$pin"
+          sha256sum build/impact.json
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main' && vars.IMPACT_RC2_PUBLISH != 'disabled'
+        with:
+          name: impact-numeric
+          path: ${{ runner.temp }}/build/impact.json
+          if-no-files-found: error
+          retention-days: 1
+  publish:
+    needs: calculate
+    if: github.ref == 'refs/heads/main' && vars.IMPACT_RC2_PUBLISH != 'disabled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: skill-grades-feed
+          path: feed
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.RESEARCH }}
+          path: qa
+          sparse-checkout: research_qa/skill_grades
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: impact-numeric
+          path: incoming
+      - name: Retain last valid file on stale data or failure
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd feed
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin skill-grades-feed
+            git restore --source=FETCH_HEAD --staged --worktree -- .
+            PYTHONPATH=../qa/research_qa/skill_grades python3 - <<'PY'
+          import json, pathlib
+          from impact_rank import validate
+          p=pathlib.Path('impact.json')
+          b=pathlib.Path('../incoming/impact.json').read_bytes()
+          doc=json.loads(b)
+          validate(doc,json.loads(p.read_bytes()) if p.exists() else None)
+          p.write_bytes(b)
+          PY
+            git add -- impact.json
+            git diff --cached --quiet FETCH_HEAD -- impact.json && exit 0
+            tree=$(git write-tree)
+            commit=$(git commit-tree "$tree" -p FETCH_HEAD -m 'Refresh Current Impact RC2')
+            git push origin "$commit:refs/heads/skill-grades-feed" && exit 0
+          done
+          exit 1
