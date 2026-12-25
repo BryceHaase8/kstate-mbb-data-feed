@@ -1,4 +1,5 @@
 # Collective Portal Site — current development checkpoint
+[Roster 2028](scripts/roster_rc/README.md) · Dec 25 · roster-impact-publish · numeric candidate.
 [Stock Watch V6.0](scripts/nil_model/V60.md) • Dec 21 current quotes on V6 after validation. Recorded history stays V5.5 until the next UTC snapshot.
 Updated 2026-12-12. Start with [AGENTS.md](AGENTS.md).
 

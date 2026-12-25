@@ -1,0 +1,4 @@
+__pycache__/
+candidate.json
+boxes.json
+impact.json
