@@ -56,10 +56,8 @@ jobs:
           echo "PIN=$ref" >> "$GITHUB_ENV"
       - name: Compute and verify
         env:
-          FIT_PARAMETERS: ${{ secrets.FIT_PARAMETERS }}
           RESEARCH: ${{ github.workspace }}/research/research_qa/skill_grades
         run: |
-          test -n "$FIT_PARAMETERS" || { echo 'Missing private Fit parameters'; exit 1; }
           bash scripts/system_fit/run.sh feed . syn "$PIN" feed/system-fit.json
           node scripts/system_fit/verify.cjs feed
       - uses: actions/upload-artifact@v4

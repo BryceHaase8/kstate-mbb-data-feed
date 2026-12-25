@@ -29,7 +29,7 @@ for f in [root/f'public/portal_game_logs_2027/games_{i:03}.json' for i in range(
   for r in rs:
    if r[2]<=day and r[3] in ids:A[i+':'+ids[r[3]]]+=r[9:]
 pos=['Guard','Wing','Forward','Big']
-cfg=json.loads(os.environ['FIT_PARAMETERS'])
+cfg=json.loads(Path(__file__).with_name('parameters.json').read_text())
 W=np.array(cfg['weights'])/100
 assert W.shape==(4,10) and (W>=0).all()
 syn=read(tmp/'roles12.json')
