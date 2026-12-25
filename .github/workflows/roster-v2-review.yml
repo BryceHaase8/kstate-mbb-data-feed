@@ -1,0 +1,45 @@
+name: Roster V2 review
+on:
+  push:
+    branches: [roster-v2-rc1]
+    paths: ['scripts/roster_rc/**', '.github/workflows/roster-v2-review.yml']
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Refresh Current Impact RC2"]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '50 23 * * *'
+permissions:
+  contents: read
+jobs:
+  review:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/roster_rc
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build and verify in temporary storage
+        run: |
+          set -euo pipefail
+          umask 077
+          python -m pip install numpy==2.3.5 scipy==1.17.0 scikit-learn==1.8.0
+          src="$GITHUB_WORKSPACE/scripts/roster_rc"
+          cd "$RUNNER_TEMP"
+          git clone -q --depth=1 --filter=blob:none --no-checkout -b main https://github.com/BryceHaase8/kstate-mbb-data-feed.git feed
+          git -C feed fetch -q --depth=1 --filter=blob:none origin e5a1de3462c0ef506874190a1366c67633c3eabd refs/heads/skill-grades-feed:refs/remotes/origin/skill-grades-feed
+          git -C feed archive HEAD data/roster_2027_advanced.json public/portal_game_logs_2027 public/research_team_context.json public/stock_watch/freshman_preseason_2027_candidate.json | tar -x
+          git -C feed archive e5a1de3462c0ef506874190a1366c67633c3eabd research_data/staged/portal_game_logs | tar -x
+          git -C feed show origin/skill-grades-feed:impact.json > impact.json
+          node "$src/input.cjs"
+          python "$src/build.py"
+          python "$src/verify.py"
