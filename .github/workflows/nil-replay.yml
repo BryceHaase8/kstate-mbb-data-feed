@@ -1,0 +1,89 @@
+name: Recalculate Stock Watch V6
+on:
+  push:
+    branches: [nil-replay-fix, main]
+    paths: ['scripts/nil_model/replay.py', 'scripts/nil_model/check_replay.py', '.github/workflows/nil-replay.yml']
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Update basketball factual feed + NIL Stock Watch"]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '38 10 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: nil-replay-2027
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/nil_model
+            public/stock_watch
+            public/portal_game_logs_2027
+      - uses: actions/checkout@v4
+        with:
+          ref: skill-grades-feed
+          path: prior
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay and verify
+        run: |
+          set -euo pipefail
+          python -m pip install -q -r scripts/nil_model/requirements-v55.txt
+          pin=e5a1de3462c0ef506874190a1366c67633c3eabd
+          data=research_data/staged/portal_game_logs
+          git init -q past
+          git -C past fetch --no-tags --depth=1 --filter=blob:none https://github.com/BryceHaase8/kstate-mbb-data-feed.git "$pin"
+          test "$(git -C past rev-parse "$pin:$data")" = b9dddaa4778b96d709feb6ef65514a71bd9fd4a8
+          git -C past archive "$pin" "$data" | tar -xf - -C past
+          python scripts/nil_model/replay.py public "past/$data" stock-v6.json
+          python scripts/nil_model/check_replay.py public stock-v6.json prior/stock-v6.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checked-stock
+          path: stock-v6.json
+          retention-days: 2
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main' && vars.STOCK_REPLAY_PUBLISH != 'disabled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: skill-grades-feed
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-stock
+          path: incoming
+      - run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin skill-grades-feed
+            git checkout -q -f -B publish FETCH_HEAD
+            if test -f stock-v6.json; then
+              node -e "if(require('./stock-v6.json').asOf>require('./incoming/stock-v6.json').asOf) process.exit(1)"
+            fi
+            cp incoming/stock-v6.json .
+            git add -- stock-v6.json
+            git diff --cached --quiet && exit 0
+            git commit -m 'Publish verified restated V6 prices and history'
+            git push origin HEAD:refs/heads/skill-grades-feed && exit 0
+          done
+          exit 1
