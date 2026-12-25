@@ -1,6 +1,6 @@
 {
   "release": "nil-v4-relative-v3-adaptive-guard-d1-verified-v1-2026-12-06-calibrated-v60",
-  "asOf": "2026-12-24",
+  "asOf": "2026-12-25",
   "count": 12745,
   "baseCoverage": 0.9981732983877373,
   "stats": {
@@ -30,7 +30,7 @@
     "policy": "complete_espn_box_D1_only_never_fuzzy_opponents"
   },
   "sha256": {
-    "factual": "4f871cf27e3c80d20ee656b37734f883fc4b34b49478e8dc49e515c48a931145",
+    "factual": "153997ad38de01b4408727e18b647d91704c8a9b304d2bcf06c7618bd62b95ed",
     "historicalTeam": "b15927171d62e48a8f175b96d6461dece650a946027accf856953bde5d44d77c",
     "currentTeam": "81b4f5269948602464329b915edb7a7bdac0bbb705668a1c59fc43cd26a2022e",
     "teamGames": null,
@@ -38,8 +38,8 @@
     "frozenPreseason": "b845bf430d62a8f12ca65afa8ea43419d8fd43e9ccb892f3dc90c191058b274f",
     "lateEntrants": "82ca0e6b740682e12f9a60ee9e5ffc4a089f21f403616fe987de952045a3fd10",
     "openingCorrections": "9dcb00d3595b8d20a111795cd44e8aa79518fd1b1e2518eadfeb5a937fa0dd2a",
-    "upstreamFeed": "4e91c9af1fede7e34d64e9eb5e525659dc23398993885d3c9ba2d17567d01019",
-    "candidateFeed": "f33060e1e03ddd7e369c1f11f06453b824b7c9947652e8f4ae3f3dcc30c1a512"
+    "upstreamFeed": "58d6d3c3cb72ad07224d01a25c483bcac84d7c98272959b65bae649fbb0da3c6",
+    "candidateFeed": "102ace145e2e91c6c6a79ad419658f51f39aaa939ddd25cf2d3ce04898802506"
   },
   "safety": {
     "joins": "ESPN-ID only",
