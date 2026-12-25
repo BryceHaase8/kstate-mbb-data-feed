@@ -1,0 +1,106 @@
+name: Refresh System Fit
+on:
+  push:
+    branches: [system-fit-staging, main]
+    paths: ['scripts/system_fit/**', '.github/workflows/system-fit.yml']
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Refresh Player Profiles"]
+    branches: [main]
+    types: [completed]
+permissions:
+  contents: read
+concurrency:
+  group: system-fit-2027
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/system_fit/
+            /data/roster_2027_advanced.json
+            /public/portal_factual_data.json
+            /public/portal_game_logs_2027/
+      - uses: actions/checkout@v4
+        with:
+          ref: c989e7d3a1cfef5c9566579b8494ed1e3f7af2ca
+          path: research
+          sparse-checkout: research_qa/skill_grades
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: skill-grades-feed
+          path: feed
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 pandas==2.2.3
+      - name: Match Synergy to feed cutoff
+        run: |
+          set -euo pipefail
+          cutoff=$(python -c "import json,datetime;print(datetime.date.fromisoformat(json.load(open('feed/grades.json'))['through']))")
+          git clone --quiet --no-checkout --depth=60 --filter=blob:none https://github.com/BryceHaase8/synergy-data-feed.git syn
+          ref=$(git -C syn rev-list -1 --before="${cutoff}T23:59:59Z" HEAD)
+          test -n "$ref"
+          echo "PIN=$ref" >> "$GITHUB_ENV"
+      - name: Compute and verify
+        env:
+          RESEARCH: ${{ github.workspace }}/research/research_qa/skill_grades
+        run: |
+          bash scripts/system_fit/run.sh feed . syn "$PIN" feed/system-fit.json
+          node scripts/system_fit/verify.cjs feed
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main'
+        with:
+          name: system-fit-staged
+          path: feed/system-fit.json
+          if-no-files-found: error
+          retention-days: 3
+
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main' && vars.FIT_PUBLISH != 'disabled'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/system_fit
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: skill-grades-feed
+          path: feed
+      - uses: actions/download-artifact@v4
+        with:
+          name: system-fit-staged
+          path: incoming
+      - run: |
+          set -euo pipefail
+          cd feed
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin skill-grades-feed
+            git checkout -q -f -B publish FETCH_HEAD
+            node ../scripts/system_fit/guard.cjs
+            cp ../incoming/system-fit.json .
+            node ../scripts/system_fit/verify.cjs .
+            git add -- system-fit.json
+            git diff --cached --quiet && exit 0
+            git commit -m 'Update dated numeric System Fit grades'
+            git push origin HEAD:refs/heads/skill-grades-feed && exit 0
+          done
+          exit 1
