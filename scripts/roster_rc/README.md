@@ -1,0 +1,4 @@
+# Roster 2028
+Dec 25, 2026 · roster-impact-publish based on roster-v2-rc1 2903cc59.
+Daily, after Impact and on workflow changes. Publish roster-2028.json only on main after verification. ROSTER_PUBLISH=disabled pauses writes. Consumers must match impact.json through date and athlete:team keys. Current Impact is separate from the next-season ridge forecast. The schedule proxy uses interpolation from minus 80 to plus 80 in tenths. No WAB or wins until the schedule is confirmed. Newcomers are excluded from the web feed. All-return comparison teams, no Fit adjustment. This is an experimental forecast. The historical proxy did worse than the composition benchmark. Local export, monotonicity and date gates passed. Hosted validation pending.
+Next task is verifying the first matched public snapshot.
