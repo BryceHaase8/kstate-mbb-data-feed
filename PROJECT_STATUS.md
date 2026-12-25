@@ -1,4 +1,5 @@
 # Collective Portal Site — current development checkpoint
+[Roster V2 review candidate](ROSTER_V2_REVIEW.md) • Dec 25, roster-v2-rc1. Branch tests passed. No publication.
 [Stock Watch V6.0](scripts/nil_model/V60.md) • Dec 21 current quotes on V6 after validation. Recorded history stays V5.5 until the next UTC snapshot.
 Updated 2026-12-12. Start with [AGENTS.md](AGENTS.md).
 
