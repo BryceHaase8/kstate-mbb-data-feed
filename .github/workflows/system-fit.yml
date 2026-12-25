@@ -1,5 +1,8 @@
-name: Stage System Fit
+name: Refresh System Fit
 on:
+  push:
+    branches: [system-fit-staging, main]
+    paths: ['scripts/system_fit/**', '.github/workflows/system-fit.yml']
   workflow_dispatch:
   workflow_run:
     workflows: ["Refresh Player Profiles"]
@@ -60,8 +63,46 @@ jobs:
           bash scripts/system_fit/run.sh feed . syn "$PIN" feed/system-fit.json
           node scripts/system_fit/verify.cjs feed
       - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main'
         with:
           name: system-fit-staged
           path: feed/system-fit.json
           if-no-files-found: error
           retention-days: 3
+
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main' && vars.FIT_PUBLISH != 'disabled'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/system_fit
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: skill-grades-feed
+          path: feed
+      - uses: actions/download-artifact@v4
+        with:
+          name: system-fit-staged
+          path: incoming
+      - run: |
+          set -euo pipefail
+          cd feed
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin skill-grades-feed
+            git checkout -q -f -B publish FETCH_HEAD
+            node ../scripts/system_fit/guard.cjs
+            cp ../incoming/system-fit.json .
+            node ../scripts/system_fit/verify.cjs .
+            git add -- system-fit.json
+            git diff --cached --quiet && exit 0
+            git commit -m 'Update dated numeric System Fit grades'
+            git push origin HEAD:refs/heads/skill-grades-feed && exit 0
+          done
+          exit 1
