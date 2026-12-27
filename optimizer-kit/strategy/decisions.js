@@ -11,17 +11,17 @@ const RosterDecisions=(()=>{
   const cache=new Map()
   let worker,abort,closed=false
   function close(){closed=true;worker?.terminate();abort?.(Error('Cancelled'));cache.clear()}
-  function solve(pool,budget){
+  function solve(pool,budget,exclude){
    check(!abort,'One search at a time')
    return new Promise((resolve,reject)=>{
     worker??=new Worker(workerURL)
     abort=reject
     worker.onerror=()=>{close()}
     worker.onmessage=({data})=>{abort=null;resolve(data)}
-    worker.postMessage({rows:pool,opts:{count:10,...opts,budget}})
+    worker.postMessage({rows:pool,opts:{count:10,...opts,budget,exclude}})
    })
   }
-  async function plan({name='Plan',offers={},states={},miss=[],price='cost'}={}){
+  async function plan({name='Plan',offers={},states={},miss=[],price='cost',exclude=[]}={}){
    check(!closed,'Cancelled')
    check(['cost','low','high'].includes(price),'Invalid price case')
    for(const id of [...Object.keys(offers),...Object.keys(states),...miss])check(by.has(id),'Unknown player '+id)
@@ -41,11 +41,12 @@ const RosterDecisions=(()=>{
     check(cash(cost)&&Number.isFinite(p.impact),'Missing price or impact: '+p.id)
     pool.push({...p,cost,exit,required})
    }
-   const key=JSON.stringify([fixed,pool.map(p=>[p.id,p.cost,p.required])])
+   const key=JSON.stringify([exclude,fixed,pool.map(p=>[p.id,p.cost,p.required])])
    if(!cache.has(key)){
-    const {t,error}=await solve(pool,cap-fixed)
+    const {t,error}=await solve(pool,cap-fixed,exclude)
     if(error)return {name,error}
     const picks=t.picks
+    check(!exclude.some(set=>pool.filter(p=>p.returner).every(p=>set.includes(p.id)===picks.some(x=>x.id===p.id))),'Retention constraint ignored')
     check(pool.every(p=>!p.required||picks.some(x=>x.id===p.id)),'Required player missing')
     const committed=fixed+pool.reduce((s,p)=>s+(picks.some(x=>x.id===p.id)?0:p.exit),0)
     const total=committed+picks.reduce((s,p)=>s+p.cost,0)
@@ -55,7 +56,7 @@ const RosterDecisions=(()=>{
     cache.set(key,{picks,metrics,committed,total,left:cap-total,coverage:t.coverage,warning:t.warning,
       retained:picks.filter(p=>p.returner).map(p=>p.id),departed:delta(rows.filter(p=>p.returner),picks)})
    }
-   return {name,...structuredClone(cache.get(key)),assumptions:structuredClone({offers,states,miss,price,cap,outside,opts}),exitCosts:rows.filter(p=>p.exit&&!cache.get(key).picks.some(q=>q.id===p.id)).map(p=>[p.id,p.exit])}
+   check(!closed,"Cancelled");return {name,...structuredClone(cache.get(key)),assumptions:structuredClone({offers,states,miss,price,cap,outside,opts}),exitCosts:rows.filter(p=>p.exit&&!cache.get(key).picks.some(q=>q.id===p.id)).map(p=>[p.id,p.exit])}
   }
   async function batch(list){
    const result=[]
@@ -70,20 +71,26 @@ const RosterDecisions=(()=>{
    for(const salary of prices){
     const r=await plan({name:String(salary),offers:{[id]:salary},states:{[id]:'must'}})
     const changes=prev&&r.picks?{added:delta(r.picks,prev.picks),lost:delta(prev.picks,r.picks),wab:r.metrics.wab-prev.metrics.wab}:null
-    steps.push({...r,salary,changes})
+    steps.push({...r,salary,changes,unchangedRosterLimit:r.picks?salary+r.left:null})
     if(r.picks)prev=r
    }
    const partial=steps.some(r=>r.error&&r.error!=='infeasible')
-   return {steps,target,value,partial,highestTested:partial?null:steps.filter(r=>r.metrics?.wab>=0).at(-1)?.salary??null}
+   const viable=steps.filter(r=>r.metrics?.wab>=0)
+   const fallback=viable.length&&!partial?Math.max(...viable.map(r=>r.unchangedRosterLimit)):null
+   return {steps,target,value,partial,affordableWithKnownRotation:fallback,highestTested:partial?null:steps.filter(r=>r.metrics?.wab>=0).at(-1)?.salary??null}
   }
   async function retention(limit=3){
-   const initial=await plan({name:'Open decisions'})
-   if(initial.error)return [initial]
-   const result=[initial]
-   for(const p of rows.filter(p=>p.returner&&!p.lock&&(p.status??'open')==='open'&&p.eligible!==false&&p.available!==false).slice(0,limit)){
-    const state=initial.retained.includes(p.id)?'out':'must'
-    const r=await plan({name:p.id+' '+state,states:{[p.id]:state}})
-    if(r.error||!result.some(x=>x.retained?.join()===r.retained.join()))result.push(r)
+   check(Number.isInteger(limit)&&limit>=1&&limit<=6,'Request 1–6 plans')
+   const result=[],exclude=[]
+   for(let i=0;i<limit;i++){
+    const r=await plan({name:'Plan '+(i+1),exclude})
+    if(r.error){
+     if(!result.length||r.error!=='infeasible')result.push(r)
+     break
+    }
+    result.push(r)
+    exclude.push(r.retained.slice())
+    if(!rows.some(p=>p.returner&&!p.lock&&(p.status??'open')==='open'&&p.available!==false&&p.eligible!==false))break
    }
    return result
   }
