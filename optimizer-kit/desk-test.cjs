@@ -2,7 +2,7 @@ const {chromium}=require('playwright-core')
 const http=require('node:http'),fs=require('node:fs'),assert=require('node:assert/strict')
 async function run(){
  const server=http.createServer((req,res)=>{
-  if(req.url==='/'){res.setHeader('Content-Type','text/html');return res.end('<main></main><script src="/strategy/decisions.js"></script><script src="/strategy/desk.js"></script>')}
+  if(req.url==='/'){res.setHeader('Content-Type','text/html; charset=utf-8');return res.end('<main></main><script src="/strategy/decisions.js"></script><script src="/strategy/desk.js"></script>')}
   if(!/^\/strategy\/[a-z-]+\.(js|wasm)$/.test(req.url)){res.writeHead(404);return res.end()}
   res.setHeader('Content-Type',req.url.endsWith('.wasm')?'application/wasm':'text/javascript')
   res.end(fs.readFileSync('.'+req.url))
@@ -27,7 +27,7 @@ async function run(){
  async function test(name,count){
   const start=Date.now()
   await click(name)
-  await page.waitForFunction(()=>document.querySelector('[aria-live]').textContent!=='Building rotations…')
+  await page.waitForFunction(()=>document.querySelector('[aria-live]').textContent.startsWith('Building rotations')===false)
   const n=await results.locator('tr').count()-1
   console.log(name,n,Date.now()-start)
   assert(n>=count,(await results.innerText()).slice(0,350))
