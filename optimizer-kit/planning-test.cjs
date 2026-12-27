@@ -39,6 +39,17 @@ async function run(){
  const test=KStatePlanning.thresholds({metrics:{wab:1}},[0,1.1,0.5,-1].map((wab,i)=>({salary:100*i,metrics:{wab}})),130)
  check(test.adjusted===100&&test.sustainable===200&&test.room===-30,'joint threshold')
  check(KStatePlanning.thresholds({error:'infeasible'},m.range.steps,100).adjusted===null,'missing alternative')
+ const settings={start:50,end:400,step:50,target:150,split:[[2,20]]}
+ const direct=await api.replacements('6:1',m.actual)
+ check(direct.length===2&&direct[0].id==='11:1'&&direct[0].total===1060,'direct alternatives')
+ const summary=await api.overview([{id:'6:1',settings}])
+ check(summary[0].room===250&&summary[0].current===100,'summary')
+ const need=api.needs([{label:'Shooting',minutes:5,grade:65}],[{id:'11:1',construction:[{label:'Shooting',minutes:20}],total:1200}])
+ check(need[0].affordable.length===1,'roster-specific shortage')
+ const partial=KStatePlanning.thresholds({metrics:{wab:0}},[{error:'timeout'}],100)
+ check(partial.adjusted===null&&partial.status==='incomplete','timeout')
+ const other=await api.packages([{name:'Role',entries:[{id:'6:1',state:'open',split:[[2,20]]}]},{name:'Out',entries:[{id:'6:1',state:'out'}]}])
+ check(other[0].picks.find(p=>p.id==='6:1').m===20&&other[1].committed===60,'optional role')
  api.close()
  return {ms:Math.round(performance.now()-t),packages:x.length,plans:plans.length,risks:risk.risks.length,steps:m.range.steps.length}
  })
