@@ -21,10 +21,10 @@ const RosterDecisions=(()=>{
     worker.postMessage({rows:pool,opts:{count:10,...opts,budget,exclude}})
    })
   }
-  async function plan({name='Plan',offers={},states={},miss=[],price='cost',exclude=[]}={}){
+  async function plan({name='Plan',offers={},states={},miss=[],price='cost',exclude=[],roles={}}={}){
    check(!closed,'Cancelled')
    check(['cost','low','high'].includes(price),'Invalid price case')
-   for(const id of [...Object.keys(offers),...Object.keys(states),...miss])check(by.has(id),'Unknown player '+id)
+   for(const id of [...Object.keys(offers),...Object.keys(states),...Object.keys(roles),...miss])check(by.has(id),'Unknown player '+id)
    const pool=[]
    let fixed=outside
    for(const p of rows){
@@ -39,9 +39,17 @@ const RosterDecisions=(()=>{
     }
     const cost=Object.hasOwn(offers,p.id)?offers[p.id]:(p.manual||p.lock?p.cost:p[price]??p.cost)
     check(cash(cost)&&Number.isFinite(p.impact),'Missing price or impact: '+p.id)
-    pool.push({...p,cost,exit,required})
+    const role=roles[p.id]??p.role??null
+    let roleMinutes=0
+    if(role){
+     check(Array.isArray(role)&&role.length>0&&role.every(([j,m])=>p.spots.includes(j)&&Number.isInteger(m)&&m>=0),'Invalid position or minutes')
+     roleMinutes=role.reduce((s,a)=>s+a[1],0)
+     check(roleMinutes>0&&roleMinutes<=40,'Use 1–40 minutes')
+     if(p.lock)check(p.lock===roleMinutes&&p.spots.every(j=>role.filter(a=>a[0]===j).reduce((s,a)=>s+a[1],0)===(p.split??[[p.spots[0],p.lock]]).filter(a=>a[0]===j).reduce((s,a)=>s+a[1],0)),'Cannot change locked role')
+    }
+    pool.push({...p,cost,exit,required,role,roleMinutes})
    }
-   const key=JSON.stringify([exclude,fixed,pool.map(p=>[p.id,p.cost,p.required])])
+   const key=JSON.stringify([exclude,fixed,pool.map(p=>[p.id,p.cost,p.required,p.role])])
    if(!cache.has(key)){
     const {t,error}=await solve(pool,cap-fixed,exclude)
     if(error)return {name,error}
@@ -56,20 +64,20 @@ const RosterDecisions=(()=>{
     cache.set(key,{picks,metrics,committed,total,left:cap-total,coverage:t.coverage,warning:t.warning,
       retained:picks.filter(p=>p.returner).map(p=>p.id),departed:delta(rows.filter(p=>p.returner),picks)})
    }
-   check(!closed,"Cancelled");return {name,...structuredClone(cache.get(key)),assumptions:structuredClone({offers,states,miss,price,cap,outside,opts}),exitCosts:rows.filter(p=>p.exit&&!cache.get(key).picks.some(q=>q.id===p.id)).map(p=>[p.id,p.exit])}
+   check(!closed,"Cancelled");return {name,...structuredClone(cache.get(key)),assumptions:structuredClone({offers,states,roles,miss,price,cap,outside,opts}),exitCosts:rows.filter(p=>p.exit&&!cache.get(key).picks.some(q=>q.id===p.id)).map(p=>[p.id,p.exit])}
   }
   async function batch(list){
    const result=[]
    for(const item of list)result.push(await plan(item))
    return result
   }
-  async function range(id,amounts,target,value){
-   check(by.has(id)&&cash(target)&&amounts.every(cash)&&amounts.length<=12,'Check target and range')
+  async function range(id,amounts,target,value,role){
+   check(by.has(id)&&cash(target)&&amounts.every(cash)&&amounts.length<=31,'Check target and range')
    const prices=[...new Set([...amounts,target,...(cash(value)?[value]:[])])].sort((a,b)=>a-b)
    const steps=[]
    let prev
    for(const salary of prices){
-    const r=await plan({name:String(salary),offers:{[id]:salary},states:{[id]:'must'}})
+    const r=await plan({name:String(salary),roles:role?{[id]:role}:{},offers:{[id]:salary},states:{[id]:'must'}})
     const changes=prev&&r.picks?{added:delta(r.picks,prev.picks),lost:delta(prev.picks,r.picks),wab:r.metrics.wab-prev.metrics.wab}:null
     steps.push({...r,salary,changes,unchangedRosterLimit:r.picks?salary+r.left:null})
     if(r.picks)prev=r
