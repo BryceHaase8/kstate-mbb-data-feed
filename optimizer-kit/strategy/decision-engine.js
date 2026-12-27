@@ -19,6 +19,17 @@ function optimize(h,pool,options){
  }
  if(p.lock||p.required)lines.push(y+' = 1')
  })
+ // A different retention plan must change at least one returner decision.
+ for(const set of options.exclude??[]){
+  let terms=[],selected=0
+  pool.forEach((p,i)=>{
+   if(!p.returner)return
+   if(set.includes(p.id)){terms.push('- y'+i);selected++}
+   else terms.push('y'+i)
+  })
+  if(!terms.length)return null
+  lines.push(sum(terms).replaceAll('+ -','-')+' >= '+(1-selected))
+ }
  for(let j=1;j<=5;j++){
  const a=all.filter(z=>z.j===j).map(z=>z.x)
  if(!a.length)return null
