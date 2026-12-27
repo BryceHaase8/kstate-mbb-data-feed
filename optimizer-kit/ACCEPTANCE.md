@@ -1,3 +1,8 @@
+# V1.3 release evidence
+GitHub Actions 52158925902, Dec 27, browser fixture with 12 synthetic players and 10 slots. Chrome exercised five salary points (430 ms), two packages (178 ms), three different retained groups (232 ms), four stress cases (196 ms), with/without (182 ms) and seven market groups (39 ms). Local worker and HiGHS, no external solver. Earlier browser harness checked text before a UTF-8 fixture finished loading. Fixed fixture encoding and wait condition. Two subsequent runs passed. Times include UI overhead for this small fixture only. Tests use fixed synthetic WAB values for plumbing. They do not evaluate basketball accuracy. Run node test.cjs, node decisions-test.cjs, then node desk-test.cjs with Chrome and playwright-core 1.55.1.
+
+Before deployment check the site callback with the same minutes and athlete IDs as a manual scenario, the save-copy behavior and actual staff board runtime. Previous version evidence follows, separate from V1.3.
+
 # Quick acceptance
 Run node test.cjs for synthetic locked, exact budget, all nine coverage thresholds, missing data and duplicate checks. In the candidate run just three smoke tests.
 1. Load the worker locally with no executable network dependency. Change inputs during a solve and verify stale results never render.
