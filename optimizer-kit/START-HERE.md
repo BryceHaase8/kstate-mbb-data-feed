@@ -1,18 +1,17 @@
-# Roster Decisions 1.2 • staging
-Start from Portal_V8_Roster_Optimizer_1_1_Final.zip. No Netlify deploy. This is an add-on. Keep the site's V1.1 adapter, all financial and projection formulas and manual inputs. The candidate could not be accessed here. Compare the candidate's existing lineup and engine files with V11.md first. If customized, keep the entire kit isolated at /roster12/ and reuse only the host data and projection functions. No changes to existing executable files are needed.
+# Roster Decisions 1.3 • staging only
 
-Copy the strategy directory contents together into /roster12/. Load decisions.js then offer-range.js as classic scripts once. Serve highs.wasm as application/wasm. No external solver download. Retain LICENSE. Keep live value-2028.json loading independently. Do not ship docs, tests or a snapshot. Add both containers inside the existing Economics / Offer Comparison section. Keep advanced controls collapsed. No new tabs.
+Use Portal_V8_Roster_Optimizer_1_1_Final.zip as the host. Preserve the functioning V1.1 and valuation loader. This standalone package adds controls and calculations. ChatGPT only needs to wire the host inputs and outputs. No extra navigation or new mathematical model.
 
-    const config = {
-      rows, cap, outside, opts, workerURL:'/roster12/decisions-worker.js',
-      project, saveCopy, renderDetails
-    }
-    const clearRange = mountOfferRange(rangeElement,config,{id,value,target,amounts})
-    const clearPlans = mountPlanTests(plansElement,config,{packages,id,national,groups,minImpact})
-    // On any scenario, lock, filter, salary, control or feed change
-    clearRange()
-    clearPlans()
+Copy strategy/ contents into /roster13/ including the license and WASM. Serve WASM as application/wasm. Load desk.css, decisions.js then desk.js as local classic assets. Other solver dependencies load inside decisions-worker.js. Keep the page's existing strategy.js and its dynamic value-2028.json. No new external executable download. Do not mount offer-range.js or offer.js again.
 
-Wire project to the SAME temporary rotation evaluation used by Offer Comparison. Never synthesize WAB. Return plain serializable fields per CONTRACT.md. Keep the active plan unchanged. Reuse host details, grades and coverage via renderDetails. Save only through a new scenario ID. Target is the staff's proposed offer. Value is model.quote(id,split).value. Use 3–5 editable round dollar points around target, no automated ceiling. Prefer the range first. Open plan controls only on request.
- 
-Reuse the active offer controls for package A and B. In the existing Economics table allow optional Must/Open/Out for returners, salary overrides, surviving commitments, uncertainty and upper price. Do not change board data. Pass all offers in integer dollars. If a player is required in a package, set states[id]='must' as well as offers[id]. A price alone never forces selection. Disable with/without for locked players. Validate selected pools before running. Read CONTRACT.md and ACCEPTANCE.md. Return one complete site ZIP after the smoke test.
+Inside the existing Economics section mount a single collapsible section using the already normalized Offer Comparison data.
+
+    const dispose = mountRosterDesk(container, {
+      model, rows, cap, outside, opts, national,
+      workerURL: '/roster13/decisions-worker.js',
+      project, renderDetails, saveCopy
+    })
+
+Use the published rosterStrategy instance as model. project(picks, costs) must call the actual temporary roster evaluator, returning a plain object with wab, adjem, rank, wins, ncaaOdds (0–100), construction and skills. Never use mock outputs from tests. renderDetails(element, plan) renders the existing coverage and grades from plan.metrics. saveCopy(plan, name) creates a separate scenario via the site's existing new-ID function, including zero-minute commitments and plan.exitCosts once. Supply national for the Market depth button. Do not send staff data to GitHub. Call dispose() on edits outside the component or snapshot changes and rebuild. The desk is a sandbox and does not edit master offers or board data.
+
+The existing website ZIP was unavailable in Codex. Check host field mappings and test one salary pair against the actual depth chart. Confirm changes persist only in newly saved scenarios. Return the integrated ZIP for staff review without deploying.
