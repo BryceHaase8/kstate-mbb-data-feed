@@ -13,7 +13,7 @@ function attachOffer(root,{fixed,pool,model,opts,forecast,initial=0,workerURL='w
  function clear(){active?.terminate();out.replaceChildren()}
  function update(){
  clear()
- const p=fixed[+pick.value],q=model?.quote(p,p.split??(p.spots.length===1?[[p.spots[0],p.lock]]:p.spots.every(j=>j<=2)?[[1,p.lock]]:null))
+ const p=fixed[+pick.value],q=model?.quote(p.id,p.split??(p.spots.length===1?[[p.spots[0],p.lock]]:p.spots.every(j=>j<=2)?[[1,p.lock]]:null))
  const value=q?.value
  root.querySelector('[data-summary]').textContent=p.lock+' min · Planned '+money(p.cost)+' · Projected market '+money(q?.market)+' · K-State role value '+money(value)+(q?.share!=null?' ('+(100*q.share).toFixed(1)+'% of cap)':'')+(q?.limited?' · Limited minutes':'')
  return [p.cost,q?.market,value][basis.selectedIndex]

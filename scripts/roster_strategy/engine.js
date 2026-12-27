@@ -12,6 +12,10 @@ function optimize(h,pool,options){
  terms.push(p.cost+' '+y)
  const xs=p.spots.map(j=>{const x='x'+i+'p'+j;ints.push(x);all.push({x,j});return x})
  lines.push(sum(xs)+' - '+M+' = 0',M+' - '+(p.lock||p.max||32)+' '+y+' <= 0',M+' - '+(p.lock||8)+' '+y+' >= 0')
+ if(p.lock&&p.split){
+  if(p.split.some(([j,m])=>!p.spots.includes(j)||!Number.isInteger(m)||m<0)||p.split.reduce((s,x)=>s+x[1],0)!==p.lock)throw Error("Invalid locked split")
+  for(const j of p.spots)lines.push("x"+i+"p"+j+" = "+p.split.reduce((s,x)=>s+(x[0]===j?x[1]:0),0))
+ }
  if(p.lock)lines.push(y+' = 1')
  })
  for(let j=1;j<=5;j++){
