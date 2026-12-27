@@ -1,0 +1,43 @@
+function optimize(h,pool,options){
+ const {budget,floors={},carry=0,count=9}=options
+ if(!Number.isSafeInteger(budget)||budget<0||pool.length<count)return null
+ if(new Set(pool.map(p=>p.id.split(':')[0])).size!==pool.length)throw Error('Duplicate athlete')
+ const parts=[],binary=[],ints=[],lines=[],terms=[],all=[]
+ const sum=x=>x.join(' + ')
+ pool.forEach((p,i)=>{
+ const y='y'+i,M='m'+i
+ if(!Number.isSafeInteger(p.cost)||p.cost<0||!p.spots.length||!Number.isFinite(p.impact))throw Error('Incomplete player')
+ binary.push(y);ints.push(M)
+ parts.push(p.impact.toFixed(7)+' '+M)
+ terms.push(p.cost+' '+y)
+ const xs=p.spots.map(j=>{const x='x'+i+'p'+j;ints.push(x);all.push({x,j});return x})
+ lines.push(sum(xs)+' - '+M+' = 0',M+' - '+(p.lock||p.max||32)+' '+y+' <= 0',M+' - '+(p.lock||8)+' '+y+' >= 0')
+ if(p.lock&&p.split){
+  if(p.split.some(([j,m])=>!p.spots.includes(j)||!Number.isInteger(m)||m<0)||p.split.reduce((s,x)=>s+x[1],0)!==p.lock)throw Error("Invalid locked split")
+  for(const j of p.spots)lines.push("x"+i+"p"+j+" = "+p.split.reduce((s,x)=>s+(x[0]===j?x[1]:0),0))
+ }
+ if(p.lock)lines.push(y+' = 1')
+ })
+ for(let j=1;j<=5;j++){
+ const a=all.filter(z=>z.j===j).map(z=>z.x)
+ if(!a.length)return null
+ lines.push(sum(a)+' = 40')
+ }
+ lines.push(sum(binary)+' = '+count,sum(terms)+' <= '+budget)
+ for(const [k,n] of Object.entries({...floors,years:carry})){
+ if(!n)continue
+ const a=pool.flatMap((p,i)=>(k==='years'?p.years>=2:p.skills[k]>=(k==='Shooting'?65:60))?['m'+i]:[])
+ if(!a.length)return null
+ lines.push(sum(a)+' >= '+n)
+ }
+ const lp='Maximize\n obj: '+sum(parts).replaceAll('+ -','- ')+'\nSubject To\n '+lines.join('\n ')+'\nBinary\n '+binary.join(' ')+'\nGenerals\n '+ints.join(' ')+'\nEnd'
+ const r=h.solve(lp,{output_flag:false,time_limit:3,mip_rel_gap:0})
+ if(r.Status==='Infeasible')return null
+ if(r.Status!=='Optimal')throw Error('Search stopped: '+r.Status)
+ const v=x=>Math.round(r.Columns[x].Primal)
+ const picks=pool.flatMap((p,i)=>v('y'+i)?[{...p,m:v('m'+i),split:p.spots.map(j=>[j,v('x'+i+'p'+j)]).filter(x=>x[1])}]:[])
+ const spend=picks.reduce((s,p)=>s+p.cost,0)
+ if(spend>budget||picks.length!==count||picks.some(p=>p.m!==p.split.reduce((s,x)=>s+x[1],0)||p.lock&&p.lock!==p.m)||[1,2,3,4,5].some(j=>picks.flatMap(p=>p.split).filter(x=>x[0]===j).reduce((s,x)=>s+x[1],0)!==40))throw Error('Invalid rotation')
+ return {picks,spend,em:picks.reduce((s,p)=>s+p.impact*p.m/40,0),carry:picks.reduce((s,p)=>s+(p.years>1?p.m:0),0)}
+}
+if(typeof module!=='undefined')module.exports=optimize
