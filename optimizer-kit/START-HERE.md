@@ -1,20 +1,18 @@
-# Offer Comparison kit 1.1.0
+# Roster Decisions 1.2 • staging
+Start from Portal_V8_Roster_Optimizer_1_1_Final.zip. No Netlify deploy. This is an add-on. Keep the site's V1.1 adapter, all financial and projection formulas and manual inputs. The candidate could not be accessed here. Compare the candidate's existing lineup and engine files with V11.md first. If customized, keep the entire kit isolated at /roster12/ and reuse only the host data and projection functions. No changes to existing executable files are needed.
 
-Apply to the existing Roster Strategy Integration Candidate. No valuation changes. Copy strategy/ together into the published static root. Leave the existing strategy.js loader and current GitHub JSON fetch in place. No external solver installation. No test files in the site. Read CONTRACT.md for V1 row fields. This supplement takes priority.
+Copy the strategy directory contents together into /roster12/. Load decisions.js then offer-range.js as classic scripts once. Serve highs.wasm as application/wasm. No external solver download. Retain LICENSE. Keep live value-2028.json loading independently. Do not ship docs, tests or a snapshot. Add both containers inside the existing Economics / Offer Comparison section. Keep advanced controls collapsed. No new tabs.
 
-## Smallest integration
-Use one classic Worker per solve, posting {rows,opts} to /strategy/worker.js. Terminate on completion, input changes, errors or timeout. Ignore stale responses. Use t from {t} or display {error}. Keep all nine local files together. Netlify _headers should include these lines if the site's MIME mapping needs an override.
+    const config = {
+      rows, cap, outside, opts, workerURL:'/roster12/decisions-worker.js',
+      project, saveCopy, renderDetails
+    }
+    const clearRange = mountOfferRange(rangeElement,config,{id,value,target,amounts})
+    const clearPlans = mountPlanTests(plansElement,config,{packages,id,national,groups,minImpact})
+    // On any scenario, lock, filter, salary, control or feed change
+    clearRange()
+    clearPlans()
 
-    /strategy/highs.wasm
-      Content-Type: application/wasm
-
-Check the deployed path returns WASM bytes and no SPA redirect. Allow same-origin workers and WebAssembly execution in applicable CSP. The worker imports the supplied engine and lineup modules itself. Keep the existing site UI if already built. offer.js is an optional reference view. Do not load rotation.js twice into the main window.
-
-Subtract zero-minute and outside commitments once from the solver budget, leaving fixed rotation salaries inside. Never double count a reserve. Filter unavailable candidates before constructing rows. Require an explicit salary or valid quote. Keep the offer player fixed for both solves. Set lock to integer minutes and split to the exact assigned [slot,minutes] pairs. Use only allowed slots in spots. Reject impossible locks. Reuse the result for identical prices. When all positions are already fixed, retain the exact rotation and compare dollars alone, flagging any budget overage. Never edit a saved scenario.
-
-## Optional construction goals
-Leave opts.goals absent by default. Offer one optional category and target minutes 0–40 under More options. Multiple keys also work. Example opts.goals = {perimeter:30}. Do not add mandatory floors. Keys in display order are lead, decisions, pressure, three, four, perimeter, rim, possession, efficiency. Pass skills from the existing snapshot.player(id) including position and Efficiency. These are actual modeled five-player coverage minutes. Legacy floors are aggregate player-minutes and independent.
-
-The experimental search starts with maximum impact, then tries at most two guided alternatives. Each gets rescored using the original RotationFit and Efficiency rule. It minimizes total missed target minutes among checked rotations and uses impact to break ties. No guarantee of a global preference optimum. Hard constraints remain in force. Show t.coverage, t.shortfall, t.warning and access to t.unconstrained.picks when present. Missing grades fall back to impact only. If either side lacks coverage, compare both without preferences. Preserve the impact option even when a goal is met. Re-score both rotations using the site's own projection and construction functions, including actual WAB and bid odds. Verify the candidate's lineup rules match the included handoff before exposing goals. No separate team, WAB or NCAA formula.
-
-The original optimizer, offer and worker have local changes in this kit. Keep these files together. Version 1.1.0 includes the V1 valuation adapter and highs-js 1.16.1 plus its LICENSE. See SHA256SUMS for exact builds.
+Wire project to the SAME temporary rotation evaluation used by Offer Comparison. Never synthesize WAB. Return plain serializable fields per CONTRACT.md. Keep the active plan unchanged. Reuse host details, grades and coverage via renderDetails. Save only through a new scenario ID. Target is the staff's proposed offer. Value is model.quote(id,split).value. Use 3–5 editable round dollar points around target, no automated ceiling. Prefer the range first. Open plan controls only on request.
+ 
+Reuse the active offer controls for package A and B. In the existing Economics table allow optional Must/Open/Out for returners, salary overrides, surviving commitments, uncertainty and upper price. Do not change board data. Pass all offers in integer dollars. If a player is required in a package, set states[id]='must' as well as offers[id]. A price alone never forces selection. Disable with/without for locked players. Validate selected pools before running. Read CONTRACT.md and ACCEPTANCE.md. Return one complete site ZIP after the smoke test.

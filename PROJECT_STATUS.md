@@ -1,4 +1,5 @@
 # Collective Portal Site — current development checkpoint
+[Roster Decisions 1.2](optimizer-kit/START-HERE.md) · Dec 27 · roster-decisions-v12 · offer range, packages and retention plus experimental depth, stress and marginal comparisons. Archived browser tests passed. Next task: verify the Final site adapter against the depth chart in staging.
 [Optimizer kit 1.1](optimizer-kit/START-HERE.md) · Dec 27 · roster-optimizer-kit · optional lineup goals tested in Chromium on archived board. Candidate unavailable. Next task: verify candidate adapter and projection parity.
 [Roster value V1](scripts/roster_strategy/README.md) · Dec 27 · roster-value-v1 · daily economics and browser module.
 [Stock Watch reconstructed V6](scripts/nil_model/REPLAY.md) · Dec 25 · nil-replay-fix · separate daily consumer feed.
