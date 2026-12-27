@@ -1,4 +1,5 @@
 # Collective Portal Site — current development checkpoint
+[Optimizer kit 1.1](optimizer-kit/START-HERE.md) · Dec 27 · roster-optimizer-kit · optional lineup goals tested in Chromium on archived board. Candidate unavailable. Next task: verify candidate adapter and projection parity.
 [Roster value V1](scripts/roster_strategy/README.md) · Dec 27 · roster-value-v1 · daily economics and browser module.
 [Stock Watch reconstructed V6](scripts/nil_model/REPLAY.md) · Dec 25 · nil-replay-fix · separate daily consumer feed.
 [Roster 2028](scripts/roster_rc/README.md) · Dec 25 · roster-impact-publish · numeric candidate.
