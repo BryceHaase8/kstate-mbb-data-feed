@@ -1,5 +1,5 @@
 # Collective Portal Site — current development checkpoint
-[Roster Decisions 1.2](optimizer-kit/START-HERE.md) · Dec 27 · roster-decisions-v12 · offer range, packages and retention plus experimental depth, stress and marginal comparisons. Archived browser tests passed. Next task: verify the Final site adapter against the depth chart in staging.
+[Roster Decisions 1.3](https://codeload.github.com/BryceHaase8/kstate-mbb-data-feed/zip/f223fcd4c77fab0d6b99f62690479929d13e89b7) · Dec 27 · roster-decisions-v13 f149172 · [hosted Chrome and solver tests passed](https://github.com/BryceHaase8/kstate-mbb-data-feed/actions/runs/52158925902) after correcting fixture encoding. Staging only. Next task: verify Final adapter projection and save-copy parity on the staff site.
 [Optimizer kit 1.1](optimizer-kit/START-HERE.md) · Dec 27 · roster-optimizer-kit · optional lineup goals tested in Chromium on archived board. Candidate unavailable. Next task: verify candidate adapter and projection parity.
 [Roster value V1](scripts/roster_strategy/README.md) · Dec 27 · roster-value-v1 · daily economics and browser module.
 [Stock Watch reconstructed V6](scripts/nil_model/REPLAY.md) · Dec 25 · nil-replay-fix · separate daily consumer feed.
