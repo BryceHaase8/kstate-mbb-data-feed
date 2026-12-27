@@ -1,0 +1,16 @@
+.ks-desk{font:inherit;color:inherit;display:flex;align-items:end;flex-wrap:wrap;gap:.75rem;min-width:0}
+.ks-desk>details,.ks-desk>div{flex:1 0 100%;min-width:0}
+.ks-desk summary{cursor:pointer;color:#512888;font-weight:650;padding:.4rem 0}
+.ks-desk input,.ks-desk select,.ks-desk button{font:inherit;color:inherit;background:white;border:1px solid #ded6ec;padding:.48rem .65rem;border-radius:.55rem;max-width:100%}
+.ks-desk label{display:inline-grid;gap:.25rem;margin:.25rem;font-size:.87rem}
+.ks-desk input[type=number]{width:8rem}
+.ks-desk button{cursor:pointer;margin:.2rem;color:#512888;font-weight:600}
+.ks-desk>div>button:first-child{background:#512888;color:white}
+.ks-desk .ks-grid{max-height:24rem;overflow:auto}
+.ks-desk .ks-grid>div{padding:.4rem;border-bottom:1px solid #e5deed}
+.ks-desk .ks-grid strong{display:inline-block;min-width:11rem}
+.ks-desk [aria-live]{overflow-x:auto}
+.ks-desk table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left}
+.ks-desk td,.ks-desk th{padding:.7rem;border-bottom:1px solid #ede8f5;white-space:nowrap;vertical-align:top}
+.ks-desk tr:first-child{background:#f5f1fc}
+.ks-desk td details[open]{min-width:18rem;white-space:normal}
