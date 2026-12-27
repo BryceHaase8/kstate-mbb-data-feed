@@ -39,7 +39,7 @@ const RosterDecisions=(()=>{
     }
     const cost=Object.hasOwn(offers,p.id)?offers[p.id]:(p.manual||p.lock?p.cost:p[price]??p.cost)
     check(cash(cost)&&Number.isFinite(p.impact),'Missing price or impact: '+p.id)
-    const role=roles[p.id]??p.role??null
+    const role=roles[p.id]??p.assignedSplit??null
     let roleMinutes=0
     if(role){
      check(Array.isArray(role)&&role.length>0&&role.every(([j,m])=>p.spots.includes(j)&&Number.isInteger(m)&&m>=0),'Invalid position or minutes')
