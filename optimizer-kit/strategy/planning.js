@@ -57,6 +57,7 @@ const KStatePlanning=(()=>{
   for(const p of rows){
    check(p.eligible===true||p.status==='out'||p.available===false,'Confirm eligibility or exclude '+p.id)
    if(p.availability==='unavailable')p.available=false
+   if(p.availability==='likely')p.uncertain=false
    if(p.availability==='committed')p.status='must'
    if(p.availability==='uncertain')p.uncertain=true
    if(p.available===false||p.status==='out')continue
@@ -83,7 +84,7 @@ const KStatePlanning=(()=>{
    check([start,end,step,target].every(cash)&&end>=start&&step>0&&Math.ceil((end-start)/step)<=29,'Use up to 30 salary points')
    const p=by.get(id)
    check(p&&p.status!=='out'&&p.available!==false,'Select an available player')
-   const role=split??p.split??p.role??(p.lock&&p.spots.length===1?[[p.spots[0],p.lock]]:null)
+   const role=split??p.split??p.assignedSplit??(p.lock&&p.spots.length===1?[[p.spots[0],p.lock]]:null)
    check(role,'Assign the role for the comparison')
    const q=config.model.quote(id,role,p.cost)
    const grid=[start]
@@ -125,7 +126,58 @@ const KStatePlanning=(()=>{
   function depth(q,budget,high){
    return market(config.national,rows.filter(p=>p.board===true),q,budget,high)
   }
-  return {...s,packages,uncertainty,risks,marginal,salary,depth}
+  // Direct replacements hold all other contracts and minutes fixed. Run on demand.
+  async function replacements(id,reference){
+   const person=by.get(id)
+   check(person&&free(person)&&reference?.picks,'Use a complete reference roster and open player')
+   const slot=reference.picks.find(x=>x.id===id)
+   check(slot,'Missing role')
+   const matches=[]
+   for(const candidate of rows){
+    if(!free(candidate)||!candidate.board||candidate.returner||reference.picks.some(x=>x.id===candidate.id))continue
+    if(!slot.split.every(([j])=>candidate.spots.includes(j))||slot.m>(candidate.max??32)||slot.m<8)continue
+    const committed=reference.committed+(person.exit??0)-(candidate.exit??0)
+    const total=reference.total-reference.committed+committed-slot.cost+candidate.cost
+    if(total>config.cap)continue
+    const picks=reference.picks.map(x=>x.id===id?{...candidate,m:slot.m,split:slot.split}:x)
+    const floors={...config.opts?.floors,years:config.opts?.carry??0}
+    if(Object.entries(floors).some(([k,n])=>sum(picks,p=>(k==='years'?p.years>=2:p.skills?.[k]>=(k==='Shooting'?65:60))?p.m:0)<n))continue
+    matches.push({id:candidate.id,total,committed,picks,impact:candidate.impact,cost:candidate.cost})
+   }
+   const top=matches.sort((a,b)=>b.impact-a.impact||a.total-b.total).slice(0,3)
+   for(const r of top)r.metrics=await config.project(structuredClone(r.picks),{total:r.total,committed:r.committed})
+   return top
+  }
+  async function overview(requests,progress=()=>{}){
+   const list=[]
+   for(const {id,settings} of requests){
+    const p=by.get(id)
+    check(p,'Unknown player')
+    const r=free(p)?await marginal(id,settings):null
+    const quote=config.model.quote(id,settings?.split??p.split??p.assignedSplit??null)
+    const record={id,current:p.cost,market:r?.range.market??quote?.market,value:r?.range.value??quote?.value,
+     adjusted:r?.adjusted,room:r?.room,status:r?.status??'fixed or excluded',details:r}
+    list.push(record);progress(record)
+   }
+   return list
+  }
+  function needs(current,options){
+   // Host supplies valid one-for-one trials and its actual construction scores.
+   return current.map(({label,minutes,grade})=>{
+    const ids=new Set(),affordable=new Set()
+    for(const x of options){
+     const p=by.get(x.id)
+     if(!p?.board||!free(p)||p.returner)continue
+     const v=x.construction?.find(a=>a.label===label)
+     if(v&&v.minutes>minutes){
+      ids.add(p.id)
+      if(cash(x.total)&&x.total<=config.cap)affordable.add(p.id)
+     }
+    }
+    return {label,minutes,grade,short:40-minutes,options:[...ids],affordable:[...affordable]}
+   }).sort((a,b)=>Number(!a.short)-Number(!b.short)||a.affordable.length-b.affordable.length||b.short-a.short)
+  }
+  return {...s,packages,uncertainty,risks,marginal,salary,depth,replacements,overview,needs}
  }
  return {open,market,thresholds,search}
 })()
