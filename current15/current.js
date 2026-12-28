@@ -174,6 +174,67 @@ const KStateCurrent = (() => {
    for(const args of [{},{stress:'low'},{stress:'high'},{miss},{miss,stress:'high'}])results.push({...args,...await run(args)})
    return results
   }
+  // Evaluate explicit follow-on plans without invoking the rebuild search.
+  async function opportunity(id,offer,plans,{reserve=0,entry=null}={}){
+   guard()
+   const boardBy=new Map(pool.map(p=>[p.id,p]))
+   const subject=entry?boardBy.get(id):get(id)
+   check(subject&&!fixed(subject)&&cash(offer)&&cash(reserve),'Check offer, lock or reserve')
+   const planned=subject.cost,delta=offer-planned
+   const activeLeft=cap-outside-sum(base)
+   const evaluate=async({name,moves=[],prices={}})=>{
+    let rows=copy(base),fees=0
+    const changed=new Set([id]),transactions=[]
+    for(const [k,c] of Object.entries(prices)){
+     const p=get(k)
+     check(k!==id&&!fixed(p)&&cash(c),'Conflicting retention price')
+     rows.find(x=>x.id===k).cost=c
+     changed.add(k)
+    }
+    const list=entry?[{...entry,id,cost:planned},...moves]:moves
+    check(list.filter(m=>m.out).length<=limit,'Replacement limit exceeded')
+    for(const m of list){
+     const p=boardBy.get(m.id),o=m.out?get(m.out):null
+     check(p&&!rows.some(x=>x.id===p.id),'Duplicate or unscreened acquisition')
+     check(!o||(!hard(o)&&!changed.has(o.id)&&!o.roleLocked),'Protected or duplicate departure')
+     const split=o?o.split:m.split
+     check(role(split)&&mins(split)>0&&mins(split)<=40&&fits(p,split),'No compatible role')
+     const cost=m.cost===undefined?p.cost:m.cost
+     check(cash(cost)&&(!fixed(p)||cost===p.cost),'Invalid or locked quote')
+     const added={...p,split:copy(split),m:mins(split),cost}
+     if(o){rows[rows.findIndex(x=>x.id===o.id)]=added;changed.add(o.id)}
+     else rows.push(added)
+     const exit=o?.exit??0
+     fees+=exit
+     transactions.push({id:p.id,out:o?.id,cost,exit,netCost:cost+exit-(o?.cost??0),availability:p.availability})
+    }
+    const minutes=rows.reduce((s,p)=>s+p.m,0)
+    check(minutes<=200,'No open minutes')
+    const left=cap-outside-fees-sum(rows)
+    const before=left-reserve,after=before-delta
+    const status=before>=0?(after>=0?'kept':'lost'):(after>=0?'opened':'already short')
+    const ceiling=planned+before
+    if(delta<0)rows.find(p=>p.id===id).cost=offer
+    let metrics=null,projectionError=null
+    if(Math.max(before,after)>=0){
+     try{metrics=(await score(rows,fees)).metrics}
+     catch(e){guard();projectionError='Projection unavailable'}
+    }
+    return {name,status,minutes,transactions,fees,prices:copy(prices),before,after,
+     beforeCash:left,afterCash:left-delta,needed:Math.max(0,-after),
+     maxOffer:ceiling>=0?ceiling:null,projectionError,metrics,projectionAvailable:!!metrics}
+   }
+   const snapshot=copy(plans)
+   entry=copy(entry)
+   const main=await evaluate({name:'Offer alone'}),options=[]
+   for(const plan of snapshot){
+    guard()
+    try{options.push(await evaluate(plan))}
+    catch(e){guard();options.push({name:plan.name,status:'unverified',reason:e.message})}
+   }
+   guard()
+   return {id,planned,offer,delta,reserve,activeLeft,main,options}
+  }
   function fullInputs(){
    guard()
    const rotation=base.filter(p=>p.m)
@@ -181,7 +242,7 @@ const KStateCurrent = (() => {
    const rows=[...rotation,...pool].map(p=>fixed(p)?{...p,manual:true}:p)
    return copy({rows,outside:outside+sum(base.filter(p=>!p.m)),cap})
   }
-  return {fullInputs,screened:()=>copy(pool),run,salary,marginal,packages,uncertainty,excluded:copy(excluded),close(){closed=true},
+  return {opportunity,fullInputs,screened:()=>copy(pool),run,salary,marginal,packages,uncertainty,excluded:copy(excluded),close(){closed=true},
    async save(plan,name){guard();check(plan?.metrics&&plan.left>=0&&name,'Invalid plan');return saveCopy(copy({...plan,cap,outside}),name)}}
  }
  return {open}
