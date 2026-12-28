@@ -1,0 +1,9 @@
+{"limit":0,"flex":false,"ms":4,"visits":0,"duplicates":0,"pruned":0,"projected":0,"missing":0,"enumerated":true,"byDepth":[0,0,0],"priceReuses":0,"unique":0,"calls":2,"cacheHits":0,"complete":20,"prices":20}
+{"limit":0,"flex":true,"ms":1,"visits":0,"duplicates":0,"pruned":0,"projected":0,"missing":0,"enumerated":true,"byDepth":[0,0,0],"priceReuses":0,"unique":0,"calls":2,"cacheHits":0,"complete":20,"prices":20}
+{"limit":1,"flex":false,"ms":102,"visits":1123,"duplicates":0,"pruned":241,"projected":882,"missing":0,"enumerated":true,"byDepth":[882,0,0],"priceReuses":10302,"unique":882,"calls":884,"cacheHits":0,"complete":20,"prices":20}
+{"limit":1,"flex":true,"ms":229,"visits":3121,"duplicates":0,"pruned":656,"projected":2465,"missing":0,"enumerated":true,"byDepth":[2465,0,0],"priceReuses":28937,"unique":2465,"calls":2467,"cacheHits":0,"complete":20,"prices":20}
+{"limit":2,"flex":false,"ms":1137,"visits":50000,"duplicates":200,"pruned":241,"projected":8000,"missing":0,"enumerated":false,"byDepth":[882,7118,0],"priceReuses":145544,"unique":44176,"calls":8002,"cacheHits":0,"complete":0,"prices":20}
+{"limit":2,"flex":true,"ms":940,"visits":50000,"duplicates":684,"pruned":656,"projected":8000,"missing":0,"enumerated":false,"byDepth":[2465,5535,0],"priceReuses":134102,"unique":35261,"calls":8002,"cacheHits":0,"complete":0,"prices":20}
+{"limit":3,"flex":false,"ms":657,"visits":50000,"duplicates":125,"pruned":241,"projected":8000,"missing":0,"enumerated":false,"byDepth":[882,3559,3559],"priceReuses":145544,"unique":41611,"calls":8002,"cacheHits":0,"complete":0,"prices":20}
+{"limit":3,"flex":true,"ms":603,"visits":50000,"duplicates":461,"pruned":656,"projected":8000,"missing":0,"enumerated":false,"byDepth":[2465,2768,2767],"priceReuses":134102,"unique":27265,"calls":8002,"cacheHits":0,"complete":0,"prices":20}
+Passed
