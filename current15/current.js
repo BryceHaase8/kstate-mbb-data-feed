@@ -1,0 +1,158 @@
+// V1.5. Bounded search over real, role-preserving exchanges.
+const KStateCurrent = (() => {
+ const cash=x=>Number.isSafeInteger(x)&&x>=0
+ const check=(b,m)=>{if(!b)throw Error(m)}
+ const sum=a=>a.reduce((s,p)=>s+p.cost,0)
+ const copy=structuredClone
+ const key=p=>p.id.split(':')[0]
+ const hard=p=>p.lock||p.status==='must'||p.availability==='committed'
+ const fixed=p=>hard(p)||p.salaryLocked
+ const role=s=>Array.isArray(s)&&s.every(([j,m])=>Number.isInteger(j)&&j>=1&&j<=5&&Number.isInteger(m)&&m>0)
+ const mins=s=>s.reduce((n,x)=>n+x[1],0)
+ const fits=(p,s)=>s.every(([j])=>p.spots.includes(j))
+ function open({active,board,cap,outside=0,project,limit=0,maxVisits=20000,maxScores=250,saveCopy}){
+  check(cash(cap)&&cash(outside)&&[0,1,2,3].includes(limit)&&typeof project==='function','Check snapshot')
+  const base=copy(active), by=new Map(base.map(p=>[p.id,p]))
+  check(new Set(base.map(key)).size===base.length,'Duplicate active athlete')
+  for(const p of base)check(cash(p.cost)&&cash(p.exit??0)&&role(p.split)&&mins(p.split)===p.m&&p.m<=40,'Invalid active row '+p.id)
+  const used=new Set(base.map(key)), excluded=[],pool=[]
+  for(const p of copy(board)){
+   const reason=used.has(key(p))?'duplicate':!p.board?'off board':p.eligible!==true?'eligibility':
+    p.available===false||!['likely','uncertain'].includes(p.availability)||p.status==='out'?'availability':
+    hard(p)||p.exit?'unresolved commitment':!cash(p.cost)?'missing quote':
+    !Array.isArray(p.spots)||!p.spots.length?'position':!Number.isFinite(p.impact)?'impact':p.missing
+   if(reason)excluded.push({id:p.id,reason})
+   else {used.add(key(p));pool.push(p)}
+  }
+  const get=id=>{check(by.has(id),'Unknown roster player');return by.get(id)}
+  let closed=false
+  const guard=()=>check(!closed,'Cancelled')
+  async function score(rows,fees,prior){
+   guard()
+   const total=outside+fees+sum(rows),minutes=rows.reduce((n,p)=>n+p.m,0)
+   const committed=outside+fees+sum(rows.filter(p=>!p.m))
+   let metrics=null
+   if(prior)metrics=copy(prior.metrics)
+   else if(minutes===200&&!rows.some(p=>p.m&&p.missing)){
+    const r=await project(copy(rows.filter(p=>p.m)),{total,committed})
+    guard()
+    if(Number.isFinite(r?.wab))metrics=copy(r)
+   }
+   return {rows:copy(rows),minutes,total,left:cap-total,committed,fees,metrics}
+  }
+  let snap
+  const baseline=()=>snap??=score(base,0)
+  async function run({prices={},moves=[],miss=[],target=[],upgrade=false,stress=null}={}){
+   guard()
+   const original=copy(await baseline())
+   for(const [id,c] of Object.entries(prices)){
+    const p=get(id)
+    check(cash(c)&&(!fixed(p)||p.cost===c),'Invalid or locked price')
+   }
+   const price=p=>{
+    const cost=prices[p.id]??(stress&&!fixed(p)&&!p.manual?p[stress]??p.cost:p.cost)
+    check(cash(cost)&&(!(stress==='high')||cost>=p.cost)&&(!(stress==='low')||cost<=p.cost),'Invalid price range')
+    return {...p,cost}
+   }
+   const before=base.map(price), candidates=pool.filter(p=>!miss.includes(p.id)).map(price)
+   for(const id of miss)check(by.has(id)||pool.some(p=>p.id===id),"Unknown departure")
+   const gone=new Set(miss.filter(id=>by.has(id)))
+   for(const id of gone)check(!hard(get(id))&&!target.includes(id),'Protected departure')
+   const initial=await score(before.filter(p=>!gone.has(p.id)),[...gone].reduce((s,id)=>s+(get(id).exit??0),0),gone.size?null:original)
+   if(!gone.size)initial.metrics=copy(original.metrics)
+   const result={original,initial,prices:copy(prices),gone:[...gone],solutions:[],visits:0,scores:0,excluded:copy(excluded)}
+   let rows=before.slice(),changes=[],fees=0
+   function swap(out,p,split){
+    const old=out?get(out):null
+    if(old)check(!hard(old)&&!target.includes(out)&&rows.some(x=>x.id===out),'Protected or duplicate removal')
+    check(p&&!rows.some(x=>x.id===p.id)&&role(split)&&fits(p,split)&&mins(split)>0&&mins(split)<=40,'Invalid acquisition')
+    const exit=old?.exit??0
+    const add={...p,m:mins(split),split:copy(split)}
+    if(old)rows[rows.findIndex(x=>x.id===out)]=add
+    else rows.push(add)
+    fees+=exit
+    changes.push({out,in:p.id,exit,net:(old?.cost??0)-exit-p.cost,split:copy(split)})
+   }
+   for(const m of moves){
+    const p=candidates.find(x=>x.id===m.id)
+    check(p&&(!fixed(p)||m.cost==null||m.cost===p.cost)&&cash(m.cost??p.cost),'Unavailable or invalid offer')
+    swap(m.out,{...p,cost:m.cost??p.cost},m.split??get(m.out).split)
+   }
+   check(rows.reduce((s,p)=>s+p.m,0)<=200,'Over 200 minutes')
+   const removed=changes.filter(x=>x.out).length
+   check(removed<=limit,'Increase replacement limit explicitly')
+   for(const id of gone)if(!get(id).m){rows=rows.filter(p=>p.id!==id);fees+=get(id).exit??0}
+   const pending=[...gone].filter(id=>get(id).m&&!changes.some(c=>c.out===id))
+   const flexible=rows.filter(p=>by.has(p.id)&&!hard(p)&&!gone.has(p.id)&&!target.includes(p.id)&&!(p.id in prices)&&p.m>0)
+   let stopped=false
+   async function search(left,start,forced){
+    if(stopped)return
+    if(++result.visits>maxVisits){stopped=true;return}
+    if(result.visits%128===0){await new Promise(r=>setTimeout(r,0));guard()}
+    if(!left){
+     if(sum(rows)+fees+outside>cap)return
+     if(result.scores>=maxScores){stopped=true;return}
+     result.scores++
+     const plan=changes.length?await score(rows,fees):copy(initial)
+     if(upgrade&&!(plan.metrics&&original.metrics&&plan.metrics.wab>original.metrics.wab))return
+     plan.changes=copy(changes)
+     plan.preferredLost=changes.filter(c=>by.get(c.out)?.preferred).length
+     result.solutions.push(plan)
+     return
+    }
+    for(let i=start;i<(forced.length?start+1:flexible.length);i++){
+     const o=forced.length?get(forced[0]):flexible[i]
+     if(!o.m)continue
+     for(const p of candidates){
+      if(stopped)return
+      if(!fits(p,o.split)||rows.some(r=>r.id===p.id))continue
+      if(!forced.length&&!upgrade&&p.cost+(o.exit??0)>=o.cost)continue
+      const prior=rows.slice(),priorFees=fees
+      swap(o.id,p,o.split)
+      await search(left-1,forced.length?start:i+1,forced.slice(1))
+      rows=prior;fees=priorFees;changes.pop()
+     }
+    }
+   }
+   for(let n=pending.length+(upgrade?1:0);n<=limit-removed&&!stopped&&!result.solutions.length;n++)await search(n,0,pending)
+   const rank=x=>x.metrics?.wab??-Infinity
+   result.solutions.sort((a,b)=>a.preferredLost-b.preferredLost||rank(b)-rank(a)||b.left-a.left)
+   result.solutions.length=Math.min(3,result.solutions.length)
+   result.best=result.solutions[0]??null
+   result.status=stopped?'truncated':!result.best?'infeasible':!result.best.metrics?'incomplete':'ok'
+   guard()
+   return result
+  }
+  async function salary(id,grid){
+   const p=get(id),steps=[]
+   check(grid.length<=32,'Too many salary points')
+   for(const salary of [...new Set([p.cost,...grid])].sort((a,b)=>a-b)){
+    const r=await run({prices:{[id]:salary}})
+    steps.push({...r,salary,optional:salary<p.cost&&r.initial.left>=0&&limit?await run({prices:{[id]:salary},upgrade:true}):null})
+   }
+   const ok=steps.filter(s=>s.status==='ok'&&s.best.metrics.wab>=0)
+   return {steps,highestTested:ok.at(-1)?.salary??null}
+  }
+  async function marginal(id,grid){
+   const without=await run({miss:[id]}),series=await salary(id,grid)
+   const valid=without.status==='ok'&&series.steps.every(s=>['ok','infeasible'].includes(s.status))
+   const adjusted=valid?series.steps.filter(s=>s.status==='ok'&&s.best.metrics.wab>=Math.max(0,without.best.metrics.wab)).at(-1)?.salary??null:null
+   return {...series,without,adjusted,room:adjusted===null?null:adjusted-get(id).cost}
+  }
+  async function packages(list){
+   check(list.length<=4,'Four packages maximum')
+   const results=[]
+   for(const {name,...args} of list)results.push({name,...await run(args)})
+   return results
+  }
+  async function uncertainty(miss=base.filter(p=>!hard(p)&&p.availability==='uncertain').map(p=>p.id)){
+   const results=[]
+   for(const args of [{},{stress:'low'},{stress:'high'},{miss},{miss,stress:'high'}])results.push({...args,...await run(args)})
+   return results
+  }
+  return {run,salary,marginal,packages,uncertainty,excluded:copy(excluded),close(){closed=true},
+   async save(plan,name){guard();check(plan?.metrics&&plan.left>=0&&name,'Invalid plan');return saveCopy(copy({...plan,cap,outside}),name)}}
+ }
+ return {open}
+})()
+if(typeof module!=='undefined')module.exports=KStateCurrent
