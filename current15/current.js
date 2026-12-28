@@ -10,17 +10,18 @@ const KStateCurrent = (() => {
  const role=s=>Array.isArray(s)&&s.every(([j,m])=>Number.isInteger(j)&&j>=1&&j<=5&&Number.isInteger(m)&&m>0)
  const mins=s=>s.reduce((n,x)=>n+x[1],0)
  const fits=(p,s)=>s.every(([j])=>p.spots.includes(j))
- function open({active,board,cap,outside=0,project,limit=0,maxVisits=20000,maxScores=250,saveCopy}){
+ function open({active,board,cap,outside=0,project,limit=0,flex=false,maxVisits=20000,maxScores=250,saveCopy}){
   check(cash(cap)&&cash(outside)&&[0,1,2,3].includes(limit)&&typeof project==='function','Check snapshot')
   const base=copy(active), by=new Map(base.map(p=>[p.id,p]))
   check(new Set(base.map(key)).size===base.length,'Duplicate active athlete')
   for(const p of base)check(cash(p.cost)&&cash(p.exit??0)&&role(p.split)&&mins(p.split)===p.m&&p.m<=40,'Invalid active row '+p.id)
   const used=new Set(base.map(key)), excluded=[],pool=[]
   for(const p of copy(board)){
-   const reason=used.has(key(p))?'duplicate':!p.board?'off board':p.eligible!==true?'eligibility':
+   const reason=typeof p.id!=='string'||!p.id?'missing id':used.has(key(p))?'duplicate':!p.board?'off board':p.eligible!==true?'eligibility':
     p.available===false||!['likely','uncertain'].includes(p.availability)||p.status==='out'?'availability':
-    hard(p)||p.exit?'unresolved commitment':!cash(p.cost)?'missing quote':
-    !Array.isArray(p.spots)||!p.spots.length?'position':!Number.isFinite(p.impact)?'impact':p.missing
+    hard(p)||p.exit?'unresolved commitment':!cash(p.cost)||(!p.cost&&!p.manual)?'missing quote':
+    ['high','low'].some(k=>p[k]!=null&&(!cash(p[k])||(k==='high'?p[k]<p.cost:p[k]>p.cost)))?'invalid price range':
+    !Array.isArray(p.spots)||!p.spots.length||!p.spots.every(j=>Number.isInteger(j)&&j>=1&&j<=5)?'position':!Number.isFinite(p.impact)?'impact':p.missing
    if(reason)excluded.push({id:p.id,reason})
    else {used.add(key(p));pool.push(p)}
   }
@@ -60,7 +61,7 @@ const KStateCurrent = (() => {
    for(const id of gone)check(!hard(get(id))&&!target.includes(id),'Protected departure')
    const initial=await score(before.filter(p=>!gone.has(p.id)),[...gone].reduce((s,id)=>s+(get(id).exit??0),0),gone.size?null:original)
    if(!gone.size)initial.metrics=copy(original.metrics)
-   const result={original,initial,prices:copy(prices),gone:[...gone],solutions:[],visits:0,scores:0,excluded:copy(excluded)}
+   const result={candidateCount:candidates.length,original,initial,prices:copy(prices),gone:[...gone],solutions:[],visits:0,scores:0,excluded:copy(excluded)}
    let rows=before.slice(),changes=[],fees=0
    function swap(out,p,split){
     const old=out?get(out):null
@@ -85,6 +86,22 @@ const KStateCurrent = (() => {
    const pending=[...gone].filter(id=>get(id).m&&!changes.some(c=>c.out===id))
    const flexible=rows.filter(p=>by.has(p.id)&&!hard(p)&&!gone.has(p.id)&&!target.includes(p.id)&&!(p.id in prices)&&p.m>0)
    let stopped=false
+   // One retained player may cover the opening from a verified secondary position.
+   function* roles(o,p){
+    if(fits(p,o.split)){yield {split:o.split};return}
+    if(!flex||o.split.length!==1)return
+    const [vacancy,m]=o.split[0]
+    for(const q of rows){
+     if(q===o||!by.has(q.id)||q.split.length!==1||q.m<m||hard(q)||q.roleLocked||
+        !q.spots?.includes(vacancy)||target.includes(q.id)||q.id in prices||
+        gone.has(q.id)||changes.some(c=>c.shift?.id===q.id))continue
+     const from=q.split[0][0]
+     if(!p.spots.includes(from))continue
+     const after=[[vacancy,m]]
+     if(q.m>m)after.push([from,q.m-m])
+     yield {split:[[from,m]],shift:{id:q.id,before:q.split,after}}
+    }
+   }
    async function search(left,start,forced){
     if(stopped)return
     if(++result.visits>maxVisits){stopped=true;return}
@@ -96,27 +113,34 @@ const KStateCurrent = (() => {
      const plan=changes.length?await score(rows,fees):copy(initial)
      if(upgrade&&!(plan.metrics&&original.metrics&&plan.metrics.wab>original.metrics.wab))return
      plan.changes=copy(changes)
+     plan.shifted=changes.filter(c=>c.shift).length
      plan.preferredLost=changes.filter(c=>by.get(c.out)?.preferred).length
      result.solutions.push(plan)
      return
     }
     for(let i=start;i<(forced.length?start+1:flexible.length);i++){
      const o=forced.length?get(forced[0]):flexible[i]
-     if(!o.m)continue
+     if(!o.m||changes.some(c=>c.shift?.id===o.id))continue
      for(const p of candidates){
       if(stopped)return
-      if(!fits(p,o.split)||rows.some(r=>r.id===p.id))continue
+      if(rows.some(r=>r.id===p.id))continue
       if(!forced.length&&!upgrade&&p.cost+(o.exit??0)>=o.cost)continue
+      for(const {split,shift} of roles(o,p)){
       const prior=rows.slice(),priorFees=fees
-      swap(o.id,p,o.split)
+      swap(o.id,p,split)
+      if(shift){
+       rows=rows.map(q=>q.id===shift.id?{...q,split:shift.after}:q)
+       changes.at(-1).shift=shift
+      }
       await search(left-1,forced.length?start:i+1,forced.slice(1))
-      rows=prior;fees=priorFees;changes.pop()
+      rows=prior;fees=priorFees;changes.pop();if(stopped)return
+      }
      }
     }
    }
    for(let n=pending.length+(upgrade?1:0);n<=limit-removed&&!stopped&&!result.solutions.length;n++)await search(n,0,pending)
    const rank=x=>x.metrics?.wab??-Infinity
-   result.solutions.sort((a,b)=>a.preferredLost-b.preferredLost||rank(b)-rank(a)||b.left-a.left)
+   result.solutions.sort((a,b)=>a.preferredLost-b.preferredLost||a.shifted-b.shifted||rank(b)-rank(a)||b.left-a.left)
    result.solutions.length=Math.min(3,result.solutions.length)
    result.best=result.solutions[0]??null
    result.status=stopped?'truncated':!result.best?'infeasible':!result.best.metrics?'incomplete':'ok'
@@ -150,7 +174,14 @@ const KStateCurrent = (() => {
    for(const args of [{},{stress:'low'},{stress:'high'},{miss},{miss,stress:'high'}])results.push({...args,...await run(args)})
    return results
   }
-  return {run,salary,marginal,packages,uncertainty,excluded:copy(excluded),close(){closed=true},
+  function fullInputs(){
+   guard()
+   const rotation=base.filter(p=>p.m)
+   for(const p of rotation)check(p.eligible===true&&Number.isFinite(p.impact)&&p.spots?.length&&!p.missing,'Check active optimizer data '+p.id)
+   const rows=[...rotation,...pool].map(p=>fixed(p)?{...p,manual:true}:p)
+   return copy({rows,outside:outside+sum(base.filter(p=>!p.m)),cap})
+  }
+  return {fullInputs,screened:()=>copy(pool),run,salary,marginal,packages,uncertainty,excluded:copy(excluded),close(){closed=true},
    async save(plan,name){guard();check(plan?.metrics&&plan.left>=0&&name,'Invalid plan');return saveCopy(copy({...plan,cap,outside}),name)}}
  }
  return {open}
