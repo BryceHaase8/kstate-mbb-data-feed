@@ -1,0 +1,2 @@
+# Package files
+New runtime marginal.js. Unchanged dependencies current.js and negotiation.js. New test.cjs, fixture.js, benchmark.cjs, sample.json and benchmark.json. New START-HERE.md, CONTRACT.md, UI.md, QA.md and CHANGES.md. Unchanged WEBSITE_CHECKPOINT.md from 59821957d7d6f975a98780fd3fa3a2a8c144ac47. SHA256SUMS covers every other package file. Repository changes add this directory under current18 and handoff/marginal-1.8.zip and update PROJECT_STATUS.md. No website files changed.

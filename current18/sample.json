@@ -1,0 +1,143 @@
+{
+  "overview": {
+    "id": "a0",
+    "planned": 900000,
+    "surplus": null,
+    "split": [
+      [
+        1,
+        30
+      ]
+    ],
+    "m": 30,
+    "counts": {
+      "compatible": 8,
+      "priced": 8,
+      "unresolved": 0,
+      "submitted": 9,
+      "screened": 9,
+      "usable": 9,
+      "candidates": 8,
+      "plans": 8,
+      "affordable": 6,
+      "affordablePlayers": 6,
+      "unaffordable": 2,
+      "verified": 6,
+      "verifiedPlayers": 6,
+      "pending": 0,
+      "missing": 0,
+      "cheaper": 5,
+      "better": 4,
+      "betterCheaper": 4,
+      "worseCostlier": 0
+    },
+    "status": "complete",
+    "medianDelta": 0.3999999999999999,
+    "best": "[\"fixture\",\"direct\",[[\"a0\",\"x4\"]],null]",
+    "bestDelta": 1.2,
+    "bestSavings": 80000,
+    "maxSavings": 480000,
+    "maxSavingsId": "[\"fixture\",\"direct\",[[\"a0\",\"x0\"]],null]"
+  },
+  "distributions": {
+    "acquisition": {
+      "n": 6,
+      "min": 400000,
+      "q1": 637500,
+      "median": 760000,
+      "q3": 792500,
+      "max": 880000,
+      "mean": 700000
+    },
+    "net": {
+      "n": 6,
+      "min": -480000,
+      "q1": -242500,
+      "median": -120000,
+      "q3": -87500,
+      "max": 0,
+      "mean": -180000
+    },
+    "delta": {
+      "n": 6,
+      "min": -1,
+      "q1": 0.07499999999999996,
+      "median": 0.3999999999999999,
+      "q3": 0.875,
+      "max": 1.2,
+      "mean": 0.3333333333333333
+    },
+    "wab": {
+      "n": 6,
+      "min": -3.91,
+      "q1": -2.835,
+      "median": -2.5100000000000002,
+      "q3": -2.035,
+      "max": -1.7100000000000002,
+      "mean": -2.5766666666666667
+    },
+    "odds": {
+      "n": 6,
+      "min": 0.25,
+      "q1": 0.25,
+      "median": 0.25,
+      "q3": 0.25,
+      "max": 0.25,
+      "mean": 0.25
+    },
+    "adjEM": {
+      "n": 6,
+      "min": 2.1799999999999997,
+      "q1": 4.33,
+      "median": 4.9799999999999995,
+      "q3": 5.93,
+      "max": 6.58,
+      "mean": 4.846666666666667
+    },
+    "adjO": {
+      "n": 6,
+      "min": 106.09,
+      "q1": 107.165,
+      "median": 107.49000000000001,
+      "q3": 107.965,
+      "max": 108.29,
+      "mean": 107.42333333333333
+    },
+    "adjD": {
+      "n": 6,
+      "min": 101.71,
+      "q1": 102.035,
+      "median": 102.50999999999999,
+      "q3": 102.835,
+      "max": 103.91,
+      "mean": 102.57666666666665
+    },
+    "possession": {
+      "n": 0,
+      "min": null,
+      "q1": null,
+      "median": null,
+      "q3": null,
+      "max": null,
+      "mean": null
+    },
+    "wins": {
+      "n": 0,
+      "min": null,
+      "q1": null,
+      "median": null,
+      "q3": null,
+      "max": null,
+      "mean": null
+    },
+    "rank": {
+      "n": 6,
+      "min": 90,
+      "q1": 90,
+      "median": 90,
+      "q3": 90,
+      "max": 90,
+      "mean": 90
+    }
+  }
+}

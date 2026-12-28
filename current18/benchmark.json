@@ -1,0 +1,31 @@
+{
+  "screenMs": 87.70000000298023,
+  "firstMs": 88.80000001192093,
+  "selectedMs": 101.40000000596046,
+  "directMs": 253.6000000089407,
+  "flexMs": 288.79999999701977,
+  "totalMs": 604.7000000029802,
+  "direct": {
+    "plans": 1248,
+    "affordable": 768,
+    "verified": 768,
+    "pending": 0,
+    "missing": 0
+  },
+  "flexible": {
+    "plans": 2496,
+    "affordable": 1536,
+    "verified": 1536,
+    "pending": 0,
+    "missing": 0
+  },
+  "counts": {
+    "calls": 769,
+    "hits": 0
+  },
+  "before": {
+    "calls": 2305,
+    "hits": 0
+  },
+  "repeatCalls": 0
+}
