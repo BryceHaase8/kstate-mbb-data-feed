@@ -65,7 +65,7 @@ const KStateCurrent = (() => {
    let rows=before.slice(),changes=[],fees=0
    function swap(out,p,split){
     const old=out?get(out):null
-    if(old)check(!hard(old)&&!target.includes(out)&&rows.some(x=>x.id===out),'Protected or duplicate removal')
+    if(old)check(!hard(old)&&!old.roleLocked&&!target.includes(out)&&rows.some(x=>x.id===out),'Protected or duplicate removal')
     check(p&&!rows.some(x=>x.id===p.id)&&role(split)&&fits(p,split)&&mins(split)>0&&mins(split)<=40,'Invalid acquisition')
     const exit=old?.exit??0
     const add={...p,m:mins(split),split:copy(split)}
@@ -84,7 +84,7 @@ const KStateCurrent = (() => {
    check(removed<=limit,'Increase replacement limit explicitly')
    for(const id of gone)if(!get(id).m){rows=rows.filter(p=>p.id!==id);fees+=get(id).exit??0}
    const pending=[...gone].filter(id=>get(id).m&&!changes.some(c=>c.out===id))
-   const flexible=rows.filter(p=>by.has(p.id)&&!hard(p)&&!gone.has(p.id)&&!target.includes(p.id)&&!(p.id in prices)&&p.m>0)
+   const flexible=rows.filter(p=>by.has(p.id)&&!hard(p)&&!p.roleLocked&&!gone.has(p.id)&&!target.includes(p.id)&&!(p.id in prices)&&p.m>0)
    let stopped=false
    // One retained player may cover the opening from a verified secondary position.
    function* roles(o,p){
@@ -175,7 +175,7 @@ const KStateCurrent = (() => {
    return results
   }
   // Evaluate explicit follow-on plans without invoking the rebuild search.
-  async function opportunity(id,offer,plans,{reserve=0,entry=null}={}){
+  async function opportunity(id,offer,plans,{reserve=0,entry=null,onProgress}={}){
    guard()
    const boardBy=new Map(pool.map(p=>[p.id,p]))
    const subject=entry?boardBy.get(id):get(id)
@@ -228,12 +228,70 @@ const KStateCurrent = (() => {
    entry=copy(entry)
    const main=await evaluate({name:'Offer alone'}),options=[]
    for(const plan of snapshot){
+    if(options.length%32===0){
+     onProgress?.(options.length,snapshot.length)
+     await new Promise(r=>setTimeout(r,0))
+    }
     guard()
     try{options.push(await evaluate(plan))}
     catch(e){guard();options.push({name:plan.name,status:'unverified',reason:e.message})}
    }
    guard()
+   onProgress?.(snapshot.length,snapshot.length)
+   guard()
    return {id,planned,offer,delta,reserve,activeLeft,main,options}
+  }
+  async function scan(id,offer,{entry=null,reserve=0,prices={},moves=[],openings=[],replaceable=null,onProgress}={}){
+   guard()
+   const fixedPlan=copy({prices,moves})
+   const reserved=new Set([id,entry?.out,...Object.keys(prices),...moves.flatMap(m=>[m.out,m.id])])
+   const slots=openings.map(split=>{check(role(split)&&mins(split)>0&&mins(split)<=40,'Invalid vacancy');return {split:copy(split)}})
+   if(limit>moves.filter(m=>m.out).length+Number(!!entry?.out)){
+    for(const p of base)if(!reserved.has(p.id)&&!hard(p)&&!p.roleLocked&&p.m&&
+      (replaceable?replaceable.includes(p.id):!p.preferred))slots.push({out:p.id})
+   }
+   const plans=[{...fixedPlan,name:'Protected plan'}],index=[]
+   for(const p of pool){
+    if(reserved.has(p.id))continue
+    for(const slot of slots){
+     if(!fits(p,slot.split??get(slot.out).split))continue
+     index.push(p.id)
+     plans.push({name:p.id,prices,moves:[...moves,{...slot,id:p.id}]})
+    }
+   }
+   const r=await opportunity(id,offer,plans,{entry,reserve,onProgress})
+   const [reference,...trials]=r.options
+   check(reference.status!=='unverified',reference.reason)
+   const groups=new Map(),invalid=[]
+   trials.forEach((t,i)=>{
+    if(t.status==='unverified'){invalid.push({id:index[i],reason:t.reason});return}
+    if(!groups.has(index[i]))groups.set(index[i],[])
+    groups.get(index[i]).push(t)
+   })
+   const best=(list,side)=>list.filter(t=>t[side]>=0&&t.metrics).sort((a,b)=>b.metrics.wab-a.metrics.wab||b[side]-a[side])[0]??null
+   const results=[]
+   for(const [candidate,paths] of groups){
+    const before=paths.some(t=>t.before>=0),after=paths.some(t=>t.after>=0)
+    const status=before?(after?'kept':'lost'):(after?'opened':'already short')
+    results.push({id:candidate,status,needed:Math.min(...paths.map(t=>t.needed)),bestBefore:best(paths,'before'),bestAfter:best(paths,'after'),paths})
+   }
+   const valid=[reference,...trials.filter(t=>t.status!=='unverified')]
+   const summarize=side=>{
+    const top=best(valid,side),unknown=valid.some(t=>t[side]>=0&&!t.metrics)
+    return {top,unknown,zeroWab:top?.metrics.wab>=0?true:unknown||!top?null:false}
+   }
+   const before=summarize('before'),after=summarize('after')
+   const delta={}
+   if(!before.unknown&&!after.unknown)for(const k of ['wab','wins','rank','adjem','ncaaOdds']){
+    const a=before.top?.metrics[k],b=after.top?.metrics[k]
+    if(Number.isFinite(a)&&Number.isFinite(b))delta[k]=b-a
+   }
+   const needs=(reference.metrics?.construction??[]).filter(x=>x.minutes<40).map(({label,minutes})=>{
+    const options=side=>results.filter(q=>q.paths.some(t=>t[side]>=0&&
+     t.metrics?.construction?.some(c=>c.label===label&&c.minutes>minutes))).map(q=>q.id)
+    return {label,minutes,before:options('before'),after:options('after')}
+   })
+   return {reference,before,after,delta,needs,results,invalid,excluded:copy(excluded),slots:slots.length,deltaCost:r.delta}
   }
   function fullInputs(){
    guard()
@@ -242,7 +300,7 @@ const KStateCurrent = (() => {
    const rows=[...rotation,...pool].map(p=>fixed(p)?{...p,manual:true}:p)
    return copy({rows,outside:outside+sum(base.filter(p=>!p.m)),cap})
   }
-  return {opportunity,fullInputs,screened:()=>copy(pool),run,salary,marginal,packages,uncertainty,excluded:copy(excluded),close(){closed=true},
+  return {scan,opportunity,fullInputs,screened:()=>copy(pool),run,salary,marginal,packages,uncertainty,excluded:copy(excluded),close(){closed=true},
    async save(plan,name){guard();check(plan?.metrics&&plan.left>=0&&name,'Invalid plan');return saveCopy(copy({...plan,cap,outside}),name)}}
  }
  return {open}
