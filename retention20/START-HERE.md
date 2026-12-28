@@ -1,0 +1,4 @@
+# Retention Strategy V2.0 • second pass
+Read WEBSITE_CHECKPOINT.md. Preserve the verified Offer Simplified parent or the newest approved successor, including ongoing Offer edits and any tournament changes. This is a development package only. In Retention Strategy use the three new files strategy/core.js, strategy/core-worker.js and strategy/core-solver.js. Load core.js as a classic script after the existing decisions.js. Keep all other modules, feeds, projection models and navigation intact. The other strategy/ files are existing references and test dependencies. Never overwrite a newer site with this archive.
+
+See CONTRACT.md for data and lifecycle, UI.md for the three sections, QA.md and benchmark.json for tests and limits. Run sha256sum -c SHA256SUMS, node test.cjs, node edge.cjs, node retry.cjs and node benchmark.cjs using playwright-core and /usr/bin/chromium. Benchmark timing varies. No deployment.

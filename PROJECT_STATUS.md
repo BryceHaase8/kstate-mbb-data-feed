@@ -1,3 +1,5 @@
+2026-12-28 · retention-decisions-v20 from 6d6994a7 · handoff/retention-2.0.zip. Chromium, small exhaustive comparison and synthetic scale checks in retention20/QA.md. Website parity and live timing remain unverified. Next task is Retention V2 integration on the latest Offer Simplified successor.
+
 ## 2026-12-28 — Round two: Offer Comparison simplified
 Latest website baseline: `Portal_V8_Roster_Strategy_1_9_Offer_Simplified.zip` (SHA-256 `db921cec4da85ca521492d9212123d39aa341dc5a09e8fd7a7505eea5ed8ef2a`). Three decision-focused sections, direct A/B deltas, hidden legacy, removed visible opportunity cost and routine diagnostics. Focused host Chromium twice, six model tests, feed/recommendations/UI/ancestry passed. Broader browser rerun timed out; full historical suite not rerun. No deployment or math changes. Next: Retention V2.0 Codex package; simplify all remaining strategy pages. See handoff/WEBSITE_CHECKPOINT.md.
 
