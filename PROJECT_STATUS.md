@@ -1,3 +1,6 @@
+## 2026-12-28 — Round two: Offer Comparison
+Latest development baseline: `Portal_V8_Roster_Strategy_1_9_Offer_Round2.zip` (SHA-256 `6a73a1f6fca1efd46f8ff939e95fb4a3ec36b44630da57b5f97afe2d9497b99a`). Offer UI polish and approved strategy navigation order integrated. All 106 inherited Node checks, syntax, integrity and targeted Chromium passed; last CSS adjustment pending browser rerun. No deployment or model changes. Next: Retention Strategy review on existing TEST; consolidate round-two fixes. See handoff/WEBSITE_CHECKPOINT.md.
+
 ## 2026-12-28 — Market Uncertainty V1.9 website integration complete
 
 Round-one baseline: Portal_V8_Roster_Strategy_1_9_Risk_Explorer.zip, SHA-256 a09d214411e1f059cf9e928fd1759f4c0c8ec0249ee6d8e216ad2f4393e7ebd0. All six individual strategy upgrades integrated. Pinned risk engine exact; previous model engines and feeds unchanged. Actual host and cross-tab Chromium tests passed; 106 Node entrypoints completed, final risk/ancestry/syntax checks and archive integrity passed. 668 parent files unchanged. Full historical browser, hosted native persistence and live large-Board validation outstanding. See handoff/WEBSITE_CHECKPOINT.md and embedded QA report. Next milestone: consolidated six-tool regression, then one TEST deployment only after approval. No deployment performed.
