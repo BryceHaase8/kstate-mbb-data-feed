@@ -1,7 +1,14 @@
 # Website integration checkpoint — 2026-12-28
 
 ## Current baseline
-Use **Portal_V8_Roster_Strategy_1_5_3_Recommendations_Workspace.zip** (SHA-256 `7752be39d27c75940d006373e22a2ea4c70025c9b2c415389abd30ea25ab1938`). Latest locally verified TEST candidate; live deployment not independently verified. Supersedes the Feed Resilience build (parent SHA-256 `3cb513357e74c3a3c7a9915110ccba3933adbd2951ebbb04f0b8887f17ae1290`). Do not revert to older archives. Model handoff unchanged at dfd27a1af761caad921a9e9376ae6a3c39352b92/handoff/roster-decisions-1.5.3.zip. Website ZIP is delivered in the project, not stored publicly.
+Use **Portal_V8_Roster_Strategy_1_6_Negotiation.zip** (SHA-256 `92c1f4b8810d251d85635be26694a4de6c789ad2fc8a35cb537378e9b2ce60a7`). Latest locally validated TEST candidate, not deployed or live verified. Parent: Recommendations Workspace (`7752be39d27c75940d006373e22a2ea4c70025c9b2c415389abd30ea25ab1938`). Pinned handoff: eada765caf964e8628871f5a3969e94a8db38b12/handoff/negotiation-1.6.zip. Exact new executable blobs verified; existing V1.5.3 dependencies unchanged. Website ZIP is delivered in the project, not stored publicly.
+
+## V1.6 negotiation protections
+- Use one range session and raw sidebar/one-dollar parity before showing projections. Keep salary-only basketball outputs identical; preserve locks, salaries, role splits, commitments, paid bench, authorized openings and replacement limits. Cancel stale sessions. Maintain selected offer and optional reinvestment; distinguish provisional verified paths from missing/infeasible. Only validated funded nonprovisional results can be saved as independent scenarios.
+- Keep linked charts, reference markers, transaction alternatives, before/after metrics and opportunity cost. WAB two-decimal display only; rankings use unrounded values. Full optimization remains legacy; other five strategy engines unchanged.
+- Tournament experimental estimate uses original paired draws and independent monotonic configuration refresh/fallback. Headline odds and salary rankings must not use experimental output.
+- Validation: 101 Node entrypoints and JS syntax checks passed; actual host Chromium controlled fixture for negotiation, tournament, saved-copy parity, other five strategy tabs and Recommendations Workspace passed without page errors. 643 parent files unchanged, 8 reviewed edits, 6 additions. Synthetic 624-player engine test completed, but no live large-Board browser timing or full historical browser suite completed. See qa/NEGOTIATION16_20261228.md and the new manifest.
+- Exact next step: live TEST review of actual Rechsteiner salary scenario and experimental odds, followed by Offer Comparison review. No production deployment.
 
 ## Roster Recommendations workspace protections
 - Independent openings may total less than remaining minutes. All configured roles have their own paginated candidate results. Removing or signing one opening preserves the others; remaining searches refresh when valid. Undo restores roster, commitments and openings. Opening state is session-local, not shared scenario metadata.
