@@ -1,3 +1,16 @@
+# Round-two decision-focused integration — 2026-12-28
+
+## Current baseline
+**Portal_V8_Roster_Strategy_1_9_Offer_Simplified.zip** (SHA-256 `db921cec4da85ca521492d9212123d39aa341dc5a09e8fd7a7505eea5ed8ef2a`), parent Offer Round2 below. Not deployed. Approved order unchanged.
+
+## Design standard and Offer Comparison completion
+- Decision-only UI: understandable, usable, useful, accurate. Three primary sections (Build Offers, Compare Outcomes, Roster Construction). Remove visible Offer opportunity cost, routine missing-player diagnostic list, redundant summary cards, direct-player comparison; hide legacy two-price UI while retaining its code. Keep compact optional controls for permissions, roles and exit costs, material warnings, profile access, skills and full rosters on demand and independent saves.
+- Compare selected packages directly: B minus A for two, relative to A for three/four, mark current roster only when exactly matched. Invalid/provisional/unfunded statuses remain explicit. No model/feed/staff data changes. No automatic extra moves by default. Exact protected roles/financial obligations retained.
+- Focused actual-host Offer browser fixture passed twice, including final layout, nonbaseline A/B delta, $11M and 200-minute save isolation, invalid/unfunded offers, three widths. All six targeted engine tests, feed resilience, Recommendations Workspace, roster UI, JS syntax and full checksum ancestry passed. 675 parent files unchanged, eight reviewed edits, two additions. Broader cross-tab rerun timed out during salary; full historical browser and native live persistence remain unverified. Historical legacy tests adapted to reveal hidden UI only in fixture; not rerun. Embedded qa/OFFER_DECISION_20261228.md and qa/baseline-20261228-offer-decision-sha256.json.
+- Retention review: 6/466 evaluated, price-prioritized sample and unmatched player comparisons unsuitable for decisions. Codex prompt for V2.0: improve retention-count search and coverage, automatic analysis, matched same-count retention comparisons, preferred core, four representative strategies; UI reduced to Retention Board, Recommended Retention Strategies, Individual Retention Priorities. No retention model/UI change yet. Next: integrate pinned Codex V2.0 package, then review remaining four tools. One consolidated TEST upload after all round-two milestones and regression gate.
+
+---
+
 # Round-two website integration checkpoint — 2026-12-28
 
 ## Current baseline
