@@ -1,0 +1,112 @@
+{
+  "financialMs": 2.4000000059604645,
+  "firstMs": 80.79999999701977,
+  "salaryCalls": {
+    "calls": 2,
+    "hits": 3
+  },
+  "individualMs": 115.70000000298023,
+  "individualCoverage": [
+    {
+      "visits": 125,
+      "unique": 125,
+      "funded": 93,
+      "verified": 93,
+      "missing": 0,
+      "gaps": false,
+      "exhausted": true
+    },
+    {
+      "visits": 125,
+      "unique": 125,
+      "funded": 93,
+      "verified": 93,
+      "missing": 0,
+      "gaps": false,
+      "exhausted": true
+    },
+    {
+      "visits": 125,
+      "unique": 125,
+      "funded": 92,
+      "verified": 92,
+      "missing": 0,
+      "gaps": false,
+      "exhausted": true
+    }
+  ],
+  "multipleMs": 48.80000001192093,
+  "cancelled": "cancelled",
+  "resumed": {
+    "visits": 101,
+    "unique": 101,
+    "funded": 101,
+    "verified": 101,
+    "missing": 0,
+    "gaps": false,
+    "exhausted": false
+  },
+  "policies": [
+    {
+      "limit": 0,
+      "ms": 25.099999994039536,
+      "maxExtra": 0,
+      "coverage": {
+        "visits": 120,
+        "unique": 120,
+        "funded": 120,
+        "verified": 120,
+        "missing": 0,
+        "gaps": false,
+        "exhausted": false
+      }
+    },
+    {
+      "limit": 1,
+      "ms": 27.600000008940697,
+      "maxExtra": 1,
+      "coverage": {
+        "visits": 121,
+        "unique": 120,
+        "funded": 120,
+        "verified": 120,
+        "missing": 0,
+        "gaps": false,
+        "exhausted": false
+      }
+    },
+    {
+      "limit": 2,
+      "ms": 24.69999998807907,
+      "maxExtra": 2,
+      "coverage": {
+        "visits": 121,
+        "unique": 120,
+        "funded": 120,
+        "verified": 120,
+        "missing": 0,
+        "gaps": false,
+        "exhausted": false
+      }
+    },
+    {
+      "limit": 3,
+      "ms": 23,
+      "maxExtra": 3,
+      "coverage": {
+        "visits": 121,
+        "unique": 120,
+        "funded": 120,
+        "verified": 120,
+        "missing": 0,
+        "gaps": false,
+        "exhausted": false
+      }
+    }
+  ],
+  "counts": {
+    "calls": 600,
+    "hits": 264
+  },
+  "totalMs": 359.8999999910593
+}

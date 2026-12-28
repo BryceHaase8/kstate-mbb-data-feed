@@ -1,0 +1,30 @@
+{
+  "legacy": [
+    11000000,
+    11000000,
+    11000000,
+    11000000,
+    11000000
+  ],
+  "priceChange": 800000,
+  "shortfall": 800000,
+  "individual": {
+    "visits": 7,
+    "unique": 7,
+    "funded": 6,
+    "verified": 6,
+    "missing": 0,
+    "gaps": false,
+    "exhausted": true
+  },
+  "shared": "infeasible within permitted pool",
+  "heatmap": {
+    "n": 2,
+    "min": -1,
+    "q1": -0.65,
+    "median": -0.30000000000000004,
+    "q3": 0.04999999999999982,
+    "max": 0.3999999999999999,
+    "mean": -0.30000000000000004
+  }
+}
