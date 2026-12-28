@@ -1,3 +1,15 @@
+# Round-two website integration checkpoint — 2026-12-28
+
+## Current baseline
+Use **Portal_V8_Roster_Strategy_1_9_Offer_Round2.zip** (SHA-256 `6a73a1f6fca1efd46f8ff939e95fb4a3ec36b44630da57b5f97afe2d9497b99a`). Parent is the exact V1.9 Risk Explorer archive below. No deployment. Round two approved order: Offer Comparison, Retention Strategy, Marginal Roster Value, Salary Sensitivity, Market Scarcity, Market Uncertainty. Roster Analysis default unchanged.
+
+## Offer Comparison round-two protections
+- Integrated searchable player selector with keyboard support, aligned compact cards and financial footers, shortened player headers with headshots, compact comparison tables, two-column changes vs active roster, direction arrows for ranks, raw-value tooltips and two-decimal basketball outputs. Construction grade colors and coverage bars; direct player comparison using existing data and one expandable side-by-side full roster. No new calculations or shared delta behavior changes. Legacy two-price comparison retained as advanced pending feature parity.
+- Targeted actual-host Offer Chromium passed twice (search, profiles, direct player and full roster panels, exact funded swap, saved copy, opportunity scans, invalid packages, minute edits, widths). Final CSS-only alignment adjustment followed browser pass. All 106 Node entrypoints and JS syntax gate passed; archive integrity and checksum chain passed (675 parent files unchanged, six reviewed edits, two additions). Embedded qa/OFFER_ROUND2_20261228.md and qa/baseline-20261228-offer-round2-sha256.json. Full historical browser suite not completed, live native persistence and legacy parity still pending. No model/feed/staff data changes.
+- Next: review Retention Strategy on current TEST, then Marginal Roster Value, Salary Sensitivity, Market Scarcity, Market Uncertainty. Consolidate all round-two changes before next TEST upload.
+
+---
+
 # Website integration checkpoint — 2026-12-28
 
 ## Current baseline
