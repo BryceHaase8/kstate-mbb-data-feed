@@ -1,3 +1,6 @@
+## 2026-12-29 — Round two: all six strategy tools simplified
+Latest website baseline: Portal_V8_Roster_Strategy_2_4_Risk_Simplified.zip (SHA-256 436a7e3f08892e260fc7a182354b1023b4aff79f2acc55c4c125771404a4acfb). Three-section Market Uncertainty, deferred market, no projection on entry or slider, explicit joint contingency search. 110 Node entries and integrity passed, 624/11-candidate actual-host browser fixtures passed, 698 prior files unchanged. Next: consolidated regression gate and single approved TEST upload; live and historical browser validation outstanding. See handoff/WEBSITE_CHECKPOINT.md. No deployment.
+
 ## 2026-12-29 — Round two: Market Scarcity V2.3 simplified
 Latest website baseline: Portal_V8_Roster_Strategy_2_3_Scarcity_Simplified.zip (SHA-256 dacf1d71dfe854bb6ee3ca7f0752547818452a7072725e454eb747f5a28f9df0). Two-section descriptive market, matched quality counts and prices, independent price cap, Board/national and position/archetype views. 109 Node checks, syntax, integrity, 624/12-candidate actual-host browser fixtures passed. 692 prior files unchanged. No model/feed/staff edits or deployment. Live and historical browser testing outstanding. See handoff/WEBSITE_CHECKPOINT.md. Next Market Uncertainty.
 
