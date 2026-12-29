@@ -1,3 +1,6 @@
+## 2026-12-29 — V3.0 final TEST readiness
+Exact V3.0 archive unchanged. 112 Node checks, syntax, integrity, nine focused actual-host Chromium workflows plus large-Board retention stop/resume passed. Historical navigation assertion reproduced on V2.7 parent; full historical, live staff and hosted persistence outstanding. Controlled TEST upload recommended, not production. See handoff/WEBSITE_CHECKPOINT.md.
+
 ## 2026-12-29 — V3.0 recruiting uncertainty host integration
 Latest candidate: Portal_V8_Roster_Strategy_3_0_Recruiting_Uncertainty.zip (SHA-256 dc0b0ab5447c3626594b70f814266b439dd96c99cc2f7672da41bf9db82a0a40). Exact Codex modules, 112 Node entries including final ancestry, five focused browser fixtures, syntax/ZIP integrity passed; historical and final minor browser checks outstanding, no live staff outcomes verified. See handoff/WEBSITE_CHECKPOINT.md. Controlled TEST only, preserve V2.7 rollback; no deployment.
 
