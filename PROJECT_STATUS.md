@@ -1,3 +1,6 @@
+## 2026-12-29 — V3.2 Roster Upgrades coach polish
+Latest candidate Portal_V8_Roster_Strategy_3_2_Roster_Upgrades.zip SHA-256 2ba1f477dd76dccc6fe9d1352c3e6536d5f5c36bf9c5f857b2e439630b1bca21. 114 Node entries, focused marginal and six-tab navigation passed. Next Salary Sensitivity; no deployment. See handoff/WEBSITE_CHECKPOINT.md.
+
 ## 2026-12-29 — V3.1.1 coach-facing Retention polish
 Latest candidate Portal_V8_Roster_Strategy_3_1_1_Retention_Coach_Polish.zip (SHA-256 178d18aee90d97699598bed9f55595ed382da56a93e8ebe2106b30e78bd2a616). Presentation only; 113 Node checks, focused retention and all-six navigation browser tests, integrity passed. Next Marginal Roster Value; no deployment. See handoff/WEBSITE_CHECKPOINT.md.
 
