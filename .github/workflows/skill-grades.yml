@@ -1,6 +1,12 @@
 name: Refresh DI skill grades
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/skill-grades.yml'
+      - '.github/workflows/possession-battle.yml'
+      - 'scripts/skill_refresh_gate.py'
+      - 'tests/test_skill_refresh_gate.py'
   schedule:
     - cron: '43 15,21 * * *'
 permissions:
@@ -9,7 +15,22 @@ concurrency:
   group: publish-di-grades
   cancel-in-progress: false
 jobs:
+  test_gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            tests
+      - name: Verify holiday gate
+        run: python3 -m unittest discover -s tests -p 'test_skill_refresh_gate.py'
   calculate:
+    needs: test_gate
+    if: github.event_name != 'pull_request'
+    outputs:
+      ready: ${{ steps.compute.outputs.ready }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -18,6 +39,12 @@ jobs:
           ref: 8aacd12652c21434b9a75ba87bea5bcd306f5ae8
           sparse-checkout: research_qa/skill_grades
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: automation
+          sparse-checkout: scripts
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -25,6 +52,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Compute only from matched snapshots
+        id: compute
         env:
           OPPORTUNITY_MODE: ${{ github.ref == 'refs/heads/main' && 'publish' || 'verify' }}
         shell: bash
@@ -43,15 +71,23 @@ jobs:
           git -C syn fetch -q --depth=1 origin cd146cfaa274c3e3bba2c4c3067eae1fa1b21dff d38a5bdf82c9f00fb18b07d4f9dc1ed2e08a2db1 c0efe5f9223b52dedc66060a86fdbd369d82bba5 e4d71d726cb5a88cef166ea96064e8c9bde6547c e006e239741996346332f9e7346333bb2e419d51
           cd "$GITHUB_WORKSPACE/research_qa/skill_grades"
           synpin=$(git -C "$RUNNER_TEMP/syn" rev-parse --verify "HEAD^{commit}")
+          decision=$(python "$GITHUB_WORKSPACE/automation/scripts/skill_refresh_gate.py" "$RUNNER_TEMP/espn" "$RUNNER_TEMP/syn" "$synpin" "$roster")
+          if [[ "$decision" == hold ]]; then
+            echo 'Verified holiday hold; published grades unchanged.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          test "$decision" = calculate
           python daily_publish.py "$RUNNER_TEMP/espn" "$RUNNER_TEMP/syn" HEAD "$synpin" "$roster" "$RUNNER_TEMP/feed/grades.json"
+          echo 'ready=yes' >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
+        if: steps.compute.outputs.ready == 'yes'
         with:
           name: grade-only
           path: ${{ runner.temp }}/feed/grades.json
           if-no-files-found: error
           retention-days: 1
   publish:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && needs.calculate.outputs.ready == 'yes'
     needs: calculate
     runs-on: ubuntu-latest
     permissions:
@@ -89,3 +125,15 @@ jobs:
           git add -- grades.json
           git commit -m 'Refresh validated DI grades'
           git push origin HEAD:refs/heads/skill-grades-feed
+  dispatch_possession:
+    needs: publish
+    if: ${{ success() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Start Possession Battle after validated grade publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run possession-battle.yml --repo "$GITHUB_REPOSITORY" --ref main
