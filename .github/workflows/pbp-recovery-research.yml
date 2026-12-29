@@ -1,0 +1,49 @@
+name: PBP Recovery V2 research audit
+on:
+  push:
+    branches: ['research/pbp-recovery-v2-20261229']
+    paths:
+      - 'research_qa/pbp_recovery/**'
+      - '.github/workflows/pbp-recovery-research.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pbp-recovery-v2-research
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/research/pbp-recovery-v2-20261229'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: research_qa/pbp_recovery
+      - uses: actions/checkout@v4
+        with:
+          ref: eb5e381dc7853079cc5c3084e3dfea774dd42697
+          path: baseline
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/publish_2027_advanced.py
+            data/advanced_2027_pbp/games
+            data/advanced_2027_verified_games
+            data/advanced_2027_player_box.csv.gz
+            data/roster_2027_advanced.json
+            public/portal_game_logs_2027
+          sparse-checkout-cone-mode: false
+      - name: National replay (read only)
+        run: |
+          set -euo pipefail
+          python3 -m py_compile research_qa/pbp_recovery/audit.py
+          python3 research_qa/pbp_recovery/audit.py baseline audit-results
+          git -C baseline diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pbp-recovery-audit
+          path: audit-results/
+          if-no-files-found: warn
+          retention-days: 14
