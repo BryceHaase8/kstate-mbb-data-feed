@@ -1,3 +1,13 @@
+# Third-round Offer Comparison V2.7 — 2026-12-29
+
+Current website development baseline: **Portal_V8_Roster_Strategy_2_7_Offer_Clarity.zip** (SHA-256 `0266f7695a9d2d0db0dbe50351be302fdff7e0565e85c8228a1f963a131892ab`). Exact V2.6 TEST parent below; no deployment.
+
+- Live review approved three changes only: remove visible full roster comparison in Offer, show actual planned transaction before analysis and actual evaluated additions/removals and salary/role changes in comparison headers (not unrelated editor selection), add national skill rank deltas alongside grade deltas. Preserve A/B math, controls, saves, other tools, staff and feed functionality. No model changes.
+- Focused actual-host Offer Chromium passed including unrelated unchanged selection in A, explicit replacement in B, preview/headers, funded independent saves, invalid/unfunded offers, minute edits and three viewport widths; desktop screenshot reviewed. Initial new assertion matched substring of incoming candidate name, corrected to exact line, rerun passed. All 110 non-integrity Node checks plus final integrity gate passed; JS syntax and ZIP integrity passed. 708 parent files unchanged, six reviewed edits, two additions. Embedded qa/OFFER27_20261229.md and qa/baseline-20261229-offer27-sha256.json. Hosted persistence/live data and full historical browser suite not rerun in this scoped pass.
+- Next: Retention Strategy third-round live review, then remaining four tools; consolidate fixes before next TEST upload. No production deploy.
+
+---
+
 # Consolidated round-two TEST release V2.6 — 2026-12-29
 
 Current website baseline: **Portal_V8_Roster_Strategy_2_6_TEST_Ready.zip** (SHA-256 `83d56834a8423850b052b1c912d99ff6911cb6c69c21973af7b6ad94b859a23c`). Exact V2.5 parent below. Approved for controlled TEST upload, not production; no deployment performed.
