@@ -1,3 +1,6 @@
+## 2026-12-29 — V2.5 cross-tool consistency
+Latest website baseline: Portal_V8_Roster_Strategy_2_5_Consistency.zip (SHA-256 b397e2e848bb274483ec2011a4a56d6e6df28fbb9d822d599b9eef1efaeafda9). Common compact decision UI and comparison formatting, no model/feed/staff changes. 111 Node entries, syntax, ancestry, ZIP integrity, six-tab single-session browser navigation/layout and Marginal focused regression passed. Risk rerun stalled; consolidated functional and live checks outstanding. Next regression gate, then one approved TEST upload. See handoff/WEBSITE_CHECKPOINT.md.
+
 ## 2026-12-29 — Round two: all six strategy tools simplified
 Latest website baseline: Portal_V8_Roster_Strategy_2_4_Risk_Simplified.zip (SHA-256 436a7e3f08892e260fc7a182354b1023b4aff79f2acc55c4c125771404a4acfb). Three-section Market Uncertainty, deferred market, no projection on entry or slider, explicit joint contingency search. 110 Node entries and integrity passed, 624/11-candidate actual-host browser fixtures passed, 698 prior files unchanged. Next: consolidated regression gate and single approved TEST upload; live and historical browser validation outstanding. See handoff/WEBSITE_CHECKPOINT.md. No deployment.
 
