@@ -1,3 +1,14 @@
+# Consolidated round-two TEST release V2.6 — 2026-12-29
+
+Current website baseline: **Portal_V8_Roster_Strategy_2_6_TEST_Ready.zip** (SHA-256 `83d56834a8423850b052b1c912d99ff6911cb6c69c21973af7b6ad94b859a23c`). Exact V2.5 parent below. Approved for controlled TEST upload, not production; no deployment performed.
+
+- Navigation polish only: preserve separate Roster Analysis and Roster Strategy groups beneath depth chart, construction default, approved strategy order, equal-width responsive groups, solid purple selected tab, visible focus. Independent keyboard entry points and group-local arrows/Home/End. Asset cache versions advanced. Models, adapters, feeds, staff data unchanged.
+- Fresh consolidated gate: all 110 inherited non-integrity Node entries plus final ancestry passed (111 total); site JS syntax and ZIP integrity passed. 706 parent files unchanged, five reviewed edits, three additions. Nine sequential actual-host Chromium fixtures passed: navigation26, offer16, retention20, marginal18, salary22, scarcity23, risk24, recommendations-fix, roster-upgrade. All six strategy calculation workflows and surrounding roster analysis/recommendations checked. Navigation screenshots reviewed at desktop/mobile; containment at 1440/900/390, keyboard focus, no unrequested projections and raw official NCAA/WAB/wins parity. Controlled fixtures only. Obsolete V1.4 UI-selector invocation retired from release script, file and historical model checks retained; latest focused tests and navigation supersede it.
+- Small controlled fresh timings: Salary slider mean 1.9ms, first verified 3.914s, cached 0.436s; Risk open 63ms, slider mean 3.283ms, joint batch 7.459s; Scarcity filter mean 13.235ms. Prior large-Board benchmarks not repeated. See qa/RELEASE26_20261229.md and qa/baseline-20261229-release26-sha256.json.
+- Outstanding: full historical browser suite, live staff data and hosted native persistence/refresh. Next: one user-approved Netlify TEST upload; verify live feeds and scenarios, review six tools using real staff cases, consolidate feedback. No production deployment.
+
+---
+
 # Round-two cross-tool consistency V2.5 — 2026-12-29
 
 Current website baseline: **Portal_V8_Roster_Strategy_2_5_Consistency.zip** (SHA-256 `b397e2e848bb274483ec2011a4a56d6e6df28fbb9d822d599b9eef1efaeafda9`). Exact V2.4 parent below; no deployment.
