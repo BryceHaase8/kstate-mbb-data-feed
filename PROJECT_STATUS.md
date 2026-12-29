@@ -1,3 +1,6 @@
+## 2026-12-29 — V2.7 Offer Comparison clarity
+Latest development baseline: Portal_V8_Roster_Strategy_2_7_Offer_Clarity.zip (SHA-256 0266f7695a9d2d0db0dbe50351be302fdff7e0565e85c8228a1f963a131892ab). Three approved Offer-only refinements, 111 Node checks, focused Chromium, syntax/ancestry/ZIP integrity passed. 708 parent files unchanged. Next Retention live review; no deployment. See handoff/WEBSITE_CHECKPOINT.md.
+
 ## 2026-12-29 — V2.6 consolidated TEST readiness
 Latest website baseline: Portal_V8_Roster_Strategy_2_6_TEST_Ready.zip (SHA-256 83d56834a8423850b052b1c912d99ff6911cb6c69c21973af7b6ad94b859a23c). Responsive two-group navigation and keyboard accessibility. 111 Node entries, syntax, ancestry, ZIP integrity and nine fresh browser fixtures (all six strategy tools, cross-tab navigation, Recommendations and core Roster Tool) passed. 706 parent files unchanged. Live staff and full historical browser validation outstanding. Controlled TEST upload appropriate; no deployment performed. See handoff/WEBSITE_CHECKPOINT.md.
 
