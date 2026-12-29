@@ -1,3 +1,14 @@
+# Round-two Salary Sensitivity V2.2 — 2026-12-29
+
+Current website baseline: **Portal_V8_Roster_Strategy_2_2_Salary_Simplified.zip** (SHA-256 `9ab5fcd880d6e006949f4014bcbd6eb51c90b7c1c1b82b96aafd076ccb699c85`). Exact parent Marginal V2.1 below. Pinned handoff cc9bf01d39fe0f1e85f6a9ac67455e2856e4b610/handoff/salary-2.2.zip; exact salary.js SHA256 f2590932bde594c1552be05f9ea8ccb533a3031a7ce6526454830dfd7894a354 and all three dependency hashes verified. No deployment.
+
+- Three sections: Player Negotiation, Salary Consequences, Personnel Alternatives. Synchronous financial quotes, no slider-triggered projections, direct same-role funded swaps only on explicit request, batches of six, cash retained by default, cancel, compare, independent save. No legacy range UI or automatic flexibility. Keep official revised NCAA odds, WAB and paired simulation unchanged.
+- Shared immutable salary scope with matching direct Marginal instance, exact input fingerprint and short unique snapshot, cache retained across idle direct tab switches only; close on stale inputs/busy leave. Uncached reference and salary-invariance probes. Indexed freshness check with equivalent player lookup semantics. Cooperative existing host callback; no optional worker installed. Exact funding, protected players, projection revalidation, storage failure rollback, 2.2 save metadata retained by loader.
+- 108 Node entries including final integrity gate passed; site syntax, archive integrity passed. 687 parent files unchanged, seven reviewed edits, five additions. Exact standalone Codex regression passed. Controlled actual host 624 Board, $11M, 10 rotation + 2 bench: 50 slider events mean 4.248ms/max20.1ms, zero projections; first verified 5.04s, batch 10.93s, two uncached checks plus six swaps; max timer gap451ms. Final small host first 4.30s, warm row0.553s and same shared scope, saved loader parity, cancellation and responsive widths passed. Marginal browser regression passed. No live staff data, hosted native persistence, exhaustive search or historical full browser certification; optional worker not tested; 5s target not guaranteed. See qa/SALARY22_20261229.md and qa/baseline-20261229-salary22-sha256.json.
+- Next: Market Scarcity and Market Uncertainty round two, then consolidated regression and one TEST upload only with approval.
+
+---
+
 # Round-two Marginal Roster Value V2.1 and tournament probability — 2026-12-29
 
 Current website baseline: **Portal_V8_Roster_Strategy_2_1_Marginal_Simplified.zip** (SHA-256 `9d053e9ff0cae4b3c8a16b742181916b1465021eb0a8091956b5795fc95b2d6d`). Parent: Retention V2.0 below. No deployment or changes to published mathematical engines or staff data.
