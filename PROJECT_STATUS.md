@@ -1,3 +1,6 @@
+## 2026-12-29 — V3.0 recruiting uncertainty host integration
+Latest candidate: Portal_V8_Roster_Strategy_3_0_Recruiting_Uncertainty.zip (SHA-256 dc0b0ab5447c3626594b70f814266b439dd96c99cc2f7672da41bf9db82a0a40). Exact Codex modules, 112 Node entries including final ancestry, five focused browser fixtures, syntax/ZIP integrity passed; historical and final minor browser checks outstanding, no live staff outcomes verified. See handoff/WEBSITE_CHECKPOINT.md. Controlled TEST only, preserve V2.7 rollback; no deployment.
+
 ## 2026-12-29 · recruiting-decisions-v30 from ef89c24 · handoff/recruiting-3.0.zip
 Shared conditional recruiting tests. See strategy30/QA.md for test scope and limits. No live validation. Next task is host integration on verified V2.7 successor.
 
