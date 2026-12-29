@@ -4,6 +4,12 @@ on:
     branches: [main, roster-value-v1]
     paths: ['scripts/roster_strategy/**', '.github/workflows/roster-value.yml']
   workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/roster-value.yml'
+      - '.github/workflows/system-fit.yml'
+      - '.github/workflows/nil-replay.yml'
+      - 'scripts/roster_strategy/input_guard*.cjs'
   schedule:
     - cron: '17 1,7,13,19 * * *'
   workflow_run:
@@ -12,8 +18,26 @@ on:
     branches: [main]
 permissions:
   contents: read
+concurrency:
+  group: roster-value-2028-refresh-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
+  test_guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/roster_strategy
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test scripts/roster_strategy/input_guard.test.cjs
   validate:
+    needs: test_guard
+    if: github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    outputs:
+      ready: ${{ steps.build.outputs.ready }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,6 +48,7 @@ jobs:
         with:
           node-version: 24
       - name: Build and test against daily sources
+        id: build
         run: |
           set -euo pipefail
           git clone -q --depth 1 --filter=blob:none --no-checkout -b main https://github.com/BryceHaase8/kstate-mbb-data-feed.git inputs
@@ -31,15 +56,27 @@ jobs:
           mkdir source out
           git -C inputs archive FETCH_HEAD stock-v6.json roster-2028.json profiles.json system-fit.json impact.json | tar -C source -x
           git -C inputs archive HEAD public/portal_game_logs_2027 data/roster_2027_advanced.json | tar -C source -x
+          if node scripts/roster_strategy/input_guard.cjs prepare source out/source-pins.json; then
+            :
+          else
+            code=$?
+            if [[ "$code" == 3 ]]; then
+              echo 'Awaiting compatible analytical inputs; retain previous value feed.' >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            exit "$code"
+          fi
           node scripts/roster_strategy/build.cjs source out/value-2028.json
           node scripts/roster_strategy/verify.cjs out/value-2028.json
           cp scripts/roster_strategy/{strategy.js,worker.js,engine.js,offer.js,highs.js,highs.wasm,LICENSE} out/
+          echo 'ready=yes' >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
+        if: steps.build.outputs.ready == 'yes'
         with:
           name: roster-value
           path: out/
   publish:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && needs.validate.outputs.ready == 'yes'
     needs: validate
     runs-on: ubuntu-latest
     permissions:
@@ -49,6 +86,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: skill-grades-feed
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: automation
+          sparse-checkout: |
+            scripts/roster_strategy/input_guard.cjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
           name: roster-value
@@ -60,16 +105,9 @@ jobs:
           for try in 1 2 3; do
             git fetch origin skill-grades-feed
             git checkout -q -f -B publish FETCH_HEAD
-            node - <<'JS'
-          const n=require('./incoming/value-2028.json')
-          if(n.through!==require('./roster-2028.json').through||n.asOf!==require('./stock-v6.json').asOf)throw Error('Inputs changed during build')
-          if(require('fs').existsSync('strategy/value-2028.json')){
-            const old=require('./strategy/value-2028.json')
-            if(old.through>n.through||old.asOf>n.asOf)throw Error('Older input')
-          }
-          JS
+            node automation/scripts/roster_strategy/input_guard.cjs publish . incoming/source-pins.json incoming/value-2028.json strategy/value-2028.json
             mkdir -p strategy
-            cp incoming/* strategy/
+            cp incoming/{value-2028.json,strategy.js,worker.js,engine.js,offer.js,highs.js,highs.wasm,LICENSE} strategy/
             git add -- strategy
             git diff --cached --quiet && exit 0
             git commit -m 'Refresh validated roster value and browser package'

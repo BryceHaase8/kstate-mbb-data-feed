@@ -27,3 +27,6 @@ Supply unique eligible rows with id, name, impact from quote, cost, spots (allow
 ## Validation
 
 Run build.cjs with source directory and output filename, then verify.cjs with that filename on Node 24. Local six-scenario and solver checks passed. Hosted checks recorded by Roster value 2028. Actual site wiring untested. Next task is to verify the website adapter against this feed in staging.
+
+## Dec 29 — synchronization repair candidate
+Roster Value was through Dec 28 but still referenced Dec 22 Profiles/Fit after both published Dec 28. Explicit dispatch after successful System Fit and Stock Watch publication complements existing Roster 2028 and scheduled triggers. Expected cutoff mismatches defer publication until a later trigger; lagged Profiles/Fit remain allowed if aligned to each other, not ahead of facts. Pin SHA-256 of all five analytical input files and reject publication if any changed or any of the four dates regresses. Pin artifact is not published to the consumer feed. Serialized production runs; no math or browser contract changes. Eight input-guard regression tests run on pull requests; hosted publication/dispatch verification pending.
