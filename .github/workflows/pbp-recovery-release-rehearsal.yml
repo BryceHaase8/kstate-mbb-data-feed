@@ -1,0 +1,64 @@
+name: PBP Recovery V2 coordinated release rehearsal
+on:
+  push:
+    branches: ['integration/pbp-recovery-v2-20261229']
+    paths:
+      - 'scripts/pbp_release_*.py'
+      - 'tests/test_pbp_release_guard.py'
+      - '.github/workflows/pbp-recovery-release-rehearsal.yml'
+permissions:
+  contents: read
+concurrency:
+  group: pbp-recovery-release-rehearsal
+  cancel-in-progress: false
+jobs:
+  shadow:
+    if: github.ref == 'refs/heads/integration/pbp-recovery-v2-20261229'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            tests
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Prepare frozen production inputs
+        run: |
+          set -euo pipefail
+          umask 077
+          url=https://github.com/BryceHaase8/kstate-mbb-data-feed.git
+          git clone -q --no-checkout --depth=1 --filter=blob:none "$url" espn
+          for rev in 4c24858ad3a647a01e5a5498f59d5dfd2762b31b f83b6961d06270bcdd20068c131fa5a612df60ce f6715863ac130e92c0679a839c0bfb9fca03058e 6a37b6f42d9c18b2ab7c15f2348ae5b480b355c7 d3283b1c0a31900b6422fd249183eb47b5904c66 e5a1de3462c0ef506874190a1366c67633c3eabd 8aacd12652c21434b9a75ba87bea5bcd306f5ae8 8440d59971ba92fa03e3a6d5fe480d811f259551 d4cd53a0feaf138e182c1cb8d0ee06e28bc86cf1 2419a33ae1259308db0bc70171a3fd7d8b584bea cbf2e6724ce1594138060d2d4f0deaa2a7dab8c1 4cede183fcd986686ff19fa7d4cf2b65594e8a81 eb5e381dc7853079cc5c3084e3dfea774dd42697 bb2b244f0fecd355d784a6667d4439a264625f49 c989e7d3a1cfef5c9566579b8494ed1e3f7af2ca; do
+            git -C espn fetch -q --depth=1 origin "$rev"
+          done
+          mkdir defense battle published profile fitresearch
+          git -C espn archive 8aacd12652c21434b9a75ba87bea5bcd306f5ae8 research_qa/skill_grades | tar -x -C defense
+          git -C espn archive 8440d59971ba92fa03e3a6d5fe480d811f259551 research_qa/skill_grades | tar -x -C battle
+          git -C espn archive d4cd53a0feaf138e182c1cb8d0ee06e28bc86cf1 grades.json possession.json profiles.json system-fit.json strategy/value-2028.json | tar -x -C published
+          git -C espn archive bb2b244f0fecd355d784a6667d4439a264625f49 research_qa/skill_grades | tar -x -C profile
+          git -C espn archive c989e7d3a1cfef5c9566579b8494ed1e3f7af2ca research_qa/skill_grades | tar -x -C fitresearch
+          git -C espn archive e5a1de3462c0ef506874190a1366c67633c3eabd research_data/staged/portal_game_logs | tar -x
+          git clone -q --no-checkout --depth=1 --filter=blob:none https://github.com/BryceHaase8/synergy-data-feed.git syn
+          git -C syn fetch -q --depth=1 origin cd146cfaa274c3e3bba2c4c3067eae1fa1b21dff 9e69bc5f3f98602a8ddfb07a7a4b8234ce0cb730 d38a5bdf82c9f00fb18b07d4f9dc1ed2e08a2db1 c0efe5f9223b52dedc66060a86fdbd369d82bba5 e4d71d726cb5a88cef166ea96064e8c9bde6547c e006e239741996346332f9e7346333bb2e419d51 d74ce4b9e0ddf3f279ceaf277e5fb45b8d89fa59 6838db92a11f82f9d5fafc5507cb6475868199fa d8b9c66ecb38e00b9520b53f3f2a319d6fc7f53f
+          python -m pip install -q numpy scipy pandas==2.2.3 scikit-learn
+      - name: Run complete chain and coordinated release rehearsal
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_pbp_release_guard.py' -v
+          python -m py_compile scripts/pbp_release_guard.py scripts/pbp_release_audit.py
+          export PBP_TEST_RELEASE=1
+          python scripts/pbp_downstream_integration.py --repo espn --syn syn --defense defense/research_qa/skill_grades --battle battle/research_qa/skill_grades --published published --history research_data/staged/portal_game_logs --out release-results --profile profile/research_qa/skill_grades --fit scripts/system_fit --fit-research fitresearch/research_qa/skill_grades --strategy scripts/roster_strategy --espn 4c24858ad3a647a01e5a5498f59d5dfd2762b31b --synpin d74ce4b9e0ddf3f279ceaf277e5fb45b8d89fa59 --roster d3283b1c0a31900b6422fd249183eb47b5904c66 --day 2026-12-28 --expected
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pbp-release-rehearsal-summary
+          path: release-results/summary.json
+          if-no-files-found: warn
+          retention-days: 14

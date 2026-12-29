@@ -144,6 +144,9 @@ def downstream(a,w,src,st,grades,poss,result):
     save()
     assert old==prod,"Roster Value control mismatch"
     print("PBP_DOWNSTREAM_SUMMARY="+json.dumps(result,sort_keys=True),flush=True)
+    if os.environ.get("PBP_TEST_RELEASE")=="1":
+        import pbp_release_audit
+        pbp_release_audit.run(a,root,src,st,candidate,result)
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
