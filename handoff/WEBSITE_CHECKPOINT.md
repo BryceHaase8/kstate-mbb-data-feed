@@ -1,3 +1,13 @@
+# Round-two Market Uncertainty V2.4 — 2026-12-29
+
+Current website baseline: **Portal_V8_Roster_Strategy_2_4_Risk_Simplified.zip** (SHA-256 `436a7e3f08892e260fc7a182354b1023b4aff79f2acc55c4c125771404a4acfb`). Exact parent Scarcity V2.3 below. All six round-two integrations complete; not deployed.
+
+- Three sections: Market Inflation, Missed Recruiting Targets, Contingency Plans. Existing risk engine financial-only session with empty Board on entry; no eager full context, candidate scans or projections on open/slider/miss changes. Compact optional salary/commitment assumptions, exact extra funding and exit obligations. Full candidate market lazy on requested search, Marginal valid price/current Impact recovery, direct joint replacements, unique athletes, optional explicit one extra unlocked replacement, no automatic flex. Six scores/250 visits per batch, top ten evaluated results, stop/resume, on-demand comparison, independent complete funded saves with storage rollback. No published engine, staff data or feed changes. Official tournament model preserved. Existing host simulation cache reused; no new shared risk-session cache.
+- 110 Node release entries (108 inherited non-integrity, new risk24, final integrity) passed; syntax and ZIP integrity passed; 698 parent files unchanged, five reviewed edits, four additions. Controlled 624-Board actual-host Chromium: tab handler 31.3ms, 40 slider events mean7.135ms/max43.4ms, no projections, six joint funded plans in7.859s. Final 11-candidate fixture after cancellation and CSS changes: tab20ms, slider mean2.993ms, six joint plans6.966s, protected commitments, raw WAB/official odds, save isolation, stop/resume, three widths passed. See qa/RISK24_20261229.md and qa/baseline-20261229-risk24-sha256.json.
+- Outstanding: consolidated historical/cross-tool browser testing (some older selectors retired), live staff-data timing and native persistence. Bounded joint search is not exhaustive; unchanged engine requires 200-minute reference and completed funded plan for saves. Next milestone: consolidated regression gate for all six tools and protected functionality; then one approved TEST upload, no production deployment.
+
+---
+
 # Round-two Market Scarcity V2.3 — 2026-12-29
 
 Current website baseline: **Portal_V8_Roster_Strategy_2_3_Scarcity_Simplified.zip** (SHA-256 `dacf1d71dfe854bb6ee3ca7f0752547818452a7072725e454eb747f5a28f9df0`). Exact parent Salary V2.2 below; no deployment.
