@@ -86,3 +86,16 @@ jobs:
             git push origin HEAD:refs/heads/skill-grades-feed && exit 0
           done
           exit 1
+
+  dispatch_roster_value:
+    needs: publish
+    if: ${{ success() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Recalculate roster value from latest published inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run roster-value.yml --repo "$GITHUB_REPOSITORY" --ref main
