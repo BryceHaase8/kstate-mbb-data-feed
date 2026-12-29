@@ -40,7 +40,7 @@ def stats(a,b):
     assert all(type(x)==int and 0<=x<=100 for x in b)
     d=[abs(x-y) for x,y in zip(a,b)]
     return dict(changed=sum(x>0 for x in d),atLeast5=sum(x>=5 for x in d),atLeast10=sum(x>=10 for x in d),maxAbs=max(d))
-def run(a):
+def run(a, downstream=None):
     for key in ("repo","syn","defense","battle","published","history","out"):
         setattr(a,key,getattr(a,key).resolve())
     assert not a.out.exists()
@@ -96,6 +96,8 @@ def run(a):
             assert result["gradePlayersChanged"]==3766
             assert {k:g[k]["atLeast5"] for k in g if g[k]["atLeast5"]}=={"creation":4,"disruption":778,"dreb":14,"finishing":66,"making":140,"offball":128,"oreb":3,"pressure":58,"rim":586,"selection":112,"touch":165}
             assert result["possessionChanges"]=={"changed":1534,"atLeast5":195,"atLeast10":15,"maxAbs":15}
+        if downstream is not None:
+            downstream(a,w,src,st,candidates/"grades.json",w/"candidate/result/possession.json",result)
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     for k in ("repo","syn","defense","battle","published","history","out"):p.add_argument("--"+k,type=Path,required=True)
