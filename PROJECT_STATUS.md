@@ -1,3 +1,6 @@
+## 2026-12-29 — Round two: Marginal Roster Value simplified and revised NCAA probability promoted
+Latest website baseline: Portal_V8_Roster_Strategy_2_1_Marginal_Simplified.zip (SHA-256 9d053e9ff0cae4b3c8a16b742181916b1465021eb0a8091956b5795fc95b2d6d). Three-section marginal workflow, independent valid price/projection recovery, revised tournament estimate as sole headline. 107 Node checks, focused actual-host Chromium twice, syntax/ancestry and ZIP integrity passed; 682 parent files unchanged. Live staff-data exclusion cause, large-Board runtime and cross-tool browser parity outstanding. See handoff/WEBSITE_CHECKPOINT.md. Next: Salary Sensitivity round two; no deployment.
+
 ## 2026-12-28 — Round two: Retention V2.0 integrated
 Latest website baseline: Portal_V8_Roster_Strategy_2_0_Retention_Simplified.zip (SHA-256 fc5caf485517be161a0c266d2164e3d265975e03c3fce68217621640ebdd8695). Exact engine, 107 Node checks, actual-host retention/Offer smoke/Recommendations fixtures, syntax and ancestry passed. Historical browser and live performance/persistence outstanding. See handoff/WEBSITE_CHECKPOINT.md. Next: Marginal Roster Value round two; no deployment.
 
