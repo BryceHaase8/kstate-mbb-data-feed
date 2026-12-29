@@ -125,6 +125,7 @@ def activate(repo,root,expected_ref,expected_pins,allow_same_date=False,ref="ref
     need(ref=="refs/heads/pbp-shadow","Forbidden activation ref")
     need(current(repo,ref)==expected_ref,"Active ref changed")
     new=check(root)
+    pins_valid(expected_pins);need(new["pins"]==expected_pins,"Sources changed during build")
     if expected_ref:
         old=json.loads(git(repo,"show",expected_ref+":release.json"))
         old_ix=json.loads(git(repo,"show",expected_ref+":recovery/evidence-index.json"))

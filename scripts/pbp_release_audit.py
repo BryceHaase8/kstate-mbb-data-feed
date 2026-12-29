@@ -35,6 +35,7 @@ def run(a,root,src,st,candidate,result):
     assert g.current(repo,ref)==commit
     assert g.activate(repo,release,commit,pins,allow_same_date=True)==commit
     passed.append("identical_retry_noop")
+    reject("identical_retry_changed_pin",lambda:g.activate(repo,release,commit,dict(pins,roster="0"*40),True),commit)
     # Pin each output to a single commit; no cross-branch partial snapshot.
     for f,h in first["files"].items():
         data=subprocess.check_output(["git","-C",str(repo),"show",commit+":"+f])
