@@ -1,0 +1,2 @@
+# Retention Strategy V3.1 development
+Based on recruiting-decisions-v30 c3f15964daaa70c6696a341c7daf62bc4fbf4dca. Verify SHA256SUMS. Use the verified V3.0 TEST ZIP in WEBSITE_CHECKPOINT.md or confirmed successor. Read CONTRACT, UI, METHODOLOGY and QA. Add retention31.js then analysis31.js as classic scripts. Reuse installed identical performance.js once. No new runtime dependencies. Keep all existing V3 engines and the website optimizer. No deployment.

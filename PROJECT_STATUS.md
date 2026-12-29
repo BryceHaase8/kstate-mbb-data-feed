@@ -1,3 +1,6 @@
+## 2026-12-29 · retention-distributions-v31 from c3f1596 · handoff/retention-3.1.zip
+Distribution-based retention decisions. See retention31/QA.md for test scope and limits. No live validation. Next task is host integration on verified V3.0 TEST successor.
+
 ## 2026-12-29 — V3.0 final TEST readiness
 Exact V3.0 archive unchanged. 112 Node checks, syntax, integrity, nine focused actual-host Chromium workflows plus large-Board retention stop/resume passed. Historical navigation assertion reproduced on V2.7 parent; full historical, live staff and hosted persistence outstanding. Controlled TEST upload recommended, not production. See handoff/WEBSITE_CHECKPOINT.md.
 

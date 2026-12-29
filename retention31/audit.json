@@ -1,0 +1,150 @@
+{
+  "label": "Synthetic listed-condition audit only",
+  "exit": 0,
+  "total": 9750000,
+  "left": 1250000,
+  "metrics": {
+    "wab": 7,
+    "odds": 0.45,
+    "rank": 75
+  },
+  "rows": [
+    {
+      "id": "a0",
+      "m": 20,
+      "split": [
+        [
+          1,
+          20
+        ]
+      ],
+      "cost": 1025000,
+      "impact": 1,
+      "contribution": 0.5
+    },
+    {
+      "id": "a1",
+      "m": 20,
+      "split": [
+        [
+          2,
+          20
+        ]
+      ],
+      "cost": 1025000,
+      "impact": 1,
+      "contribution": 0.5
+    },
+    {
+      "id": "a2",
+      "m": 20,
+      "split": [
+        [
+          3,
+          20
+        ]
+      ],
+      "cost": 1025000,
+      "impact": 1,
+      "contribution": 0.5
+    },
+    {
+      "id": "a3",
+      "m": 20,
+      "split": [
+        [
+          4,
+          20
+        ]
+      ],
+      "cost": 1025000,
+      "impact": 1,
+      "contribution": 0.5
+    },
+    {
+      "id": "bench",
+      "m": 0,
+      "split": [],
+      "cost": 250000,
+      "contribution": 0
+    },
+    {
+      "id": "b195",
+      "m": 20,
+      "split": [
+        [
+          1,
+          20
+        ]
+      ],
+      "cost": 600000,
+      "impact": 5,
+      "contribution": 2.5
+    },
+    {
+      "id": "b296",
+      "m": 20,
+      "split": [
+        [
+          2,
+          20
+        ]
+      ],
+      "cost": 800000,
+      "impact": 5,
+      "contribution": 2.5
+    },
+    {
+      "id": "b397",
+      "m": 20,
+      "split": [
+        [
+          3,
+          20
+        ]
+      ],
+      "cost": 1000000,
+      "impact": 5,
+      "contribution": 2.5
+    },
+    {
+      "id": "b498",
+      "m": 20,
+      "split": [
+        [
+          4,
+          20
+        ]
+      ],
+      "cost": 1200000,
+      "impact": 5,
+      "contribution": 2.5
+    },
+    {
+      "id": "b599",
+      "m": 20,
+      "split": [
+        [
+          5,
+          20
+        ]
+      ],
+      "cost": 550000,
+      "impact": 5,
+      "contribution": 2.5
+    },
+    {
+      "id": "b94",
+      "m": 20,
+      "split": [
+        [
+          5,
+          20
+        ]
+      ],
+      "cost": 1250000,
+      "impact": 5,
+      "contribution": 2.5
+    }
+  ]
+}

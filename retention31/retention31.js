@@ -47,7 +47,7 @@ const Retention31=(()=>{
   return {leader:frontier[0]?.id??null,alternatives:frontier.slice(1).map(x=>x.id)}
  }
  function open(c){
-  const {fixed,slots,returners,board,cap,outside=0,reserve=0,seed='31',premium=10,raise=0}=copy(Object.fromEntries(['fixed','slots','returners','board','cap','outside','reserve','seed','premium','raise'].filter(k=>k in c).map(k=>[k,c[k]])))
+  const {fixed,slots,returners,board,cap,outside=0,reserve=0,seed='31',cuts=[0,0.03,0.12,0.30],premium=10,raise=0}=copy(Object.fromEntries(['fixed','slots','returners','board','cap','outside','reserve','seed','cuts','premium','raise'].filter(k=>k in c).map(k=>[k,c[k]])))
   const {snapshot,isCurrent,project,accept=()=>true}=c
   const ids=fixed.concat(returners,board).map(p=>p.id)
   ok(snapshot&&ids.every(i=>typeof i==='string'&&i)&&unique(ids.map(i=>i.split(':')[0]))&&unique(slots.map(s=>s.id)))
@@ -66,13 +66,14 @@ const Retention31=(()=>{
    const block=i%4,phase=i<16?'select':'check',wave=Math.floor(i/4)
    const denied=new Set(),tight=1+hash(seed+"pos"+Math.floor(wave/2))%5
    for(const list of roles){
-    const n=[0,1,3,6][block]
+    ok(cuts.length===4&&cuts.every(v=>Number.isFinite(v)&&v>=0&&v<=1))
+    const n=Math.ceil(list.length*cuts[block])
     for(const p of list.slice(0,n))denied.add(p.id)
    }
    const cost=p=>p.cost+(frozen(p)?0:Math.round(p.cost*(wave%2?premium:0)/100))
    const lists=roles.map((list,j)=>list.filter((p,k)=>{
     const salt=hash(JSON.stringify([seed,phase,Math.floor(wave/2),block,p.id]))
-    return !denied.has(p.id)&&!(block>=2&&slots[j].split.some(([pos])=>pos===tight)&&k<10)&&salt%4>=block
+    return !denied.has(p.id)&&!(block>=2&&slots[j].split.some(([pos])=>pos===tight)&&k<Math.ceil(list.length*Math.min(1,cuts[block]+.15)))&&salt%4>=block
    }).map(p=>({p,cost:cost(p)})))
    return {i,phase,block,tight,price:wave%2,lists}
   })
