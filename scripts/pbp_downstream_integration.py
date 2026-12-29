@@ -17,6 +17,7 @@ FIT_SYN="d8b9c66ecb38e00b9520b53f3f2a319d6fc7f53f"
 VALUE_ESPN="eb5e381dc7853079cc5c3084e3dfea774dd42697"
 FEED="d4cd53a0feaf138e182c1cb8d0ee06e28bc86cf1"
 ROSTER="d3283b1c0a31900b6422fd249183eb47b5904c66"
+PREV_ROSTER=ROSTER
 
 def git(repo,*args,env=None):
     return subprocess.check_output(["git","-C",str(repo),*map(str,args)],env=env).decode().strip()
@@ -38,7 +39,9 @@ def local_commit(repo,base,stage_root,root):
         r=read_game(f)
         if r["shots"] is None:continue
         write(extras/(r["gameId"]+".json"),stage.cache(r["gameId"],r["shots"],None))
-    assert len(list(extras.glob("*.json")))==35
+    summaryfile=stage_root/"summary.json"
+    if not summaryfile.exists():summaryfile=stage_root/"recovery/summary.json"
+    assert len(list(extras.glob("*.json")))==read(summaryfile)["added"].get("shots",0)
     with tempfile.TemporaryDirectory() as d:
         env=dict(os.environ,GIT_INDEX_FILE=d+"/idx",GIT_AUTHOR_NAME="Local shadow",GIT_AUTHOR_EMAIL="shadow@invalid",GIT_COMMITTER_NAME="Local shadow",GIT_COMMITTER_EMAIL="shadow@invalid")
         git(repo,"read-tree",base,env=env)
@@ -90,17 +93,27 @@ def downstream(a,w,src,st,grades,poss,result):
     profile=a.profile.resolve()
     call(profile,sys.executable,"profile_stability_test.py",env=env)
     call(profile,sys.executable,"profile_v4_test.py",env=env)
-    call(profile,sys.executable,"profile_v4.py",a.repo,a.syn,PREV_ESPN,PREV_SYN,ROSTER,prior/"grades.json",prior/"possession.json",prior/"raw",env=env)
+    call(profile,sys.executable,"profile_v4.py",a.repo,a.syn,PREV_ESPN,PREV_SYN,PREV_ROSTER,prior/"grades.json",prior/"possession.json",prior/"raw",env=env)
     prev=prior/"state"
     code="import json,sys;from pathlib import Path;from profile_publish import restore; p=Path(sys.argv[1]); (p/'state').write_text(json.dumps(restore(json.loads((p/'raw.private').read_text()),json.loads((p/'profiles.json').read_text()))))"
     call(profile,sys.executable,"-c",code,prior,env=env)
+    candidate_prev=prev
+    if getattr(a,"prev_release",None):
+        previous=a.prev_release
+        prevdoc=read(previous/"release.json")
+        prior_candidate=root/"prior-candidate";prior_candidate.mkdir()
+        prevrev=local_commit(a.repo,prevdoc["pins"]["profileEspn"],previous,prior_candidate)
+        for f in ("grades.json","possession.json","profiles.json"):shutil.copyfile(previous/f,prior_candidate/f)
+        call(profile,sys.executable,"profile_v4.py",a.repo,a.syn,prevrev,prevdoc["pins"]["gradeSynergy"],prevdoc["pins"]["roster"],prior_candidate/"grades.json",prior_candidate/"possession.json",prior_candidate/"raw",env=env)
+        call(profile,sys.executable,"-c",code,prior_candidate,env=env)
+        candidate_prev=prior_candidate/"state"
     control=root/"control";candidate=root/"candidate"
     for d in (control,candidate):d.mkdir()
     for f in ("grades.json","possession.json"):shutil.copyfile(a.published/f,control/f)
     shutil.copyfile(grades,candidate/"grades.json");shutil.copyfile(poss,candidate/"possession.json")
     rev=local_commit(a.repo,PROFILE_ESPN,st,root)
     for d,pin in ((control,PROFILE_ESPN),(candidate,rev)):
-        call(profile,sys.executable,"profile_v4.py",a.repo,a.syn,pin,a.synpin,ROSTER,d/"grades.json",d/"possession.json",d/"profiles.json",prev,env=env)
+        call(profile,sys.executable,"profile_v4.py",a.repo,a.syn,pin,a.synpin,ROSTER,d/"grades.json",d/"possession.json",d/"profiles.json",prev if d==control else candidate_prev,env=env)
         code="import json,sys;from pathlib import Path;from profile_publish import check;p=Path(sys.argv[1]);check(json.loads((p/'profiles.json').read_text()),json.loads((p/'grades.json').read_text()))"
         call(profile,sys.executable,"-c",code,d,env=env)
     old,new=read(control/"profiles.json"),read(candidate/"profiles.json")
@@ -144,6 +157,8 @@ def downstream(a,w,src,st,grades,poss,result):
     save()
     assert old==prod,"Roster Value control mismatch"
     print("PBP_DOWNSTREAM_SUMMARY="+json.dumps(result,sort_keys=True),flush=True)
+    if getattr(a,"release_callback",None):
+        a.release_callback(a,root,src,st,candidate,result)
     if os.environ.get("PBP_TEST_RELEASE")=="1":
         import pbp_release_audit
         pbp_release_audit.run(a,root,src,st,candidate,result)
