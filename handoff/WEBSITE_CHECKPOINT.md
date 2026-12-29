@@ -1,3 +1,13 @@
+# Round-two Market Scarcity V2.3 — 2026-12-29
+
+Current website baseline: **Portal_V8_Roster_Strategy_2_3_Scarcity_Simplified.zip** (SHA-256 `dacf1d71dfe854bb6ee3ca7f0752547818452a7072725e454eb747f5a28f9df0`). Exact parent Salary V2.2 below; no deployment.
+
+- Two sections: Market Overview and Available Targets. Position/archetype, minimum Projected Impact default +2, optional maximum price default unlimited, Board/national source; price shortcuts, click group, sortable ten-row pages and profiles. Group depth and median price reflect same qualifying population; Board quote vs national estimate kept separate; no composite scarcity score. Does not use remaining roster cash, run roster optimization, or mutate roster/commitments. Prior internal functions retained but no longer routed. Scarcity-only independent verified quote/current Impact compatibility; all other strategy gates untouched.
+- 109 Node release entries including final ancestry passed; syntax, ZIP integrity passed. 692 previous files byte-identical, seven reviewed edits, four additions. Actual-host controlled Chromium 624 Board, zero remaining roster cash, all 624 recovered with deliberate quote/Impact discrepancy, filter handler mean 10.105 ms/max 21.9 ms, zero replacement-projection calls. Final 12 Board fixture after ten-row/selection styling edits passed exact group median, controls, profiles, isolation and three widths, mean 3.71 ms/max 9.5 ms. Live staff/full national-pool timing and full historical/cross-tool browser QA outstanding. See qa/SCARCITY23_20261229.md and qa/baseline-20261229-scarcity23-sha256.json.
+- Next: Market Uncertainty round two, then consolidated regression and one TEST upload only with approval.
+
+---
+
 # Round-two Salary Sensitivity V2.2 — 2026-12-29
 
 Current website baseline: **Portal_V8_Roster_Strategy_2_2_Salary_Simplified.zip** (SHA-256 `9ab5fcd880d6e006949f4014bcbd6eb51c90b7c1c1b82b96aafd076ccb699c85`). Exact parent Marginal V2.1 below. Pinned handoff cc9bf01d39fe0f1e85f6a9ac67455e2856e4b610/handoff/salary-2.2.zip; exact salary.js SHA256 f2590932bde594c1552be05f9ea8ccb533a3031a7ce6526454830dfd7894a354 and all three dependency hashes verified. No deployment.
