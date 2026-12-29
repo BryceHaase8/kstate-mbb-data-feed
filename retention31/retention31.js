@@ -54,8 +54,9 @@ const Retention31=(()=>{
   ok([cap,outside,reserve,premium,raise].every(cash)&&slots.length<=10&&fixed.concat(returners,board).every(p=>cash(p.cost)&&cash(p.exit??0)&&(!p.missing)))
   ok(fixed.concat(slots).every(s=>cash(s.m)&&s.m<=40&&s.split.every(([j,m])=>[1,2,3,4,5].includes(j)&&cash(m))&&sum(s.split,x=>x[1])===s.m)&&slots.every(s=>s.id&&s.m>0)&&sum(fixed.concat(slots),s=>s.m)===200)
   ok(typeof snapshot==='string'&&slots.every(s=>typeof s.id==='string')&&board.every(p=>!p.eligible||Array.isArray(p.spots)))
+  ok(fixed.filter(p=>p.m).every(p=>Number.isFinite(p.impact)))
   const eligible=returners.filter(p=>p.eligible===true&&p.status!=='out')
-  ok(returners.every(p=>!locked(p)||eligible.includes(p))&&eligible.every(p=>Number.isFinite(p.target)&&(!p.roleLocked&&!p.lock||p.fixedSlot)))
+  ok(returners.every(p=>!locked(p)||eligible.includes(p))&&eligible.every(p=>Number.isFinite(p.impact)&&Number.isFinite(p.target)&&(!p.roleLocked&&!p.lock||p.fixedSlot)))
   const must=eligible.filter(locked),optional=eligible.filter(p=>!locked(p))
   ok(must.length<=slots.length)
   const pool=board.filter(p=>p.eligible===true&&p.board===true&&['likely','uncertain'].includes(p.availability)&&Number.isFinite(p.impact))
@@ -112,7 +113,7 @@ const Retention31=(()=>{
    const total=cap-reserve-left
    ok(total===sum(rows,p=>p.cost)+outside+x.exit&&unique(rows.map(p=>p.id)))
    if(accept(copy(rows))!==true)return {reason:'host'}
-   return {rows,left,total,sig:JSON.stringify(assigned.map(o=>o.p.id))}
+   return {rows,left,total,impact:sum(rows.filter(p=>p.m),p=>p.impact*p.m/40),sig:JSON.stringify(assigned.map(o=>o.p.id))}
   }
   const pause=()=>new Promise(r=>setTimeout(r,0))
   function summarize(x,phase){
@@ -122,12 +123,18 @@ const Retention31=(()=>{
   const summary=(phase='select')=>{guard();return cores.map(x=>summarize(x,phase))}
   function order(){
    const a=summary(),queues=[]
+   const priority=new Map(cores.map(x=>{
+    const v=x.cases.slice(0,16).map(r=>r.impact).filter(Number.isFinite)
+    return [x.id,[quant(v,.25),quant(v,.5)]]
+   }))
    for(const n of new Set(a.map(x=>x.n))){
     const b=a.filter(x=>x.n===n&&x.funded>=8).sort((x,y)=>y.funded-x.funded||y.flex-x.flex||hash(seed+x.id)-hash(seed+y.id))
     const d=[]
     while(b.length){
      const top=b.filter(x=>x.funded===b[0].funded)
-     d.push(b.splice(b.indexOf(top[d.length%2?top.length-1:0]),1)[0].id)
+     const col=d.length%2
+     top.sort((x,y)=>priority.get(y.id)[col]-priority.get(x.id)[col]||priority.get(y.id)[1-col]-priority.get(x.id)[1-col]||y.flex-x.flex)
+     d.push(b.splice(b.indexOf(top[0]),1)[0].id)
     }
     queues.push(d)
    }
@@ -156,13 +163,13 @@ const Retention31=(()=>{
   }
   async function run({width=2,ids:requested,phase,limit=12,progress=()=>{}}={}){
    guard();ok((!phase||['select','check'].includes(phase))&&!busy&&cash(limit)&&cash(width)&&width>0);busy=true
-   const g=gen,start=calls
+   const g=gen,start=calls;let lastYield=performance.now()
    try{
     while(screened<cores.length){
      const x=cores[screened]
      x.cases=markets.map(m=>{const {rows,...r}=build(x,m);return r})
      screened++
-     if(screened%12===0){progress(counts());await pause();guard(g)}
+     if(screened%5===0){progress(counts());await pause();guard(g)}
     }
     const work=requested?[...requested]:shortlist(width)
     for(const m of markets.filter(m=>!phase||m.phase===phase))for(const id of work){
@@ -179,7 +186,9 @@ const Retention31=(()=>{
       guard(g)
       ok(Number.isFinite(v?.wab)&&!v.provisional&&v.verified!==false&&(v.odds==null||Number.isFinite(v.odds)&&v.odds>=0&&v.odds<=1),'Invalid raw projection')
       cache.set(r.sig,copy(v))
-      progress(counts());await pause();guard(g)
+      if(performance.now()-lastYield>=12||calls-start===1){
+       progress(counts());await pause();guard(g);lastYield=performance.now()
+      }
      }
      r.seen=true
     }

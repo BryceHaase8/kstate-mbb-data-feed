@@ -1,0 +1,894 @@
+{
+  "screen": 1176,
+  "first": 1195.5,
+  "selection": 1213.300000011921,
+  "validation": 1231.800000011921,
+  "panel": 1256.800000011921,
+  "gap": 56.69999998807907,
+  "funded": 13691,
+  "selected": {
+    "cores": 466,
+    "screened": 466,
+    "calls": 84,
+    "hits": 124,
+    "unique": 84
+  },
+  "checked": {
+    "cores": 466,
+    "screened": 466,
+    "calls": 138,
+    "hits": 278,
+    "unique": 138
+  },
+  "final": {
+    "cores": 466,
+    "screened": 466,
+    "calls": 320,
+    "hits": 352,
+    "unique": 320
+  },
+  "fullExtra": 417.90000000596046,
+  "all": {
+    "cores": 466,
+    "screened": 466,
+    "calls": 4513,
+    "hits": 9178,
+    "unique": 4513
+  },
+  "leaders": [
+    {
+      "n": 0,
+      "eligible": 1,
+      "reviewed": 1,
+      "ready": true,
+      "leader": "[]",
+      "alternatives": [],
+      "rows": [
+        {
+          "id": "[]",
+          "n": 0,
+          "names": [],
+          "spend": 0,
+          "budget": 6650000,
+          "total": 16,
+          "screened": 16,
+          "funded": 16,
+          "incomplete": 0,
+          "verified": 16,
+          "pending": 0,
+          "zero": 16,
+          "flex": 1330000,
+          "min": 5.649999999999999,
+          "q1": 5.993750000000001,
+          "median": 6.550000000000001,
+          "q3": 6.887499999999998,
+          "max": 7,
+          "thin": false
+        }
+      ],
+      "check": [
+        {
+          "id": "[]",
+          "n": 0,
+          "names": [],
+          "spend": 0,
+          "budget": 6650000,
+          "total": 16,
+          "screened": 16,
+          "funded": 16,
+          "incomplete": 0,
+          "verified": 16,
+          "pending": 0,
+          "zero": 16,
+          "flex": 1300000,
+          "min": 5.825000000000001,
+          "q1": 6.08125,
+          "median": 6.599999999999998,
+          "q3": 6.90625,
+          "max": 7,
+          "thin": false
+        }
+      ],
+      "stable": true
+    },
+    {
+      "n": 1,
+      "eligible": 9,
+      "reviewed": 2,
+      "ready": true,
+      "leader": "[\"r5\"]",
+      "alternatives": [
+        "[\"r1\"]"
+      ],
+      "rows": [
+        {
+          "id": "[\"r1\"]",
+          "n": 1,
+          "names": [
+            "r1"
+          ],
+          "spend": 500000,
+          "budget": 6150000,
+          "total": 16,
+          "screened": 16,
+          "funded": 16,
+          "incomplete": 0,
+          "verified": 16,
+          "pending": 0,
+          "zero": 16,
+          "flex": 1550000,
+          "min": 5.224999999999998,
+          "q1": 5.543750000000001,
+          "median": 5.9250000000000025,
+          "q3": 6.15625,
+          "max": 6.25,
+          "thin": false
+        },
+        {
+          "id": "[\"r5\"]",
+          "n": 1,
+          "names": [
+            "r5"
+          ],
+          "spend": 450000,
+          "budget": 6200000,
+          "total": 16,
+          "screened": 16,
+          "funded": 16,
+          "incomplete": 0,
+          "verified": 16,
+          "pending": 0,
+          "zero": 16,
+          "flex": 1350000,
+          "min": 5.5,
+          "q1": 5.80625,
+          "median": 6.175000000000001,
+          "q3": 6.40625,
+          "max": 6.5,
+          "thin": false
+        }
+      ],
+      "check": [
+        {
+          "id": "[\"r1\"]",
+          "n": 1,
+          "names": [
+            "r1"
+          ],
+          "spend": 500000,
+          "budget": 6150000,
+          "total": 16,
+          "screened": 16,
+          "funded": 16,
+          "incomplete": 0,
+          "verified": 16,
+          "pending": 0,
+          "zero": 16,
+          "flex": 1647500,
+          "min": 5.200000000000001,
+          "q1": 5.49375,
+          "median": 5.937500000000001,
+          "q3": 6.174999999999999,
+          "max": 6.25,
+          "thin": false
+        },
+        {
+          "id": "[\"r5\"]",
+          "n": 1,
+          "names": [
+            "r5"
+          ],
+          "spend": 450000,
+          "budget": 6200000,
+          "total": 16,
+          "screened": 16,
+          "funded": 16,
+          "incomplete": 0,
+          "verified": 16,
+          "pending": 0,
+          "zero": 16,
+          "flex": 1722500,
+          "min": 5.6,
+          "q1": 5.900000000000001,
+          "median": 6.199999999999999,
+          "q3": 6.424999999999999,
+          "max": 6.5,
+          "thin": false
+        }
+      ],
+      "stable": true
+    },
+    {
+      "n": 2,
+      "eligible": 36,
+      "reviewed": 2,
+      "ready": true,
+      "leader": "[\"r1\",\"r5\"]",
+      "alternatives": [],
+      "rows": [
+        {
+          "id": "[\"r1\",\"r5\"]",
+          "n": 2,
+          "names": [
+            "r1",
+            "r5"
+          ],
+          "spend": 950000,
+          "budget": 5700000,
+          "total": 16,
+          "screened": 16,
+          "funded": 16,
+          "incomplete": 0,
+          "verified": 16,
+          "pending": 0,
+          "zero": 16,
+          "flex": 1825000,
+          "min": 5.050000000000001,
+          "q1": 5.262500000000003,
+          "median": 5.5,
+          "q3": 5.675000000000001,
+          "max": 5.75,
+          "thin": false
+        },
+        {
+          "id": "[\"r5\",\"r6\"]",
+          "n": 2,
+          "names": [
+            "r5",
+            "r6"
+          ],
+          "spend": 1150000,
+          "budget": 5500000,
+          "total": 16,
+          "screened": 16,
+          "funded": 16,
+          "incomplete": 0,
+          "verified": 16,
+          "pending": 0,
+          "zero": 16,
+          "flex": 1425000,
+          "min": 4.699999999999999,
+          "q1": 4.893750000000001,
+          "median": 5.312500000000001,
+          "q3": 5.425000000000001,
+          "max": 5.5,
+          "thin": false
+        }
+      ],
+      "check": [
+        {
+          "id": "[\"r1\",\"r5\"]",
+          "n": 2,
+          "names": [
+            "r1",
+            "r5"
+          ],
+          "spend": 950000,
+          "budget": 5700000,
+          "total": 16,
+          "screened": 16,
+          "funded": 16,
+          "incomplete": 0,
+          "verified": 16,
+          "pending": 0,
+          "zero": 16,
+          "flex": 2245000,
+          "min": 4.975,
+          "q1": 5.237500000000001,
+          "median": 5.5125,
+          "q3": 5.69375,
+          "max": 5.75,
+          "thin": false
+        },
+        {
+          "id": "[\"r5\",\"r6\"]",
+          "n": 2,
+          "names": [
+            "r5",
+            "r6"
+          ],
+          "spend": 1150000,
+          "budget": 5500000,
+          "total": 16,
+          "screened": 16,
+          "funded": 16,
+          "incomplete": 0,
+          "verified": 16,
+          "pending": 0,
+          "zero": 16,
+          "flex": 1910000,
+          "min": 4.725,
+          "q1": 5.000000000000001,
+          "median": 5.249999999999999,
+          "q3": 5.44375,
+          "max": 5.5,
+          "thin": false
+        }
+      ],
+      "stable": true
+    },
+    {
+      "n": 3,
+      "eligible": 84,
+      "reviewed": 2,
+      "ready": true,
+      "leader": "[\"r1\",\"r5\",\"r6\"]",
+      "alternatives": [
+        "[\"r1\",\"r2\",\"r5\"]"
+      ],
+      "rows": [
+        {
+          "id": "[\"r1\",\"r2\",\"r5\"]",
+          "n": 3,
+          "names": [
+            "r1",
+            "r2",
+            "r5"
+          ],
+          "spend": 1900000,
+          "budget": 4750000,
+          "total": 16,
+          "screened": 16,
+          "funded": 16,
+          "incomplete": 0,
+          "verified": 16,
+          "pending": 0,
+          "zero": 16,
+          "flex": 2105000,
+          "min": 3.9749999999999996,
+          "q1": 4.0875,
+          "median": 4.3125,
+          "q3": 4.4624999999999995,
+          "max": 4.5,
+          "thin": false
+        },
+        {
+          "id": "[\"r1\",\"r5\",\"r6\"]",
+          "n": 3,
+          "names": [
+            "r1",
+            "r5",
+            "r6"
+          ],
+          "spend": 1650000,
+          "budget": 5000000,
+          "total": 16,
+          "screened": 16,
+          "funded": 16,
+          "incomplete": 0,
+          "verified": 16,
+          "pending": 0,
+          "zero": 16,
+          "flex": 1975000,
+          "min": 4.199999999999999,
+          "q1": 4.36875,
+          "median": 4.612500000000001,
+          "q3": 4.7124999999999995,
+          "max": 4.75,
+          "thin": false
+        }
+      ],
+      "check": [
+        {
+          "id": "[\"r1\",\"r2\",\"r5\"]",
+          "n": 3,
+          "names": [
+            "r1",
+            "r2",
+            "r5"
+          ],
+          "spend": 1900000,
+          "budget": 4750000,
+          "total": 16,
+          "screened": 16,
+          "funded": 16,
+          "incomplete": 0,
+          "verified": 16,
+          "pending": 0,
+          "zero": 16,
+          "flex": 2247500,
+          "min": 3.9250000000000007,
+          "q1": 4.106249999999999,
+          "median": 4.375,
+          "q3": 4.4624999999999995,
+          "max": 4.5,
+          "thin": false
+        },
+        {
+          "id": "[\"r1\",\"r5\",\"r6\"]",
+          "n": 3,
+          "names": [
+            "r1",
+            "r5",
+            "r6"
+          ],
+          "spend": 1650000,
+          "budget": 5000000,
+          "total": 16,
+          "screened": 16,
+          "funded": 16,
+          "incomplete": 0,
+          "verified": 16,
+          "pending": 0,
+          "zero": 16,
+          "flex": 2250000,
+          "min": 4.1,
+          "q1": 4.3375,
+          "median": 4.5625,
+          "q3": 4.7124999999999995,
+          "max": 4.75,
+          "thin": false
+        }
+      ],
+      "stable": true
+    },
+    {
+      "n": 4,
+      "eligible": 126,
+      "reviewed": 2,
+      "ready": true,
+      "leader": "[\"r1\",\"r2\",\"r5\",\"r6\"]",
+      "alternatives": [
+        "[\"r1\",\"r5\",\"r6\",\"r7\"]"
+      ],
+      "rows": [
+        {
+          "id": "[\"r1\",\"r2\",\"r5\",\"r6\"]",
+          "n": 4,
+          "names": [
+            "r1",
+            "r2",
+            "r5",
+            "r6"
+          ],
+          "spend": 2600000,
+          "budget": 4050000,
+          "total": 16,
+          "screened": 16,
+          "funded": 16,
+          "incomplete": 0,
+          "verified": 16,
+          "pending": 0,
+          "zero": 16,
+          "flex": 2125000,
+          "min": 3.125,
+          "q1": 3.2312499999999997,
+          "median": 3.4125000000000005,
+          "q3": 3.4812499999999997,
+          "max": 3.5,
+          "thin": false
+        },
+        {
+          "id": "[\"r1\",\"r5\",\"r6\",\"r7\"]",
+          "n": 4,
+          "names": [
+            "r1",
+            "r5",
+            "r6",
+            "r7"
+          ],
+          "spend": 2500000,
+          "budget": 4150000,
+          "total": 16,
+          "screened": 16,
+          "funded": 16,
+          "incomplete": 0,
+          "verified": 16,
+          "pending": 0,
+          "zero": 16,
+          "flex": 2225000,
+          "min": 2.875,
+          "q1": 2.9812499999999997,
+          "median": 3.1625000000000005,
+          "q3": 3.2312499999999997,
+          "max": 3.25,
+          "thin": false
+        }
+      ],
+      "check": [
+        {
+          "id": "[\"r1\",\"r2\",\"r5\",\"r6\"]",
+          "n": 4,
+          "names": [
+            "r1",
+            "r2",
+            "r5",
+            "r6"
+          ],
+          "spend": 2600000,
+          "budget": 4050000,
+          "total": 16,
+          "screened": 16,
+          "funded": 16,
+          "incomplete": 0,
+          "verified": 16,
+          "pending": 0,
+          "zero": 16,
+          "flex": 2275000,
+          "min": 3.0999999999999996,
+          "q1": 3.1937500000000014,
+          "median": 3.425,
+          "q3": 3.4812499999999997,
+          "max": 3.5,
+          "thin": false
+        },
+        {
+          "id": "[\"r1\",\"r5\",\"r6\",\"r7\"]",
+          "n": 4,
+          "names": [
+            "r1",
+            "r5",
+            "r6",
+            "r7"
+          ],
+          "spend": 2500000,
+          "budget": 4150000,
+          "total": 16,
+          "screened": 16,
+          "funded": 16,
+          "incomplete": 0,
+          "verified": 16,
+          "pending": 0,
+          "zero": 16,
+          "flex": 2375000,
+          "min": 2.8499999999999996,
+          "q1": 2.9437500000000014,
+          "median": 3.175,
+          "q3": 3.2312499999999997,
+          "max": 3.25,
+          "thin": false
+        }
+      ],
+      "stable": true
+    },
+    {
+      "n": 5,
+      "eligible": 126,
+      "reviewed": 2,
+      "ready": true,
+      "leader": "[\"r1\",\"r2\",\"r5\",\"r6\",\"r7\"]",
+      "alternatives": [],
+      "rows": [
+        {
+          "id": "[\"r1\",\"r2\",\"r3\",\"r5\",\"r6\"]",
+          "n": 5,
+          "names": [
+            "r1",
+            "r2",
+            "r3",
+            "r5",
+            "r6"
+          ],
+          "spend": 3850000,
+          "budget": 2800000,
+          "total": 16,
+          "screened": 16,
+          "funded": 16,
+          "incomplete": 0,
+          "verified": 16,
+          "pending": 0,
+          "zero": 16,
+          "flex": 2065000,
+          "min": 1.5,
+          "q1": 1.5999999999999996,
+          "median": 1.7249999999999996,
+          "q3": 1.75,
+          "max": 1.75,
+          "thin": false
+        },
+        {
+          "id": "[\"r1\",\"r2\",\"r5\",\"r6\",\"r7\"]",
+          "n": 5,
+          "names": [
+            "r1",
+            "r2",
+            "r5",
+            "r6",
+            "r7"
+          ],
+          "spend": 3450000,
+          "budget": 3200000,
+          "total": 16,
+          "screened": 16,
+          "funded": 16,
+          "incomplete": 0,
+          "verified": 16,
+          "pending": 0,
+          "zero": 16,
+          "flex": 2465000,
+          "min": 1.75,
+          "q1": 1.8499999999999996,
+          "median": 1.9749999999999996,
+          "q3": 2,
+          "max": 2,
+          "thin": false
+        }
+      ],
+      "check": [
+        {
+          "id": "[\"r1\",\"r2\",\"r3\",\"r5\",\"r6\"]",
+          "n": 5,
+          "names": [
+            "r1",
+            "r2",
+            "r3",
+            "r5",
+            "r6"
+          ],
+          "spend": 3850000,
+          "budget": 2800000,
+          "total": 16,
+          "screened": 16,
+          "funded": 16,
+          "incomplete": 0,
+          "verified": 16,
+          "pending": 0,
+          "zero": 16,
+          "flex": 2095000,
+          "min": 1.5500000000000007,
+          "q1": 1.6062500000000002,
+          "median": 1.7249999999999996,
+          "q3": 1.75,
+          "max": 1.75,
+          "thin": false
+        },
+        {
+          "id": "[\"r1\",\"r2\",\"r5\",\"r6\",\"r7\"]",
+          "n": 5,
+          "names": [
+            "r1",
+            "r2",
+            "r5",
+            "r6",
+            "r7"
+          ],
+          "spend": 3450000,
+          "budget": 3200000,
+          "total": 16,
+          "screened": 16,
+          "funded": 16,
+          "incomplete": 0,
+          "verified": 16,
+          "pending": 0,
+          "zero": 16,
+          "flex": 2495000,
+          "min": 1.8000000000000007,
+          "q1": 1.8562500000000002,
+          "median": 1.9749999999999996,
+          "q3": 2,
+          "max": 2,
+          "thin": false
+        }
+      ],
+      "stable": true
+    },
+    {
+      "n": 6,
+      "eligible": 84,
+      "reviewed": 2,
+      "ready": true,
+      "leader": "[\"r1\",\"r2\",\"r3\",\"r5\",\"r6\",\"r7\"]",
+      "alternatives": [
+        "[\"r1\",\"r2\",\"r5\",\"r6\",\"r7\",\"r8\"]"
+      ],
+      "rows": [
+        {
+          "id": "[\"r1\",\"r2\",\"r3\",\"r5\",\"r6\",\"r7\"]",
+          "n": 6,
+          "names": [
+            "r1",
+            "r2",
+            "r3",
+            "r5",
+            "r6",
+            "r7"
+          ],
+          "spend": 4700000,
+          "budget": 1950000,
+          "total": 16,
+          "screened": 16,
+          "funded": 16,
+          "incomplete": 0,
+          "verified": 16,
+          "pending": 0,
+          "zero": 16,
+          "flex": 1950000,
+          "min": 0.25,
+          "q1": 0.25,
+          "median": 0.25,
+          "q3": 0.25,
+          "max": 0.25,
+          "thin": false
+        },
+        {
+          "id": "[\"r1\",\"r2\",\"r5\",\"r6\",\"r7\",\"r8\"]",
+          "n": 6,
+          "names": [
+            "r1",
+            "r2",
+            "r5",
+            "r6",
+            "r7",
+            "r8"
+          ],
+          "spend": 4550000,
+          "budget": 2100000,
+          "total": 16,
+          "screened": 16,
+          "funded": 16,
+          "incomplete": 0,
+          "verified": 16,
+          "pending": 0,
+          "zero": 16,
+          "flex": 2100000,
+          "min": 0,
+          "q1": 0,
+          "median": 0,
+          "q3": 0,
+          "max": 0,
+          "thin": false
+        }
+      ],
+      "check": [
+        {
+          "id": "[\"r1\",\"r2\",\"r3\",\"r5\",\"r6\",\"r7\"]",
+          "n": 6,
+          "names": [
+            "r1",
+            "r2",
+            "r3",
+            "r5",
+            "r6",
+            "r7"
+          ],
+          "spend": 4700000,
+          "budget": 1950000,
+          "total": 16,
+          "screened": 16,
+          "funded": 16,
+          "incomplete": 0,
+          "verified": 16,
+          "pending": 0,
+          "zero": 16,
+          "flex": 1950000,
+          "min": 0.25,
+          "q1": 0.25,
+          "median": 0.25,
+          "q3": 0.25,
+          "max": 0.25,
+          "thin": false
+        },
+        {
+          "id": "[\"r1\",\"r2\",\"r5\",\"r6\",\"r7\",\"r8\"]",
+          "n": 6,
+          "names": [
+            "r1",
+            "r2",
+            "r5",
+            "r6",
+            "r7",
+            "r8"
+          ],
+          "spend": 4550000,
+          "budget": 2100000,
+          "total": 16,
+          "screened": 16,
+          "funded": 16,
+          "incomplete": 0,
+          "verified": 16,
+          "pending": 0,
+          "zero": 16,
+          "flex": 2100000,
+          "min": 0,
+          "q1": 0,
+          "median": 0,
+          "q3": 0,
+          "max": 0,
+          "thin": false
+        }
+      ],
+      "stable": true
+    }
+  ],
+  "priorities": [
+    {
+      "id": "r0",
+      "covered": 12,
+      "total": 960,
+      "completion": -0.12317708333333334,
+      "budget": -600000,
+      "median": -1.2000000000000002,
+      "downside": -1.2531250000000003
+    },
+    {
+      "id": "r1",
+      "covered": 13,
+      "total": 960,
+      "completion": 0.11647135416666667,
+      "budget": 525000,
+      "median": 0.7750000000000012,
+      "downside": 0.75
+    },
+    {
+      "id": "r2",
+      "covered": 14,
+      "total": 960,
+      "completion": 0.0033854166666666668,
+      "budget": 25000,
+      "median": 0.26249999999999973,
+      "downside": 0.2343749999999991
+    },
+    {
+      "id": "r3",
+      "covered": 15,
+      "total": 960,
+      "completion": -0.06692708333333333,
+      "budget": -350000,
+      "median": -0.5,
+      "downside": -0.5062499999999996
+    },
+    {
+      "id": "r4",
+      "covered": 10,
+      "total": 960,
+      "completion": -0.13723958333333333,
+      "budget": -1100000,
+      "median": -1.0437500000000006,
+      "downside": -1.1406249999999998
+    },
+    {
+      "id": "r5",
+      "covered": 14,
+      "total": 960,
+      "completion": 0.12057291666666667,
+      "budget": 575000,
+      "median": 1.0499999999999998,
+      "downside": 1.0218750000000005
+    },
+    {
+      "id": "r6",
+      "covered": 14,
+      "total": 960,
+      "completion": 0.05553385416666667,
+      "budget": 325000,
+      "median": 0.6312500000000001,
+      "downside": 0.625
+    },
+    {
+      "id": "r7",
+      "covered": 12,
+      "total": 960,
+      "completion": 0.046158854166666666,
+      "budget": 175000,
+      "median": 0,
+      "downside": -0.015625
+    },
+    {
+      "id": "r8",
+      "covered": 12,
+      "total": 960,
+      "completion": -0.014778645833333333,
+      "budget": -200000,
+      "median": -0.6437499999999998,
+      "downside": -0.7562500000000008
+    }
+  ],
+  "alt": [
+    "[]",
+    "[\"r5\"]",
+    "[\"r1\",\"r5\"]",
+    "[\"r1\",\"r5\",\"r6\"]",
+    "[\"r1\",\"r2\",\"r5\",\"r6\"]",
+    "[\"r1\",\"r2\",\"r5\",\"r6\",\"r7\"]",
+    "[\"r1\",\"r2\",\"r3\",\"r5\",\"r6\",\"r7\"]"
+  ],
+  "exhaustive": [
+    "[]",
+    "[\"r5\"]",
+    "[\"r1\",\"r5\"]",
+    "[\"r1\",\"r5\",\"r6\"]",
+    "[\"r1\",\"r2\",\"r5\",\"r6\"]",
+    "[\"r1\",\"r2\",\"r5\",\"r6\",\"r7\"]",
+    "[\"r1\",\"r2\",\"r3\",\"r5\",\"r6\",\"r7\"]"
+  ]
+}
