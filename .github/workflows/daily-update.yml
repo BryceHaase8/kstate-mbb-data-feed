@@ -83,7 +83,14 @@ jobs:
           set -euo pipefail
           python3 -m unittest discover -s tests -p 'test_build_2027_advanced.py' -v
           python3 -m unittest discover -s tests -p 'test_advanced_2027_publisher.py' -v
-          python3 scripts/publish_2027_advanced.py
+          if [[ "${{ vars.PBP_RECOVERY_ENABLED }}" == enabled || -f data/advanced_2027_recovery_v2_summary.json ]]; then
+            git fetch -q --depth=1 origin staging-seven-year-history-2027-roster-identity
+            git show FETCH_HEAD:research_data/staged/roster_2027_fast_ready.json > "$RUNNER_TEMP/pbp-roster.json"
+            python3 -m unittest discover -s tests -p 'test_pbp_recovery*.py' -v
+            python3 scripts/pbp_main_publish.py --root . --roster "$RUNNER_TEMP/pbp-roster.json"
+          else
+            python3 scripts/publish_2027_advanced.py
+          fi
       - name: Surface incomplete advanced data without blocking official stats
         if: ${{ steps.advanced_refresh.outcome == 'failure' }}
         run: |
@@ -156,6 +163,9 @@ jobs:
             git add data/advanced_2027_verified_games/
           fi
           if [ "${{ steps.advanced_refresh.outcome }}" = 'success' ]; then
+            if [ -f data/advanced_2027_recovery_v2_summary.json ]; then
+              git add data/advanced_2027_recovery_v2/ data/advanced_2027_recovery_v2_summary.json data/advanced_2027_recovery_v2_index.json
+            fi
             for kind in shots onoff positions; do
               path="public/portal_${kind}_2027"
               if [ -f "$path/manifest.json" ]; then git add "$path/"; fi

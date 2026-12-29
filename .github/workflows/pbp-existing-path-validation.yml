@@ -1,0 +1,86 @@
+name: PBP Recovery V2 existing feed path validation
+on:
+  push:
+    branches: ['integration/pbp-recovery-v2-20261229']
+    paths:
+      - 'scripts/pbp_main_*.py'
+      - 'scripts/pbp_model_daily.py'
+      - 'scripts/pbp_profile_recovery.py'
+      - '.github/workflows/pbp-existing-path-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pbp-existing-path-validation
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/integration/pbp-recovery-v2-20261229'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            tests
+      - uses: actions/checkout@v4
+        with:
+          ref: eb5e381dc7853079cc5c3084e3dfea774dd42697
+          path: baseline
+          persist-credentials: false
+          sparse-checkout: |
+            data/advanced_2027_pbp/games
+            data/advanced_2027_verified_games
+            data/advanced_2027_player_box.csv.gz
+            data/roster_2027_advanced.json
+            public/portal_game_logs_2027
+            public/portal_shots_2027
+            public/portal_onoff_2027
+            public/portal_positions_2027
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: d3283b1c0a31900b6422fd249183eb47b5904c66
+          path: roster
+          persist-credentials: false
+          sparse-checkout: research_data/staged/roster_2027_fast_ready.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 8440d59971ba92fa03e3a6d5fe480d811f259551
+          path: battle
+          persist-credentials: false
+          sparse-checkout: research_qa/skill_grades
+      - uses: actions/checkout@v4
+        with:
+          ref: 8aacd12652c21434b9a75ba87bea5bcd306f5ae8
+          path: defense
+          persist-credentials: false
+          sparse-checkout: research_qa/skill_grades
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test actual main publication path
+        run: |
+          set -euo pipefail
+          python -m pip install -q numpy
+          export PYTHONPATH="$GITHUB_WORKSPACE/scripts"
+          python -m unittest discover -s tests -p 'test_advanced_2027_publisher.py' -v
+          python -m unittest discover -s tests -p 'test_pbp_recovery*.py' -v
+          roster=roster/research_data/staged/roster_2027_fast_ready.json
+          python -m py_compile scripts/pbp_main_publish.py scripts/pbp_model_daily.py scripts/pbp_profile_recovery.py
+          python scripts/pbp_main_path_audit.py --root baseline --roster "$roster"
+          cp baseline/data/advanced_2027_recovery_v2_summary.json main-path-summary.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pbp-existing-path-validation-summary
+          path: |
+            main-path-summary.json
+          if-no-files-found: warn
+          retention-days: 14
