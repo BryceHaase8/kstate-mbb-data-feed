@@ -1,0 +1,2 @@
+Salary Sensitivity V2.2 | development only
+Use the V2.1 Marginal Simplified ZIP identified in WEBSITE_CHECKPOINT.md or a confirmed descendant. Leave that checkpoint untouched. Verify sha256sum -c SHA256SUMS. Read CONTRACT, UI and QA. Load classic current.js, negotiation.js, marginal.js once (existing copies when identical), then salary.js and optionally transport.js. No runtime libraries. Do not install fixture, bid replay dependency or benchmarks into the site. Keep existing official probability and all other models. This is a host adapter milestone. No deploy.

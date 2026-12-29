@@ -1,3 +1,6 @@
+## 2026-12-29 · salary-decisions-v22 from 2a45929 · handoff/salary-2.2.zip
+Instant quotes and targeted search. Node, Chromium and archived replay passed. See salary22/QA.md. Live timing and site parity unverified. Next task is integrating Salary V2.2 on the verified Marginal Simplified baseline.
+
 ## 2026-12-29 — Round two: Marginal Roster Value simplified and revised NCAA probability promoted
 Latest website baseline: Portal_V8_Roster_Strategy_2_1_Marginal_Simplified.zip (SHA-256 9d053e9ff0cae4b3c8a16b742181916b1465021eb0a8091956b5795fc95b2d6d). Three-section marginal workflow, independent valid price/projection recovery, revised tournament estimate as sole headline. 107 Node checks, focused actual-host Chromium twice, syntax/ancestry and ZIP integrity passed; 682 parent files unchanged. Live staff-data exclusion cause, large-Board runtime and cross-tool browser parity outstanding. See handoff/WEBSITE_CHECKPOINT.md. Next: Salary Sensitivity round two; no deployment.
 

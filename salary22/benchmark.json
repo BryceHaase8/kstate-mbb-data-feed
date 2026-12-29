@@ -1,0 +1,224 @@
+{
+  "startup": 4.800000011920929,
+  "tables": 70.40000000596046,
+  "old": [
+    {
+      "flex": false,
+      "ms": 213.2000000178814,
+      "stats": {
+        "visits": 1123,
+        "duplicates": 0,
+        "pruned": 0,
+        "projected": 1123,
+        "missing": 0,
+        "enumerated": true,
+        "byDepth": [
+          1123,
+          0,
+          0
+        ],
+        "priceReuses": 6500,
+        "unique": 1123,
+        "calls": 1125,
+        "cacheHits": 0
+      }
+    },
+    {
+      "flex": true,
+      "ms": 306.40000000596046,
+      "stats": {
+        "visits": 2871,
+        "duplicates": 0,
+        "pruned": 0,
+        "projected": 2871,
+        "missing": 0,
+        "enumerated": true,
+        "byDepth": [
+          2871,
+          0,
+          0
+        ],
+        "priceReuses": 16624,
+        "unique": 2871,
+        "calls": 2873,
+        "cacheHits": 0
+      }
+    }
+  ],
+  "runs": [
+    {
+      "offer": 2000000,
+      "mode": "direct",
+      "first": 78.80000001192093,
+      "elapsed": 106.69999998807907,
+      "filter": 0.20000001788139343,
+      "counts": {
+        "screenMs": 61.30000001192093,
+        "checks": 2,
+        "projections": 6,
+        "marginal": 0,
+        "reused": 0
+      },
+      "coverage": {
+        "screened": 1123,
+        "eliminated": 790,
+        "funded": 333,
+        "verified": 6,
+        "pending": 327,
+        "missing": 0,
+        "gaps": []
+      }
+    },
+    {
+      "offer": 2100000,
+      "mode": "direct",
+      "first": 4.699999988079071,
+      "elapsed": 37.29999998211861,
+      "filter": 0.30000001192092896,
+      "counts": {
+        "screenMs": 61.30000001192093,
+        "checks": 2,
+        "projections": 12,
+        "marginal": 0,
+        "reused": 3
+      },
+      "coverage": {
+        "screened": 1123,
+        "eliminated": 923,
+        "funded": 200,
+        "verified": 9,
+        "pending": 191,
+        "missing": 0,
+        "gaps": []
+      }
+    },
+    {
+      "offer": 2000000,
+      "mode": "flexible",
+      "first": 77.80000001192093,
+      "elapsed": 110.40000000596046,
+      "filter": 0.09999999403953552,
+      "counts": {
+        "screenMs": 125.00000002980232,
+        "checks": 2,
+        "projections": 18,
+        "marginal": 0,
+        "reused": 3
+      },
+      "coverage": {
+        "screened": 1748,
+        "eliminated": 1230,
+        "funded": 518,
+        "verified": 6,
+        "pending": 512,
+        "missing": 0,
+        "gaps": []
+      }
+    },
+    {
+      "offer": 2000000,
+      "mode": "direct",
+      "first": 5.0999999940395355,
+      "elapsed": 36.80000001192093,
+      "filter": 0.09999999403953552,
+      "counts": {
+        "screenMs": 125.00000002980232,
+        "checks": 2,
+        "projections": 24,
+        "marginal": 0,
+        "reused": 15
+      },
+      "coverage": {
+        "screened": 1123,
+        "eliminated": 790,
+        "funded": 333,
+        "verified": 18,
+        "pending": 315,
+        "missing": 0,
+        "gaps": []
+      }
+    }
+  ],
+  "reuse": {
+    "ms": 52.5,
+    "counts": {
+      "screenMs": 35.80000001192093,
+      "checks": 1,
+      "projections": 0,
+      "marginal": 995,
+      "reused": 333
+    },
+    "coverage": {
+      "screened": 1123,
+      "eliminated": 790,
+      "funded": 333,
+      "verified": 333,
+      "pending": 0,
+      "missing": 0,
+      "gaps": []
+    }
+  },
+  "extra": {
+    "first": 646.8000000119209,
+    "total": 1030.199999988079,
+    "gap": 230.40000000596046,
+    "times": [
+      {
+        "schedule": 160,
+        "bid": 72.10000002384186
+      },
+      {
+        "schedule": 102.2999999821186,
+        "bid": 124
+      },
+      {
+        "schedule": 137.2999999821186,
+        "bid": 82.40000000596046
+      },
+      {
+        "schedule": 80.80000001192093,
+        "bid": 78.09999999403954
+      },
+      {
+        "schedule": 85.69999998807907,
+        "bid": 93.90000000596046
+      },
+      {
+        "schedule": 83.5,
+        "bid": 107.09999999403954
+      }
+    ],
+    "counts": {
+      "screenMs": 23.900000005960464,
+      "checks": 2,
+      "projections": 3,
+      "marginal": 0,
+      "reused": 0
+    },
+    "worker": {
+      "firstOff": 607.5,
+      "workerMs": 946.9000000059605,
+      "maxGap": 32
+    },
+    "oldCapped": {
+      "ms": 802.0999999940395,
+      "stats": {
+        "visits": 1123,
+        "duplicates": 0,
+        "pruned": 0,
+        "projected": 3,
+        "missing": 0,
+        "enumerated": true,
+        "byDepth": [
+          3,
+          0,
+          0
+        ],
+        "priceReuses": 30,
+        "unique": 1123,
+        "calls": 5,
+        "cacheHits": 0
+      }
+    }
+  }
+}
