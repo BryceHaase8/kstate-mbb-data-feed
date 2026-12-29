@@ -1,3 +1,6 @@
+## 2026-12-29 — V3.3 Salary Negotiation
+Latest candidate Portal_V8_Roster_Strategy_3_3_Salary_Negotiation.zip SHA-256 9f7edc779b18ea3cc69daa68069d809c1d0c7219ab15ec177a25639b3dbecbbc. 115 Node checks, targeted salary and six-tab browser validation passed. Next Market Scarcity; no deployment. See handoff/WEBSITE_CHECKPOINT.md.
+
 ## 2026-12-29 — V3.2 Roster Upgrades coach polish
 Latest candidate Portal_V8_Roster_Strategy_3_2_Roster_Upgrades.zip SHA-256 2ba1f477dd76dccc6fe9d1352c3e6536d5f5c36bf9c5f857b2e439630b1bca21. 114 Node entries, focused marginal and six-tab navigation passed. Next Salary Sensitivity; no deployment. See handoff/WEBSITE_CHECKPOINT.md.
 
