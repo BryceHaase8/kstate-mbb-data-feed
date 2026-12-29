@@ -1,3 +1,14 @@
+# Round-two Retention V2.0 website integration — 2026-12-28
+
+Current website baseline: **Portal_V8_Roster_Strategy_2_0_Retention_Simplified.zip** (SHA-256 `fc5caf485517be161a0c266d2164e3d265975e03c3fce68217621640ebdd8695`). Parent: Offer Simplified below. Codex pinned package: 4eaa9b2dbe62f1daa258b2c3f9f2fc90297d1644/handoff/retention-2.0.zip. All three engine files and seven dependency hashes exact. No deployment, model recalibration, or staff/feed changes.
+
+- Three sections, single automatic progressive analysis, count leaders, deduplicated strategy labels, one chart, optional verified plans, matched comparisons with evidence safeguards. Protected commitments and explicit hypothetical release; financial reconciliation, separate actual roster vs optimized core, raw comparison and independent funded saves. Retired V1.7 UI replaced; original engine retained.
+- 107 Node entrypoints passed, syntax and ancestry passed; 679 parent files unchanged, six reviewed edits, seven additions. Actual-host Chromium with HiGHS passed eight verified combinations, nonstandard active rotation parity, supported matched comparisons, protected acquisition and $50K release obligation, paid bench, save isolation, cancellation/resume and three viewport sizes. Simplified Offer direct A/B smoke and Recommendations four-opening browser passed.
+- Outstanding: dedicated historical Offer browser stalled at initialization and stopped; other old cross-tab browser fixtures need migration/consolidated rerun. Live staff data, full-size actual-host timing and native hosted persistence unverified; Codex synthetic timing is not host timing. Tournament module regression passed, experimental display not independently rerun. Exact height reduction not measured. Embedded qa/RETENTION20_20261228.md and qa/baseline-20261228-retention20-sha256.json.
+- Next: Marginal Roster Value round two; then Salary Sensitivity, Market Scarcity, Market Uncertainty. Preserve Offer Simplified and Retention V2.0. Consolidated TEST only after remaining improvements and regression gate; no deployment yet.
+
+---
+
 # Round-two decision-focused integration — 2026-12-28
 
 ## Current baseline
