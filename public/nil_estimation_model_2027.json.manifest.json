@@ -1,6 +1,6 @@
 {
   "release": "nil-v4-relative-v3-adaptive-guard-d1-verified-v1-2026-12-06-calibrated-v60",
-  "asOf": "2026-12-28",
+  "asOf": "2026-12-29",
   "count": 12745,
   "baseCoverage": 0.9981732983877373,
   "stats": {
@@ -12,15 +12,15 @@
     "roster_without_prior": 23,
     "no_prior_model": 0,
     "current_without_2027": 7756,
-    "bounded_relative_updates": 195,
+    "bounded_relative_updates": 194,
     "held_last_valid": 488
   },
   "d1QA": {
     "summary": {
       "sourcePlayers": 5347,
       "verifiedD1Players": 4815,
-      "playersWithNonD1": 3124,
-      "excludedNonD1PlayerGames": 6037
+      "playersWithNonD1": 3154,
+      "excludedNonD1PlayerGames": 6192
     },
     "rejected": {
       "game_count_mismatch": 411,
@@ -30,16 +30,16 @@
     "policy": "complete_espn_box_D1_only_never_fuzzy_opponents"
   },
   "sha256": {
-    "factual": "63707fca60f3d513287a09926410673fa67810727e47ef81371776ede2c63744",
+    "factual": "cb0c8d6426af92a7221a4665e3c33e96a569db637e0bdc473ff6126bf760af1a",
     "historicalTeam": "b15927171d62e48a8f175b96d6461dece650a946027accf856953bde5d44d77c",
-    "currentTeam": "472e9aacdcf8a3b91bfb5ba2f516ad2a56468cd5daf23938f4b536cd3b89926f",
+    "currentTeam": "e8a2552c02d7741976b507127607531d8e0fa699c2c65c2cc210f4ed32fab954",
     "teamGames": null,
     "model": "9f8072f47687f1bc6f13dc6c11a3c5375a3f817615b554c5d6ee7f07425b1cf3",
     "frozenPreseason": "b845bf430d62a8f12ca65afa8ea43419d8fd43e9ccb892f3dc90c191058b274f",
     "lateEntrants": "82ca0e6b740682e12f9a60ee9e5ffc4a089f21f403616fe987de952045a3fd10",
     "openingCorrections": "9dcb00d3595b8d20a111795cd44e8aa79518fd1b1e2518eadfeb5a937fa0dd2a",
-    "upstreamFeed": "4c843ce188a8305baddaaf33e8bfcfa635201b07f5351f4f46eba573bfd4b659",
-    "candidateFeed": "1d4e70e1e4c46901e93b962af43f68131e9db2b959a7550822f5c3e9889a39d0"
+    "upstreamFeed": "c10e7ba70074cf43a80a1dd99a2520f773608b50c046e46bc03f221883734132",
+    "candidateFeed": "4fc6f9faba84aecd0b931c55bfb4d8481a154322e621ba596ae6d2415a330cba"
   },
   "safety": {
     "joins": "ESPN-ID only",

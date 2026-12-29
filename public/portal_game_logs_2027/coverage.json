@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-28T13:20:14.048162Z",
+  "checkedAt": "2026-12-29T01:06:13.665017Z",
   "completedByDate": {
     "2026-11-01": {
       "401920409": [
@@ -11152,6 +11152,68 @@
         70,
         94
       ]
+    },
+    "2026-12-28": {
+      "401911269": [
+        41,
+        88
+      ],
+      "401911388": [
+        83,
+        84
+      ],
+      "401917590": [
+        78,
+        119
+      ],
+      "401919767": [
+        46,
+        89
+      ],
+      "401920884": [
+        60,
+        102
+      ],
+      "401922053": [
+        49,
+        109
+      ],
+      "401922216": [
+        55,
+        78
+      ],
+      "401923267": [
+        61,
+        109
+      ],
+      "401925716": [
+        84,
+        104
+      ],
+      "401926823": [
+        48,
+        121
+      ],
+      "401926861": [
+        68,
+        72
+      ],
+      "401926866": [
+        54,
+        101
+      ],
+      "401927356": [
+        65,
+        98
+      ],
+      "401928363": [
+        67,
+        89
+      ],
+      "401928393": [
+        70,
+        77
+      ]
     }
   },
   "dataIntegrity": "ALREADY_VALIDATED_BY_FACTUAL_QA",
@@ -11160,11 +11222,17 @@
   "latestScannedDate": "2026-12-28",
   "missingGameIds": [],
   "monitorHealth": {
-    "lastScheduledAt": null,
-    "status": "OUTSIDE_GAME_WINDOW"
+    "ageMinutes": 0.3,
+    "healthySchedulers": 2,
+    "lastScheduledAt": "2026-12-29T01:05:55Z",
+    "schedulerAgeMinutes": {
+      "espn-game-monitor-backup.yml": 0.3,
+      "espn-game-monitor.yml": 4.5
+    },
+    "status": "HEALTHY"
   },
   "note": "Verified data remains publishable when missing ESPN game boxes are pending.",
-  "publishedTotalGames": 2761,
+  "publishedTotalGames": 2776,
   "routineLookbackDays": 21,
   "schemaVersion": 1,
   "scoreMismatchGameIds": [],
@@ -11173,7 +11241,7 @@
   "sourceDisappearedDates": [],
   "sourceErrors": [],
   "status": "COMPLETE",
-  "totalCompletedGamesObserved": 2761,
+  "totalCompletedGamesObserved": 2776,
   "unresolvedByDate": {},
-  "verifiedCompletedGames": 2761
+  "verifiedCompletedGames": 2776
 }
