@@ -1,3 +1,6 @@
+## 2026-12-29 — V2.6 consolidated TEST readiness
+Latest website baseline: Portal_V8_Roster_Strategy_2_6_TEST_Ready.zip (SHA-256 83d56834a8423850b052b1c912d99ff6911cb6c69c21973af7b6ad94b859a23c). Responsive two-group navigation and keyboard accessibility. 111 Node entries, syntax, ancestry, ZIP integrity and nine fresh browser fixtures (all six strategy tools, cross-tab navigation, Recommendations and core Roster Tool) passed. 706 parent files unchanged. Live staff and full historical browser validation outstanding. Controlled TEST upload appropriate; no deployment performed. See handoff/WEBSITE_CHECKPOINT.md.
+
 ## 2026-12-29 — V2.5 cross-tool consistency
 Latest website baseline: Portal_V8_Roster_Strategy_2_5_Consistency.zip (SHA-256 b397e2e848bb274483ec2011a4a56d6e6df28fbb9d822d599b9eef1efaeafda9). Common compact decision UI and comparison formatting, no model/feed/staff changes. 111 Node entries, syntax, ancestry, ZIP integrity, six-tab single-session browser navigation/layout and Marginal focused regression passed. Risk rerun stalled; consolidated functional and live checks outstanding. Next regression gate, then one approved TEST upload. See handoff/WEBSITE_CHECKPOINT.md.
 
