@@ -1,3 +1,6 @@
+## 2026-12-29 — V3.4 Market Scarcity
+Latest candidate Portal_V8_Roster_Strategy_3_4_Market_Scarcity.zip SHA-256 39325a4837843d342923a65c020b20b74a89cbb1b9ecda9ae6f379ee4abda295. 115 Node entries, 625-target browser test and six-tab navigation passed. Next Market Uncertainty, consolidated TEST upload. No deployment. See handoff/WEBSITE_CHECKPOINT.md.
+
 ## 2026-12-29 — V3.3 Salary Negotiation
 Latest candidate Portal_V8_Roster_Strategy_3_3_Salary_Negotiation.zip SHA-256 9f7edc779b18ea3cc69daa68069d809c1d0c7219ab15ec177a25639b3dbecbbc. 115 Node checks, targeted salary and six-tab browser validation passed. Next Market Scarcity; no deployment. See handoff/WEBSITE_CHECKPOINT.md.
 
