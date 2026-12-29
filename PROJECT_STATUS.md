@@ -1,3 +1,6 @@
+## 2026-12-29 — V3.1 website integration
+Latest candidate Portal_V8_Roster_Strategy_3_1_Retention_Distributions.zip SHA-256 6dcba7c3c1234077e50ba79e6bb8a46ce2c3ea30c6fb7445001b15f8f2cb5ccb. Conditional distribution-first retention, 113 Node checks, actual-host small complete and large 466-core screening/stop-resume, all-six navigation passed. No live staff or full large completion certification. See handoff/WEBSITE_CHECKPOINT.md. No deployment.
+
 ## 2026-12-29 · retention-distributions-v31 from c3f1596 · handoff/retention-3.1.zip
 Distribution-based retention decisions. See retention31/QA.md for test scope and limits. No live validation. Next task is host integration on verified V3.0 TEST successor.
 
