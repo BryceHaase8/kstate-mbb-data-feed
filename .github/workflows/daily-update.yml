@@ -173,3 +173,19 @@ jobs:
           git commit -m 'Daily validated basketball facts and NIL estimates'
           git pull --rebase origin main
           git push origin HEAD:main
+
+  dispatch_stock_v6:
+    name: Dispatch Stock Watch V6 after factual publish
+    needs: update
+    if: ${{ success() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Request Stock Watch V6 on latest main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh workflow run nil-replay.yml --repo "$GITHUB_REPOSITORY" --ref main
