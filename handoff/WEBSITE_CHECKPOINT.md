@@ -1,3 +1,13 @@
+# Round-two cross-tool consistency V2.5 — 2026-12-29
+
+Current website baseline: **Portal_V8_Roster_Strategy_2_5_Consistency.zip** (SHA-256 `b397e2e848bb274483ec2011a4a56d6e6df28fbb9d822d599b9eef1efaeafda9`). Exact V2.4 parent below; no deployment.
+
+- All six tools retain distinct decision purposes and compact two/three-section workflows. Shared compact spacing, table alignment, focus styling, grade chips/coverage bars, consistent two-decimal basketball comparisons and rank/percentage-point deltas; raw models unchanged. Clarify planned spending vs actual commitments and available open-slot funds; remove redundant marginal detail cards, retain material warnings and scenario saves. No engine/feed/staff edits.
+- 109 inherited non-integrity Node checks, new consistency test, final ancestry, JS syntax and ZIP integrity passed (111 Node entries total; 702 parent files unchanged, five reviewed edits, four additions). New actual-host six-tab browser test passed all tabs in one session at 1440/900/390, approved order, section counts, active roster/commitment isolation, no unrequested negotiation projections, official probability/WAB/wins parity and no errors. Focused Marginal actual-host rerun passed. Initial browser assertion corrected for dynamic scarcity heading; concurrent cross-tab and risk reruns stalled at initialization and stopped; sequential cross-tab rerun passed. Risk focused rerun not certified in this milestone. Full historical and consolidated calculation browser gates, live staff data, native persistence outstanding. See qa/CONSISTENCY25_20261229.md and qa/baseline-20261229-consistency25-sha256.json.
+- Next: consolidated functional and calculation regression gate, then one approved TEST upload. Do not expand scope or deploy automatically.
+
+---
+
 # Round-two Market Uncertainty V2.4 — 2026-12-29
 
 Current website baseline: **Portal_V8_Roster_Strategy_2_4_Risk_Simplified.zip** (SHA-256 `436a7e3f08892e260fc7a182354b1023b4aff79f2acc55c4c125771404a4acfb`). Exact parent Scarcity V2.3 below. All six round-two integrations complete; not deployed.
