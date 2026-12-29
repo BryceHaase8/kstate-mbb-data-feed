@@ -1,0 +1,106 @@
+name: PBP Recovery V2 publisher integration
+on:
+  push:
+    branches: ['integration/pbp-recovery-v2-20261229']
+    paths:
+      - 'scripts/pbp_recovery_*.py'
+      - 'scripts/pbp_position_guard.py'
+      - 'tests/test_pbp_recovery*.py'
+      - '.github/workflows/pbp-recovery-integration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pbp-recovery-integration
+  cancel-in-progress: false
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/integration/pbp-recovery-v2-20261229'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            tests
+      - uses: actions/checkout@v4
+        with:
+          ref: eb5e381dc7853079cc5c3084e3dfea774dd42697
+          path: baseline
+          persist-credentials: false
+          sparse-checkout: |
+            data/advanced_2027_pbp/games
+            data/advanced_2027_verified_games
+            data/advanced_2027_player_box.csv.gz
+            data/roster_2027_advanced.json
+            public/portal_game_logs_2027
+            public/portal_shots_2027
+            public/portal_onoff_2027
+            public/portal_positions_2027
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: d3283b1c0a31900b6422fd249183eb47b5904c66
+          path: roster
+          persist-credentials: false
+          sparse-checkout: research_data/staged/roster_2027_fast_ready.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 8440d59971ba92fa03e3a6d5fe480d811f259551
+          path: battle
+          persist-credentials: false
+          sparse-checkout: research_qa/skill_grades
+      - uses: actions/checkout@v4
+        with:
+          ref: 8aacd12652c21434b9a75ba87bea5bcd306f5ae8
+          path: defense
+          persist-credentials: false
+          sparse-checkout: research_qa/skill_grades
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test staged publisher and existing strict publisher
+        run: |
+          set -euo pipefail
+          python -m pip install -q numpy
+          export PYTHONPATH="$GITHUB_WORKSPACE/scripts"
+          python -m unittest discover -s tests -p 'test_advanced_2027_publisher.py' -v
+          python -m unittest discover -s tests -p 'test_pbp_recovery*.py' -v
+          roster=roster/research_data/staged/roster_2027_fast_ready.json
+          python scripts/pbp_recovery_stage.py --root baseline --out staged --canonical-roster "$roster"
+          python scripts/pbp_recovery_stage.py --root baseline --out repeat --canonical-roster "$roster"
+          diff -qr staged repeat
+          mkdir consumers
+          cp battle/research_qa/skill_grades/battle_data.py consumers/
+          cp defense/research_qa/skill_grades/rim_defense_data.py consumers/
+          python scripts/pbp_recovery_integration_audit.py --root baseline --stage staged --roster "$roster" --consumers consumers
+          node scripts/pbp_recovery_reader_audit.cjs "$PWD/defense/research_qa/skill_grades/pbp_extract.cjs" baseline staged "$roster" > reader-summary.json
+          cat reader-summary.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          j=json.loads(Path('staged/summary.json').read_text())
+          r=json.loads(Path('reader-summary.json').read_text())
+          assert j['added']=={'shots':35,'positions':211,'onoff':60},j
+          assert j['feeds']['positions']['held']==13
+          assert j['feeds']['positions']['players']==4495
+          assert r['lostPositionPlayers']==0 and r['legacyBaselineExact']
+          assert r['independentCandidate']['positionKeys']==4463
+          print('STAGED_INTEGRATION_PASS: exact phase-5 counts, zero lost position profiles, deterministic rerun')
+          PY
+          git -C baseline diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pbp-recovery-integration-summary
+          path: |
+            staged/summary.json
+            reader-summary.json
+          if-no-files-found: warn
+          retention-days: 14
