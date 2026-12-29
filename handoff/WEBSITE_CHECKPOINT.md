@@ -1,3 +1,15 @@
+# Round-two Marginal Roster Value V2.1 and tournament probability — 2026-12-29
+
+Current website baseline: **Portal_V8_Roster_Strategy_2_1_Marginal_Simplified.zip** (SHA-256 `9d053e9ff0cae4b3c8a16b742181916b1465021eb0a8091956b5795fc95b2d6d`). Parent: Retention V2.0 below. No deployment or changes to published mathematical engines or staff data.
+
+- Three decision-focused sections: roster replaceability, affordable direct replacement opportunities, selected replacement comparison. Rotation-first analysis; one-for-one same role/minutes; reserve removed from primary workflow and stale reserve reset; protected players/commitments and independent scenario saves retained. Charts, routine screening diagnostics, salary thresholds and multi-swap controls removed from primary interface.
+- Marginal adapter recovers uniquely matched eligible Board candidates with independently valid prices and verified current Impact even when held valuation snapshot Impact differs. Does not substitute valuation Impact for basketball projections. Controlled mismatch reproduced and fixed; exact live exclusion cause remains unconfirmed.
+- User approved the revised Codex tournament model as the official roster estimate. Central scenario output now supplies shared roster metrics, with a single headline probability; old estimate and explanatory panel removed. Original paired draws, schedule simulations, WAB and wins unchanged. Missing revised probability remains blank; configuration refresh invalidates relevant cached comparisons. Material feed warnings retained.
+- 107 Node entries passed including final integrity gate; two initial failures were stale UI/cache-test assertions updated and rerun. Two actual-host Chromium passes, latest final source: three funded replacements despite mismatched price/projection Impact, protected player, save isolation, stop and three viewport widths, zero errors; revised probability exactly equals pinned engine on identical paired draws. 682 parent files unchanged, ten reviewed edits, two additions; ZIP integrity verified. See qa/MARGINAL21_20261229.md.
+- Outstanding: live staff data, full-scale rotation runtime, hosted persistence/config refresh and full historical/cross-tool browser regressions. No claim of actual live probability validation. Next: Salary Sensitivity round two, then Market Scarcity and Market Uncertainty; consolidated regression and one TEST upload only after all remaining changes.
+
+---
+
 # Round-two Retention V2.0 website integration — 2026-12-28
 
 Current website baseline: **Portal_V8_Roster_Strategy_2_0_Retention_Simplified.zip** (SHA-256 `fc5caf485517be161a0c266d2164e3d265975e03c3fce68217621640ebdd8695`). Parent: Offer Simplified below. Codex pinned package: 4eaa9b2dbe62f1daa258b2c3f9f2fc90297d1644/handoff/retention-2.0.zip. All three engine files and seven dependency hashes exact. No deployment, model recalibration, or staff/feed changes.
