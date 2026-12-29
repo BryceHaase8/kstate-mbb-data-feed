@@ -1,0 +1,69 @@
+name: PBP Recovery V2 phase 3 frozen-model research
+on:
+  push:
+    branches: ['research/pbp-recovery-v2-20261229']
+    paths:
+      - 'research_qa/pbp_recovery/phase3.py'
+      - '.github/workflows/pbp-recovery-phase3.yml'
+permissions:
+  contents: read
+concurrency:
+  group: pbp-recovery-phase3-research
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/research/pbp-recovery-v2-20261229'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: research_qa/pbp_recovery
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Prepare exact production model and data snapshots
+        run: |
+          set -euo pipefail
+          umask 077
+          url=https://github.com/BryceHaase8/kstate-mbb-data-feed.git
+          git clone -q --no-checkout --depth=1 --filter=blob:none "$url" espn
+          for rev in eb5e381dc7853079cc5c3084e3dfea774dd42697 f83b6961d06270bcdd20068c131fa5a612df60ce f6715863ac130e92c0679a839c0bfb9fca03058e 6a37b6f42d9c18b2ab7c15f2348ae5b480b355c7 d3283b1c0a31900b6422fd249183eb47b5904c66 e5a1de3462c0ef506874190a1366c67633c3eabd 8aacd12652c21434b9a75ba87bea5bcd306f5ae8 8440d59971ba92fa03e3a6d5fe480d811f259551; do
+            git -C espn fetch -q --depth=1 origin "$rev"
+          done
+          for pair in "baseline:eb5e381dc7853079cc5c3084e3dfea774dd42697" "old:f83b6961d06270bcdd20068c131fa5a612df60ce" "reference:f6715863ac130e92c0679a839c0bfb9fca03058e"; do
+            root=${pair%%:*}; rev=${pair#*:}
+            mkdir -p "$root/scripts"
+            git -C espn archive "$rev" public/portal_game_logs_2027 data/advanced_2027_pbp data/advanced_2027_verified_games data/advanced_2027_player_box.csv.gz data/roster_2027_advanced.json data/current_player_season_stats.csv | tar -x -C "$root"
+            git -C espn show f83b6961d06270bcdd20068c131fa5a612df60ce:scripts/publish_2027_advanced.py > "$root/scripts/publish_2027_advanced.py"
+          done
+          git -C espn show d3283b1c0a31900b6422fd249183eb47b5904c66:research_data/staged/roster_2027_fast_ready.json > baseline/data/roster_2027_advanced.json
+          git -C espn show 6a37b6f42d9c18b2ab7c15f2348ae5b480b355c7:research_data/staged/roster_2027_fast_ready.json > reference/data/roster_2027_advanced.json
+          git -C espn archive e5a1de3462c0ef506874190a1366c67633c3eabd research_data/staged/portal_game_logs | tar -x
+          mkdir defense battle consumers
+          git -C espn archive 8aacd12652c21434b9a75ba87bea5bcd306f5ae8 research_qa/skill_grades | tar -x -C defense
+          git -C espn archive 8440d59971ba92fa03e3a6d5fe480d811f259551 research_qa/skill_grades | tar -x -C battle
+          cp battle/research_qa/skill_grades/*.* consumers/
+          cp defense/research_qa/skill_grades/{rim_defense_data.py,rim_defense_v01.py,disruption_v01.py,offensive_rebounding_v01.py,defensive_rebounding_v01.py} consumers/
+          git clone -q --no-checkout --depth=1 --filter=blob:none https://github.com/BryceHaase8/synergy-data-feed.git syn
+          git -C syn fetch -q --depth=1 origin cd146cfaa274c3e3bba2c4c3067eae1fa1b21dff d74ce4b9e0ddf3f279ceaf277e5fb45b8d89fa59
+          python -m pip install -q numpy scipy
+      - name: Frozen model comparison
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          python -m py_compile research_qa/pbp_recovery/phase3.py
+          python research_qa/pbp_recovery/phase3.py baseline phase3-results consumers old reference research_data/staged/portal_game_logs syn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pbp-recovery-phase3
+          path: phase3-results/
+          if-no-files-found: warn
+          retention-days: 14
