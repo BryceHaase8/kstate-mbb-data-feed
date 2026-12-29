@@ -1,3 +1,6 @@
+## 2026-12-29 — Round two: Salary Sensitivity V2.2 integrated
+Latest website baseline: Portal_V8_Roster_Strategy_2_2_Salary_Simplified.zip (SHA-256 9ab5fcd880d6e006949f4014bcbd6eb51c90b7c1c1b82b96aafd076ccb699c85). Three-section workflow, instant financial quotes, explicit progressive direct search, shared Marginal cache, official odds, independent funded saves. 108 Node checks, syntax, integrity, 624-candidate and small actual-host Chromium fixtures and Marginal regression passed; cold first 5.04s and slider mean4.248ms on controlled 624 Board. Live and full historical browser testing outstanding. See handoff/WEBSITE_CHECKPOINT.md. Next Market Scarcity; no deployment.
+
 ## 2026-12-29 · salary-decisions-v22 from 2a45929 · handoff/salary-2.2.zip
 Instant quotes and targeted search. Node, Chromium and archived replay passed. See salary22/QA.md. Live timing and site parity unverified. Next task is integrating Salary V2.2 on the verified Marginal Simplified baseline.
 
