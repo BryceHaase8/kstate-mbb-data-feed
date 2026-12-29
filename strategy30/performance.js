@@ -19,7 +19,7 @@ const Performance30=(()=>{
    const shock=weights.reduce((a,p)=>a+p.w*(Math.sqrt(common)*sign(null,j)+Math.sqrt(1-common)*sign(p.id,j)),0)
    swings.push(shock,-shock)
   }
-  const rms=Math.sqrt(swings.reduce((a,x)=>a+x*x,0)/swings.length)
+  const rms=Math.sqrt((1-common)*weights.reduce((a,p)=>a+p.w*p.w,0)+common*weights.reduce((a,p)=>a+p.w,0)**2)
   return {unit:'rotation-weighted Impact stress, not WAB',scale,common,rms,swings,
    incomingMinutes:weights.filter(p=>p.g==='incoming').reduce((n,p)=>n+rows.find(r=>r.id===p.id).m,0)}
  }

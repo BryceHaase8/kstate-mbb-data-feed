@@ -1,0 +1,2 @@
+# Recruiting uncertainty V3.0 | development
+Parent salary-decisions-v22 ef89c249dc5a9fe9de8d1f690807a01ef824ec41. Preserve the attached website checkpoint. Verify SHA256SUMS, then load recruiting.js, performance.js and tools.js as classic scripts once in that order. No runtime libraries. This is a read-only extension of existing website engines. Use the verified successor to V2.7. Do not install diagnostic scripts or replace the website optimizer. Read CONTRACT and UI. Run QA before release. No deploy.

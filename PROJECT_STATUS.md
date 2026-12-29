@@ -1,3 +1,6 @@
+## 2026-12-29 · recruiting-decisions-v30 from ef89c24 · handoff/recruiting-3.0.zip
+Shared conditional recruiting tests. See strategy30/QA.md for test scope and limits. No live validation. Next task is host integration on verified V2.7 successor.
+
 ## 2026-12-29 — V2.7 Offer Comparison clarity
 Latest development baseline: Portal_V8_Roster_Strategy_2_7_Offer_Clarity.zip (SHA-256 0266f7695a9d2d0db0dbe50351be302fdff7e0565e85c8228a1f963a131892ab). Three approved Offer-only refinements, 111 Node checks, focused Chromium, syntax/ancestry/ZIP integrity passed. 708 parent files unchanged. Next Retention live review; no deployment. See handoff/WEBSITE_CHECKPOINT.md.
 

@@ -1,0 +1,7 @@
+Keep existing navigation, styling and workflows. No extra charts or workspace.
+* Retention Board / Recommended Retention Strategies / Individual Retention Priorities. Show fixed names, retained cost, acquisition budget, upside, median and worst completed WAB plus completed/tested count. Adapt one chart to a completed range with median and distinct upside marker. Keep conditional NCAA and ideal plan on demand. Show matched coverage or insufficient evidence. In details only, compare equal versus wider incoming performance stress, clearly illustrative.
+* Roster Replaceability / Replacement Opportunities / Compare Replacement. Compact funded and verified improving counts with unique names, median and strongest. Include preferred-target miss detail.
+* Player Negotiation / Salary Consequences / Personnel Alternatives. Retain instant V2.2. Only in requested results add unique funded target count and how many survive named loss or price increase.
+* Market Inflation / Missed Recruiting Targets / Contingency Plans. Keep exposure instant. Compare strongest recovery, median and unfilled conditions on request.
+* Recommendations retain rankings, four openings, editable minutes, offers, partial fills, profiles and apply/undo. Optional single line for package dependency and completed cases. Automatic optimizer keeps original objective and theoretical best, with conditional tradeoffs on request.
+* Leave Offer Comparison, Market Scarcity, feeds and staff data untouched. Never show scenario counts as odds. Display pending, missing or blocked conditions prominently.

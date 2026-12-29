@@ -1,0 +1,66 @@
+[
+  {
+    "retained": 0,
+    "common": 0,
+    "incoming": 1,
+    "returning": 1,
+    "incomingMinutes": 200,
+    "rms": 1.5811388300841898
+  },
+  {
+    "retained": 0,
+    "common": 0,
+    "incoming": 1.5,
+    "returning": 1,
+    "incomingMinutes": 200,
+    "rms": 2.3717082451262845
+  },
+  {
+    "retained": 0,
+    "common": 0.25,
+    "incoming": 1,
+    "returning": 1,
+    "incomingMinutes": 200,
+    "rms": 2.850438562747845
+  },
+  {
+    "retained": 0,
+    "common": 0.25,
+    "incoming": 1.5,
+    "returning": 1,
+    "incomingMinutes": 200,
+    "rms": 4.275657844121768
+  },
+  {
+    "retained": 6,
+    "common": 0,
+    "incoming": 1,
+    "returning": 1,
+    "incomingMinutes": 80,
+    "rms": 1.5811388300841898
+  },
+  {
+    "retained": 6,
+    "common": 0,
+    "incoming": 1.5,
+    "returning": 1,
+    "incomingMinutes": 80,
+    "rms": 1.9364916731037085
+  },
+  {
+    "retained": 6,
+    "common": 0.25,
+    "incoming": 1,
+    "returning": 1,
+    "incomingMinutes": 80,
+    "rms": 2.850438562747845
+  },
+  {
+    "retained": 6,
+    "common": 0.25,
+    "incoming": 1.5,
+    "returning": 1,
+    "incomingMinutes": 80,
+    "rms": 3.43693177121688
+  }
+]
