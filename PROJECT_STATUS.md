@@ -1,3 +1,6 @@
+## 2026-12-29 — Round two: Market Scarcity V2.3 simplified
+Latest website baseline: Portal_V8_Roster_Strategy_2_3_Scarcity_Simplified.zip (SHA-256 dacf1d71dfe854bb6ee3ca7f0752547818452a7072725e454eb747f5a28f9df0). Two-section descriptive market, matched quality counts and prices, independent price cap, Board/national and position/archetype views. 109 Node checks, syntax, integrity, 624/12-candidate actual-host browser fixtures passed. 692 prior files unchanged. No model/feed/staff edits or deployment. Live and historical browser testing outstanding. See handoff/WEBSITE_CHECKPOINT.md. Next Market Uncertainty.
+
 ## 2026-12-29 — Round two: Salary Sensitivity V2.2 integrated
 Latest website baseline: Portal_V8_Roster_Strategy_2_2_Salary_Simplified.zip (SHA-256 9ab5fcd880d6e006949f4014bcbd6eb51c90b7c1c1b82b96aafd076ccb699c85). Three-section workflow, instant financial quotes, explicit progressive direct search, shared Marginal cache, official odds, independent funded saves. 108 Node checks, syntax, integrity, 624-candidate and small actual-host Chromium fixtures and Marginal regression passed; cold first 5.04s and slider mean4.248ms on controlled 624 Board. Live and full historical browser testing outstanding. See handoff/WEBSITE_CHECKPOINT.md. Next Market Scarcity; no deployment.
 
