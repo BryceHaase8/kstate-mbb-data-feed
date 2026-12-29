@@ -1,0 +1,68 @@
+name: PBP Recovery V2 phase 2 research
+on:
+  push:
+    branches: ['research/pbp-recovery-v2-20261229']
+    paths:
+      - 'research_qa/pbp_recovery/phase2.py'
+      - '.github/workflows/pbp-recovery-phase2.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pbp-recovery-phase2-research
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/research/pbp-recovery-v2-20261229'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: research_qa/pbp_recovery
+      - uses: actions/checkout@v4
+        with:
+          ref: eb5e381dc7853079cc5c3084e3dfea774dd42697
+          path: baseline
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/publish_2027_advanced.py
+            data/advanced_2027_pbp/games
+            data/advanced_2027_verified_games
+            data/advanced_2027_player_box.csv.gz
+            data/roster_2027_advanced.json
+            public/portal_game_logs_2027
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 8440d59971ba92fa03e3a6d5fe480d811f259551
+          path: battle
+          persist-credentials: false
+          sparse-checkout: research_qa/skill_grades
+      - uses: actions/checkout@v4
+        with:
+          ref: 8aacd12652c21434b9a75ba87bea5bcd306f5ae8
+          path: defense
+          persist-credentials: false
+          sparse-checkout: research_qa/skill_grades
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: National evidence and downstream replay audit
+        run: |
+          set -euo pipefail
+          python -m pip install -q numpy==2.3.5
+          mkdir consumers
+          cp battle/research_qa/skill_grades/battle_data.py consumers/
+          cp defense/research_qa/skill_grades/rim_defense_data.py consumers/
+          python -m py_compile research_qa/pbp_recovery/phase2.py
+          python research_qa/pbp_recovery/phase2.py baseline phase2-results consumers
+          git -C baseline diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pbp-recovery-phase2-audit
+          path: phase2-results/
+          if-no-files-found: warn
+          retention-days: 14
