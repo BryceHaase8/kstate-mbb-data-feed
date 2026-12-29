@@ -7,39 +7,39 @@
     "2026_based": 5019,
     "rookie_frozen_without_box": 104,
     "older_season_based": 7550,
-    "current_updated": 4750,
+    "current_updated": 4751,
     "current_missing_context": 0,
     "roster_without_prior": 23,
     "no_prior_model": 0,
-    "current_without_2027": 7754,
-    "bounded_relative_updates": 195,
-    "held_last_valid": 487
+    "current_without_2027": 7753,
+    "bounded_relative_updates": 193,
+    "held_last_valid": 486
   },
   "d1QA": {
     "summary": {
       "sourcePlayers": 5349,
-      "verifiedD1Players": 4818,
-      "playersWithNonD1": 3164,
-      "excludedNonD1PlayerGames": 6307
+      "verifiedD1Players": 4819,
+      "playersWithNonD1": 3176,
+      "excludedNonD1PlayerGames": 6364
     },
     "rejected": {
       "game_count_mismatch": 411,
-      "no_di_games": 120
+      "no_di_games": 119
     },
     "d1Teams": 365,
     "policy": "complete_espn_box_D1_only_never_fuzzy_opponents"
   },
   "sha256": {
-    "factual": "ceb43ff63338f239a1bdd164a7ed4cec41887220fe3d4ff244ef9c5df0aa6cbc",
+    "factual": "bb15ddf8ce9e61a5e74dfaa467572b0c22cb923becd233fe5b2d5a18a6e72edb",
     "historicalTeam": "b15927171d62e48a8f175b96d6461dece650a946027accf856953bde5d44d77c",
-    "currentTeam": "a94a4b44fbfeb88ce9b766c4486d8202ad81677edd78a19cad57e51fbc0afa12",
+    "currentTeam": "3548a94bc24c4788bf4b9a18412b5956d4d83bf39270aeb272a8db938f0aa0f4",
     "teamGames": null,
     "model": "9f8072f47687f1bc6f13dc6c11a3c5375a3f817615b554c5d6ee7f07425b1cf3",
     "frozenPreseason": "b845bf430d62a8f12ca65afa8ea43419d8fd43e9ccb892f3dc90c191058b274f",
     "lateEntrants": "82ca0e6b740682e12f9a60ee9e5ffc4a089f21f403616fe987de952045a3fd10",
     "openingCorrections": "9dcb00d3595b8d20a111795cd44e8aa79518fd1b1e2518eadfeb5a937fa0dd2a",
-    "upstreamFeed": "99e503968dbbaacf559c9ab2ac5aa0b1b180a6af496ba68c908e4bd0eb096fb8",
-    "candidateFeed": "68c20049628ddcaa9f64114e1fea7611b7275618d30412eae63aa5c99fa4510d"
+    "upstreamFeed": "3e19a51b8d2e02203984116751a87100bd5f5be7d43841bcdcf372b884022200",
+    "candidateFeed": "c32f00629ab0f2b79fb461244ab77023158ed60ab401bf6b9d6a9a5ce2801623"
   },
   "safety": {
     "joins": "ESPN-ID only",
