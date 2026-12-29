@@ -1,3 +1,6 @@
+## 2026-12-28 — Round two: Retention V2.0 integrated
+Latest website baseline: Portal_V8_Roster_Strategy_2_0_Retention_Simplified.zip (SHA-256 fc5caf485517be161a0c266d2164e3d265975e03c3fce68217621640ebdd8695). Exact engine, 107 Node checks, actual-host retention/Offer smoke/Recommendations fixtures, syntax and ancestry passed. Historical browser and live performance/persistence outstanding. See handoff/WEBSITE_CHECKPOINT.md. Next: Marginal Roster Value round two; no deployment.
+
 2026-12-28 · retention-decisions-v20 from 6d6994a7 · handoff/retention-2.0.zip. Chromium, small exhaustive comparison and synthetic scale checks in retention20/QA.md. Website parity and live timing remain unverified. Next task is Retention V2 integration on the latest Offer Simplified successor.
 
 ## 2026-12-28 — Round two: Offer Comparison simplified
