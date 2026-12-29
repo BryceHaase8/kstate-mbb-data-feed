@@ -12,7 +12,7 @@ function cores(ids,mandatory=[]){
 function open({active,board,markets,cap,outside=0,reserve=0,snapshot,isCurrent,project}){
  ;[active,board,markets]=copy([active,board,markets])
  const all=active.concat(board), ids=all.map(p=>p.id)
- ok(snapshot&&[cap,outside,reserve].every(money)&&uniq(ids)&&ids.every(i=>typeof i==='string'&&i)&&all.every(p=>money(p.cost)&&money(p.exit??0)))
+ ok(typeof snapshot==="string"&&snapshot&&[cap,outside,reserve].every(money)&&uniq(ids)&&uniq(ids.map(i=>String(i).split(":")[0]))&&ids.every(i=>typeof i==='string'&&i)&&all.every(p=>money(p.cost)&&money(p.exit??0)))
  ok(sum(active,p=>p.m)===200&&active.every(p=>money(p.m)&&p.m<=40&&Array.isArray(p.split)&&sum(p.split,x=>x[1])===p.m&&p.split.every(([j,m])=>money(m)&&[1,2,3,4,5].includes(j))))
  ok(markets.length&&uniq(markets.map(m=>m.id)))
  const map=new Map(all.map(p=>[p.id,p])), pool=board.filter(p=>p.eligible===true&&p.board===true&&['likely','uncertain'].includes(p.availability)&&Number.isFinite(p.impact)&&!p.missing)
@@ -34,15 +34,18 @@ function open({active,board,markets,cap,outside=0,reserve=0,snapshot,isCurrent,p
   return pools.get(k)
  }
  function prepare(plan,s){
-  const {out,offer,orders={},keep=[]}=plan
+  const {out,offer,orders={},keep=[],ceilings={}}=plan
   ok(uniq(out)&&out.every(i=>active.includes(map.get(i))&&movable(map.get(i))))
-  ok(keep.every(i=>active.includes(map.get(i))&&!out.includes(i)))
+  ok(uniq(keep)&&keep.every(i=>active.includes(map.get(i))&&!out.includes(i)))
   if(offer)ok(active.includes(map.get(offer.id))&&!out.includes(offer.id)&&movable(map.get(offer.id))&&money(offer.cost))
   const stay=active.filter(p=>!out.includes(p.id)).map(p=>({...p,cost:p.id===offer?.id?offer.cost:s.price(p)}))
   const blocked=stay.filter(p=>s.denied.has(p.id)&&!fixed(p)).map(p=>p.id)
   const exit=sum(out,i=>map.get(i).exit||0),fixedSpend=outside+exit+sum(stay,p=>p.cost)
   const slots=out.map(i=>{
-   const p=map.get(i),list=choices(s,p),order=Object.hasOwn(orders,i)?orders[i]:null
+   const ceiling=Object.hasOwn(ceilings,i)?ceilings[i]:Number.MAX_SAFE_INTEGER
+   ok(money(ceiling))
+   const p=map.get(i),list=choices(s,p).filter(q=>s.price(q)<=ceiling),order=Object.hasOwn(orders,i)?orders[i]:null
+   if(order)ok(uniq(order))
    if(!order)return {p,list}
    const index=new Set(list.map(q=>q.id))
    return {p,list:order.filter(id=>index.has(id)).map(id=>map.get(id))}
@@ -86,7 +89,11 @@ function open({active,board,markets,cap,outside=0,reserve=0,snapshot,isCurrent,p
  const signature=rows=>JSON.stringify(rows.filter(p=>p.m).map(p=>[p.id,p.split,p.m]))
  function seed(rows,metrics,version){
   guard();ok(version===snapshot&&Number.isFinite(metrics?.wab)&&metrics.verified!==false&&!metrics.provisional&&(metrics.odds==null||Number.isFinite(metrics.odds)&&metrics.odds>=0&&metrics.odds<=1))
-  cache.set(signature(rows),copy(metrics))
+  const rotation=rows.filter(p=>p.m)
+  ok(sum(rotation,p=>p.m)===200&&uniq(rotation.map(p=>p.id))&&rotation.every(p=>map.has(p.id)&&money(p.m)&&p.m<=40&&sum(p.split,x=>x[1])===p.m))
+  const k=signature(rows),prior=cache.get(k)
+  ok(!prior||['wab','odds','rank'].every(i=>prior[i]===metrics[i]),'Conflicting projection')
+  cache.set(k,copy(metrics))
  }
  async function run(plans,{limit=12,progress=()=>{}}={}){
   guard();ok(!busy&&money(limit));busy=true
@@ -119,9 +126,13 @@ function open({active,board,markets,cap,outside=0,reserve=0,snapshot,isCurrent,p
   guard()
   const cases=scenarios.map(s=>results.get(JSON.stringify([s.id,plan]))||{market:s.id,status:'pending'})
   const done=cases.filter(r=>r.metrics),w=done.map(r=>r.metrics.wab)
-  return copy({plan,cases,total:cases.length,pending:cases.filter(r=>r.status==='pending').length,complete:w.length,zero:w.filter(v=>v>=0).length,median:median(w),worst:w.length?Math.min(...w):null,best:w.length?Math.max(...w):null})
+  return copy({snapshot,plan,cases,total:cases.length,pending:cases.filter(r=>r.status==='pending').length,complete:w.length,zero:w.filter(v=>v>=0).length,median:median(w),worst:w.length?Math.min(...w):null,best:w.length?Math.max(...w):null})
  }
- return {run,view,depth,seed,cancel(){generation++},counts:()=>({calls,hits}),finance:plan=>{guard();return copy(scenarios.map(s=>prepare(plan,s).meta))}}
+ function importVerified(rows,metrics,version){
+  ok(!busy&&version===snapshot)
+  seed(rows,metrics,version)
+ }
+ return {run,view,depth,seed:importVerified,cancel(){generation++},counts:()=>({calls,hits}),finance:plan=>{guard();return copy(scenarios.map(s=>prepare(plan,s).meta))}}
 }
 function retention(ids,must=[],orders={}){
  return cores(ids,must).map(keep=>({keep,out:ids.filter(i=>!keep.includes(i)),orders}))
@@ -131,7 +142,7 @@ function matched(views,id){
  for(const a of views.filter(v=>v.plan.keep.includes(id))){
   const shared=a.plan.keep.filter(x=>x!==id)
   for(const b of views.filter(v=>v.plan.keep.length===a.plan.keep.length&&!v.plan.keep.includes(id)&&shared.every(i=>v.plan.keep.includes(i)))){
-   ok(a.total===b.total&&a.cases.every((r,i)=>r.market===b.cases[i].market))
+   ok(a.snapshot===b.snapshot&&a.total===b.total&&a.cases.every((r,i)=>r.market===b.cases[i].market))
    const both=a.cases.flatMap((r,i)=>{const t=b.cases[i];return r.metrics&&t.metrics?[{market:r.market,wab:r.metrics.wab-t.metrics.wab,budget:r.budget-t.budget,flex:r.left-t.left}]:[]})
    pairs.push({shared:key(shared),other:b.plan.keep.find(i=>!shared.includes(i)),both,coverage:both.length+'/'+a.total,full:both.length===a.total,completionDelta:a.complete-b.complete})
   }
@@ -145,6 +156,23 @@ function frontier(views){
  const axes=v=>[v.complete,v.zero,v.worst,v.median,-v.plan.out.length,Math.min(...v.cases.filter(r=>r.metrics).map(r=>r.left))]
  return a.filter(v=>!a.some(w=>{const x=axes(v),y=axes(w);return x.every((z,i)=>z<=y[i])&&x.some((z,i)=>z<y[i])}))
 }
-return {open,cores,retention,matched,frontier}
+function markets({preferred=[],extra={},misses=[],restricted=[]}){
+ ok(uniq(preferred)&&uniq(misses))
+ return [{id:'listed'},...preferred.map(id=>({id:'without '+id,deny:[id]})),
+ {id:'prices',extra},{id:'combined',extra,deny:[...new Set([...misses,...restricted])]}]
+}
+function alternatives(scope,plans,baseWab){
+ const rows=plans.flatMap(plan=>scope.depth(plan,baseWab))
+ return [...new Set(rows.map(r=>r.market))].map(market=>{
+  const a=rows.filter(r=>r.market===market),targets=[...new Set(a.flatMap(r=>r.verifiedIds))]
+  return {market,targets,paths:a.reduce((n,r)=>n+r.verified,0),byOpening:a}
+ })
+}
+function compare(view,upside){
+ ok(!upside||Number.isFinite(upside.wab))
+ return {upside:copy(upside??null),...view,fragile:view.cases.filter(r=>!r.metrics&&r.status!=='pending').map(r=>r.market),
+ acquisitions:view.plan.out.length,range:[view.worst,view.best]}
+}
+return {open,cores,retention,matched,frontier,markets,alternatives,compare}
 })()
 if(typeof module!=='undefined')module.exports=Recruiting30

@@ -1,0 +1,18 @@
+{
+  "first": 6.0999999940395355,
+  "initial": 40.5,
+  "elapsed": 2020.0999999940395,
+  "beats": 198,
+  "maxGap": 33.29999998211861,
+  "oneMarket": 266.5,
+  "one": {
+    "calls": 57,
+    "hits": 0
+  },
+  "all": {
+    "calls": 265,
+    "hits": 169
+  },
+  "cores": 64,
+  "complete": 434
+}
