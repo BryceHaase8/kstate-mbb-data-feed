@@ -1,6 +1,6 @@
 # Collective Portal Site — current development checkpoint
 [Roster value V1](scripts/roster_strategy/README.md) · Dec 27 · roster-value-v1 · daily economics and browser module.
-[Stock Watch reconstructed V6](scripts/nil_model/REPLAY.md) · Dec 25 · nil-replay-fix · separate daily consumer feed.
+[Stock Watch reconstructed V6](scripts/nil_model/REPLAY.md) · Dec 29 · auto-refresh repair candidate; main activation and automatic dispatch verification pending.
 [Roster 2028](scripts/roster_rc/README.md) · Dec 25 · roster-impact-publish · numeric candidate.
 [Stock Watch V6.0](scripts/nil_model/V60.md) • Dec 21 current quotes on V6 after validation. Recorded history stays V5.5 until the next UTC snapshot.
 Updated 2026-12-12. Start with [AGENTS.md](AGENTS.md).
