@@ -1,4 +1,5 @@
 # Collective Portal Site — current development checkpoint
+[PBP Recovery V2 rollout](scripts/PBP_RECOVERY.md) · Dec 30 · approved rollout candidate; new-game-day validation passed; verify first live recovered publication and automatic downstream chain.
 [Roster value V1](scripts/roster_strategy/README.md) · Dec 29 · synchronization repair candidate.
 [Stock Watch reconstructed V6](scripts/nil_model/REPLAY.md) · Dec 29 · merged and automatic bot-dispatched build/publish verified.
 [Roster 2028](scripts/roster_rc/README.md) · Dec 25 · roster-impact-publish · numeric candidate.

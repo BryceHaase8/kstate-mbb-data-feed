@@ -55,6 +55,7 @@ jobs:
         id: compute
         env:
           OPPORTUNITY_MODE: ${{ github.ref == 'refs/heads/main' && 'publish' || 'verify' }}
+          PBP_RECOVERY_REQUIRED: ${{ github.ref == 'refs/heads/main' && vars.PBP_RECOVERY_ENABLED != 'disabled' && '1' || '0' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -77,7 +78,7 @@ jobs:
             exit 0
           fi
           test "$decision" = calculate
-          python daily_publish.py "$RUNNER_TEMP/espn" "$RUNNER_TEMP/syn" HEAD "$synpin" "$roster" "$RUNNER_TEMP/feed/grades.json"
+          python "$GITHUB_WORKSPACE/automation/scripts/pbp_model_daily.py" grades "$PWD" "$RUNNER_TEMP/espn" "$RUNNER_TEMP/syn" HEAD "$synpin" "$roster" "$RUNNER_TEMP/feed/grades.json"
           echo 'ready=yes' >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         if: steps.compute.outputs.ready == 'yes'

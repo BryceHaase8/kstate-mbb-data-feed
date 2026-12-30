@@ -25,6 +25,12 @@ jobs:
           ref: bb2b244f0fecd355d784a6667d4439a264625f49
           sparse-checkout: research_qa/skill_grades
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: automation
+          sparse-checkout: scripts
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -52,7 +58,7 @@ jobs:
           cd "$GITHUB_WORKSPACE/research_qa/skill_grades"
           python profile_stability_test.py
           python profile_v4_test.py
-          python profile_publish.py "$RUNNER_TEMP/espn" "$RUNNER_TEMP/syn" "$RUNNER_TEMP/feed" "$roster" "$RUNNER_TEMP/result"
+          python "$GITHUB_WORKSPACE/automation/scripts/pbp_profile_recovery.py" "$PWD" "$RUNNER_TEMP/espn" "$RUNNER_TEMP/syn" "$RUNNER_TEMP/feed" "$roster" "$RUNNER_TEMP/result"
           cd "$RUNNER_TEMP/result"
           if test -f profiles.json; then
             sha256sum profiles.json
