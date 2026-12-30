@@ -1,0 +1,12 @@
+# Narrow follow-up | 2026-12-30
+Research only. From c9efaa1. Run bash reproduce.sh then node downside.cjs (Node 24). Pinned December 30 late feed, 4,722 eligible players, nine cap points, six inflation curves. Prior experiment supplies the same 500 exact target rotations. No deployed edits.
+
+Keep signed cost and Impact references unchanged. For negative marginal credit only, test a ceiling on the budget used to calculate the deduction. With anchor A in millions and excess d above it, fixed uses A. Diminishing uses A + kd/(k+d), k = 0.5, 1 or 2 million. Positive credits and all budgets through A use the old formula exactly. Negative raw quotes still return null. Unlike the first audit no exponential extension, redistribution or renormalization. Single-slot population and synthetic roles only. For mixed roles the relevant sign is the combined minutes-weighted credit, not each component independently.
+
+At A=11 Base, all 1,060 positive-slope quotes unchanged. At $13M current / fixed / diminishing k=1, unavailable 1,016 / 22 / 93. Fixed eliminates further declines above A, not between $10M and $11M. Diminishing retains one-third of the original $11M to $13M drop. Of formerly valid quotes, fixed moves 782 from below market to at least market at $13M. A narrow formula edit affects thousands of rows. Neither change is an observed change to offers or actual spending.
+
+Median signed value plus reserve less budget on benchmark rotations at $13M is $0 / +$269,318 / +$179,545. Fixed P10–P90 +$116,753 to +$485,563. At $20M fixed median +$1,211,929. Every dollar of reduced penalty raises the sum by a dollar if all other values stay fixed. Financial reconciliation is impossible to preserve exactly under those restrictions. Continue using actual costs to test funding.
+
+Anchor choice matters. At $13M fixed with A=10/11/12 Malovec is $753K/$717K/$681K. The middle setting protects the reviewed $11M quotes without changing the six at that budget. It is a staff reference assumption, not a fitted benchmark. Recommend the fixed approach for discussion as a standalone comparison number, only if that trade-off is acceptable. No production change.
+
+downside.json reports valid cap points only (existing affordability gates still apply), counts, P10/50/90 quote changes on jointly available pairs and raw benchmark gaps. falls counts declines from 11 among jointly available quotes. Reference role assumptions as in README. Results are accounting tests, not deal validation.

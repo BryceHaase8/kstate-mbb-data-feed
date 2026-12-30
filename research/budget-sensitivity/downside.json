@@ -1,0 +1,5118 @@
+{
+  "levels": {
+    "none": {
+      "current": [
+        {
+          "b": 6,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 8,
+          "missing": 21,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 10,
+          "missing": 1723,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 11,
+          "missing": 2242,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "missing": 2531,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 1131,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 13,
+          "missing": 2735,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 927,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 15,
+          "missing": 2964,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 698,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 18,
+          "missing": 3140,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 522,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 20,
+          "missing": 3232,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 430,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "fixed": [
+        {
+          "b": 6,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 8,
+          "missing": 21,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 10,
+          "missing": 1723,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 11,
+          "missing": 2242,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "missing": 2242,
+          "unchanged": 3302,
+          "recovered": 289,
+          "falls": 0,
+          "cross": 130,
+          "changes": [
+            0,
+            2619,
+            69484
+          ],
+          "gap": [
+            58377,
+            134659,
+            242781
+          ]
+        },
+        {
+          "b": 13,
+          "missing": 2242,
+          "unchanged": 3302,
+          "recovered": 493,
+          "falls": 0,
+          "cross": 187,
+          "changes": [
+            0,
+            0,
+            117895
+          ],
+          "gap": [
+            116753,
+            269318,
+            485563
+          ]
+        },
+        {
+          "b": 15,
+          "missing": 2242,
+          "unchanged": 3302,
+          "recovered": 722,
+          "falls": 0,
+          "cross": 190,
+          "changes": [
+            0,
+            0,
+            179733
+          ],
+          "gap": [
+            233507,
+            538635,
+            971125
+          ]
+        },
+        {
+          "b": 18,
+          "missing": 2242,
+          "unchanged": 3302,
+          "recovered": 898,
+          "falls": 0,
+          "cross": 156,
+          "changes": [
+            0,
+            0,
+            220983
+          ],
+          "gap": [
+            408637,
+            942612,
+            1699470
+          ]
+        },
+        {
+          "b": 20,
+          "missing": 2242,
+          "unchanged": 3302,
+          "recovered": 990,
+          "falls": 0,
+          "cross": 134,
+          "changes": [
+            0,
+            0,
+            221116
+          ],
+          "gap": [
+            525390,
+            1211929,
+            2185032
+          ]
+        }
+      ],
+      "limit0.5": [
+        {
+          "b": 6,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 8,
+          "missing": 21,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 10,
+          "missing": 1723,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 11,
+          "missing": 2242,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "missing": 2349,
+          "unchanged": 3409,
+          "recovered": 182,
+          "falls": 1313,
+          "cross": 77,
+          "changes": [
+            0,
+            1746,
+            46323
+          ],
+          "gap": [
+            38918,
+            89773,
+            161854
+          ]
+        },
+        {
+          "b": 13,
+          "missing": 2371,
+          "unchanged": 3431,
+          "recovered": 364,
+          "falls": 1291,
+          "cross": 147,
+          "changes": [
+            0,
+            0,
+            94316
+          ],
+          "gap": [
+            93403,
+            215454,
+            388450
+          ]
+        },
+        {
+          "b": 15,
+          "missing": 2387,
+          "unchanged": 3447,
+          "recovered": 577,
+          "falls": 1275,
+          "cross": 177,
+          "changes": [
+            0,
+            0,
+            159763
+          ],
+          "gap": [
+            207562,
+            478787,
+            863223
+          ]
+        },
+        {
+          "b": 18,
+          "missing": 2393,
+          "unchanged": 3453,
+          "recovered": 747,
+          "falls": 1269,
+          "cross": 152,
+          "changes": [
+            0,
+            0,
+            206251
+          ],
+          "gap": [
+            381394,
+            879771,
+            1586172
+          ]
+        },
+        {
+          "b": 20,
+          "missing": 2398,
+          "unchanged": 3458,
+          "recovered": 834,
+          "falls": 1264,
+          "cross": 131,
+          "changes": [
+            0,
+            0,
+            209479
+          ],
+          "gap": [
+            497738,
+            1148144,
+            2070031
+          ]
+        }
+      ],
+      "limit1": [
+        {
+          "b": 6,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 8,
+          "missing": 21,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 10,
+          "missing": 1723,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 11,
+          "missing": 2242,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "missing": 2407,
+          "unchanged": 3467,
+          "recovered": 124,
+          "falls": 1255,
+          "cross": 58,
+          "changes": [
+            0,
+            1310,
+            34742
+          ],
+          "gap": [
+            29188,
+            67329,
+            121391
+          ]
+        },
+        {
+          "b": 13,
+          "missing": 2457,
+          "unchanged": 3517,
+          "recovered": 278,
+          "falls": 1205,
+          "cross": 121,
+          "changes": [
+            0,
+            0,
+            78597
+          ],
+          "gap": [
+            77836,
+            179545,
+            323708
+          ]
+        },
+        {
+          "b": 15,
+          "missing": 2482,
+          "unchanged": 3542,
+          "recovered": 482,
+          "falls": 1180,
+          "cross": 155,
+          "changes": [
+            0,
+            0,
+            143787
+          ],
+          "gap": [
+            186805,
+            430908,
+            776900
+          ]
+        },
+        {
+          "b": 18,
+          "missing": 2506,
+          "unchanged": 3566,
+          "recovered": 634,
+          "falls": 1156,
+          "cross": 143,
+          "changes": [
+            0,
+            0,
+            193360
+          ],
+          "gap": [
+            357557,
+            824785,
+            1487036
+          ]
+        },
+        {
+          "b": 20,
+          "missing": 2510,
+          "unchanged": 3570,
+          "recovered": 722,
+          "falls": 1152,
+          "cross": 123,
+          "changes": [
+            0,
+            0,
+            199005
+          ],
+          "gap": [
+            472851,
+            1090736,
+            1966529
+          ]
+        }
+      ],
+      "limit2": [
+        {
+          "b": 6,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 8,
+          "missing": 21,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 10,
+          "missing": 1723,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 11,
+          "missing": 2242,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "missing": 2457,
+          "unchanged": 3517,
+          "recovered": 74,
+          "falls": 1205,
+          "cross": 39,
+          "changes": [
+            0,
+            873,
+            23162
+          ],
+          "gap": [
+            19459,
+            44886,
+            80927
+          ]
+        },
+        {
+          "b": 13,
+          "missing": 2531,
+          "unchanged": 3591,
+          "recovered": 204,
+          "falls": 1131,
+          "cross": 82,
+          "changes": [
+            0,
+            0,
+            58948
+          ],
+          "gap": [
+            58377,
+            134659,
+            242781
+          ]
+        },
+        {
+          "b": 15,
+          "missing": 2607,
+          "unchanged": 3667,
+          "recovered": 357,
+          "falls": 1055,
+          "cross": 127,
+          "changes": [
+            0,
+            0,
+            119822
+          ],
+          "gap": [
+            155671,
+            359090,
+            647417
+          ]
+        },
+        {
+          "b": 18,
+          "missing": 2658,
+          "unchanged": 3718,
+          "recovered": 482,
+          "falls": 1004,
+          "cross": 125,
+          "changes": [
+            0,
+            0,
+            171875
+          ],
+          "gap": [
+            317829,
+            733142,
+            1321810
+          ]
+        },
+        {
+          "b": 20,
+          "missing": 2674,
+          "unchanged": 3734,
+          "recovered": 558,
+          "falls": 988,
+          "cross": 114,
+          "changes": [
+            0,
+            0,
+            180913
+          ],
+          "gap": [
+            429865,
+            991579,
+            1787754
+          ]
+        }
+      ]
+    },
+    "conservative": {
+      "current": [
+        {
+          "b": 8,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 10,
+          "missing": 244,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 11,
+          "missing": 1408,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "missing": 2039,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 1623,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 13,
+          "missing": 2370,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 1292,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 15,
+          "missing": 2753,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 909,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 18,
+          "missing": 3019,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 643,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 20,
+          "missing": 3125,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 537,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "fixed": [
+        {
+          "b": 8,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 10,
+          "missing": 244,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 11,
+          "missing": 1408,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "missing": 1408,
+          "unchanged": 2468,
+          "recovered": 631,
+          "falls": 0,
+          "cross": 278,
+          "changes": [
+            0,
+            21036,
+            91695
+          ],
+          "gap": [
+            58377,
+            134659,
+            242781
+          ]
+        },
+        {
+          "b": 13,
+          "missing": 1408,
+          "unchanged": 2468,
+          "recovered": 962,
+          "falls": 0,
+          "cross": 334,
+          "changes": [
+            0,
+            18297,
+            160038
+          ],
+          "gap": [
+            116753,
+            269318,
+            485563
+          ]
+        },
+        {
+          "b": 15,
+          "missing": 1408,
+          "unchanged": 2468,
+          "recovered": 1345,
+          "falls": 0,
+          "cross": 281,
+          "changes": [
+            0,
+            0,
+            231536
+          ],
+          "gap": [
+            233507,
+            538635,
+            971125
+          ]
+        },
+        {
+          "b": 18,
+          "missing": 1408,
+          "unchanged": 2468,
+          "recovered": 1611,
+          "falls": 0,
+          "cross": 215,
+          "changes": [
+            0,
+            0,
+            284700
+          ],
+          "gap": [
+            408637,
+            942612,
+            1699470
+          ]
+        },
+        {
+          "b": 20,
+          "missing": 1408,
+          "unchanged": 2468,
+          "recovered": 1717,
+          "falls": 0,
+          "cross": 178,
+          "changes": [
+            0,
+            0,
+            300798
+          ],
+          "gap": [
+            525390,
+            1211929,
+            2185032
+          ]
+        }
+      ],
+      "limit0.5": [
+        {
+          "b": 8,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 10,
+          "missing": 244,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 11,
+          "missing": 1408,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "missing": 1668,
+          "unchanged": 2728,
+          "recovered": 371,
+          "falls": 1994,
+          "cross": 178,
+          "changes": [
+            0,
+            14024,
+            61130
+          ],
+          "gap": [
+            38918,
+            89773,
+            161854
+          ]
+        },
+        {
+          "b": 13,
+          "missing": 1711,
+          "unchanged": 2771,
+          "recovered": 659,
+          "falls": 1951,
+          "cross": 279,
+          "changes": [
+            0,
+            14637,
+            128031
+          ],
+          "gap": [
+            93403,
+            215454,
+            388450
+          ]
+        },
+        {
+          "b": 15,
+          "missing": 1743,
+          "unchanged": 2803,
+          "recovered": 1010,
+          "falls": 1919,
+          "cross": 263,
+          "changes": [
+            0,
+            0,
+            205810
+          ],
+          "gap": [
+            207562,
+            478787,
+            863223
+          ]
+        },
+        {
+          "b": 18,
+          "missing": 1755,
+          "unchanged": 2815,
+          "recovered": 1264,
+          "falls": 1907,
+          "cross": 205,
+          "changes": [
+            0,
+            0,
+            265720
+          ],
+          "gap": [
+            381394,
+            879771,
+            1586172
+          ]
+        },
+        {
+          "b": 20,
+          "missing": 1760,
+          "unchanged": 2820,
+          "recovered": 1365,
+          "falls": 1902,
+          "cross": 172,
+          "changes": [
+            0,
+            0,
+            284967
+          ],
+          "gap": [
+            497738,
+            1148144,
+            2070031
+          ]
+        }
+      ],
+      "limit1": [
+        {
+          "b": 8,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 10,
+          "missing": 244,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 11,
+          "missing": 1408,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "missing": 1780,
+          "unchanged": 2840,
+          "recovered": 259,
+          "falls": 1882,
+          "cross": 122,
+          "changes": [
+            0,
+            10518,
+            45848
+          ],
+          "gap": [
+            29188,
+            67329,
+            121391
+          ]
+        },
+        {
+          "b": 13,
+          "missing": 1868,
+          "unchanged": 2928,
+          "recovered": 502,
+          "falls": 1794,
+          "cross": 234,
+          "changes": [
+            0,
+            12198,
+            106692
+          ],
+          "gap": [
+            77836,
+            179545,
+            323708
+          ]
+        },
+        {
+          "b": 15,
+          "missing": 1949,
+          "unchanged": 3009,
+          "recovered": 804,
+          "falls": 1713,
+          "cross": 247,
+          "changes": [
+            0,
+            0,
+            185229
+          ],
+          "gap": [
+            186805,
+            430908,
+            776900
+          ]
+        },
+        {
+          "b": 18,
+          "missing": 1993,
+          "unchanged": 3053,
+          "recovered": 1026,
+          "falls": 1669,
+          "cross": 201,
+          "changes": [
+            0,
+            0,
+            249113
+          ],
+          "gap": [
+            357557,
+            824785,
+            1487036
+          ]
+        },
+        {
+          "b": 20,
+          "missing": 2001,
+          "unchanged": 3061,
+          "recovered": 1124,
+          "falls": 1661,
+          "cross": 168,
+          "changes": [
+            0,
+            0,
+            270718
+          ],
+          "gap": [
+            472851,
+            1090736,
+            1966529
+          ]
+        }
+      ],
+      "limit2": [
+        {
+          "b": 8,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 10,
+          "missing": 244,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 11,
+          "missing": 1408,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "missing": 1868,
+          "unchanged": 2928,
+          "recovered": 171,
+          "falls": 1794,
+          "cross": 77,
+          "changes": [
+            0,
+            7012,
+            30565
+          ],
+          "gap": [
+            19459,
+            44886,
+            80927
+          ]
+        },
+        {
+          "b": 13,
+          "missing": 2039,
+          "unchanged": 3099,
+          "recovered": 331,
+          "falls": 1623,
+          "cross": 176,
+          "changes": [
+            0,
+            9148,
+            80019
+          ],
+          "gap": [
+            58377,
+            134659,
+            242781
+          ]
+        },
+        {
+          "b": 15,
+          "missing": 2166,
+          "unchanged": 3226,
+          "recovered": 587,
+          "falls": 1496,
+          "cross": 215,
+          "changes": [
+            0,
+            0,
+            154358
+          ],
+          "gap": [
+            155671,
+            359090,
+            647417
+          ]
+        },
+        {
+          "b": 18,
+          "missing": 2236,
+          "unchanged": 3296,
+          "recovered": 783,
+          "falls": 1426,
+          "cross": 185,
+          "changes": [
+            0,
+            0,
+            221434
+          ],
+          "gap": [
+            317829,
+            733142,
+            1321810
+          ]
+        },
+        {
+          "b": 20,
+          "missing": 2257,
+          "unchanged": 3317,
+          "recovered": 868,
+          "falls": 1405,
+          "cross": 159,
+          "changes": [
+            0,
+            0,
+            246108
+          ],
+          "gap": [
+            429865,
+            991579,
+            1787754
+          ]
+        }
+      ]
+    },
+    "moderate": {
+      "current": [
+        {
+          "b": 8,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 10,
+          "missing": 28,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 11,
+          "missing": 266,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "missing": 1331,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 2331,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 13,
+          "missing": 1963,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 1699,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 15,
+          "missing": 2524,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 1138,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 18,
+          "missing": 2894,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 768,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 20,
+          "missing": 3027,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 635,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "fixed": [
+        {
+          "b": 8,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 10,
+          "missing": 28,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 11,
+          "missing": 266,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "missing": 266,
+          "unchanged": 1326,
+          "recovered": 1065,
+          "falls": 0,
+          "cross": 499,
+          "changes": [
+            0,
+            33426,
+            105976
+          ],
+          "gap": [
+            58377,
+            134659,
+            242781
+          ]
+        },
+        {
+          "b": 13,
+          "missing": 266,
+          "unchanged": 1326,
+          "recovered": 1697,
+          "falls": 0,
+          "cross": 478,
+          "changes": [
+            0,
+            46690,
+            187042
+          ],
+          "gap": [
+            116753,
+            269318,
+            485563
+          ]
+        },
+        {
+          "b": 15,
+          "missing": 266,
+          "unchanged": 1326,
+          "recovered": 2258,
+          "falls": 0,
+          "cross": 366,
+          "changes": [
+            0,
+            11692,
+            278636
+          ],
+          "gap": [
+            233507,
+            538635,
+            971125
+          ]
+        },
+        {
+          "b": 18,
+          "missing": 266,
+          "unchanged": 1326,
+          "recovered": 2628,
+          "falls": 0,
+          "cross": 258,
+          "changes": [
+            0,
+            0,
+            343582
+          ],
+          "gap": [
+            408637,
+            942612,
+            1699470
+          ]
+        },
+        {
+          "b": 20,
+          "missing": 266,
+          "unchanged": 1326,
+          "recovered": 2761,
+          "falls": 0,
+          "cross": 225,
+          "changes": [
+            0,
+            0,
+            361762
+          ],
+          "gap": [
+            525390,
+            1211929,
+            2185032
+          ]
+        }
+      ],
+      "limit0.5": [
+        {
+          "b": 8,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 10,
+          "missing": 28,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 11,
+          "missing": 266,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "missing": 587,
+          "unchanged": 1647,
+          "recovered": 744,
+          "falls": 3075,
+          "cross": 333,
+          "changes": [
+            0,
+            22284,
+            70650
+          ],
+          "gap": [
+            38918,
+            89773,
+            161854
+          ]
+        },
+        {
+          "b": 13,
+          "missing": 660,
+          "unchanged": 1720,
+          "recovered": 1303,
+          "falls": 3002,
+          "cross": 420,
+          "changes": [
+            0,
+            37352,
+            149633
+          ],
+          "gap": [
+            93403,
+            215454,
+            388450
+          ]
+        },
+        {
+          "b": 15,
+          "missing": 719,
+          "unchanged": 1779,
+          "recovered": 1805,
+          "falls": 2943,
+          "cross": 346,
+          "changes": [
+            0,
+            10393,
+            247676
+          ],
+          "gap": [
+            207562,
+            478787,
+            863223
+          ]
+        },
+        {
+          "b": 18,
+          "missing": 748,
+          "unchanged": 1808,
+          "recovered": 2146,
+          "falls": 2914,
+          "cross": 249,
+          "changes": [
+            0,
+            0,
+            320677
+          ],
+          "gap": [
+            381394,
+            879771,
+            1586172
+          ]
+        },
+        {
+          "b": 20,
+          "missing": 754,
+          "unchanged": 1814,
+          "recovered": 2273,
+          "falls": 2908,
+          "cross": 220,
+          "changes": [
+            0,
+            0,
+            342722
+          ],
+          "gap": [
+            497738,
+            1148144,
+            2070031
+          ]
+        }
+      ],
+      "limit1": [
+        {
+          "b": 8,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 10,
+          "missing": 28,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 11,
+          "missing": 266,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "missing": 779,
+          "unchanged": 1839,
+          "recovered": 552,
+          "falls": 2883,
+          "cross": 240,
+          "changes": [
+            0,
+            16713,
+            52988
+          ],
+          "gap": [
+            29188,
+            67329,
+            121391
+          ]
+        },
+        {
+          "b": 13,
+          "missing": 968,
+          "unchanged": 2028,
+          "recovered": 995,
+          "falls": 2694,
+          "cross": 368,
+          "changes": [
+            0,
+            31127,
+            124694
+          ],
+          "gap": [
+            77836,
+            179545,
+            323708
+          ]
+        },
+        {
+          "b": 15,
+          "missing": 1130,
+          "unchanged": 2190,
+          "recovered": 1394,
+          "falls": 2532,
+          "cross": 324,
+          "changes": [
+            0,
+            9354,
+            222909
+          ],
+          "gap": [
+            186805,
+            430908,
+            776900
+          ]
+        },
+        {
+          "b": 18,
+          "missing": 1217,
+          "unchanged": 2277,
+          "recovered": 1677,
+          "falls": 2445,
+          "cross": 245,
+          "changes": [
+            0,
+            0,
+            300634
+          ],
+          "gap": [
+            357557,
+            824785,
+            1487036
+          ]
+        },
+        {
+          "b": 20,
+          "missing": 1238,
+          "unchanged": 2298,
+          "recovered": 1789,
+          "falls": 2424,
+          "cross": 216,
+          "changes": [
+            0,
+            0,
+            325586
+          ],
+          "gap": [
+            472851,
+            1090736,
+            1966529
+          ]
+        }
+      ],
+      "limit2": [
+        {
+          "b": 8,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 10,
+          "missing": 28,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 11,
+          "missing": 266,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "missing": 968,
+          "unchanged": 2028,
+          "recovered": 363,
+          "falls": 2694,
+          "cross": 159,
+          "changes": [
+            0,
+            11142,
+            35325
+          ],
+          "gap": [
+            19459,
+            44886,
+            80927
+          ]
+        },
+        {
+          "b": 13,
+          "missing": 1331,
+          "unchanged": 2391,
+          "recovered": 632,
+          "falls": 2331,
+          "cross": 290,
+          "changes": [
+            0,
+            23345,
+            93521
+          ],
+          "gap": [
+            58377,
+            134659,
+            242781
+          ]
+        },
+        {
+          "b": 15,
+          "missing": 1585,
+          "unchanged": 2645,
+          "recovered": 939,
+          "falls": 2077,
+          "cross": 289,
+          "changes": [
+            0,
+            7795,
+            185757
+          ],
+          "gap": [
+            155671,
+            359090,
+            647417
+          ]
+        },
+        {
+          "b": 18,
+          "missing": 1727,
+          "unchanged": 2787,
+          "recovered": 1167,
+          "falls": 1935,
+          "cross": 234,
+          "changes": [
+            0,
+            0,
+            267231
+          ],
+          "gap": [
+            317829,
+            733142,
+            1321810
+          ]
+        },
+        {
+          "b": 20,
+          "missing": 1775,
+          "unchanged": 2835,
+          "recovered": 1252,
+          "falls": 1887,
+          "cross": 204,
+          "changes": [
+            0,
+            0,
+            295987
+          ],
+          "gap": [
+            429865,
+            991579,
+            1787754
+          ]
+        }
+      ]
+    },
+    "base": {
+      "current": [
+        {
+          "b": 10,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 11,
+          "missing": 22,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "missing": 192,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 3470,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 13,
+          "missing": 1016,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 2646,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 15,
+          "missing": 2142,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 1520,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 18,
+          "missing": 2713,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 949,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 20,
+          "missing": 2887,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 775,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "fixed": [
+        {
+          "b": 10,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 11,
+          "missing": 22,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "missing": 22,
+          "unchanged": 1082,
+          "recovered": 170,
+          "falls": 0,
+          "cross": 631,
+          "changes": [
+            0,
+            37505,
+            114528
+          ],
+          "gap": [
+            58377,
+            134659,
+            242781
+          ]
+        },
+        {
+          "b": 13,
+          "missing": 22,
+          "unchanged": 1082,
+          "recovered": 994,
+          "falls": 0,
+          "cross": 782,
+          "changes": [
+            0,
+            70562,
+            218292
+          ],
+          "gap": [
+            116753,
+            269318,
+            485563
+          ]
+        },
+        {
+          "b": 15,
+          "missing": 22,
+          "unchanged": 1082,
+          "recovered": 2120,
+          "falls": 0,
+          "cross": 500,
+          "changes": [
+            0,
+            72699,
+            356408
+          ],
+          "gap": [
+            233507,
+            538635,
+            971125
+          ]
+        },
+        {
+          "b": 18,
+          "missing": 22,
+          "unchanged": 1082,
+          "recovered": 2691,
+          "falls": 0,
+          "cross": 315,
+          "changes": [
+            0,
+            0,
+            418242
+          ],
+          "gap": [
+            408637,
+            942612,
+            1699470
+          ]
+        },
+        {
+          "b": 20,
+          "missing": 22,
+          "unchanged": 1082,
+          "recovered": 2865,
+          "falls": 0,
+          "cross": 269,
+          "changes": [
+            0,
+            0,
+            447269
+          ],
+          "gap": [
+            525390,
+            1211929,
+            2185032
+          ]
+        }
+      ],
+      "limit0.5": [
+        {
+          "b": 10,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 11,
+          "missing": 22,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "missing": 50,
+          "unchanged": 1110,
+          "recovered": 142,
+          "falls": 3612,
+          "cross": 484,
+          "changes": [
+            0,
+            25004,
+            76352
+          ],
+          "gap": [
+            38918,
+            89773,
+            161854
+          ]
+        },
+        {
+          "b": 13,
+          "missing": 57,
+          "unchanged": 1117,
+          "recovered": 959,
+          "falls": 3605,
+          "cross": 721,
+          "changes": [
+            0,
+            56450,
+            174633
+          ],
+          "gap": [
+            93403,
+            215454,
+            388450
+          ]
+        },
+        {
+          "b": 15,
+          "missing": 62,
+          "unchanged": 1122,
+          "recovered": 2080,
+          "falls": 3600,
+          "cross": 483,
+          "changes": [
+            0,
+            64622,
+            316807
+          ],
+          "gap": [
+            207562,
+            478787,
+            863223
+          ]
+        },
+        {
+          "b": 18,
+          "missing": 65,
+          "unchanged": 1125,
+          "recovered": 2648,
+          "falls": 3597,
+          "cross": 310,
+          "changes": [
+            0,
+            0,
+            390359
+          ],
+          "gap": [
+            381394,
+            879771,
+            1586172
+          ]
+        },
+        {
+          "b": 20,
+          "missing": 65,
+          "unchanged": 1125,
+          "recovered": 2822,
+          "falls": 3597,
+          "cross": 264,
+          "changes": [
+            0,
+            0,
+            423729
+          ],
+          "gap": [
+            497738,
+            1148144,
+            2070031
+          ]
+        }
+      ],
+      "limit1": [
+        {
+          "b": 10,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 11,
+          "missing": 22,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "missing": 66,
+          "unchanged": 1126,
+          "recovered": 126,
+          "falls": 3596,
+          "cross": 390,
+          "changes": [
+            0,
+            18753,
+            57264
+          ],
+          "gap": [
+            29188,
+            67329,
+            121391
+          ]
+        },
+        {
+          "b": 13,
+          "missing": 93,
+          "unchanged": 1153,
+          "recovered": 923,
+          "falls": 3569,
+          "cross": 650,
+          "changes": [
+            0,
+            47042,
+            145528
+          ],
+          "gap": [
+            77836,
+            179545,
+            323708
+          ]
+        },
+        {
+          "b": 15,
+          "missing": 127,
+          "unchanged": 1187,
+          "recovered": 2015,
+          "falls": 3535,
+          "cross": 460,
+          "changes": [
+            0,
+            58160,
+            285126
+          ],
+          "gap": [
+            186805,
+            430908,
+            776900
+          ]
+        },
+        {
+          "b": 18,
+          "missing": 152,
+          "unchanged": 1212,
+          "recovered": 2561,
+          "falls": 3510,
+          "cross": 298,
+          "changes": [
+            0,
+            0,
+            365962
+          ],
+          "gap": [
+            357557,
+            824785,
+            1487036
+          ]
+        },
+        {
+          "b": 20,
+          "missing": 157,
+          "unchanged": 1217,
+          "recovered": 2730,
+          "falls": 3505,
+          "cross": 255,
+          "changes": [
+            0,
+            0,
+            402542
+          ],
+          "gap": [
+            472851,
+            1090736,
+            1966529
+          ]
+        }
+      ],
+      "limit2": [
+        {
+          "b": 10,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 11,
+          "missing": 22,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "missing": 93,
+          "unchanged": 1153,
+          "recovered": 99,
+          "falls": 3569,
+          "cross": 256,
+          "changes": [
+            0,
+            12502,
+            38176
+          ],
+          "gap": [
+            19459,
+            44886,
+            80927
+          ]
+        },
+        {
+          "b": 13,
+          "missing": 192,
+          "unchanged": 1252,
+          "recovered": 824,
+          "falls": 3470,
+          "cross": 522,
+          "changes": [
+            0,
+            35281,
+            109146
+          ],
+          "gap": [
+            58377,
+            134659,
+            242781
+          ]
+        },
+        {
+          "b": 15,
+          "missing": 364,
+          "unchanged": 1424,
+          "recovered": 1778,
+          "falls": 3298,
+          "cross": 427,
+          "changes": [
+            0,
+            48466,
+            237605
+          ],
+          "gap": [
+            155671,
+            359090,
+            647417
+          ]
+        },
+        {
+          "b": 18,
+          "missing": 568,
+          "unchanged": 1628,
+          "recovered": 2145,
+          "falls": 3094,
+          "cross": 280,
+          "changes": [
+            0,
+            0,
+            325300
+          ],
+          "gap": [
+            317829,
+            733142,
+            1321810
+          ]
+        },
+        {
+          "b": 20,
+          "missing": 660,
+          "unchanged": 1720,
+          "recovered": 2227,
+          "falls": 3002,
+          "cross": 243,
+          "changes": [
+            0,
+            0,
+            365948
+          ],
+          "gap": [
+            429865,
+            991579,
+            1787754
+          ]
+        }
+      ]
+    },
+    "elevated": {
+      "current": [
+        {
+          "b": 10,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 11,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "missing": 6,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 3656,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 13,
+          "missing": 89,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 3573,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 15,
+          "missing": 1356,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 2306,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 18,
+          "missing": 2391,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 1271,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 20,
+          "missing": 2688,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 974,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "fixed": [
+        {
+          "b": 10,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 11,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "missing": 0,
+          "unchanged": 1060,
+          "recovered": 6,
+          "falls": 0,
+          "cross": 234,
+          "changes": [
+            0,
+            39816,
+            122539
+          ],
+          "gap": [
+            58377,
+            134659,
+            242781
+          ]
+        },
+        {
+          "b": 13,
+          "missing": 0,
+          "unchanged": 1060,
+          "recovered": 89,
+          "falls": 0,
+          "cross": 664,
+          "changes": [
+            0,
+            77417,
+            234845
+          ],
+          "gap": [
+            116753,
+            269318,
+            485563
+          ]
+        },
+        {
+          "b": 15,
+          "missing": 0,
+          "unchanged": 1060,
+          "recovered": 1356,
+          "falls": 0,
+          "cross": 744,
+          "changes": [
+            0,
+            132340,
+            417884
+          ],
+          "gap": [
+            233507,
+            538635,
+            971125
+          ]
+        },
+        {
+          "b": 18,
+          "missing": 0,
+          "unchanged": 1060,
+          "recovered": 2391,
+          "falls": 0,
+          "cross": 437,
+          "changes": [
+            0,
+            55156,
+            547099
+          ],
+          "gap": [
+            408637,
+            942612,
+            1699470
+          ]
+        },
+        {
+          "b": 20,
+          "missing": 0,
+          "unchanged": 1060,
+          "recovered": 2688,
+          "falls": 0,
+          "cross": 328,
+          "changes": [
+            0,
+            0,
+            548899
+          ],
+          "gap": [
+            525390,
+            1211929,
+            2185032
+          ]
+        }
+      ],
+      "limit0.5": [
+        {
+          "b": 10,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 11,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "missing": 0,
+          "unchanged": 1060,
+          "recovered": 6,
+          "falls": 3662,
+          "cross": 174,
+          "changes": [
+            0,
+            26544,
+            81692
+          ],
+          "gap": [
+            38918,
+            89773,
+            161854
+          ]
+        },
+        {
+          "b": 13,
+          "missing": 0,
+          "unchanged": 1060,
+          "recovered": 89,
+          "falls": 3662,
+          "cross": 592,
+          "changes": [
+            0,
+            61934,
+            187876
+          ],
+          "gap": [
+            93403,
+            215454,
+            388450
+          ]
+        },
+        {
+          "b": 15,
+          "missing": 0,
+          "unchanged": 1060,
+          "recovered": 1356,
+          "falls": 3662,
+          "cross": 721,
+          "changes": [
+            0,
+            117635,
+            371453
+          ],
+          "gap": [
+            207562,
+            478787,
+            863223
+          ]
+        },
+        {
+          "b": 18,
+          "missing": 0,
+          "unchanged": 1060,
+          "recovered": 2391,
+          "falls": 3662,
+          "cross": 429,
+          "changes": [
+            0,
+            51479,
+            510626
+          ],
+          "gap": [
+            381394,
+            879771,
+            1586172
+          ]
+        },
+        {
+          "b": 20,
+          "missing": 0,
+          "unchanged": 1060,
+          "recovered": 2688,
+          "falls": 3662,
+          "cross": 324,
+          "changes": [
+            0,
+            0,
+            520009
+          ],
+          "gap": [
+            497738,
+            1148144,
+            2070031
+          ]
+        }
+      ],
+      "limit1": [
+        {
+          "b": 10,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 11,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "missing": 0,
+          "unchanged": 1060,
+          "recovered": 6,
+          "falls": 3662,
+          "cross": 140,
+          "changes": [
+            0,
+            19908,
+            61269
+          ],
+          "gap": [
+            29188,
+            67329,
+            121391
+          ]
+        },
+        {
+          "b": 13,
+          "missing": 0,
+          "unchanged": 1060,
+          "recovered": 89,
+          "falls": 3662,
+          "cross": 554,
+          "changes": [
+            0,
+            51612,
+            156563
+          ],
+          "gap": [
+            77836,
+            179545,
+            323708
+          ]
+        },
+        {
+          "b": 15,
+          "missing": 3,
+          "unchanged": 1063,
+          "recovered": 1353,
+          "falls": 3659,
+          "cross": 711,
+          "changes": [
+            0,
+            105872,
+            334307
+          ],
+          "gap": [
+            186805,
+            430908,
+            776900
+          ]
+        },
+        {
+          "b": 18,
+          "missing": 3,
+          "unchanged": 1063,
+          "recovered": 2388,
+          "falls": 3659,
+          "cross": 424,
+          "changes": [
+            0,
+            48262,
+            478712
+          ],
+          "gap": [
+            357557,
+            824785,
+            1487036
+          ]
+        },
+        {
+          "b": 20,
+          "missing": 3,
+          "unchanged": 1063,
+          "recovered": 2685,
+          "falls": 3659,
+          "cross": 322,
+          "changes": [
+            0,
+            0,
+            494009
+          ],
+          "gap": [
+            472851,
+            1090736,
+            1966529
+          ]
+        }
+      ],
+      "limit2": [
+        {
+          "b": 10,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 11,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "missing": 0,
+          "unchanged": 1060,
+          "recovered": 6,
+          "falls": 3662,
+          "cross": 115,
+          "changes": [
+            0,
+            13272,
+            40846
+          ],
+          "gap": [
+            19459,
+            44886,
+            80927
+          ]
+        },
+        {
+          "b": 13,
+          "missing": 6,
+          "unchanged": 1066,
+          "recovered": 83,
+          "falls": 3656,
+          "cross": 469,
+          "changes": [
+            0,
+            38709,
+            117423
+          ],
+          "gap": [
+            58377,
+            134659,
+            242781
+          ]
+        },
+        {
+          "b": 15,
+          "missing": 24,
+          "unchanged": 1084,
+          "recovered": 1332,
+          "falls": 3638,
+          "cross": 674,
+          "changes": [
+            0,
+            88227,
+            278589
+          ],
+          "gap": [
+            155671,
+            359090,
+            647417
+          ]
+        },
+        {
+          "b": 18,
+          "missing": 34,
+          "unchanged": 1094,
+          "recovered": 2357,
+          "falls": 3628,
+          "cross": 415,
+          "changes": [
+            0,
+            42899,
+            425521
+          ],
+          "gap": [
+            317829,
+            733142,
+            1321810
+          ]
+        },
+        {
+          "b": 20,
+          "missing": 48,
+          "unchanged": 1108,
+          "recovered": 2640,
+          "falls": 3614,
+          "cross": 313,
+          "changes": [
+            0,
+            0,
+            449099
+          ],
+          "gap": [
+            429865,
+            991579,
+            1787754
+          ]
+        }
+      ]
+    },
+    "aggressive": {
+      "current": [
+        {
+          "b": 10,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 11,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 3662,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 13,
+          "missing": 6,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 3656,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 15,
+          "missing": 385,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 3277,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 18,
+          "missing": 2064,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 1598,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 20,
+          "missing": 2464,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 1198,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "fixed": [
+        {
+          "b": 10,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 11,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "missing": 0,
+          "unchanged": 1060,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 94,
+          "changes": [
+            0,
+            39993,
+            123411
+          ],
+          "gap": [
+            58377,
+            134659,
+            242781
+          ]
+        },
+        {
+          "b": 13,
+          "missing": 0,
+          "unchanged": 1060,
+          "recovered": 6,
+          "falls": 0,
+          "cross": 283,
+          "changes": [
+            0,
+            79631,
+            245077
+          ],
+          "gap": [
+            116753,
+            269318,
+            485563
+          ]
+        },
+        {
+          "b": 15,
+          "missing": 0,
+          "unchanged": 1060,
+          "recovered": 385,
+          "falls": 0,
+          "cross": 979,
+          "changes": [
+            0,
+            147489,
+            452607
+          ],
+          "gap": [
+            233507,
+            538635,
+            971125
+          ]
+        },
+        {
+          "b": 18,
+          "missing": 0,
+          "unchanged": 1060,
+          "recovered": 2064,
+          "falls": 0,
+          "cross": 516,
+          "changes": [
+            0,
+            142759,
+            635983
+          ],
+          "gap": [
+            408637,
+            942612,
+            1699470
+          ]
+        },
+        {
+          "b": 20,
+          "missing": 0,
+          "unchanged": 1060,
+          "recovered": 2464,
+          "falls": 0,
+          "cross": 404,
+          "changes": [
+            0,
+            41360,
+            668471
+          ],
+          "gap": [
+            525390,
+            1211929,
+            2185032
+          ]
+        }
+      ],
+      "limit0.5": [
+        {
+          "b": 10,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 11,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "missing": 0,
+          "unchanged": 1060,
+          "recovered": 0,
+          "falls": 3662,
+          "cross": 61,
+          "changes": [
+            0,
+            26662,
+            82274
+          ],
+          "gap": [
+            38918,
+            89773,
+            161854
+          ]
+        },
+        {
+          "b": 13,
+          "missing": 0,
+          "unchanged": 1060,
+          "recovered": 6,
+          "falls": 3662,
+          "cross": 243,
+          "changes": [
+            0,
+            63705,
+            196062
+          ],
+          "gap": [
+            93403,
+            215454,
+            388450
+          ]
+        },
+        {
+          "b": 15,
+          "missing": 0,
+          "unchanged": 1060,
+          "recovered": 385,
+          "falls": 3662,
+          "cross": 940,
+          "changes": [
+            0,
+            131102,
+            402318
+          ],
+          "gap": [
+            207562,
+            478787,
+            863223
+          ]
+        },
+        {
+          "b": 18,
+          "missing": 0,
+          "unchanged": 1060,
+          "recovered": 2064,
+          "falls": 3662,
+          "cross": 508,
+          "changes": [
+            0,
+            133241,
+            593584
+          ],
+          "gap": [
+            381394,
+            879771,
+            1586172
+          ]
+        },
+        {
+          "b": 20,
+          "missing": 0,
+          "unchanged": 1060,
+          "recovered": 2464,
+          "falls": 3662,
+          "cross": 398,
+          "changes": [
+            0,
+            39183,
+            633288
+          ],
+          "gap": [
+            497738,
+            1148144,
+            2070031
+          ]
+        }
+      ],
+      "limit1": [
+        {
+          "b": 10,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 11,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "missing": 0,
+          "unchanged": 1060,
+          "recovered": 0,
+          "falls": 3662,
+          "cross": 43,
+          "changes": [
+            0,
+            19996,
+            61705
+          ],
+          "gap": [
+            29188,
+            67329,
+            121391
+          ]
+        },
+        {
+          "b": 13,
+          "missing": 0,
+          "unchanged": 1060,
+          "recovered": 6,
+          "falls": 3662,
+          "cross": 223,
+          "changes": [
+            0,
+            53088,
+            163385
+          ],
+          "gap": [
+            77836,
+            179545,
+            323708
+          ]
+        },
+        {
+          "b": 15,
+          "missing": 0,
+          "unchanged": 1060,
+          "recovered": 385,
+          "falls": 3662,
+          "cross": 917,
+          "changes": [
+            0,
+            117992,
+            362086
+          ],
+          "gap": [
+            186805,
+            430908,
+            776900
+          ]
+        },
+        {
+          "b": 18,
+          "missing": 0,
+          "unchanged": 1060,
+          "recovered": 2064,
+          "falls": 3662,
+          "cross": 504,
+          "changes": [
+            0,
+            124914,
+            556485
+          ],
+          "gap": [
+            357557,
+            824785,
+            1487036
+          ]
+        },
+        {
+          "b": 20,
+          "missing": 0,
+          "unchanged": 1060,
+          "recovered": 2464,
+          "falls": 3662,
+          "cross": 395,
+          "changes": [
+            0,
+            37224,
+            601624
+          ],
+          "gap": [
+            472851,
+            1090736,
+            1966529
+          ]
+        }
+      ],
+      "limit2": [
+        {
+          "b": 10,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 11,
+          "missing": 0,
+          "unchanged": 4722,
+          "recovered": 0,
+          "falls": 0,
+          "cross": 0,
+          "changes": [
+            0,
+            0,
+            0
+          ],
+          "gap": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "missing": 0,
+          "unchanged": 1060,
+          "recovered": 0,
+          "falls": 3662,
+          "cross": 34,
+          "changes": [
+            0,
+            13331,
+            41137
+          ],
+          "gap": [
+            19459,
+            44886,
+            80927
+          ]
+        },
+        {
+          "b": 13,
+          "missing": 0,
+          "unchanged": 1060,
+          "recovered": 6,
+          "falls": 3662,
+          "cross": 189,
+          "changes": [
+            0,
+            39816,
+            122539
+          ],
+          "gap": [
+            58377,
+            134659,
+            242781
+          ]
+        },
+        {
+          "b": 15,
+          "missing": 0,
+          "unchanged": 1060,
+          "recovered": 385,
+          "falls": 3662,
+          "cross": 870,
+          "changes": [
+            0,
+            98326,
+            301738
+          ],
+          "gap": [
+            155671,
+            359090,
+            647417
+          ]
+        },
+        {
+          "b": 18,
+          "missing": 0,
+          "unchanged": 1060,
+          "recovered": 2064,
+          "falls": 3662,
+          "cross": 493,
+          "changes": [
+            0,
+            111034,
+            494653
+          ],
+          "gap": [
+            317829,
+            733142,
+            1321810
+          ]
+        },
+        {
+          "b": 20,
+          "missing": 0,
+          "unchanged": 1060,
+          "recovered": 2464,
+          "falls": 3662,
+          "cross": 387,
+          "changes": [
+            0,
+            33840,
+            546931
+          ],
+          "gap": [
+            429865,
+            991579,
+            1787754
+          ]
+        }
+      ]
+    }
+  },
+  "trials": [
+    {
+      "A": 10,
+      "mode": "current",
+      "at13": {
+        "b": 13,
+        "missing": 1016,
+        "unchanged": 4722,
+        "recovered": 0,
+        "falls": 2646,
+        "cross": 0,
+        "changes": [
+          0,
+          0,
+          0
+        ],
+        "gap": [
+          0,
+          0,
+          0
+        ]
+      },
+      "six": [
+        [
+          "Rechsteiner",
+          1409823,
+          1578019,
+          1746216
+        ],
+        [
+          "Vice",
+          1579805,
+          1734196,
+          1888587
+        ],
+        [
+          "Alexander",
+          852750,
+          934102,
+          1015453
+        ],
+        [
+          "Malovec",
+          717169,
+          681080,
+          644991
+        ],
+        [
+          "Abraham",
+          543315,
+          498435,
+          453555
+        ],
+        [
+          "Gilhool",
+          524199,
+          466126,
+          408053
+        ]
+      ]
+    },
+    {
+      "A": 10,
+      "mode": "fixed",
+      "at13": {
+        "b": 13,
+        "missing": 0,
+        "unchanged": 1060,
+        "recovered": 1016,
+        "falls": 0,
+        "cross": 892,
+        "changes": [
+          0,
+          105843,
+          327437
+        ],
+        "gap": [
+          175130,
+          403976,
+          728344
+        ]
+      },
+      "six": [
+        [
+          "Rechsteiner",
+          1409823,
+          1578019,
+          1746216
+        ],
+        [
+          "Vice",
+          1579805,
+          1734196,
+          1888587
+        ],
+        [
+          "Alexander",
+          852750,
+          934102,
+          1015453
+        ],
+        [
+          "Malovec",
+          753259,
+          753259,
+          753259
+        ],
+        [
+          "Abraham",
+          588195,
+          588195,
+          588195
+        ],
+        [
+          "Gilhool",
+          582272,
+          582272,
+          582272
+        ]
+      ]
+    },
+    {
+      "A": 10,
+      "mode": "limit0.5",
+      "at13": {
+        "b": 13,
+        "missing": 0,
+        "unchanged": 1060,
+        "recovered": 1016,
+        "falls": 3662,
+        "cross": 852,
+        "changes": [
+          0,
+          90723,
+          280661
+        ],
+        "gap": [
+          150111,
+          346266,
+          624295
+        ]
+      },
+      "six": [
+        [
+          "Rechsteiner",
+          1409823,
+          1578019,
+          1746216
+        ],
+        [
+          "Vice",
+          1579805,
+          1734196,
+          1888587
+        ],
+        [
+          "Alexander",
+          852750,
+          934102,
+          1015453
+        ],
+        [
+          "Malovec",
+          741229,
+          738823,
+          737792
+        ],
+        [
+          "Abraham",
+          573235,
+          570243,
+          568961
+        ],
+        [
+          "Gilhool",
+          562915,
+          559043,
+          557384
+        ]
+      ]
+    },
+    {
+      "A": 10,
+      "mode": "limit1",
+      "at13": {
+        "b": 13,
+        "missing": 6,
+        "unchanged": 1066,
+        "recovered": 1010,
+        "falls": 3656,
+        "cross": 813,
+        "changes": [
+          0,
+          79382,
+          245578
+        ],
+        "gap": [
+          131348,
+          302982,
+          546258
+        ]
+      },
+      "six": [
+        [
+          "Rechsteiner",
+          1409823,
+          1578019,
+          1746216
+        ],
+        [
+          "Vice",
+          1579805,
+          1734196,
+          1888587
+        ],
+        [
+          "Alexander",
+          852750,
+          934102,
+          1015453
+        ],
+        [
+          "Malovec",
+          735214,
+          729199,
+          726192
+        ],
+        [
+          "Abraham",
+          565755,
+          558275,
+          554535
+        ],
+        [
+          "Gilhool",
+          553236,
+          543557,
+          538717
+        ]
+      ]
+    },
+    {
+      "A": 10,
+      "mode": "limit2",
+      "at13": {
+        "b": 13,
+        "missing": 33,
+        "unchanged": 1093,
+        "recovered": 983,
+        "falls": 3629,
+        "cross": 752,
+        "changes": [
+          0,
+          63506,
+          196463
+        ],
+        "gap": [
+          105078,
+          242386,
+          437006
+        ]
+      },
+      "six": [
+        [
+          "Rechsteiner",
+          1409823,
+          1578019,
+          1746216
+        ],
+        [
+          "Vice",
+          1579805,
+          1734196,
+          1888587
+        ],
+        [
+          "Alexander",
+          852750,
+          934102,
+          1015453
+        ],
+        [
+          "Malovec",
+          729199,
+          717169,
+          709951
+        ],
+        [
+          "Abraham",
+          558275,
+          543315,
+          534339
+        ],
+        [
+          "Gilhool",
+          543557,
+          524199,
+          512585
+        ]
+      ]
+    },
+    {
+      "A": 11,
+      "mode": "current",
+      "at13": {
+        "b": 13,
+        "missing": 1016,
+        "unchanged": 4722,
+        "recovered": 0,
+        "falls": 2646,
+        "cross": 0,
+        "changes": [
+          0,
+          0,
+          0
+        ],
+        "gap": [
+          0,
+          0,
+          0
+        ]
+      },
+      "six": [
+        [
+          "Rechsteiner",
+          1409823,
+          1578019,
+          1746216
+        ],
+        [
+          "Vice",
+          1579805,
+          1734196,
+          1888587
+        ],
+        [
+          "Alexander",
+          852750,
+          934102,
+          1015453
+        ],
+        [
+          "Malovec",
+          717169,
+          681080,
+          644991
+        ],
+        [
+          "Abraham",
+          543315,
+          498435,
+          453555
+        ],
+        [
+          "Gilhool",
+          524199,
+          466126,
+          408053
+        ]
+      ]
+    },
+    {
+      "A": 11,
+      "mode": "fixed",
+      "at13": {
+        "b": 13,
+        "missing": 22,
+        "unchanged": 1082,
+        "recovered": 994,
+        "falls": 0,
+        "cross": 782,
+        "changes": [
+          0,
+          70562,
+          218292
+        ],
+        "gap": [
+          116753,
+          269318,
+          485563
+        ]
+      },
+      "six": [
+        [
+          "Rechsteiner",
+          1409823,
+          1578019,
+          1746216
+        ],
+        [
+          "Vice",
+          1579805,
+          1734196,
+          1888587
+        ],
+        [
+          "Alexander",
+          852750,
+          934102,
+          1015453
+        ],
+        [
+          "Malovec",
+          717169,
+          717169,
+          717169
+        ],
+        [
+          "Abraham",
+          543315,
+          543315,
+          543315
+        ],
+        [
+          "Gilhool",
+          524199,
+          524199,
+          524199
+        ]
+      ]
+    },
+    {
+      "A": 11,
+      "mode": "limit0.5",
+      "at13": {
+        "b": 13,
+        "missing": 57,
+        "unchanged": 1117,
+        "recovered": 959,
+        "falls": 3605,
+        "cross": 721,
+        "changes": [
+          0,
+          56450,
+          174633
+        ],
+        "gap": [
+          93403,
+          215454,
+          388450
+        ]
+      },
+      "six": [
+        [
+          "Rechsteiner",
+          1409823,
+          1578019,
+          1746216
+        ],
+        [
+          "Vice",
+          1579805,
+          1734196,
+          1888587
+        ],
+        [
+          "Alexander",
+          852750,
+          934102,
+          1015453
+        ],
+        [
+          "Malovec",
+          717169,
+          705140,
+          702734
+        ],
+        [
+          "Abraham",
+          543315,
+          528355,
+          525363
+        ],
+        [
+          "Gilhool",
+          524199,
+          504842,
+          500970
+        ]
+      ]
+    },
+    {
+      "A": 11,
+      "mode": "limit1",
+      "at13": {
+        "b": 13,
+        "missing": 93,
+        "unchanged": 1153,
+        "recovered": 923,
+        "falls": 3569,
+        "cross": 650,
+        "changes": [
+          0,
+          47042,
+          145528
+        ],
+        "gap": [
+          77836,
+          179545,
+          323708
+        ]
+      },
+      "six": [
+        [
+          "Rechsteiner",
+          1409823,
+          1578019,
+          1746216
+        ],
+        [
+          "Vice",
+          1579805,
+          1734196,
+          1888587
+        ],
+        [
+          "Alexander",
+          852750,
+          934102,
+          1015453
+        ],
+        [
+          "Malovec",
+          717169,
+          699125,
+          693110
+        ],
+        [
+          "Abraham",
+          543315,
+          520875,
+          513395
+        ],
+        [
+          "Gilhool",
+          524199,
+          495163,
+          485484
+        ]
+      ]
+    },
+    {
+      "A": 11,
+      "mode": "limit2",
+      "at13": {
+        "b": 13,
+        "missing": 192,
+        "unchanged": 1252,
+        "recovered": 824,
+        "falls": 3470,
+        "cross": 522,
+        "changes": [
+          0,
+          35281,
+          109146
+        ],
+        "gap": [
+          58377,
+          134659,
+          242781
+        ]
+      },
+      "six": [
+        [
+          "Rechsteiner",
+          1409823,
+          1578019,
+          1746216
+        ],
+        [
+          "Vice",
+          1579805,
+          1734196,
+          1888587
+        ],
+        [
+          "Alexander",
+          852750,
+          934102,
+          1015453
+        ],
+        [
+          "Malovec",
+          717169,
+          693110,
+          681080
+        ],
+        [
+          "Abraham",
+          543315,
+          513395,
+          498435
+        ],
+        [
+          "Gilhool",
+          524199,
+          485484,
+          466126
+        ]
+      ]
+    },
+    {
+      "A": 12,
+      "mode": "current",
+      "at13": {
+        "b": 13,
+        "missing": 1016,
+        "unchanged": 4722,
+        "recovered": 0,
+        "falls": 2646,
+        "cross": 0,
+        "changes": [
+          0,
+          0,
+          0
+        ],
+        "gap": [
+          0,
+          0,
+          0
+        ]
+      },
+      "six": [
+        [
+          "Rechsteiner",
+          1409823,
+          1578019,
+          1746216
+        ],
+        [
+          "Vice",
+          1579805,
+          1734196,
+          1888587
+        ],
+        [
+          "Alexander",
+          852750,
+          934102,
+          1015453
+        ],
+        [
+          "Malovec",
+          717169,
+          681080,
+          644991
+        ],
+        [
+          "Abraham",
+          543315,
+          498435,
+          453555
+        ],
+        [
+          "Gilhool",
+          524199,
+          466126,
+          408053
+        ]
+      ]
+    },
+    {
+      "A": 12,
+      "mode": "fixed",
+      "at13": {
+        "b": 13,
+        "missing": 192,
+        "unchanged": 1252,
+        "recovered": 824,
+        "falls": 3470,
+        "cross": 522,
+        "changes": [
+          0,
+          35281,
+          109146
+        ],
+        "gap": [
+          58377,
+          134659,
+          242781
+        ]
+      },
+      "six": [
+        [
+          "Rechsteiner",
+          1409823,
+          1578019,
+          1746216
+        ],
+        [
+          "Vice",
+          1579805,
+          1734196,
+          1888587
+        ],
+        [
+          "Alexander",
+          852750,
+          934102,
+          1015453
+        ],
+        [
+          "Malovec",
+          717169,
+          681080,
+          681080
+        ],
+        [
+          "Abraham",
+          543315,
+          498435,
+          498435
+        ],
+        [
+          "Gilhool",
+          524199,
+          466126,
+          466126
+        ]
+      ]
+    },
+    {
+      "A": 12,
+      "mode": "limit0.5",
+      "at13": {
+        "b": 13,
+        "missing": 364,
+        "unchanged": 1424,
+        "recovered": 652,
+        "falls": 3298,
+        "cross": 376,
+        "changes": [
+          0,
+          23521,
+          72764
+        ],
+        "gap": [
+          38918,
+          89773,
+          161854
+        ]
+      },
+      "six": [
+        [
+          "Rechsteiner",
+          1409823,
+          1578019,
+          1746216
+        ],
+        [
+          "Vice",
+          1579805,
+          1734196,
+          1888587
+        ],
+        [
+          "Alexander",
+          852750,
+          934102,
+          1015453
+        ],
+        [
+          "Malovec",
+          717169,
+          681080,
+          669050
+        ],
+        [
+          "Abraham",
+          543315,
+          498435,
+          483475
+        ],
+        [
+          "Gilhool",
+          524199,
+          466126,
+          446769
+        ]
+      ]
+    },
+    {
+      "A": 12,
+      "mode": "limit1",
+      "at13": {
+        "b": 13,
+        "missing": 522,
+        "unchanged": 1582,
+        "recovered": 494,
+        "falls": 3140,
+        "cross": 276,
+        "changes": [
+          0,
+          17641,
+          54573
+        ],
+        "gap": [
+          29188,
+          67329,
+          121391
+        ]
+      },
+      "six": [
+        [
+          "Rechsteiner",
+          1409823,
+          1578019,
+          1746216
+        ],
+        [
+          "Vice",
+          1579805,
+          1734196,
+          1888587
+        ],
+        [
+          "Alexander",
+          852750,
+          934102,
+          1015453
+        ],
+        [
+          "Malovec",
+          717169,
+          681080,
+          663035
+        ],
+        [
+          "Abraham",
+          543315,
+          498435,
+          475995
+        ],
+        [
+          "Gilhool",
+          524199,
+          466126,
+          437090
+        ]
+      ]
+    },
+    {
+      "A": 12,
+      "mode": "limit2",
+      "at13": {
+        "b": 13,
+        "missing": 688,
+        "unchanged": 1748,
+        "recovered": 328,
+        "falls": 2974,
+        "cross": 175,
+        "changes": [
+          0,
+          11761,
+          36382
+        ],
+        "gap": [
+          19459,
+          44886,
+          80927
+        ]
+      },
+      "six": [
+        [
+          "Rechsteiner",
+          1409823,
+          1578019,
+          1746216
+        ],
+        [
+          "Vice",
+          1579805,
+          1734196,
+          1888587
+        ],
+        [
+          "Alexander",
+          852750,
+          934102,
+          1015453
+        ],
+        [
+          "Malovec",
+          717169,
+          681080,
+          657021
+        ],
+        [
+          "Abraham",
+          543315,
+          498435,
+          468515
+        ],
+        [
+          "Gilhool",
+          524199,
+          466126,
+          427411
+        ]
+      ]
+    }
+  ]
+}

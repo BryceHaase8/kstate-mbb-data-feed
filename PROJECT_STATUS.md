@@ -1,3 +1,6 @@
+## 2026-12-30 · research/kstate-budget-sensitivity from c9efaa1 · research/budget-sensitivity/DOWNSIDE.md
+Fixed and diminishing penalty experiments passed on pinned data. No live changes or contract validation. Next task: review the fixed-reference trade-off.
+
 ## 2026-12-30 · research/kstate-budget-sensitivity from 698119c · research/budget-sensitivity/README.md
 Audited six inflation levels and 4722 eligible quotes, deterministic population and aggregate tests passed. No live site or deal validation. No model changes. Next task: review the monotonicity and reference-budget decision.
 
