@@ -1,3 +1,6 @@
+## 2026-12-30 — V3.7 Roster Tool workflow
+Latest candidate Portal_V8_Roster_Strategy_3_7_Roster_Workflow.zip SHA-256 35798df3a250326e66c84c6772b8031fcf5cfe22e300c927d9921f37f42711a6. 118 Node checks, focused workflow and recruiting Recommendations browser tests passed; legacy daily-roster UI header fixture not certified. No deployment. See handoff/WEBSITE_CHECKPOINT.md.
+
 ## 2026-12-30 — V3.6 Purple and consolidated TEST regression
 Latest candidate Portal_V8_Roster_Strategy_3_6_Purple_Consolidated_TEST.zip SHA-256 aee2379ae96453dc8529a6795e1fb690423f581aa72d811a63554db92ccec15c. 117 Node checks; fresh focused browser tests for all six tools, Recommendations, Purple, Games, Board priorities and navigation passed. No deployment. See handoff/WEBSITE_CHECKPOINT.md.
 
