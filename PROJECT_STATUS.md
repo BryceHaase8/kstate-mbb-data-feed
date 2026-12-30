@@ -1,3 +1,6 @@
+## 2026-12-30 — V3.8 Offer Comparison final refinement
+Latest candidate Portal_V8_Roster_Strategy_3_8_Offer_Final.zip SHA-256 aaf7dcb1c12c10408baaa1a52128d49a750166962f217314f1514544bb45fc0d. 119 Node checks and focused Offer browser validation passed. Live discrepancy not reproduced; financial guard added. Next Retention Strategy. No deployment. See handoff/WEBSITE_CHECKPOINT.md.
+
 ## 2026-12-30 — V3.7 Roster Tool workflow
 Latest candidate Portal_V8_Roster_Strategy_3_7_Roster_Workflow.zip SHA-256 35798df3a250326e66c84c6772b8031fcf5cfe22e300c927d9921f37f42711a6. 118 Node checks, focused workflow and recruiting Recommendations browser tests passed; legacy daily-roster UI header fixture not certified. No deployment. See handoff/WEBSITE_CHECKPOINT.md.
 
