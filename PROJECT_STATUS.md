@@ -1,3 +1,6 @@
+## 2026-12-30 — V3.6 Purple and consolidated TEST regression
+Latest candidate Portal_V8_Roster_Strategy_3_6_Purple_Consolidated_TEST.zip SHA-256 aee2379ae96453dc8529a6795e1fb690423f581aa72d811a63554db92ccec15c. 117 Node checks; fresh focused browser tests for all six tools, Recommendations, Purple, Games, Board priorities and navigation passed. No deployment. See handoff/WEBSITE_CHECKPOINT.md.
+
 ## 2026-12-29 — V3.5 Roster Risk
 Latest candidate Portal_V8_Roster_Strategy_3_5_Roster_Risk.zip SHA-256 73e861d31bd125e9880c5e9f8e6f1bb609e3203561b2908296acb946c3b5e375. 116 Node entries, actual-host focused risk and six-tab navigation passed. Next consolidated six-tool regression, then approved TEST upload. No deployment. See handoff/WEBSITE_CHECKPOINT.md.
 
