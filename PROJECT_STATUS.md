@@ -1,3 +1,6 @@
+## 2026-12-30 — V3.9 Retention Strategy final refinement
+Latest candidate Portal_V8_Roster_Strategy_3_9_Retention_Final.zip SHA-256 d8d9b7fea58963b65b56e5bdd50e9bfa353d55e53fd2f10ffa3f5f599b8c3ba9. 120 Node checks and focused retention browser passed; no model changes or deployment. Next Roster Upgrades. See handoff/WEBSITE_CHECKPOINT.md.
+
 ## 2026-12-30 — V3.8 Offer Comparison final refinement
 Latest candidate Portal_V8_Roster_Strategy_3_8_Offer_Final.zip SHA-256 aaf7dcb1c12c10408baaa1a52128d49a750166962f217314f1514544bb45fc0d. 119 Node checks and focused Offer browser validation passed. Live discrepancy not reproduced; financial guard added. Next Retention Strategy. No deployment. See handoff/WEBSITE_CHECKPOINT.md.
 
