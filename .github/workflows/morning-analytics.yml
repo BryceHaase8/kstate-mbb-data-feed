@@ -1,0 +1,60 @@
+name: Detect matched morning Synergy export
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/morning-analytics.yml'
+      - 'scripts/morning_grade_ready.py'
+      - 'tests/test_morning_grade_ready.py'
+  schedule:
+    # Stagger from the 15-minute ESPN monitors and grade backstops.
+    - cron: '11,26,41,56 7-10 * * *'
+      timezone: 'America/Chicago'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: morning-grade-readiness
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/morning_grade_ready.py
+            tests/test_morning_grade_ready.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p 'test_morning_grade_ready.py'
+      - name: Check aligned public metadata and dispatch only if needed
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          # No raw Synergy exports or intermediate private model data are stored.
+          cd "$RUNNER_TEMP"
+          url=https://github.com/BryceHaase8/kstate-mbb-data-feed.git
+          git clone -q --depth=1 --filter=blob:none --no-checkout -b main "$url" espn
+          git clone -q --depth=1 --filter=blob:none --no-checkout -b skill-grades-feed "$url" feed
+          git clone -q --depth=1 --filter=blob:none --no-checkout https://github.com/BryceHaase8/synergy-data-feed.git syn
+          state=$(python3 "$GITHUB_WORKSPACE/scripts/morning_grade_ready.py" espn syn feed)
+          echo "$state" >> "$GITHUB_STEP_SUMMARY"
+          [[ "$state" == dispatch:* ]] || exit 0
+          # Avoid replacing a pending possession run in the shared grade group.
+          for workflow in skill-grades.yml possession-battle.yml; do
+            active=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow "$workflow" --branch main --limit 20 --json status --jq '[.[] | select(.status != "completed")] | length')
+            if [[ "$active" != 0 ]]; then
+              echo "An analytical workflow is already active; next poll will retry." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          done
+          gh workflow run skill-grades.yml --repo "$GITHUB_REPOSITORY" --ref main

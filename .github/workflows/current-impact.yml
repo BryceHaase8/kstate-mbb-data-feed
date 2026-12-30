@@ -4,12 +4,11 @@ on:
     branches: [daily-impact-rc2, main]
     paths: ['.github/workflows/current-impact.yml']
   workflow_dispatch:
-  workflow_run:
-    workflows: ["Refresh DI skill grades"]
-    branches: [main]
-    types: [completed]
   schedule:
-    - cron: '27 23 * * *'
+    # Existing impact methodology uses ESPN plus the latest permitted prior
+    # Synergy snapshot; it does not wait for today's interactive Mac export.
+    - cron: '27 3,6,17 * * *'
+      timezone: 'America/Chicago'
 permissions:
   contents: read
 concurrency:
@@ -19,7 +18,6 @@ env:
   RESEARCH: 9f2d8d822b8295c98787abcb2232fc96de7f8859
 jobs:
   calculate:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -106,3 +104,16 @@ jobs:
             git push origin "$commit:refs/heads/skill-grades-feed" && exit 0
           done
           exit 1
+
+  dispatch_roster:
+    needs: publish
+    if: ${{ success() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Refresh roster projection after validated Impact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run roster-2028.yml --repo "$GITHUB_REPOSITORY" --ref main
