@@ -8,7 +8,11 @@ on:
       - 'scripts/skill_refresh_gate.py'
       - 'tests/test_skill_refresh_gate.py'
   schedule:
-    - cron: '43 15,21 * * *'
+    # Early morning primary and hourly retries, plus the existing
+    # morning/afternoon backstops. Keep fixed local Central time year-round.
+    # The Mac Synergy exporter must finish before a new aligned grade run.
+    - cron: '43 4,5,6,7,8,9,15 * * *'
+      timezone: 'America/Chicago'
 permissions:
   contents: read
 concurrency:
