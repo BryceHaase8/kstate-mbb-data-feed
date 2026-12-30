@@ -1,12 +1,11 @@
 name: Refresh Player Profiles
 on:
   push:
-    branches: [daily-profiles-v42]
+    branches: [daily-profiles-v42, main]
+    paths:
+      - '.github/workflows/player-profiles.yml'
+      - 'scripts/pbp_profile_recovery.py'
   workflow_dispatch:
-  workflow_run:
-    workflows: ["Refresh Possession Battle"]
-    branches: [main]
-    types: [completed]
 permissions:
   contents: read
 concurrency:
@@ -14,7 +13,6 @@ concurrency:
   cancel-in-progress: false
 jobs:
   calculate:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     outputs:
       ready: ${{ steps.compute.outputs.ready }}
@@ -114,3 +112,16 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -F incoming/pins
           git push origin HEAD:refs/heads/skill-grades-feed
+
+  dispatch_system_fit:
+    needs: [calculate, publish]
+    if: ${{ always() && github.ref == 'refs/heads/main' && needs.calculate.result == 'success' && (needs.publish.result == 'success' || (needs.publish.result == 'skipped' && needs.calculate.outputs.ready != 'yes')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Start System Fit after validated Profiles publication or already-current check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run system-fit.yml --repo "$GITHUB_REPOSITORY" --ref main

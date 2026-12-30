@@ -106,3 +106,16 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Refresh Possession Battle grades'
           git push origin HEAD:refs/heads/skill-grades-feed
+
+  dispatch_profiles:
+    needs: publish
+    if: ${{ success() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Start Player Profiles after matched Possession Battle publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run player-profiles.yml --repo "$GITHUB_REPOSITORY" --ref main
