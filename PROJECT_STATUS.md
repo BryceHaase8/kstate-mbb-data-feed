@@ -1,3 +1,6 @@
+## 2026-12-30 · research/kstate-budget-sensitivity from 698119c · research/budget-sensitivity/README.md
+Audited six inflation levels and 4722 eligible quotes, deterministic population and aggregate tests passed. No live site or deal validation. No model changes. Next task: review the monotonicity and reference-budget decision.
+
 ## 2026-12-30 — V3.6 Purple and consolidated TEST regression
 Latest candidate Portal_V8_Roster_Strategy_3_6_Purple_Consolidated_TEST.zip SHA-256 aee2379ae96453dc8529a6795e1fb690423f581aa72d811a63554db92ccec15c. 117 Node checks; fresh focused browser tests for all six tools, Recommendations, Purple, Games, Board priorities and navigation passed. No deployment. See handoff/WEBSITE_CHECKPOINT.md.
 

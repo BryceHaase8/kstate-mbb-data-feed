@@ -1,0 +1,3426 @@
+{
+  "players": 4722,
+  "through": "2026-12-29",
+  "methods": [
+    "signed",
+    "clip",
+    "fixedDiscount",
+    "scale",
+    "fixedReference"
+  ],
+  "levels": {
+    "none": {
+      "threshold": 5931263,
+      "table": [
+        {
+          "b": 6,
+          "zero": 0,
+          "negative": 0,
+          "missing": 0,
+          "belowMarket": [
+            1256,
+            1250,
+            3653,
+            4254,
+            3375
+          ]
+        },
+        {
+          "b": 8,
+          "zero": 0,
+          "negative": 21,
+          "missing": 21,
+          "belowMarket": [
+            1866,
+            1159,
+            3562,
+            3893,
+            3375
+          ]
+        },
+        {
+          "b": 10,
+          "zero": 0,
+          "negative": 1723,
+          "missing": 1723,
+          "belowMarket": [
+            1575,
+            1031,
+            3434,
+            3542,
+            3375
+          ]
+        },
+        {
+          "b": 11,
+          "zero": 0,
+          "negative": 2242,
+          "missing": 2242,
+          "belowMarket": [
+            1254,
+            972,
+            3375,
+            3375,
+            3375
+          ]
+        },
+        {
+          "b": 12,
+          "zero": 0,
+          "negative": 2531,
+          "missing": 2531,
+          "belowMarket": [
+            1045,
+            919,
+            3322,
+            3222,
+            3375
+          ]
+        },
+        {
+          "b": 13,
+          "zero": 0,
+          "negative": 2735,
+          "missing": 2735,
+          "belowMarket": [
+            866,
+            861,
+            3264,
+            3066,
+            3375
+          ]
+        },
+        {
+          "b": 15,
+          "zero": 0,
+          "negative": 2964,
+          "missing": 2964,
+          "belowMarket": [
+            641,
+            765,
+            3168,
+            2805,
+            3375
+          ]
+        },
+        {
+          "b": 18,
+          "zero": 0,
+          "negative": 3140,
+          "missing": 3140,
+          "belowMarket": [
+            475,
+            705,
+            3108,
+            2497,
+            3375
+          ]
+        },
+        {
+          "b": 20,
+          "zero": 0,
+          "negative": 3232,
+          "missing": 3232,
+          "belowMarket": [
+            398,
+            685,
+            3088,
+            2330,
+            3375
+          ]
+        }
+      ],
+      "groups": {
+        "all": {
+          "count": 4722,
+          "down": 3662,
+          "pct": 77.55,
+          "changes": [
+            -246873,
+            -80055,
+            188809
+          ]
+        },
+        "W": {
+          "count": 1097,
+          "down": 878,
+          "pct": 80.04,
+          "changes": [
+            -243125,
+            -80408,
+            132305
+          ]
+        },
+        "negative": {
+          "count": 3565,
+          "down": 3509,
+          "pct": 98.43,
+          "changes": [
+            -270573,
+            -112755,
+            -30250
+          ]
+        },
+        "reserve": {
+          "count": 1511,
+          "down": 1500,
+          "pct": 99.27,
+          "changes": [
+            -134067,
+            -71224,
+            -24747
+          ]
+        },
+        "C": {
+          "count": 855,
+          "down": 622,
+          "pct": 72.75,
+          "changes": [
+            -245673,
+            -85231,
+            204851
+          ]
+        },
+        "starter": {
+          "count": 1036,
+          "down": 458,
+          "pct": 44.21,
+          "changes": [
+            -307695,
+            46140,
+            480865
+          ]
+        },
+        "G": {
+          "count": 1752,
+          "down": 1307,
+          "pct": 74.6,
+          "changes": [
+            -256832,
+            -67465,
+            242204
+          ]
+        },
+        "0to2": {
+          "count": 601,
+          "down": 153,
+          "pct": 25.46,
+          "changes": [
+            -39246,
+            50545,
+            176427
+          ]
+        },
+        "cheapReserve": {
+          "count": 1354,
+          "down": 1353,
+          "pct": 99.93,
+          "changes": [
+            -136312,
+            -72672,
+            -25273
+          ]
+        },
+        "F": {
+          "count": 1018,
+          "down": 855,
+          "pct": 83.99,
+          "changes": [
+            -233653,
+            -90310,
+            114854
+          ]
+        },
+        "rotation": {
+          "count": 2175,
+          "down": 1704,
+          "pct": 78.34,
+          "changes": [
+            -272983,
+            -127146,
+            109149
+          ]
+        },
+        "4plus": {
+          "count": 204,
+          "down": 0,
+          "pct": 0,
+          "changes": [
+            312245,
+            512485,
+            783345
+          ]
+        },
+        "2to4": {
+          "count": 352,
+          "down": 0,
+          "pct": 0,
+          "changes": [
+            92495,
+            237244,
+            381690
+          ]
+        }
+      },
+      "rawDown": 3662,
+      "endpoints": 1987,
+      "declines": 927,
+      "altBad": 0,
+      "altZeros": 0,
+      "comparisons": [
+        {
+          "down": 927,
+          "up": 1060,
+          "same": 0,
+          "shareDown": 1579,
+          "buyToPass": 187,
+          "passToBuy": 111
+        },
+        {
+          "down": 0,
+          "up": 1060,
+          "same": 3662,
+          "shareDown": 4314,
+          "buyToPass": 0,
+          "passToBuy": 111
+        },
+        {
+          "down": 0,
+          "up": 1060,
+          "same": 3662,
+          "shareDown": 4314,
+          "buyToPass": 0,
+          "passToBuy": 111
+        },
+        {
+          "down": 0,
+          "up": 4722,
+          "same": 0,
+          "shareDown": 0,
+          "buyToPass": 0,
+          "passToBuy": 309
+        },
+        {
+          "down": 0,
+          "up": 0,
+          "same": 4722,
+          "shareDown": 4722,
+          "buyToPass": 0,
+          "passToBuy": 0
+        }
+      ]
+    },
+    "conservative": {
+      "threshold": 6730522,
+      "table": [
+        {
+          "b": 6,
+          "zero": 0,
+          "negative": 0,
+          "missing": 4722,
+          "belowMarket": null
+        },
+        {
+          "b": 8,
+          "zero": 0,
+          "negative": 0,
+          "missing": 0,
+          "belowMarket": [
+            1375,
+            1182,
+            2961,
+            3518,
+            2819
+          ]
+        },
+        {
+          "b": 10,
+          "zero": 0,
+          "negative": 244,
+          "missing": 244,
+          "belowMarket": [
+            2334,
+            1088,
+            2867,
+            3036,
+            2819
+          ]
+        },
+        {
+          "b": 11,
+          "zero": 0,
+          "negative": 1408,
+          "missing": 1408,
+          "belowMarket": [
+            1738,
+            1040,
+            2819,
+            2819,
+            2819
+          ]
+        },
+        {
+          "b": 12,
+          "zero": 0,
+          "negative": 2039,
+          "missing": 2039,
+          "belowMarket": [
+            1366,
+            996,
+            2775,
+            2624,
+            2819
+          ]
+        },
+        {
+          "b": 13,
+          "zero": 0,
+          "negative": 2370,
+          "missing": 2370,
+          "belowMarket": [
+            1175,
+            951,
+            2730,
+            2462,
+            2819
+          ]
+        },
+        {
+          "b": 15,
+          "zero": 0,
+          "negative": 2753,
+          "missing": 2753,
+          "belowMarket": [
+            888,
+            874,
+            2653,
+            2152,
+            2819
+          ]
+        },
+        {
+          "b": 18,
+          "zero": 0,
+          "negative": 3019,
+          "missing": 3019,
+          "belowMarket": [
+            627,
+            754,
+            2533,
+            1748,
+            2819
+          ]
+        },
+        {
+          "b": 20,
+          "zero": 0,
+          "negative": 3125,
+          "missing": 3125,
+          "belowMarket": [
+            509,
+            706,
+            2485,
+            1537,
+            2819
+          ]
+        }
+      ],
+      "groups": {
+        "all": {
+          "count": 4722,
+          "down": 3662,
+          "pct": 77.55,
+          "changes": [
+            -246873,
+            -80055,
+            188809
+          ]
+        },
+        "W": {
+          "count": 1097,
+          "down": 878,
+          "pct": 80.04,
+          "changes": [
+            -243125,
+            -80408,
+            132305
+          ]
+        },
+        "negative": {
+          "count": 3565,
+          "down": 3509,
+          "pct": 98.43,
+          "changes": [
+            -270573,
+            -112755,
+            -30250
+          ]
+        },
+        "reserve": {
+          "count": 1511,
+          "down": 1500,
+          "pct": 99.27,
+          "changes": [
+            -134067,
+            -71224,
+            -24747
+          ]
+        },
+        "C": {
+          "count": 855,
+          "down": 622,
+          "pct": 72.75,
+          "changes": [
+            -245673,
+            -85231,
+            204851
+          ]
+        },
+        "starter": {
+          "count": 1036,
+          "down": 458,
+          "pct": 44.21,
+          "changes": [
+            -307695,
+            46140,
+            480865
+          ]
+        },
+        "G": {
+          "count": 1752,
+          "down": 1307,
+          "pct": 74.6,
+          "changes": [
+            -256832,
+            -67465,
+            242204
+          ]
+        },
+        "0to2": {
+          "count": 601,
+          "down": 153,
+          "pct": 25.46,
+          "changes": [
+            -39246,
+            50545,
+            176427
+          ]
+        },
+        "cheapReserve": {
+          "count": 1346,
+          "down": 1345,
+          "pct": 99.93,
+          "changes": [
+            -136417,
+            -72962,
+            -25152
+          ]
+        },
+        "F": {
+          "count": 1018,
+          "down": 855,
+          "pct": 83.99,
+          "changes": [
+            -233653,
+            -90310,
+            114854
+          ]
+        },
+        "rotation": {
+          "count": 2175,
+          "down": 1704,
+          "pct": 78.34,
+          "changes": [
+            -272983,
+            -127146,
+            109149
+          ]
+        },
+        "4plus": {
+          "count": 204,
+          "down": 0,
+          "pct": 0,
+          "changes": [
+            312245,
+            512485,
+            783345
+          ]
+        },
+        "2to4": {
+          "count": 352,
+          "down": 0,
+          "pct": 0,
+          "changes": [
+            92495,
+            237244,
+            381690
+          ]
+        }
+      },
+      "rawDown": 3662,
+      "endpoints": 2352,
+      "declines": 1292,
+      "altBad": 0,
+      "altZeros": 0,
+      "comparisons": [
+        {
+          "down": 1292,
+          "up": 1060,
+          "same": 0,
+          "shareDown": 1953,
+          "buyToPass": 334,
+          "passToBuy": 89
+        },
+        {
+          "down": 0,
+          "up": 1060,
+          "same": 3662,
+          "shareDown": 4323,
+          "buyToPass": 0,
+          "passToBuy": 89
+        },
+        {
+          "down": 0,
+          "up": 1060,
+          "same": 3662,
+          "shareDown": 4323,
+          "buyToPass": 0,
+          "passToBuy": 89
+        },
+        {
+          "down": 0,
+          "up": 4722,
+          "same": 0,
+          "shareDown": 0,
+          "buyToPass": 0,
+          "passToBuy": 357
+        },
+        {
+          "down": 0,
+          "up": 0,
+          "same": 4722,
+          "shareDown": 4722,
+          "buyToPass": 0,
+          "passToBuy": 0
+        }
+      ]
+    },
+    "moderate": {
+      "threshold": 7369928,
+      "table": [
+        {
+          "b": 6,
+          "zero": 0,
+          "negative": 0,
+          "missing": 4722,
+          "belowMarket": null
+        },
+        {
+          "b": 8,
+          "zero": 0,
+          "negative": 0,
+          "missing": 0,
+          "belowMarket": [
+            1257,
+            1183,
+            2307,
+            2948,
+            2204
+          ]
+        },
+        {
+          "b": 10,
+          "zero": 0,
+          "negative": 28,
+          "missing": 28,
+          "belowMarket": [
+            1748,
+            1116,
+            2240,
+            2431,
+            2204
+          ]
+        },
+        {
+          "b": 11,
+          "zero": 0,
+          "negative": 266,
+          "missing": 266,
+          "belowMarket": [
+            2278,
+            1080,
+            2204,
+            2204,
+            2204
+          ]
+        },
+        {
+          "b": 12,
+          "zero": 0,
+          "negative": 1331,
+          "missing": 1331,
+          "belowMarket": [
+            1750,
+            1031,
+            2155,
+            2007,
+            2204
+          ]
+        },
+        {
+          "b": 13,
+          "zero": 0,
+          "negative": 1963,
+          "missing": 1963,
+          "belowMarket": [
+            1401,
+            994,
+            2118,
+            1837,
+            2204
+          ]
+        },
+        {
+          "b": 15,
+          "zero": 0,
+          "negative": 2524,
+          "missing": 2524,
+          "belowMarket": [
+            1066,
+            920,
+            2044,
+            1514,
+            2204
+          ]
+        },
+        {
+          "b": 18,
+          "zero": 0,
+          "negative": 2894,
+          "missing": 2894,
+          "belowMarket": [
+            775,
+            819,
+            1943,
+            1200,
+            2204
+          ]
+        },
+        {
+          "b": 20,
+          "zero": 0,
+          "negative": 3027,
+          "missing": 3027,
+          "belowMarket": [
+            647,
+            756,
+            1880,
+            1042,
+            2204
+          ]
+        }
+      ],
+      "groups": {
+        "all": {
+          "count": 4722,
+          "down": 3662,
+          "pct": 77.55,
+          "changes": [
+            -246873,
+            -80055,
+            188809
+          ]
+        },
+        "W": {
+          "count": 1097,
+          "down": 878,
+          "pct": 80.04,
+          "changes": [
+            -243125,
+            -80408,
+            132305
+          ]
+        },
+        "negative": {
+          "count": 3565,
+          "down": 3509,
+          "pct": 98.43,
+          "changes": [
+            -270573,
+            -112755,
+            -30250
+          ]
+        },
+        "reserve": {
+          "count": 1511,
+          "down": 1500,
+          "pct": 99.27,
+          "changes": [
+            -134067,
+            -71224,
+            -24747
+          ]
+        },
+        "C": {
+          "count": 855,
+          "down": 622,
+          "pct": 72.75,
+          "changes": [
+            -245673,
+            -85231,
+            204851
+          ]
+        },
+        "starter": {
+          "count": 1036,
+          "down": 458,
+          "pct": 44.21,
+          "changes": [
+            -307695,
+            46140,
+            480865
+          ]
+        },
+        "G": {
+          "count": 1752,
+          "down": 1307,
+          "pct": 74.6,
+          "changes": [
+            -256832,
+            -67465,
+            242204
+          ]
+        },
+        "0to2": {
+          "count": 601,
+          "down": 153,
+          "pct": 25.46,
+          "changes": [
+            -39246,
+            50545,
+            176427
+          ]
+        },
+        "cheapReserve": {
+          "count": 1343,
+          "down": 1342,
+          "pct": 99.93,
+          "changes": [
+            -136312,
+            -72672,
+            -25152
+          ]
+        },
+        "F": {
+          "count": 1018,
+          "down": 855,
+          "pct": 83.99,
+          "changes": [
+            -233653,
+            -90310,
+            114854
+          ]
+        },
+        "rotation": {
+          "count": 2175,
+          "down": 1704,
+          "pct": 78.34,
+          "changes": [
+            -272983,
+            -127146,
+            109149
+          ]
+        },
+        "4plus": {
+          "count": 204,
+          "down": 0,
+          "pct": 0,
+          "changes": [
+            312245,
+            512485,
+            783345
+          ]
+        },
+        "2to4": {
+          "count": 352,
+          "down": 0,
+          "pct": 0,
+          "changes": [
+            92495,
+            237244,
+            381690
+          ]
+        }
+      },
+      "rawDown": 3662,
+      "endpoints": 2759,
+      "declines": 1699,
+      "altBad": 0,
+      "altZeros": 0,
+      "comparisons": [
+        {
+          "down": 1699,
+          "up": 1060,
+          "same": 0,
+          "shareDown": 2364,
+          "buyToPass": 478,
+          "passToBuy": 86
+        },
+        {
+          "down": 0,
+          "up": 1060,
+          "same": 3662,
+          "shareDown": 4327,
+          "buyToPass": 0,
+          "passToBuy": 86
+        },
+        {
+          "down": 0,
+          "up": 1060,
+          "same": 3662,
+          "shareDown": 4327,
+          "buyToPass": 0,
+          "passToBuy": 86
+        },
+        {
+          "down": 0,
+          "up": 4722,
+          "same": 0,
+          "shareDown": 0,
+          "buyToPass": 0,
+          "passToBuy": 367
+        },
+        {
+          "down": 0,
+          "up": 0,
+          "same": 4722,
+          "shareDown": 4722,
+          "buyToPass": 0,
+          "passToBuy": 0
+        }
+      ]
+    },
+    "base": {
+      "threshold": 8169185,
+      "table": [
+        {
+          "b": 6,
+          "zero": 0,
+          "negative": 0,
+          "missing": 4722,
+          "belowMarket": null
+        },
+        {
+          "b": 8,
+          "zero": 0,
+          "negative": 0,
+          "missing": 4722,
+          "belowMarket": null
+        },
+        {
+          "b": 10,
+          "zero": 0,
+          "negative": 0,
+          "missing": 0,
+          "belowMarket": [
+            1345,
+            1133,
+            1620,
+            1745,
+            1594
+          ]
+        },
+        {
+          "b": 11,
+          "zero": 0,
+          "negative": 22,
+          "missing": 22,
+          "belowMarket": [
+            1660,
+            1107,
+            1594,
+            1594,
+            1594
+          ]
+        },
+        {
+          "b": 12,
+          "zero": 0,
+          "negative": 192,
+          "missing": 192,
+          "belowMarket": [
+            2153,
+            1068,
+            1555,
+            1449,
+            1594
+          ]
+        },
+        {
+          "b": 13,
+          "zero": 0,
+          "negative": 1016,
+          "missing": 1016,
+          "belowMarket": [
+            1898,
+            1031,
+            1518,
+            1329,
+            1594
+          ]
+        },
+        {
+          "b": 15,
+          "zero": 0,
+          "negative": 2142,
+          "missing": 2142,
+          "belowMarket": [
+            1292,
+            970,
+            1457,
+            1131,
+            1594
+          ]
+        },
+        {
+          "b": 18,
+          "zero": 0,
+          "negative": 2713,
+          "missing": 2713,
+          "belowMarket": [
+            923,
+            878,
+            1365,
+            885,
+            1594
+          ]
+        },
+        {
+          "b": 20,
+          "zero": 0,
+          "negative": 2887,
+          "missing": 2887,
+          "belowMarket": [
+            797,
+            822,
+            1309,
+            752,
+            1594
+          ]
+        }
+      ],
+      "groups": {
+        "all": {
+          "count": 4722,
+          "down": 3662,
+          "pct": 77.55,
+          "changes": [
+            -246873,
+            -80055,
+            188809
+          ]
+        },
+        "W": {
+          "count": 1097,
+          "down": 878,
+          "pct": 80.04,
+          "changes": [
+            -243125,
+            -80408,
+            132305
+          ]
+        },
+        "negative": {
+          "count": 3565,
+          "down": 3509,
+          "pct": 98.43,
+          "changes": [
+            -270573,
+            -112755,
+            -30250
+          ]
+        },
+        "reserve": {
+          "count": 1511,
+          "down": 1500,
+          "pct": 99.27,
+          "changes": [
+            -134067,
+            -71224,
+            -24747
+          ]
+        },
+        "C": {
+          "count": 855,
+          "down": 622,
+          "pct": 72.75,
+          "changes": [
+            -245673,
+            -85231,
+            204851
+          ]
+        },
+        "starter": {
+          "count": 1036,
+          "down": 458,
+          "pct": 44.21,
+          "changes": [
+            -307695,
+            46140,
+            480865
+          ]
+        },
+        "G": {
+          "count": 1752,
+          "down": 1307,
+          "pct": 74.6,
+          "changes": [
+            -256832,
+            -67465,
+            242204
+          ]
+        },
+        "0to2": {
+          "count": 601,
+          "down": 153,
+          "pct": 25.46,
+          "changes": [
+            -39246,
+            50545,
+            176427
+          ]
+        },
+        "cheapReserve": {
+          "count": 1337,
+          "down": 1336,
+          "pct": 99.93,
+          "changes": [
+            -136417,
+            -73034,
+            -25324
+          ]
+        },
+        "F": {
+          "count": 1018,
+          "down": 855,
+          "pct": 83.99,
+          "changes": [
+            -233653,
+            -90310,
+            114854
+          ]
+        },
+        "rotation": {
+          "count": 2175,
+          "down": 1704,
+          "pct": 78.34,
+          "changes": [
+            -272983,
+            -127146,
+            109149
+          ]
+        },
+        "4plus": {
+          "count": 204,
+          "down": 0,
+          "pct": 0,
+          "changes": [
+            312245,
+            512485,
+            783345
+          ]
+        },
+        "2to4": {
+          "count": 352,
+          "down": 0,
+          "pct": 0,
+          "changes": [
+            92495,
+            237244,
+            381690
+          ]
+        }
+      },
+      "rawDown": 3662,
+      "endpoints": 3706,
+      "declines": 2646,
+      "altBad": 0,
+      "altZeros": 0,
+      "comparisons": [
+        {
+          "down": 2646,
+          "up": 1060,
+          "same": 0,
+          "shareDown": 3312,
+          "buyToPass": 782,
+          "passToBuy": 76
+        },
+        {
+          "down": 0,
+          "up": 1060,
+          "same": 3662,
+          "shareDown": 4328,
+          "buyToPass": 0,
+          "passToBuy": 76
+        },
+        {
+          "down": 0,
+          "up": 1060,
+          "same": 3662,
+          "shareDown": 4328,
+          "buyToPass": 0,
+          "passToBuy": 76
+        },
+        {
+          "down": 0,
+          "up": 4722,
+          "same": 0,
+          "shareDown": 0,
+          "buyToPass": 0,
+          "passToBuy": 265
+        },
+        {
+          "down": 0,
+          "up": 0,
+          "same": 4722,
+          "shareDown": 4722,
+          "buyToPass": 0,
+          "passToBuy": 0
+        }
+      ]
+    },
+    "elevated": {
+      "threshold": 9128296,
+      "table": [
+        {
+          "b": 6,
+          "zero": 0,
+          "negative": 0,
+          "missing": 4722,
+          "belowMarket": null
+        },
+        {
+          "b": 8,
+          "zero": 0,
+          "negative": 0,
+          "missing": 4722,
+          "belowMarket": null
+        },
+        {
+          "b": 10,
+          "zero": 0,
+          "negative": 0,
+          "missing": 0,
+          "belowMarket": [
+            1217,
+            1149,
+            1317,
+            1402,
+            1296
+          ]
+        },
+        {
+          "b": 11,
+          "zero": 0,
+          "negative": 0,
+          "missing": 0,
+          "belowMarket": [
+            1296,
+            1128,
+            1296,
+            1296,
+            1296
+          ]
+        },
+        {
+          "b": 12,
+          "zero": 0,
+          "negative": 6,
+          "missing": 6,
+          "belowMarket": [
+            1504,
+            1102,
+            1270,
+            1195,
+            1296
+          ]
+        },
+        {
+          "b": 13,
+          "zero": 0,
+          "negative": 89,
+          "missing": 89,
+          "belowMarket": [
+            1905,
+            1073,
+            1241,
+            1114,
+            1296
+          ]
+        },
+        {
+          "b": 15,
+          "zero": 0,
+          "negative": 1356,
+          "missing": 1356,
+          "belowMarket": [
+            1674,
+            1018,
+            1186,
+            969,
+            1296
+          ]
+        },
+        {
+          "b": 18,
+          "zero": 0,
+          "negative": 2391,
+          "missing": 2391,
+          "belowMarket": [
+            1149,
+            932,
+            1100,
+            764,
+            1296
+          ]
+        },
+        {
+          "b": 20,
+          "zero": 0,
+          "negative": 2688,
+          "missing": 2688,
+          "belowMarket": [
+            951,
+            886,
+            1054,
+            663,
+            1296
+          ]
+        }
+      ],
+      "groups": {
+        "all": {
+          "count": 4722,
+          "down": 3662,
+          "pct": 77.55,
+          "changes": [
+            -246873,
+            -80055,
+            188809
+          ]
+        },
+        "W": {
+          "count": 1097,
+          "down": 878,
+          "pct": 80.04,
+          "changes": [
+            -243125,
+            -80408,
+            132305
+          ]
+        },
+        "negative": {
+          "count": 3565,
+          "down": 3509,
+          "pct": 98.43,
+          "changes": [
+            -270573,
+            -112755,
+            -30250
+          ]
+        },
+        "reserve": {
+          "count": 1511,
+          "down": 1500,
+          "pct": 99.27,
+          "changes": [
+            -134067,
+            -71224,
+            -24747
+          ]
+        },
+        "C": {
+          "count": 855,
+          "down": 622,
+          "pct": 72.75,
+          "changes": [
+            -245673,
+            -85231,
+            204851
+          ]
+        },
+        "starter": {
+          "count": 1036,
+          "down": 458,
+          "pct": 44.21,
+          "changes": [
+            -307695,
+            46140,
+            480865
+          ]
+        },
+        "G": {
+          "count": 1752,
+          "down": 1307,
+          "pct": 74.6,
+          "changes": [
+            -256832,
+            -67465,
+            242204
+          ]
+        },
+        "0to2": {
+          "count": 601,
+          "down": 153,
+          "pct": 25.46,
+          "changes": [
+            -39246,
+            50545,
+            176427
+          ]
+        },
+        "cheapReserve": {
+          "count": 1331,
+          "down": 1330,
+          "pct": 99.92,
+          "changes": [
+            -136417,
+            -73065,
+            -25324
+          ]
+        },
+        "F": {
+          "count": 1018,
+          "down": 855,
+          "pct": 83.99,
+          "changes": [
+            -233653,
+            -90310,
+            114854
+          ]
+        },
+        "rotation": {
+          "count": 2175,
+          "down": 1704,
+          "pct": 78.34,
+          "changes": [
+            -272983,
+            -127146,
+            109149
+          ]
+        },
+        "4plus": {
+          "count": 204,
+          "down": 0,
+          "pct": 0,
+          "changes": [
+            312245,
+            512485,
+            783345
+          ]
+        },
+        "2to4": {
+          "count": 352,
+          "down": 0,
+          "pct": 0,
+          "changes": [
+            92495,
+            237244,
+            381690
+          ]
+        }
+      },
+      "rawDown": 3662,
+      "endpoints": 4633,
+      "declines": 3573,
+      "altBad": 0,
+      "altZeros": 0,
+      "comparisons": [
+        {
+          "down": 3573,
+          "up": 1060,
+          "same": 0,
+          "shareDown": 4240,
+          "buyToPass": 664,
+          "passToBuy": 55
+        },
+        {
+          "down": 0,
+          "up": 1060,
+          "same": 3662,
+          "shareDown": 4329,
+          "buyToPass": 0,
+          "passToBuy": 55
+        },
+        {
+          "down": 0,
+          "up": 1060,
+          "same": 3662,
+          "shareDown": 4329,
+          "buyToPass": 0,
+          "passToBuy": 55
+        },
+        {
+          "down": 0,
+          "up": 4722,
+          "same": 0,
+          "shareDown": 0,
+          "buyToPass": 0,
+          "passToBuy": 182
+        },
+        {
+          "down": 0,
+          "up": 0,
+          "same": 4722,
+          "shareDown": 4722,
+          "buyToPass": 0,
+          "passToBuy": 0
+        }
+      ]
+    },
+    "aggressive": {
+      "threshold": 9927554,
+      "table": [
+        {
+          "b": 6,
+          "zero": 0,
+          "negative": 0,
+          "missing": 4722,
+          "belowMarket": null
+        },
+        {
+          "b": 8,
+          "zero": 0,
+          "negative": 0,
+          "missing": 4722,
+          "belowMarket": null
+        },
+        {
+          "b": 10,
+          "zero": 0,
+          "negative": 0,
+          "missing": 0,
+          "belowMarket": [
+            1161,
+            1157,
+            1232,
+            1303,
+            1208
+          ]
+        },
+        {
+          "b": 11,
+          "zero": 0,
+          "negative": 0,
+          "missing": 0,
+          "belowMarket": [
+            1208,
+            1133,
+            1208,
+            1208,
+            1208
+          ]
+        },
+        {
+          "b": 12,
+          "zero": 0,
+          "negative": 0,
+          "missing": 0,
+          "belowMarket": [
+            1282,
+            1113,
+            1188,
+            1114,
+            1208
+          ]
+        },
+        {
+          "b": 13,
+          "zero": 0,
+          "negative": 6,
+          "missing": 6,
+          "belowMarket": [
+            1450,
+            1092,
+            1167,
+            1031,
+            1208
+          ]
+        },
+        {
+          "b": 15,
+          "zero": 0,
+          "negative": 385,
+          "missing": 385,
+          "belowMarket": [
+            2049,
+            1042,
+            1117,
+            908,
+            1208
+          ]
+        },
+        {
+          "b": 18,
+          "zero": 0,
+          "negative": 2064,
+          "missing": 2064,
+          "belowMarket": [
+            1297,
+            969,
+            1044,
+            728,
+            1208
+          ]
+        },
+        {
+          "b": 20,
+          "zero": 0,
+          "negative": 2464,
+          "missing": 2464,
+          "belowMarket": [
+            1091,
+            913,
+            988,
+            649,
+            1208
+          ]
+        }
+      ],
+      "groups": {
+        "all": {
+          "count": 4722,
+          "down": 3662,
+          "pct": 77.55,
+          "changes": [
+            -246873,
+            -80055,
+            188809
+          ]
+        },
+        "W": {
+          "count": 1097,
+          "down": 878,
+          "pct": 80.04,
+          "changes": [
+            -243125,
+            -80408,
+            132305
+          ]
+        },
+        "negative": {
+          "count": 3565,
+          "down": 3509,
+          "pct": 98.43,
+          "changes": [
+            -270573,
+            -112755,
+            -30250
+          ]
+        },
+        "reserve": {
+          "count": 1511,
+          "down": 1500,
+          "pct": 99.27,
+          "changes": [
+            -134067,
+            -71224,
+            -24747
+          ]
+        },
+        "C": {
+          "count": 855,
+          "down": 622,
+          "pct": 72.75,
+          "changes": [
+            -245673,
+            -85231,
+            204851
+          ]
+        },
+        "starter": {
+          "count": 1036,
+          "down": 458,
+          "pct": 44.21,
+          "changes": [
+            -307695,
+            46140,
+            480865
+          ]
+        },
+        "G": {
+          "count": 1752,
+          "down": 1307,
+          "pct": 74.6,
+          "changes": [
+            -256832,
+            -67465,
+            242204
+          ]
+        },
+        "0to2": {
+          "count": 601,
+          "down": 153,
+          "pct": 25.46,
+          "changes": [
+            -39246,
+            50545,
+            176427
+          ]
+        },
+        "cheapReserve": {
+          "count": 1324,
+          "down": 1323,
+          "pct": 99.92,
+          "changes": [
+            -136507,
+            -73154,
+            -25363
+          ]
+        },
+        "F": {
+          "count": 1018,
+          "down": 855,
+          "pct": 83.99,
+          "changes": [
+            -233653,
+            -90310,
+            114854
+          ]
+        },
+        "rotation": {
+          "count": 2175,
+          "down": 1704,
+          "pct": 78.34,
+          "changes": [
+            -272983,
+            -127146,
+            109149
+          ]
+        },
+        "4plus": {
+          "count": 204,
+          "down": 0,
+          "pct": 0,
+          "changes": [
+            312245,
+            512485,
+            783345
+          ]
+        },
+        "2to4": {
+          "count": 352,
+          "down": 0,
+          "pct": 0,
+          "changes": [
+            92495,
+            237244,
+            381690
+          ]
+        }
+      },
+      "rawDown": 3662,
+      "endpoints": 4716,
+      "declines": 3656,
+      "altBad": 0,
+      "altZeros": 0,
+      "comparisons": [
+        {
+          "down": 3656,
+          "up": 1060,
+          "same": 0,
+          "shareDown": 4324,
+          "buyToPass": 283,
+          "passToBuy": 41
+        },
+        {
+          "down": 0,
+          "up": 1060,
+          "same": 3662,
+          "shareDown": 4330,
+          "buyToPass": 0,
+          "passToBuy": 41
+        },
+        {
+          "down": 0,
+          "up": 1060,
+          "same": 3662,
+          "shareDown": 4330,
+          "buyToPass": 0,
+          "passToBuy": 41
+        },
+        {
+          "down": 0,
+          "up": 4722,
+          "same": 0,
+          "shareDown": 0,
+          "buyToPass": 0,
+          "passToBuy": 177
+        },
+        {
+          "down": 0,
+          "up": 0,
+          "same": 4722,
+          "shareDown": 4722,
+          "buyToPass": 0,
+          "passToBuy": 0
+        }
+      ]
+    }
+  },
+  "current": [
+    {
+      "name": "Rechsteiner",
+      "j": 1,
+      "m": 30,
+      "impact": 2.6484519897691454,
+      "quotes": [
+        1409823,
+        1578019,
+        1746216
+      ],
+      "change": 168196,
+      "cross": null,
+      "alt13": [
+        1746216,
+        1746216,
+        1746216,
+        1679001,
+        1409823
+      ],
+      "default": [
+        1473601,
+        1825211
+      ]
+    },
+    {
+      "name": "Vice",
+      "j": 5,
+      "m": 25,
+      "impact": 4.629333714798859,
+      "quotes": [
+        1579805,
+        1734196,
+        1888587
+      ],
+      "change": 154391,
+      "cross": null,
+      "alt13": [
+        1888587,
+        1888587,
+        1888587,
+        1881438,
+        1579805
+      ],
+      "default": [
+        1435365,
+        1715916
+      ]
+    },
+    {
+      "name": "Alexander",
+      "j": 1,
+      "m": 20,
+      "impact": 1.8116076445050162,
+      "quotes": [
+        852750,
+        934102,
+        1015453
+      ],
+      "change": 81351,
+      "cross": null,
+      "alt13": [
+        1015453,
+        1015453,
+        1015453,
+        1015567,
+        852750
+      ],
+      "default": [
+        852750,
+        1015453
+      ]
+    },
+    {
+      "name": "Malovec",
+      "j": 3,
+      "m": 22,
+      "impact": -0.8755584455293712,
+      "quotes": [
+        717169,
+        681080,
+        644991
+      ],
+      "change": -36089,
+      "cross": 30872113,
+      "alt13": [
+        644991,
+        819331,
+        717169,
+        854099,
+        717169
+      ],
+      "default": [
+        908984,
+        789009
+      ]
+    },
+    {
+      "name": "Abraham",
+      "j": 3,
+      "m": 18,
+      "impact": -1.3393433813696178,
+      "quotes": [
+        543315,
+        498435,
+        453555
+      ],
+      "change": -44880,
+      "cross": 23105947,
+      "alt13": [
+        453555,
+        670362,
+        543315,
+        647051,
+        543315
+      ],
+      "default": [
+        873167,
+        709176
+      ]
+    },
+    {
+      "name": "Gilhool",
+      "j": 4,
+      "m": 15,
+      "impact": -1.5927252510138767,
+      "quotes": [
+        524199,
+        466126,
+        408053
+      ],
+      "change": -58073,
+      "cross": 20026560,
+      "alt13": [
+        408053,
+        688593,
+        524199,
+        624285,
+        524199
+      ],
+      "default": [
+        547497,
+        426189
+      ]
+    }
+  ],
+  "morning": [
+    {
+      "name": "Rechsteiner",
+      "j": 1,
+      "m": 30,
+      "impact": 2.6484519897691454,
+      "quotes": [
+        1409752,
+        1582135,
+        1754518
+      ],
+      "change": 172383,
+      "cross": null,
+      "alt13": [
+        1754518,
+        1754518,
+        1754518,
+        1678917,
+        1409752
+      ],
+      "default": [
+        1473526,
+        1833889
+      ]
+    },
+    {
+      "name": "Vice",
+      "j": 5,
+      "m": 25,
+      "impact": 4.629333714798859,
+      "quotes": [
+        1585130,
+        1734667,
+        1884203
+      ],
+      "change": 149537,
+      "cross": null,
+      "alt13": [
+        1884203,
+        1884203,
+        1884203,
+        1887780,
+        1585130
+      ],
+      "default": [
+        1440204,
+        1711933
+      ]
+    },
+    {
+      "name": "Alexander",
+      "j": 1,
+      "m": 20,
+      "impact": 1.8116076445050162,
+      "quotes": [
+        852716,
+        936093,
+        1019469
+      ],
+      "change": 83376,
+      "cross": null,
+      "alt13": [
+        1019469,
+        1019469,
+        1019469,
+        1015526,
+        852716
+      ],
+      "default": [
+        852716,
+        1019469
+      ]
+    },
+    {
+      "name": "Malovec",
+      "j": 3,
+      "m": 22,
+      "impact": -0.8755584455293712,
+      "quotes": [
+        720191,
+        675465,
+        630738
+      ],
+      "change": -44726,
+      "cross": 27102190,
+      "alt13": [
+        630738,
+        843709,
+        720191,
+        857698,
+        720191
+      ],
+      "default": [
+        900979,
+        781652
+      ]
+    },
+    {
+      "name": "Abraham",
+      "j": 3,
+      "m": 18,
+      "impact": -1.3393433813696178,
+      "quotes": [
+        545794,
+        493465,
+        441136
+      ],
+      "change": -52329,
+      "cross": 21430073,
+      "alt13": [
+        441136,
+        690307,
+        545794,
+        650002,
+        545794
+      ],
+      "default": [
+        864974,
+        700625
+      ]
+    },
+    {
+      "name": "Gilhool",
+      "j": 4,
+      "m": 15,
+      "impact": -1.5927252510138767,
+      "quotes": [
+        519098,
+        460739,
+        402381
+      ],
+      "change": -58359,
+      "cross": 19894966,
+      "alt13": [
+        402381,
+        680264,
+        519098,
+        618210,
+        519098
+      ],
+      "default": [
+        542169,
+        420264
+      ]
+    }
+  ],
+  "benchmark": {
+    "10": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        106877,
+        246535,
+        444488
+      ],
+      [
+        -230151,
+        -127504,
+        -57319
+      ],
+      [
+        0,
+        1016,
+        16563
+      ],
+      [
+        1000000,
+        1001123,
+        1018311
+      ]
+    ],
+    "11": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        165254,
+        381194,
+        687269
+      ],
+      [
+        0,
+        1123,
+        18311
+      ],
+      [
+        0,
+        1123,
+        18311
+      ],
+      [
+        0,
+        1123,
+        18311
+      ]
+    ],
+    "12": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        223630,
+        515853,
+        930051
+      ],
+      [
+        59415,
+        137817,
+        245686
+      ],
+      [
+        0,
+        1230,
+        20059
+      ],
+      [
+        -1000000,
+        -998877,
+        -981689
+      ]
+    ],
+    "13": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        282007,
+        650512,
+        1172832
+      ],
+      [
+        117451,
+        271889,
+        487632
+      ],
+      [
+        0,
+        1337,
+        21807
+      ],
+      [
+        -2000000,
+        -1998877,
+        -1981689
+      ]
+    ],
+    "15": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        398760,
+        919829,
+        1658395
+      ],
+      [
+        233823,
+        540835,
+        973195
+      ],
+      [
+        0,
+        1552,
+        25303
+      ],
+      [
+        -4000000,
+        -3998877,
+        -3981689
+      ]
+    ],
+    "18": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        573890,
+        1323806,
+        2386739
+      ],
+      [
+        409190,
+        942916,
+        1702465
+      ],
+      [
+        0,
+        1873,
+        30547
+      ],
+      [
+        -7000000,
+        -6998877,
+        -6981689
+      ]
+    ],
+    "20": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        690644,
+        1593124,
+        2872301
+      ],
+      [
+        526101,
+        1212234,
+        2187102
+      ],
+      [
+        0,
+        2088,
+        34044
+      ],
+      [
+        -9000000,
+        -8998877,
+        -8981689
+      ]
+    ]
+  },
+  "anchors": [
+    {
+      "A": 10,
+      "at13": [
+        1746216,
+        1888587,
+        1015453,
+        753259,
+        588195,
+        582272
+      ],
+      "gap13": [
+        175130,
+        403976,
+        728344
+      ]
+    },
+    {
+      "A": 11,
+      "at13": [
+        1746216,
+        1888587,
+        1015453,
+        717169,
+        543315,
+        524199
+      ],
+      "gap13": [
+        117451,
+        271889,
+        487632
+      ]
+    },
+    {
+      "A": 12,
+      "at13": [
+        1746216,
+        1888587,
+        1015453,
+        681080,
+        498435,
+        466126
+      ],
+      "gap13": [
+        61048,
+        158303,
+        292265
+      ]
+    },
+    {
+      "A": 13,
+      "at13": [
+        1746216,
+        1888587,
+        1015453,
+        644991,
+        453555,
+        408053
+      ],
+      "gap13": [
+        3256,
+        55220,
+        163468
+      ]
+    }
+  ],
+  "factor": 0.8759679089494504,
+  "normalized": {
+    "none": {
+      "byBudget": [
+        {
+          "b": 6,
+          "zero": 0,
+          "above": 468,
+          "gaps": [
+            10525,
+            73109,
+            180760
+          ],
+          "unscaledGaps": [
+            -872569,
+            -523417,
+            -255617
+          ],
+          "changes": [
+            -556333,
+            -40757,
+            -2862
+          ]
+        },
+        {
+          "b": 8,
+          "zero": 0,
+          "above": 829,
+          "gaps": [
+            14369,
+            99816,
+            246791
+          ],
+          "unscaledGaps": [
+            -414233,
+            -251168,
+            -116230
+          ],
+          "changes": [
+            -333800,
+            -24454,
+            -1717
+          ]
+        },
+        {
+          "b": 10,
+          "zero": 0,
+          "above": 1180,
+          "gaps": [
+            18214,
+            126522,
+            312822
+          ],
+          "unscaledGaps": [
+            -59042,
+            3079,
+            134741
+          ],
+          "changes": [
+            -111267,
+            -8151,
+            -572
+          ]
+        },
+        {
+          "b": 11,
+          "zero": 0,
+          "above": 1347,
+          "gaps": [
+            20136,
+            139876,
+            345837
+          ],
+          "unscaledGaps": [
+            20136,
+            139876,
+            345837
+          ],
+          "changes": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "zero": 0,
+          "above": 1392,
+          "gaps": [
+            -48524,
+            143682,
+            406014
+          ],
+          "unscaledGaps": [
+            81388,
+            282794,
+            557240
+          ],
+          "changes": [
+            0,
+            0,
+            82695
+          ]
+        },
+        {
+          "b": 13,
+          "zero": 0,
+          "above": 1447,
+          "gaps": [
+            -124628,
+            139599,
+            474950
+          ],
+          "unscaledGaps": [
+            135099,
+            420866,
+            777703
+          ],
+          "changes": [
+            0,
+            0,
+            165391
+          ]
+        },
+        {
+          "b": 15,
+          "zero": 0,
+          "above": 1532,
+          "gaps": [
+            -271755,
+            144654,
+            657369
+          ],
+          "unscaledGaps": [
+            252919,
+            707914,
+            1274020
+          ],
+          "changes": [
+            0,
+            0,
+            330782
+          ]
+        },
+        {
+          "b": 18,
+          "zero": 0,
+          "above": 1595,
+          "gaps": [
+            -489743,
+            135623,
+            885389
+          ],
+          "unscaledGaps": [
+            430682,
+            1123343,
+            1966565
+          ],
+          "changes": [
+            0,
+            0,
+            578868
+          ]
+        },
+        {
+          "b": 20,
+          "zero": 0,
+          "above": 1620,
+          "gaps": [
+            -632476,
+            126358,
+            1067026
+          ],
+          "unscaledGaps": [
+            550806,
+            1394774,
+            2457110
+          ],
+          "changes": [
+            0,
+            0,
+            744259
+          ]
+        }
+      ],
+      "shareDown": 4426,
+      "lower": 0,
+      "orderErrors": 0,
+      "at13": [
+        1835846,
+        1840866,
+        1013960,
+        397638,
+        247522,
+        182710
+      ]
+    },
+    "conservative": {
+      "byBudget": [
+        {
+          "b": 8,
+          "zero": 0,
+          "above": 1204,
+          "gaps": [
+            3614,
+            42758,
+            123444
+          ],
+          "unscaledGaps": [
+            -558632,
+            -331808,
+            -161632
+          ],
+          "changes": [
+            -340952,
+            -46820,
+            -4599
+          ]
+        },
+        {
+          "b": 10,
+          "zero": 0,
+          "above": 1686,
+          "gaps": [
+            4580,
+            54198,
+            156472
+          ],
+          "unscaledGaps": [
+            -123797,
+            -68078,
+            -2472
+          ],
+          "changes": [
+            -113651,
+            -15607,
+            -1533
+          ]
+        },
+        {
+          "b": 11,
+          "zero": 0,
+          "above": 1903,
+          "gaps": [
+            5064,
+            59918,
+            172986
+          ],
+          "unscaledGaps": [
+            5064,
+            59918,
+            172986
+          ],
+          "changes": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "zero": 0,
+          "above": 1942,
+          "gaps": [
+            -67285,
+            61558,
+            239641
+          ],
+          "unscaledGaps": [
+            64223,
+            201835,
+            389679
+          ],
+          "changes": [
+            0,
+            0,
+            82695
+          ]
+        },
+        {
+          "b": 13,
+          "zero": 0,
+          "above": 1982,
+          "gaps": [
+            -140430,
+            60324,
+            314555
+          ],
+          "unscaledGaps": [
+            121690,
+            341951,
+            615684
+          ],
+          "changes": [
+            0,
+            0,
+            165391
+          ]
+        },
+        {
+          "b": 15,
+          "zero": 0,
+          "above": 2056,
+          "gaps": [
+            -285898,
+            55343,
+            481314
+          ],
+          "unscaledGaps": [
+            239813,
+            619773,
+            1088878
+          ],
+          "changes": [
+            0,
+            0,
+            330782
+          ]
+        },
+        {
+          "b": 18,
+          "zero": 0,
+          "above": 2161,
+          "gaps": [
+            -501741,
+            40462,
+            738209
+          ],
+          "unscaledGaps": [
+            417678,
+            1026915,
+            1817222
+          ],
+          "changes": [
+            0,
+            0,
+            578868
+          ]
+        },
+        {
+          "b": 20,
+          "zero": 0,
+          "above": 2215,
+          "gaps": [
+            -647948,
+            31218,
+            913653
+          ],
+          "unscaledGaps": [
+            530297,
+            1299836,
+            2289436
+          ],
+          "changes": [
+            0,
+            0,
+            744259
+          ]
+        }
+      ],
+      "shareDown": 4417,
+      "lower": 0,
+      "orderErrors": 0,
+      "at13": [
+        1788934,
+        1844231,
+        1007286,
+        511756,
+        353163,
+        300248
+      ]
+    },
+    "moderate": {
+      "byBudget": [
+        {
+          "b": 8,
+          "zero": 0,
+          "above": 1774,
+          "gaps": [
+            154,
+            16224,
+            60646
+          ],
+          "unscaledGaps": [
+            -664000,
+            -370631,
+            -168248
+          ],
+          "changes": [
+            -350719,
+            -71389,
+            -8545
+          ]
+        },
+        {
+          "b": 10,
+          "zero": 0,
+          "above": 2291,
+          "gaps": [
+            196,
+            20565,
+            76872
+          ],
+          "unscaledGaps": [
+            -180001,
+            -105627,
+            -43575
+          ],
+          "changes": [
+            -116906,
+            -23796,
+            -2848
+          ]
+        },
+        {
+          "b": 11,
+          "zero": 0,
+          "above": 2518,
+          "gaps": [
+            216,
+            22735,
+            84985
+          ],
+          "unscaledGaps": [
+            216,
+            22735,
+            84985
+          ],
+          "changes": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "zero": 0,
+          "above": 2562,
+          "gaps": [
+            -71800,
+            22163,
+            155563
+          ],
+          "unscaledGaps": [
+            59628,
+            162627,
+            303970
+          ],
+          "changes": [
+            0,
+            0,
+            82695
+          ]
+        },
+        {
+          "b": 13,
+          "zero": 0,
+          "above": 2595,
+          "gaps": [
+            -143746,
+            18674,
+            230378
+          ],
+          "unscaledGaps": [
+            118882,
+            302560,
+            542966
+          ],
+          "changes": [
+            0,
+            0,
+            165391
+          ]
+        },
+        {
+          "b": 15,
+          "zero": 0,
+          "above": 2659,
+          "gaps": [
+            -288953,
+            14857,
+            398454
+          ],
+          "unscaledGaps": [
+            236304,
+            577930,
+            1015033
+          ],
+          "changes": [
+            0,
+            0,
+            330782
+          ]
+        },
+        {
+          "b": 18,
+          "zero": 0,
+          "above": 2748,
+          "gaps": [
+            -509788,
+            -3488,
+            648535
+          ],
+          "unscaledGaps": [
+            409190,
+            981514,
+            1729711
+          ],
+          "changes": [
+            0,
+            0,
+            578868
+          ]
+        },
+        {
+          "b": 20,
+          "zero": 0,
+          "above": 2811,
+          "gaps": [
+            -655441,
+            -15992,
+            830172
+          ],
+          "unscaledGaps": [
+            523225,
+            1252626,
+            2220256
+          ],
+          "changes": [
+            0,
+            0,
+            744259
+          ]
+        }
+      ],
+      "shareDown": 4412,
+      "lower": 0,
+      "orderErrors": 0,
+      "at13": [
+        1751404,
+        1846923,
+        1001947,
+        603051,
+        437675,
+        399782
+      ]
+    },
+    "base": {
+      "byBudget": [
+        {
+          "b": 10,
+          "zero": 0,
+          "above": 2977,
+          "gaps": [
+            0,
+            1331,
+            17254
+          ],
+          "unscaledGaps": [
+            -230991,
+            -131485,
+            -57339
+          ],
+          "changes": [
+            -122372,
+            -35855,
+            -5329
+          ]
+        },
+        {
+          "b": 11,
+          "zero": 0,
+          "above": 3128,
+          "gaps": [
+            0,
+            1472,
+            19075
+          ],
+          "unscaledGaps": [
+            0,
+            1472,
+            19075
+          ],
+          "changes": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "zero": 0,
+          "above": 3162,
+          "gaps": [
+            -72574,
+            2529,
+            96327
+          ],
+          "unscaledGaps": [
+            58740,
+            143987,
+            245686
+          ],
+          "changes": [
+            0,
+            0,
+            82695
+          ]
+        },
+        {
+          "b": 13,
+          "zero": 0,
+          "above": 3195,
+          "gaps": [
+            -145654,
+            -2176,
+            179343
+          ],
+          "unscaledGaps": [
+            116426,
+            277627,
+            487632
+          ],
+          "changes": [
+            0,
+            0,
+            165391
+          ]
+        },
+        {
+          "b": 15,
+          "zero": 0,
+          "above": 3253,
+          "gaps": [
+            -297583,
+            -16132,
+            356616
+          ],
+          "unscaledGaps": [
+            226658,
+            547962,
+            973195
+          ],
+          "changes": [
+            0,
+            0,
+            330782
+          ]
+        },
+        {
+          "b": 18,
+          "zero": 0,
+          "above": 3332,
+          "gaps": [
+            -520771,
+            -28230,
+            623080
+          ],
+          "unscaledGaps": [
+            396651,
+            958933,
+            1702465
+          ],
+          "changes": [
+            0,
+            0,
+            578868
+          ]
+        },
+        {
+          "b": 20,
+          "zero": 0,
+          "above": 3383,
+          "gaps": [
+            -669563,
+            -36296,
+            799799
+          ],
+          "unscaledGaps": [
+            509980,
+            1232914,
+            2187102
+          ],
+          "changes": [
+            0,
+            0,
+            744259
+          ]
+        }
+      ],
+      "shareDown": 4404,
+      "lower": 0,
+      "orderErrors": 0,
+      "at13": [
+        1704492,
+        1850288,
+        995273,
+        717169,
+        543315,
+        524199
+      ]
+    },
+    "elevated": {
+      "byBudget": [
+        {
+          "b": 10,
+          "zero": 0,
+          "above": 3320,
+          "gaps": [
+            0,
+            0,
+            0
+          ],
+          "unscaledGaps": [
+            -242781,
+            -137130,
+            -58377
+          ],
+          "changes": [
+            -127611,
+            -50160,
+            -9755
+          ]
+        },
+        {
+          "b": 11,
+          "zero": 0,
+          "above": 3426,
+          "gaps": [
+            0,
+            0,
+            0
+          ],
+          "unscaledGaps": [
+            0,
+            0,
+            0
+          ],
+          "changes": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "zero": 0,
+          "above": 3449,
+          "gaps": [
+            -74396,
+            -4033,
+            88637
+          ],
+          "unscaledGaps": [
+            56664,
+            136990,
+            242781
+          ],
+          "changes": [
+            0,
+            0,
+            82695
+          ]
+        },
+        {
+          "b": 13,
+          "zero": 0,
+          "above": 3467,
+          "gaps": [
+            -148792,
+            -8066,
+            177273
+          ],
+          "unscaledGaps": [
+            113329,
+            273981,
+            485563
+          ],
+          "changes": [
+            0,
+            0,
+            165391
+          ]
+        },
+        {
+          "b": 15,
+          "zero": 0,
+          "above": 3525,
+          "gaps": [
+            -297583,
+            -16132,
+            354546
+          ],
+          "unscaledGaps": [
+            226658,
+            547962,
+            971125
+          ],
+          "changes": [
+            0,
+            0,
+            330782
+          ]
+        },
+        {
+          "b": 18,
+          "zero": 0,
+          "above": 3596,
+          "gaps": [
+            -520771,
+            -28230,
+            620456
+          ],
+          "unscaledGaps": [
+            396651,
+            958933,
+            1699470
+          ],
+          "changes": [
+            0,
+            0,
+            578868
+          ]
+        },
+        {
+          "b": 20,
+          "zero": 0,
+          "above": 3644,
+          "gaps": [
+            -669563,
+            -36296,
+            797729
+          ],
+          "unscaledGaps": [
+            509980,
+            1232914,
+            2185032
+          ],
+          "changes": [
+            0,
+            0,
+            744259
+          ]
+        }
+      ],
+      "shareDown": 4399,
+      "lower": 0,
+      "orderErrors": 0,
+      "at13": [
+        1648198,
+        1854326,
+        987264,
+        854112,
+        670083,
+        673500
+      ]
+    },
+    "aggressive": {
+      "byBudget": [
+        {
+          "b": 10,
+          "zero": 0,
+          "above": 3419,
+          "gaps": [
+            0,
+            0,
+            0
+          ],
+          "unscaledGaps": [
+            -242889,
+            -137130,
+            -58377
+          ],
+          "changes": [
+            -133175,
+            -62909,
+            -13600
+          ]
+        },
+        {
+          "b": 11,
+          "zero": 0,
+          "above": 3514,
+          "gaps": [
+            0,
+            0,
+            0
+          ],
+          "unscaledGaps": [
+            0,
+            0,
+            0
+          ],
+          "changes": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "b": 12,
+          "zero": 0,
+          "above": 3531,
+          "gaps": [
+            -74396,
+            -4033,
+            88637
+          ],
+          "unscaledGaps": [
+            56664,
+            136990,
+            242781
+          ],
+          "changes": [
+            0,
+            0,
+            82695
+          ]
+        },
+        {
+          "b": 13,
+          "zero": 0,
+          "above": 3549,
+          "gaps": [
+            -148792,
+            -8066,
+            177273
+          ],
+          "unscaledGaps": [
+            113329,
+            273981,
+            485563
+          ],
+          "changes": [
+            0,
+            0,
+            165391
+          ]
+        },
+        {
+          "b": 15,
+          "zero": 0,
+          "above": 3594,
+          "gaps": [
+            -297583,
+            -16132,
+            354546
+          ],
+          "unscaledGaps": [
+            226658,
+            547962,
+            971125
+          ],
+          "changes": [
+            0,
+            0,
+            330782
+          ]
+        },
+        {
+          "b": 18,
+          "zero": 0,
+          "above": 3658,
+          "gaps": [
+            -520771,
+            -28230,
+            620456
+          ],
+          "unscaledGaps": [
+            396651,
+            958933,
+            1699470
+          ],
+          "changes": [
+            0,
+            0,
+            578868
+          ]
+        },
+        {
+          "b": 20,
+          "zero": 0,
+          "above": 3703,
+          "gaps": [
+            -669563,
+            -36296,
+            797729
+          ],
+          "unscaledGaps": [
+            509980,
+            1232914,
+            2185032
+          ],
+          "changes": [
+            0,
+            0,
+            744259
+          ]
+        }
+      ],
+      "shareDown": 4395,
+      "lower": 0,
+      "orderErrors": 0,
+      "at13": [
+        1601286,
+        1857691,
+        980590,
+        968230,
+        775724,
+        797918
+      ]
+    }
+  },
+  "roleChecks": {
+    "8": {
+      "down": 2646,
+      "below": 1016
+    },
+    "18": {
+      "down": 2646,
+      "below": 1016
+    },
+    "30": {
+      "down": 2646,
+      "below": 1016
+    }
+  },
+  "split": [
+    {
+      "current": 726892,
+      "market": 1098217,
+      "impact": -0.8755584455293712,
+      "value": 784066,
+      "share": 0.07127875581077076,
+      "gap": -314151,
+      "vsPlan": 84066,
+      "minutes": 22
+    },
+    {
+      "current": 726892,
+      "market": 1098217,
+      "impact": -0.8755584455293712,
+      "value": 691819,
+      "share": 0.053216843460521183,
+      "gap": -406398,
+      "vsPlan": -8181,
+      "minutes": 22
+    }
+  ],
+  "school": {
+    "11": {
+      "signedRaw": [
+        4126434,
+        6114320,
+        9223144
+      ],
+      "fixedDiscount": [
+        4231498,
+        6121969,
+        9224610
+      ],
+      "normalized": [
+        4231498,
+        6121969,
+        9224610
+      ],
+      "withNull": 13
+    },
+    "13": {
+      "signedRaw": [
+        1641107,
+        5033455,
+        10338695
+      ],
+      "fixedDiscount": [
+        4231498,
+        6485681,
+        10804937
+      ],
+      "normalized": [
+        4231498,
+        6447164,
+        10624209
+      ],
+      "withNull": 300
+    },
+    "20": {
+      "signedRaw": [
+        -7057539,
+        1250426,
+        14243124
+      ],
+      "fixedDiscount": [
+        4231498,
+        7498827,
+        16657234
+      ],
+      "normalized": [
+        4231498,
+        7357619,
+        15699837
+      ],
+      "withNull": 328
+    },
+    "n": 328
+  }
+}
