@@ -1,3 +1,6 @@
+## 2026-12-30 — V3.12 Market Scarcity final refinement
+Latest candidate Portal_V8_Roster_Strategy_3_12_Scarcity_Final.zip SHA-256 9929f7adc2c56566d145647a96731a69e23748f58e6ddb4fcd7d2120cd4e963b. 122 Node checks and focused selection browser fixture passed; full host fixture timed out. Next Roster Risk. No deployment. See handoff/WEBSITE_CHECKPOINT.md.
+
 ## 2026-12-30 — V3.11 Salary Negotiation final refinement
 Latest candidate Portal_V8_Roster_Strategy_3_11_Salary_Final.zip SHA-256 1fd83cd2d91bce29ef7b7f8bf6f96f425f026b89b2cdc4692f911cf2ff78d2a5. 122 Node checks and focused multi-alternative browser validation passed; no model changes or deployment. Next Market Scarcity. See handoff/WEBSITE_CHECKPOINT.md.
 
