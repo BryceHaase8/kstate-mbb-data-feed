@@ -12,10 +12,7 @@ on:
       - 'scripts/roster_strategy/input_guard*.cjs'
   schedule:
     - cron: '17 1,7,13,19 * * *'
-  workflow_run:
-    workflows: ["Refresh Roster 2028"]
-    types: [completed]
-    branches: [main]
+
 permissions:
   contents: read
 concurrency:
