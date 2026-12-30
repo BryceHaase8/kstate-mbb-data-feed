@@ -35,6 +35,8 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    outputs:
+      initial_recovery: ${{ steps.advanced_refresh.outputs.initial_recovery }}
     timeout-minutes: 65
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
@@ -83,7 +85,17 @@ jobs:
           set -euo pipefail
           python3 -m unittest discover -s tests -p 'test_build_2027_advanced.py' -v
           python3 -m unittest discover -s tests -p 'test_advanced_2027_publisher.py' -v
-          python3 scripts/publish_2027_advanced.py
+          if [[ "${{ vars.PBP_RECOVERY_ENABLED }}" != disabled || -f data/advanced_2027_recovery_v2_summary.json ]]; then
+            initial=no
+            if [[ ! -f data/advanced_2027_recovery_v2_summary.json ]]; then initial=yes; fi
+            git fetch -q --depth=1 origin staging-seven-year-history-2027-roster-identity
+            git show FETCH_HEAD:research_data/staged/roster_2027_fast_ready.json > "$RUNNER_TEMP/pbp-roster.json"
+            python3 -m unittest discover -s tests -p 'test_pbp_recovery*.py' -v
+            python3 scripts/pbp_main_publish.py --root . --roster "$RUNNER_TEMP/pbp-roster.json"
+            echo "initial_recovery=$initial" >> "$GITHUB_OUTPUT"
+          else
+            python3 scripts/publish_2027_advanced.py
+          fi
       - name: Surface incomplete advanced data without blocking official stats
         if: ${{ steps.advanced_refresh.outcome == 'failure' }}
         run: |
@@ -156,6 +168,9 @@ jobs:
             git add data/advanced_2027_verified_games/
           fi
           if [ "${{ steps.advanced_refresh.outcome }}" = 'success' ]; then
+            if [ -f data/advanced_2027_recovery_v2_summary.json ]; then
+              git add data/advanced_2027_recovery_v2/ data/advanced_2027_recovery_v2_summary.json data/advanced_2027_recovery_v2_index.json
+            fi
             for kind in shots onoff positions; do
               path="public/portal_${kind}_2027"
               if [ -f "$path/manifest.json" ]; then git add "$path/"; fi
@@ -189,3 +204,17 @@ jobs:
         run: |
           set -euo pipefail
           gh workflow run nil-replay.yml --repo "$GITHUB_REPOSITORY" --ref main
+
+  dispatch_initial_recovery_grades:
+    name: Dispatch initial recovered analytical refresh
+    needs: update
+    if: ${{ success() && github.ref == 'refs/heads/main' && needs.update.outputs.initial_recovery == 'yes' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Start Skill Grades after initial recovered publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run skill-grades.yml --repo "$GITHUB_REPOSITORY" --ref main

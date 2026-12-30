@@ -18,6 +18,12 @@ jobs:
           ref: 8440d59971ba92fa03e3a6d5fe480d811f259551
           sparse-checkout: research_qa/skill_grades
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: automation
+          sparse-checkout: scripts
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -27,6 +33,7 @@ jobs:
       - name: Compute only from matched snapshots
         env:
           OPPORTUNITY_MODE: ${{ github.ref == 'refs/heads/main' && 'publish' || 'verify' }}
+          PBP_RECOVERY_REQUIRED: ${{ github.ref == 'refs/heads/main' && vars.PBP_RECOVERY_ENABLED != 'disabled' && '1' || '0' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -50,7 +57,7 @@ jobs:
           day=$(python -c 'import json,datetime as d; print(d.date.fromisoformat(json.load(open("feed/grades.json"))["through"])+d.timedelta(days=1))')
           snapshot=$(git -C syn log HEAD --date=format-local:%Y-%m-%d --format='%cd %H %s' | awk -v day="$day" '$1==day && tolower($0)~/refresh synergy pregame exports/ && !found {print $2;found=1}')
           test -n "$snapshot"
-          python "$scripts/possession_daily.py" espn syn HEAD "$snapshot" "$roster" fit result --bootstrap
+          python "$GITHUB_WORKSPACE/automation/scripts/pbp_model_daily.py" possession "$scripts" "$RUNNER_TEMP/espn" "$RUNNER_TEMP/syn" HEAD "$snapshot" "$roster" "$RUNNER_TEMP/fit" "$RUNNER_TEMP/result" --bootstrap
           sha256sum result/possession.json
       - uses: actions/upload-artifact@v4
         with:
