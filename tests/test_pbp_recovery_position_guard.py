@@ -1,4 +1,6 @@
-import unittest
+import sys,unittest
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from pbp_position_guard import valid,retain
 def row(total,box,games):
     return [[total,0,0,0,0],total,box,games,1.0]
