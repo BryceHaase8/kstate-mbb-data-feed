@@ -39,7 +39,14 @@ jobs:
           done
           git -C espn fetch -q --depth=1 origin e3f294f38f19dcecb0da814e513d75033b703369 7468f3f66fd32d1364d31fd9d08de77616d853d8
           git clone -q --depth=100 --filter=blob:none -b skill-grades-feed "$url" feedrepo
-          git -C feedrepo fetch -q --depth=1 origin 7468f3f66fd32d1364d31fd9d08de77616d853d8
+          # Fetch the pinned feed with ancestry; --depth=1 here makes
+          # the snapshot itself look like the last profiles.json change.
+          git -C feedrepo fetch -q --depth=100 origin 7468f3f66fd32d1364d31fd9d08de77616d853d8
+          git -C feedrepo reset --hard 7468f3f66fd32d1364d31fd9d08de77616d853d8
+          profile_commit=$(git -C feedrepo log -1 --format=%H -- profiles.json)
+          test "$profile_commit" = 1eeeada89671c82440e16488b5650a082b65458a
+          test "$(git -C feedrepo show -s --format=%s "$profile_commit")" = "Profiles-v42 2419a33ae1259308db0bc70171a3fd7d8b584bea d74ce4b9e0ddf3f279ceaf277e5fb45b8d89fa59 d3283b1c0a31900b6422fd249183eb47b5904c66"
+          echo "Prior Profiles provenance verified: $profile_commit"
           mkdir defense battle published profile fitresearch
           git -C espn archive 8aacd12652c21434b9a75ba87bea5bcd306f5ae8 research_qa/skill_grades | tar -x -C defense
           git -C espn archive 8440d59971ba92fa03e3a6d5fe480d811f259551 research_qa/skill_grades | tar -x -C battle
@@ -49,14 +56,12 @@ jobs:
           git -C espn archive e5a1de3462c0ef506874190a1366c67633c3eabd research_data/staged/portal_game_logs | tar -x
           git clone -q --no-checkout --depth=1 --filter=blob:none https://github.com/BryceHaase8/synergy-data-feed.git syn
           git -C syn fetch -q --depth=1 origin cd146cfaa274c3e3bba2c4c3067eae1fa1b21dff 9e69bc5f3f98602a8ddfb07a7a4b8234ce0cb730 d38a5bdf82c9f00fb18b07d4f9dc1ed2e08a2db1 c0efe5f9223b52dedc66060a86fdbd369d82bba5 e4d71d726cb5a88cef166ea96064e8c9bde6547c e006e239741996346332f9e7346333bb2e419d51 d74ce4b9e0ddf3f279ceaf277e5fb45b8d89fa59 6838db92a11f82f9d5fafc5507cb6475868199fa d8b9c66ecb38e00b9520b53f3f2a319d6fc7f53f
-          git -C syn fetch -q --depth=1 origin 101937947df52a4157d7246de3a5b7959b544850
-          git -C syn fetch -q --depth=1 origin d74ce4b9e0ddf3f279ceaf277e5fb45b8d89fa59
-          git -C syn fetch -q --depth=1 origin d8b9c66ecb38e00b9520b53f3f2a319d6fc7f53f
-          git -C syn fetch -q --depth=1 origin 101937947df52a4157d7246de3a5b7959b544850
+          # Restore actual recent ancestry AFTER historical shallow fetches.
+          git -C syn fetch -q --depth=60 origin 101937947df52a4157d7246de3a5b7959b544850
           git -C syn update-ref refs/heads/pbp-local-syn 101937947df52a4157d7246de3a5b7959b544850
           git -C syn symbolic-ref HEAD refs/heads/pbp-local-syn
-          # Unshallow recent Synergy ancestry for exact Fit cutoff selection.
-          git -C syn fetch -q --deepen=20 origin main
+          test "$(git -C syn rev-list -1 --before=2026-12-29T23:59:59Z HEAD)" = d74ce4b9e0ddf3f279ceaf277e5fb45b8d89fa59
+          echo "System Fit UTC-day source verified"
           python -m pip install -q numpy scipy pandas==2.2.3 scikit-learn
       - name: Run actual production wrappers on Dec 29
         run: |

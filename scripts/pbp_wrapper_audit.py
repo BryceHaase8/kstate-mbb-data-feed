@@ -41,6 +41,16 @@ def run(a):
     for k in ("repo","syn","feed_repo","defense","battle","history","profile","fit","fit_research","strategy","out"):
         setattr(a,k,getattr(a,k).resolve())
     a.out.mkdir(parents=True,exist_ok=False)
+    # Verify the precise provenance lookup that the real profile publisher
+    # will perform before spending time on national grade calculations.
+    git(a.feed_repo,"reset","--hard",a.feed)
+    previous_profile=git(a.feed_repo,"log","-1","--format=%H","--","profiles.json")
+    assert previous_profile=="1eeeada89671c82440e16488b5650a082b65458a","Wrong prior Profiles history"
+    ep,sp,rp=profile_pins(a.feed_repo,previous_profile)
+    assert (ep,sp,rp)==("2419a33ae1259308db0bc70171a3fd7d8b584bea",OLD_GRADE_SYN,a.roster)
+    fitpin=git(a.syn,"rev-list","-1","--before="+DAY+"T23:59:59Z",a.synpin)
+    assert fitpin==OLD_GRADE_SYN,"Wrong Fit history"
+    print("WRAPPER_PREFLIGHT="+json.dumps(dict(profileCommit=previous_profile,fitPin=fitpin)),flush=True)
     env=dict(os.environ,OPENBLAS_NUM_THREADS="1",OMP_NUM_THREADS="1",OPPORTUNITY_MODE="publish")
     result={"through":DAY,"productionWrites":False}
     def save():
@@ -112,8 +122,7 @@ def run(a):
         result["profiles"]=downstream.profile_compare(read(control/"profiles.json"),read(candidate/"profiles.json"));save()
         # Production Fit and Roster Value consume unchanged public contracts.
         fitroot=w/"fit-inputs";archive(a.repo,a.main,fitroot,"data/roster_2027_advanced.json","public/portal_game_logs_2027","public/portal_factual_data.json")
-        fitpin=git(a.syn,"rev-list","-1","--before="+DAY+"T23:59:59Z",a.synpin)
-        assert fitpin
+        assert fitpin==git(a.syn,"rev-list","-1","--before="+DAY+"T23:59:59Z",a.synpin),"Fit history changed during run"
         fit_env=dict(env,RESEARCH=str(a.fit_research))
         for d in (control,candidate):
             call(a.fit,"bash","run.sh",d,fitroot,a.syn,fitpin,d/"system-fit.json",env=fit_env)
