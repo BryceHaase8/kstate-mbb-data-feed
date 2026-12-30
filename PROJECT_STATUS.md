@@ -1,3 +1,6 @@
+## 2026-12-30 — V3.11 Salary Negotiation final refinement
+Latest candidate Portal_V8_Roster_Strategy_3_11_Salary_Final.zip SHA-256 1fd83cd2d91bce29ef7b7f8bf6f96f425f026b89b2cdc4692f911cf2ff78d2a5. 122 Node checks and focused multi-alternative browser validation passed; no model changes or deployment. Next Market Scarcity. See handoff/WEBSITE_CHECKPOINT.md.
+
 ## 2026-12-30 — V3.10 Roster Upgrades final refinement
 Latest candidate Portal_V8_Roster_Strategy_3_10_Upgrades_Final.zip SHA-256 66a0eca694a160932809c14aa3da89c087fe06abe1ac7dd869abf8701a9037a6. 121 Node entries and focused multi-candidate browser validation passed. No model changes or deployment. Next Salary Negotiation. See handoff/WEBSITE_CHECKPOINT.md.
 
