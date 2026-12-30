@@ -31,7 +31,9 @@ def append_shots(repo,rev,d):
         r=read_game(f)
         if r["shots"] is None:continue
         out=d/"data/advanced_2027_verified_games"/(r["gameId"]+".json")
-        if out.exists():raise ValueError("Recovered shot duplicates strict cache")
+        if out.exists():
+            old=s.read(out)
+            if old.get("shots") is not None or old.get("lineup") is not None:raise ValueError("Recovered shot duplicates strict cache")
         s.pub.save_json(out,s.cache(r["gameId"],r["shots"],None));n+=1
     if n!=meta["added"].get("shots",0):raise ValueError("Recovered shot count mismatch")
 if __name__=="__main__":
