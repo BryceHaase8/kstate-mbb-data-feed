@@ -1,3 +1,6 @@
+## 2026-12-31 — V3.23 Roster Risk TEST candidate
+Latest successor Portal_V8_Roster_Strategy_3_23_Roster_Risk_TEST.zip SHA-256 4c5246e5e958fbc4f277cdea2a74e0dd2f85c6e3497684fd4c53320bba468441. Resilience first, ranked three-condition WAB table, shared comparison, no optional settings; existing protections honored. 130 Node entries, syntax, ancestry, focused actual-host browser and ZIP checks passed. All six refinements complete. Next consolidated regression including salary/cancellation before authorized TEST upload. No deployment. See handoff/WEBSITE_CHECKPOINT.md.
+ 
 ## 2026-12-31 — V3.22 Market Scarcity TEST candidate
 Latest successor Portal_V8_Roster_Strategy_3_22_Market_Scarcity_TEST.zip SHA-256 6b97f2bb6a1e4cd6feda55cb71c29dc9f6e7bd9b66289683281187a1e73edc40. Three cosmetic changes only: median-price and count colors, inclusive price headings. 129 Node entries including ancestry, syntax, focused browser and ZIP checks passed; models, feeds and prior fixes preserved. Next Roster Risk review; consolidated salary/cancellation checks outstanding. No deployment. See handoff/WEBSITE_CHECKPOINT.md.
 
