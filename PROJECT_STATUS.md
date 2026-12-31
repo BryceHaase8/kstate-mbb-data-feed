@@ -1,3 +1,6 @@
+## 2026-12-31 — V3.18 Compact Offer Comparison TEST candidate
+Latest verified successor Portal_V8_Roster_Strategy_3_18_Compact_Offer_Comparison_TEST.zip SHA-256 15ce039f0173fef46dd78b76ff5093668543d56d4b751078867ffc4d5589d653. Compact split outcome/skill tables, consistent visual player pickers, simpler headers, no large save panels, aligned construction and grade/rank colors. 125 Node entries and focused browser passed; calculations/feeds/Depth Chart and other strategy tools unchanged. Next Retention Strategy coach review; no deployment. See handoff/WEBSITE_CHECKPOINT.md.
+
 ## 2026-12-31 — V3.17 Clean Depth Chart TEST candidate
 Latest verified successor Portal_V8_Roster_Strategy_3_17_Clean_Depth_Chart_TEST.zip SHA-256 00948f23f6779f64cb79c8e5f00d67e6b57abf03fc9b74688d55b7fe865511ec. Removed below-card selectors and extra height; three rows, small in-card overflow access only. 124 Node entries and focused browser passed; all models/feeds/strategy modules unchanged. Next Offer Comparison coach review; no deployment. See handoff/WEBSITE_CHECKPOINT.md.
 
