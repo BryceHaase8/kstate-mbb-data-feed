@@ -10,6 +10,12 @@ import pbp_recovery_stage as stage
 
 MODELS={"rim":"rim_defense_v01","disruption":"disruption_v01","oreb":"offensive_rebounding_v01","dreb":"defensive_rebounding_v01"}
 
+def kstate_team(doc):
+    team="2306"
+    if doc["teams"].get(team)!="Kansas State Wildcats":
+        raise ValueError("Canonical Kansas State team identity mismatch")
+    return team
+
 def append_rows(data,extra):
     keys,names,logs,events,qa=data
     rows=np.asarray(extra,dtype=events.dtype)
@@ -49,7 +55,7 @@ def run(root,old,roster,model,published):
     prev=stage.read(published);day=phase["through"];assert prev["through"]==day
     keys=[str(p[0])+":"+str(p[2]) for p in doc["players"]]
     assert set(keys)==set(prev["grades"])
-    team=next(t for t,n in doc["teams"].items() if n.lower() in ("kansas state","kansas st."))
+    team=kstate_team(doc)
     result={}
     for metric,name in MODELS.items():
         mod=importlib.import_module(name)
