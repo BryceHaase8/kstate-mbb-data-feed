@@ -1,3 +1,6 @@
+## 2026-12-31 — V3.24 Consolidated TEST release
+Latest verified successor Portal_V8_Roster_Strategy_3_24_Consolidated_TEST.zip SHA-256 87a9cc8f5127a7c7d15b88435b3a0cea7211ce1c4bdf56d27f227ea665da2c7b. QA-only successor to V3.23; 130 Node entries and JS syntax passed, final ancestry/ZIP passed, all six focused browser checks plus navigation, Depth Chart, core workflow and Recommendations passed. Salary cancellation verified. Two obsolete browser assertions corrected; no app/model/feed changes. Recovery copy in private Library. Ready for authorized TEST upload; live staff/hosted validation and actual Netlify build still outstanding. See handoff/WEBSITE_CHECKPOINT.md. No deployment.
+
 ## 2026-12-31 — V3.23 Roster Risk TEST candidate
 Latest successor Portal_V8_Roster_Strategy_3_23_Roster_Risk_TEST.zip SHA-256 4c5246e5e958fbc4f277cdea2a74e0dd2f85c6e3497684fd4c53320bba468441. Resilience first, ranked three-condition WAB table, shared comparison, no optional settings; existing protections honored. 130 Node entries, syntax, ancestry, focused actual-host browser and ZIP checks passed. All six refinements complete. Next consolidated regression including salary/cancellation before authorized TEST upload. No deployment. See handoff/WEBSITE_CHECKPOINT.md.
  
