@@ -1,3 +1,6 @@
+## 2026-12-31 — V3.15 Depth Chart TEST candidate
+Latest verified successor Portal_V8_Roster_Strategy_3_15_Depth_Chart_TEST.zip SHA-256 3bce5b6cab4ad3008ad8614ad960905534ffbb914cd238f918f46c747c6ec37c. Depth Chart presentation and tier assignment only; 124 Node entries, syntax, ancestry, ZIP integrity, focused actual-host Depth Chart, roster workflow and all-six strategy navigation passed. All prior feeds/models/strategy modules unchanged. Next coach review on authorized TEST upload; no deployment. See handoff/WEBSITE_CHECKPOINT.md.
+
 ## 2026-12-31 — Conversation handoff: Depth Chart next
 Exact V3.14 consolidated TEST archive checksum reverified; private recovery copy saved. Six coach-facing strategy refinements complete and protected. Next: compact full-width Starters/Reserves/Development headers, PG–C labels, equal cards, minute ordering, subtle empty slots. Existing rotation count uses >=10 minutes; nine in screenshot is correct. No application changes or deployment. Full instructions in handoff/WEBSITE_CHECKPOINT.md.
 
