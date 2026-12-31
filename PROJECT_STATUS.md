@@ -1,3 +1,6 @@
+## 2026-12-31 — V3.17 Clean Depth Chart TEST candidate
+Latest verified successor Portal_V8_Roster_Strategy_3_17_Clean_Depth_Chart_TEST.zip SHA-256 00948f23f6779f64cb79c8e5f00d67e6b57abf03fc9b74688d55b7fe865511ec. Removed below-card selectors and extra height; three rows, small in-card overflow access only. 124 Node entries and focused browser passed; all models/feeds/strategy modules unchanged. Next Offer Comparison coach review; no deployment. See handoff/WEBSITE_CHECKPOINT.md.
+
 ## 2026-12-31 — V3.16 Compact Depth Chart TEST candidate
 Latest verified successor Portal_V8_Roster_Strategy_3_16_Compact_Depth_Chart_TEST.zip SHA-256 fdaf8965e6d390d29e933af4ddfc3150de03a51c55a873f1b9ade926122c8526. Fixed three rows, overflow picker, 124 Node entrypoints and focused depth browser passed; all models/feeds/strategy modules unchanged. See handoff/WEBSITE_CHECKPOINT.md. Next authorized TEST review; no deployment.
 
