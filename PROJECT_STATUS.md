@@ -1,3 +1,6 @@
+## 2026-12-31 — Conversation handoff: Depth Chart next
+Exact V3.14 consolidated TEST archive checksum reverified; private recovery copy saved. Six coach-facing strategy refinements complete and protected. Next: compact full-width Starters/Reserves/Development headers, PG–C labels, equal cards, minute ordering, subtle empty slots. Existing rotation count uses >=10 minutes; nine in screenshot is correct. No application changes or deployment. Full instructions in handoff/WEBSITE_CHECKPOINT.md.
+
 ## 2026-12-31 — V3.14 consolidated TEST candidate
 Latest candidate Portal_V8_Roster_Strategy_3_14_Consolidated_TEST.zip SHA-256 f99f84fc85e71bbe0dcb018451e4854c0b3571bff1deb699cd68f906bfa5ee0e. Six-tab browser review and release integrity passed. QA-only changes; no application or model edits. Next authorized TEST upload. See handoff/WEBSITE_CHECKPOINT.md.
 
