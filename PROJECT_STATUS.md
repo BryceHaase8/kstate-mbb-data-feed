@@ -1,3 +1,6 @@
+## 2026-12-31 — V3.22 Market Scarcity TEST candidate
+Latest successor Portal_V8_Roster_Strategy_3_22_Market_Scarcity_TEST.zip SHA-256 6b97f2bb6a1e4cd6feda55cb71c29dc9f6e7bd9b66289683281187a1e73edc40. Three cosmetic changes only: median-price and count colors, inclusive price headings. 129 Node entries including ancestry, syntax, focused browser and ZIP checks passed; models, feeds and prior fixes preserved. Next Roster Risk review; consolidated salary/cancellation checks outstanding. No deployment. See handoff/WEBSITE_CHECKPOINT.md.
+
 ## 2026-12-31 — V3.21 Salary Negotiation TEST candidate
 Latest candidate Portal_V8_Roster_Strategy_3_21_Salary_Negotiation_TEST.zip SHA-256 1b6a97e774d13f769a4ae639ef3ebb0c8b07e5bdc2a4dc9592d459554a1d912d. Full-width slider, shared picker/comparison, complete-pool conditional WAB summary, aligned table, removed recruiting-risk interface. 128 Node entries and ZIP integrity passed; focused browser distribution, comparison/save and separate picker/viewport checks passed. Full combined rerun/cancellation and live staff validation outstanding. Next Market Scarcity review; no deployment. See handoff/WEBSITE_CHECKPOINT.md.
 
