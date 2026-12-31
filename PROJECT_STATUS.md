@@ -1,3 +1,6 @@
+## 2026-12-31 — V3.21 Salary Negotiation TEST candidate
+Latest candidate Portal_V8_Roster_Strategy_3_21_Salary_Negotiation_TEST.zip SHA-256 1b6a97e774d13f769a4ae639ef3ebb0c8b07e5bdc2a4dc9592d459554a1d912d. Full-width slider, shared picker/comparison, complete-pool conditional WAB summary, aligned table, removed recruiting-risk interface. 128 Node entries and ZIP integrity passed; focused browser distribution, comparison/save and separate picker/viewport checks passed. Full combined rerun/cancellation and live staff validation outstanding. Next Market Scarcity review; no deployment. See handoff/WEBSITE_CHECKPOINT.md.
+
 ## 2026-12-31 — V3.20 Roster Upgrades TEST candidate
 Latest verified successor Portal_V8_Roster_Strategy_3_20_Roster_Upgrades_TEST.zip SHA-256 586d4bf09c4802f47ad91d5cd682fbc91040c119e23758445d8c9fbfea5f623c. Shared Offer visual selector and compact comparison tables, colored ranks, removed routine coverage clutter, unchanged NCAA percentage-point arithmetic. 127 Node entries including ancestry, two focused browser runs, syntax and ZIP checks passed. All models/feeds and prior protected fixes preserved. Next Salary Negotiation review; no deployment. See handoff/WEBSITE_CHECKPOINT.md.
 
