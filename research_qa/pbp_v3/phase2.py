@@ -152,7 +152,7 @@ def possession_diagnostic(entries,teams,box,logs):
             raise ValueError("player scoring disagreement")
     return counts
 
-def run(root,canonical,model):
+def run(root,canonical,model,collect=None):
     sys.path.insert(0,str(model))
     import rim_defense_data as source
     data=root/"data";cache=data/"advanced_2027_verified_games";side=data/"advanced_2027_recovery_v2"
@@ -208,6 +208,8 @@ def run(root,canonical,model):
             for name,rows in (("all",all_rows),("kept",kept),("dropped",dropped)):
                 for field,value in totals(rows,metric).items():c[name+"_"+field]+=value
             if not kept:continue
+            if collect is not None and (not boards or not dropped):
+                collect(metric,gid,kept,logs[gid])
             c["candidate_games"]+=1
             # The current board model has all-game box fallback; partial
             # opportunities cannot be used as a full game even if wins match.
