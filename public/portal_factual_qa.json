@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T19:33:51.422465+00:00",
+  "generatedAt": "2026-12-31T11:24:27.853813+00:00",
   "status": "PASS",
   "currentDataSeason": 2027,
   "currentDataStage": "2026_27_IN_SEASON",
@@ -9,10 +9,10 @@
     "2024": 5063,
     "2025": 5119,
     "2026": 5019,
-    "2027": 5359
+    "2027": 5366
   },
-  "playerSeasonCount": 25662,
-  "playerCount": 12596,
+  "playerSeasonCount": 25669,
+  "playerCount": 12597,
   "currentSeasonTeamsWithGames": 365,
   "modelGuard": {
     "impactSeason": 2026,

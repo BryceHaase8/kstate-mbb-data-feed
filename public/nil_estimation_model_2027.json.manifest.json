@@ -1,45 +1,45 @@
 {
   "release": "nil-v4-relative-v3-adaptive-guard-d1-verified-v1-2026-12-06-calibrated-v60",
-  "asOf": "2026-12-30",
+  "asOf": "2026-12-31",
   "count": 12745,
-  "baseCoverage": 0.9980946332168943,
+  "baseCoverage": 0.9980947844724934,
   "stats": {
     "2026_based": 5019,
-    "rookie_frozen_without_box": 101,
-    "older_season_based": 7553,
-    "current_updated": 4752,
+    "rookie_frozen_without_box": 100,
+    "older_season_based": 7554,
+    "current_updated": 4756,
     "current_missing_context": 0,
     "roster_without_prior": 24,
     "no_prior_model": 0,
-    "current_without_2027": 7757,
-    "bounded_relative_updates": 191,
-    "held_last_valid": 491
+    "current_without_2027": 7754,
+    "bounded_relative_updates": 190,
+    "held_last_valid": 493
   },
   "d1QA": {
     "summary": {
-      "sourcePlayers": 5359,
-      "verifiedD1Players": 4819,
-      "playersWithNonD1": 3240,
-      "excludedNonD1PlayerGames": 6546
+      "sourcePlayers": 5366,
+      "verifiedD1Players": 4823,
+      "playersWithNonD1": 3256,
+      "excludedNonD1PlayerGames": 6624
     },
     "rejected": {
-      "game_count_mismatch": 421,
-      "no_di_games": 119
+      "game_count_mismatch": 423,
+      "no_di_games": 120
     },
     "d1Teams": 365,
     "policy": "complete_espn_box_D1_only_never_fuzzy_opponents"
   },
   "sha256": {
-    "factual": "1d00a033809019349dd1990cd7fe35e74bbe2a98125f26e1e5cd880082c36d19",
+    "factual": "9661466df393b4a78dc41ee65acdab320093161d2bc220e5d33d58691237781d",
     "historicalTeam": "b15927171d62e48a8f175b96d6461dece650a946027accf856953bde5d44d77c",
-    "currentTeam": "3548a94bc24c4788bf4b9a18412b5956d4d83bf39270aeb272a8db938f0aa0f4",
+    "currentTeam": "229f699299b3f7b91785f2bcd2e34a427f6d4e1a4b7a4d4c2d0dd1dde97ecbd7",
     "teamGames": null,
     "model": "9f8072f47687f1bc6f13dc6c11a3c5375a3f817615b554c5d6ee7f07425b1cf3",
     "frozenPreseason": "b845bf430d62a8f12ca65afa8ea43419d8fd43e9ccb892f3dc90c191058b274f",
     "lateEntrants": "82ca0e6b740682e12f9a60ee9e5ffc4a089f21f403616fe987de952045a3fd10",
     "openingCorrections": "9dcb00d3595b8d20a111795cd44e8aa79518fd1b1e2518eadfeb5a937fa0dd2a",
-    "upstreamFeed": "1a9925483d892a77bfd10d04b2dedb141fe426243b2a25d1b509354aee7d6c47",
-    "candidateFeed": "c84f9a830dc01b415d6886b49eed5935ccd5df632411a47f117e2268368a8067"
+    "upstreamFeed": "2bce225bc6dba859c8fad549771de75d0d1d91af8df164c9bfa64caf6864ec35",
+    "candidateFeed": "0a282beb101884a8ba531d6e62abd5cc11ab0b9d0a7582f7c0699e441f1f01fc"
   },
   "safety": {
     "joins": "ESPN-ID only",
