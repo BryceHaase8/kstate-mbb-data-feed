@@ -1,3 +1,6 @@
+## 2026-12-31 — V3.14 consolidated TEST candidate
+Latest candidate Portal_V8_Roster_Strategy_3_14_Consolidated_TEST.zip SHA-256 f99f84fc85e71bbe0dcb018451e4854c0b3571bff1deb699cd68f906bfa5ee0e. Six-tab browser review and release integrity passed. QA-only changes; no application or model edits. Next authorized TEST upload. See handoff/WEBSITE_CHECKPOINT.md.
+
 ## 2026-12-30 — V3.13 Roster Risk final refinement
 Latest candidate Portal_V8_Roster_Strategy_3_13_Risk_Final.zip SHA-256 c175478ab605c3b62bf32d0a42cfd38acf4addbe20a0e58791f6f02f0bddb6aa. 123 Node entries and focused browser checks passed. All six refinements complete; consolidated review and authorized TEST upload next. No deployment. See handoff/WEBSITE_CHECKPOINT.md.
 
