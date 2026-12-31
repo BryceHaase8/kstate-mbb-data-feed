@@ -1,3 +1,6 @@
+## 2026-12-31 — V3.20 Roster Upgrades TEST candidate
+Latest verified successor Portal_V8_Roster_Strategy_3_20_Roster_Upgrades_TEST.zip SHA-256 586d4bf09c4802f47ad91d5cd682fbc91040c119e23758445d8c9fbfea5f623c. Shared Offer visual selector and compact comparison tables, colored ranks, removed routine coverage clutter, unchanged NCAA percentage-point arithmetic. 127 Node entries including ancestry, two focused browser runs, syntax and ZIP checks passed. All models/feeds and prior protected fixes preserved. Next Salary Negotiation review; no deployment. See handoff/WEBSITE_CHECKPOINT.md.
+
 ## 2026-12-31 — V3.19 Retention Strategy final refinement TEST candidate
 Latest verified successor Portal_V8_Roster_Strategy_3_19_Retention_Strategy_TEST.zip SHA-256 ce882edc3da588249d08a2feade5110884690d25ab375c39914a82c589890b20. Simplified board, established assumptions, hypothetical acquisitions replaceable, real obligations protected, compact headers/chart and returner ranks. 126 Node checks including ancestry, focused browser and final CSS passed; underlying models/feeds, Offer Comparison and Depth Chart preserved. Next Roster Upgrades coach review; no deployment. See handoff/WEBSITE_CHECKPOINT.md.
 
