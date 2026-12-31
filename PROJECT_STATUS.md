@@ -1,3 +1,6 @@
+## 2026-12-31 — V3.19 Retention Strategy final refinement TEST candidate
+Latest verified successor Portal_V8_Roster_Strategy_3_19_Retention_Strategy_TEST.zip SHA-256 ce882edc3da588249d08a2feade5110884690d25ab375c39914a82c589890b20. Simplified board, established assumptions, hypothetical acquisitions replaceable, real obligations protected, compact headers/chart and returner ranks. 126 Node checks including ancestry, focused browser and final CSS passed; underlying models/feeds, Offer Comparison and Depth Chart preserved. Next Roster Upgrades coach review; no deployment. See handoff/WEBSITE_CHECKPOINT.md.
+
 ## 2026-12-31 — V3.18 Compact Offer Comparison TEST candidate
 Latest verified successor Portal_V8_Roster_Strategy_3_18_Compact_Offer_Comparison_TEST.zip SHA-256 15ce039f0173fef46dd78b76ff5093668543d56d4b751078867ffc4d5589d653. Compact split outcome/skill tables, consistent visual player pickers, simpler headers, no large save panels, aligned construction and grade/rank colors. 125 Node entries and focused browser passed; calculations/feeds/Depth Chart and other strategy tools unchanged. Next Retention Strategy coach review; no deployment. See handoff/WEBSITE_CHECKPOINT.md.
 
