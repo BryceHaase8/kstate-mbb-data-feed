@@ -30,7 +30,7 @@ Updated 2026-12-12. Start with [AGENTS.md](AGENTS.md).
 
 [Morning analytical pipeline](scripts/MORNING_ANALYTICS.md) · Dec 30 · PR 59 merged; all 5 PR checks passed; live Impact→Roster→Value verified, including guarded retry; first next-day Synergy readiness dispatch pending; ESPN-only defensive precompute exact-replay is next.
 
-[PBP Recovery V3 research](research_qa/pbp_v3/CHECKPOINT.md) · Dec 31 · Phase 1, 2, base defensive scoring and partial rebound denominator validation passed; Possession Battle denominator audit passed; invariant rebound-decision prior shadow scoring passed; partial lineup anchor challenge completed (dual tier 99.86% masked-reference agreement; no qualification); inspect residual error and test stronger held-out anchors next. See research checkpoint.
+[PBP Recovery V3 research](research_qa/pbp_v3/CHECKPOINT.md) · Dec 31 · Phase 1, 2, base defensive scoring and partial rebound denominator validation passed; Possession Battle denominator audit passed; invariant rebound-decision prior shadow scoring passed; partial lineup anchor challenge completed (dual tier 99.86% masked-reference agreement; no qualification); held-out stronger-anchor robustness study submitted. See research checkpoint.
 
 ## Dec 31 — V3 phase 1 result (research only)
 - Run 53045100918 succeeded at 6315c07cdd84a358682023a490de65a25f0818b6 (14 existing + 9 new tests). Exact Dec 30 production baseline ba5280e01eca592cf8254526bc0b62ad9febe511: 2,336 source games, 2,319 shot, 1,914 full On/Off, 2,077 position, 225 sidecars. No production writes.
