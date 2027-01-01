@@ -1,0 +1,50 @@
+name: PBP Recovery V3 partial lineup anchor challenge
+on:
+  push:
+    branches: [research/pbp-recovery-v3-20261231]
+    paths:
+      - 'research_qa/pbp_v3/partial_lineups.py'
+      - 'research_qa/pbp_v3/test_partial_lineups.py'
+      - '.github/workflows/pbp-v3-partial-lineups.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/research/pbp-recovery-v3-20261231'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            tests
+            research_qa/pbp_v3
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run existing and new tests
+        run: |
+          python -m pip install numpy scipy
+          python -m unittest discover -s tests -p 'test_pbp_recovery*.py'
+          python -m unittest discover -s research_qa/pbp_v3 -p 'test_*.py' -v
+      - name: Replay exact production snapshot in read-only scratch
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          cd "$RUNNER_TEMP"
+          git clone -q --no-checkout --filter=blob:none --depth=1 -b main https://github.com/BryceHaase8/kstate-mbb-data-feed.git source
+          git -C source fetch -q --depth=1 origin ba5280e01eca592cf8254526bc0b62ad9febe511 d3283b1c0a31900b6422fd249183eb47b5904c66
+          mkdir snapshot
+          git -C source archive ba5280e01eca592cf8254526bc0b62ad9febe511 data/advanced_2027_pbp data/advanced_2027_verified_games data/advanced_2027_recovery_v2 data/advanced_2027_recovery_v2_summary.json data/advanced_2027_player_box.csv.gz data/roster_2027_advanced.json public/portal_game_logs_2027 | tar -x -C snapshot
+          git -C source show d3283b1c0a31900b6422fd249183eb47b5904c66:research_data/staged/roster_2027_fast_ready.json > roster.json
+          PYTHONPATH="$GITHUB_WORKSPACE/scripts" python "$GITHUB_WORKSPACE/research_qa/pbp_v3/partial_lineups.py" --root snapshot --roster roster.json --out summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aggregate-partial-lineup-challenge
+          path: ${{ runner.temp }}/summary.json
+          if-no-files-found: error
+          retention-days: 7

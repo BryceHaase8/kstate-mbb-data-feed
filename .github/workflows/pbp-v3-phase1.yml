@@ -4,7 +4,7 @@ on:
     branches: [research/pbp-recovery-v3-20261231]
     paths:
       - 'scripts/pbp_v3_audit.py'
-      - 'research_qa/pbp_v3/**'
+      - 'research_qa/pbp_v3/test_phase1.py'
       - '.github/workflows/pbp-v3-phase1.yml'
   workflow_dispatch:
 permissions:
@@ -28,7 +28,7 @@ jobs:
       - name: Run existing and new tests
         run: |
           python -m unittest discover -s tests -p 'test_pbp_recovery*.py'
-          python -m unittest discover -s research_qa/pbp_v3 -p 'test_*.py' -v
+          python -m unittest discover -s research_qa/pbp_v3 -p 'test_phase1.py' -v
       - name: Replay exact production snapshot in read-only scratch
         shell: bash
         run: |
