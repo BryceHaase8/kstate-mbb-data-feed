@@ -31,6 +31,12 @@ def opportunity_bounds(entries,teams,box,ids,frame,metric,representative):
     assert all(lo[p]<=rep[p]<=hi[p] for p in lo.keys()|hi.keys()|rep.keys())
     return lo,hi,count,uncertain
 
+def dated_rows(gid,rows,logs):
+    dates={g[2] for g in logs.values()}
+    assert len(dates)==1,"Game date mismatch"
+    day=int(next(iter(dates)).replace("-",""))
+    return [[day,int(gid),*r] for r in rows]
+
 def records_for_game(metric,gid,entries,teams,box,ids,frame,all_rows,kept,logs):
     lo,hi,count,uncertain=opportunity_bounds(entries,teams,box,ids,frame,metric,all_rows)
     assert phase2.board_exact(all_rows,logs,ids,metric)
@@ -92,8 +98,7 @@ def run(root,old,roster,model,published):
     full=collections.defaultdict(list);partial=collections.defaultdict(dict);details=collections.defaultdict(collections.Counter)
     def collect(metric,gid,rows,logs):
         if metric not in ("oreb","dreb"):return
-        dates={g[2] for g in logs.values()};assert len(dates)==1
-        full[metric].extend([[int(dates.pop().replace("-","")),int(gid),*r] for r in rows])
+        full[metric].extend(dated_rows(gid,rows,logs))
     def collect_partial(metric,gid,entries,teams,box,ids,frame,all_rows,kept,logs):
         out,stats=records_for_game(metric,gid,entries,teams,box,ids,frame,all_rows,kept,logs)
         assert not set(out)&set(partial[metric])

@@ -2,11 +2,18 @@ import sys,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"scripts"))
 import numpy as np
-from partial_boards import opportunity_bounds,replace_fallback
+from partial_boards import opportunity_bounds,replace_fallback,dated_rows
 from test_phase2 import fixture
 from test_phase1 import event
 from phase2 import enumerate_events,event_rows
 class PartialBoard(unittest.TestCase):
+    def test_multiple_events_share_game_date(self):
+        rows=[[1,2],[3,4],[5,6]]
+        logs={"a":[0,0,"2026-12-30"],"b":[0,0,"2026-12-30"]}
+        self.assertEqual(dated_rows("101",rows,logs),[[20261230,101,1,2],[20261230,101,3,4],[20261230,101,5,6]])
+        with self.assertRaises(AssertionError):dated_rows("101",rows,{})
+        logs["b"][2]="2026-12-29"
+        with self.assertRaises(AssertionError):dated_rows("101",rows,logs)
     def test_bounds(self):
         b,ids,es=fixture()
         es[1]=event("15:00","Defensive Rebound","D defensive rebound",team="2",a="6")
