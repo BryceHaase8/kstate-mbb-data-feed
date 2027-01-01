@@ -152,7 +152,7 @@ def possession_diagnostic(entries,teams,box,logs):
             raise ValueError("player scoring disagreement")
     return counts
 
-def run(root,canonical,model,collect=None):
+def run(root,canonical,model,collect=None,collect_partial=None):
     sys.path.insert(0,str(model))
     import rim_defense_data as source
     data=root/"data";cache=data/"advanced_2027_verified_games";side=data/"advanced_2027_recovery_v2"
@@ -215,6 +215,8 @@ def run(root,canonical,model,collect=None):
             # opportunities cannot be used as a full game even if wins match.
             if not dropped:c["complete_row_games"]+=1
             elif boards:
+                if collect_partial is not None:
+                    collect_partial(metric,gid,entries,teams,box,ids,frame,all_rows,kept,logs[gid])
                 c["partial_board_games_need_denominator_model"]+=1
                 if not board_exact(kept,logs.get(gid,{}),ids,metric):c["partial_board_games_missing_wins"]+=1
             else:c["partial_event_games"]+=1
