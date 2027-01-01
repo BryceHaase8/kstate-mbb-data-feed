@@ -10,7 +10,7 @@ import pbp_recovery_core as core
 import pbp_recovery_stage as stage
 from pbp_recovery_reader import read_game,metric_input,REQUIRED
 
-def enumerate_events(es,box):
+def enumerate_events(es,box,prefer_late=False):
     """Return representative event order plus every feasible lineup per event.
     Preserve already-valid source placements, all substitution order and all
     event order, as in V2. Use dynamic reachability in both directions.
@@ -63,7 +63,7 @@ def enumerate_events(es,box):
             variants=tuple(sorted({states[q] for q in possible},key=lambda v:tuple(tuple(sorted(s)) for s in v)))
             assert variants
             if i in bad and len(variants)>1:ambiguity[pub.kind(e)]+=1
-            q=min(p for p in possible if p>=lo)
+            q=(max if prefer_late else min)(p for p in possible if p>=lo)
             bins[q].append((e,variants));lo=q
         moved+=len(bad)
         for q in range(len(states)):
@@ -152,7 +152,7 @@ def possession_diagnostic(entries,teams,box,logs):
             raise ValueError("player scoring disagreement")
     return counts
 
-def run(root,canonical,model,collect=None,collect_partial=None):
+def run(root,canonical,model,collect=None,collect_partial=None,collect_possession=None):
     sys.path.insert(0,str(model))
     import rim_defense_data as source
     data=root/"data";cache=data/"advanced_2027_verified_games";side=data/"advanced_2027_recovery_v2"
@@ -225,6 +225,8 @@ def run(root,canonical,model,collect=None,collect_partial=None):
             try:pc=possession_diagnostic(entries,teams,box,logs.get(gid,{}))
             except (ValueError,AssertionError,KeyError):poss["player_scoring_reject"]+=1;continue
             poss["player_scoring_reconciled_games"]+=1;poss.update(pc)
+            if collect_possession is not None:
+                collect_possession(gid,es,entries,teams,box,ids,L,sh,roles,logs[gid],pc)
     assert seen==controls==163 and dict(ambiguity)=={"blk":2,"dreb":14,"ft":147,"oreb":7,"pf":35,"shot":12,"stl":1,"tov":7}
     for k,n in {"rim":12,"disruption":19,"oreb":29,"dreb":29}.items():assert metrics[k]["held_games"]==n
     assert poss["held_games"]==136
