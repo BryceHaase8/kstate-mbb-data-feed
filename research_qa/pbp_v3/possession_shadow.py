@@ -94,6 +94,58 @@ def official_records(root,teams):
                 out[k]=(int(r[2].replace("-","")),float(r[9]))
     return out
 
+def legacy_minutes(root,keys,games,decisions,official,current,day):
+    """Locate stale cached vs official minutes by game and identity.
+    Reconstruct the production board rows exactly before diagnosing them.
+    No player identities or private per-game rows leave scratch.
+    """
+    import pbp_daily_hooks as hooks
+    ids={k:i for i,k in enumerate(keys)}
+    strict,extra=hooks._boards
+    strict_ids={str(g[1]) for g in strict}
+    _,records=hooks.evidence()
+    side={str(r["gameId"]):r for r in records}
+    actual=[]
+    comparisons=[]
+    def add(date,gid,L):
+        for pid,v in L.items():
+            k=pid+":"+str(v["teamId"])
+            if k not in ids or not v["boxMinutes"]:continue
+            on=v["stats"]["on"]
+            m=float(v["boxMinutes"])
+            actual.append([date,ids[k],m,*[on[s]["oreb"]+on[s]["dreb"] for s in ("off","def")]])
+            target=official.get((gid,k))
+            comparisons.append((ids[k],date,m,target,gid in strict_ids))
+    for date,gid,*_ in strict:
+        gid=str(gid)
+        add(date,gid,stage.read(root/"data/advanced_2027_verified_games"/(gid+".json"))["lineup"])
+    for date,gid,*_ in games:
+        if str(gid) in strict_ids:continue
+        from pbp_recovery_reader import metric_input
+        rec=side[str(gid)]
+        es,box,L=metric_input(rec,"possession")
+        add(date,str(gid),L)
+    # Extra games may have a different stable order than final sorted games.
+    # Compare multisets rather than infer row identities from date/player.
+    assert sorted(map(tuple,actual))==sorted(map(tuple,decisions.tolist()))
+    obs=np.zeros(len(keys))
+    for i,date,m,target,_ in comparisons:
+        if date<=day:obs[i]+=m
+    bad=set(np.flatnonzero(obs>current+1e-7))
+    assert len(bad)==1 and np.isclose(max(obs-current),1)
+    report=collections.Counter()
+    for i,date,m,target,strict_source in comparisons:
+        if i not in bad or date>day:continue
+        if target is None or target[0]!=date:
+            report["missingOrMismatchedOfficialGame"]+=1
+        elif target[1]!=m:
+            report["differentMinuteRecords"]+=1
+            report["strictCacheDifferences" if strict_source else "recoveryDifferences"]+=1
+            report["netCachedMinusOfficialMinutes"]+=m-target[1]
+            report["absoluteMinuteDifference"]+=abs(m-target[1])
+    return dict(affectedPlayers=len(bad),legacyOverageMinutes=float(max(obs-current)),details=dict(report),
+                correctionApplied=False,baselinePreserved=True)
+
 def compare(b,root,out):
     # Called only after the exact live V2 release was replayed in scratch.
     import possession_release as release
@@ -137,6 +189,10 @@ def compare(b,root,out):
                 changed=shadow.summary(old,new,keys,shadow.kstate_team(roster)),
                 lineupDesignExact=True,productionWrites=False)
     Path(os.environ["V3_RESULT"]).write_text(json.dumps(result,indent=2,sort_keys=True))
+    if os.environ.get("V3_CANDIDATE_POSSESSION"):
+        Path(os.environ["V3_CANDIDATE_POSSESSION"]).write_text(json.dumps(dict(control,possessionBattle=new),separators=(",",":")))
+        result["legacyMinuteDiagnostic"]=legacy_minutes(root,keys,b.games,decisions,official_records(root,roster["teams"]),current[:,0],day)
+        Path(os.environ["V3_RESULT"]).write_text(json.dumps(result,indent=2,sort_keys=True))
     print("PBP_V3_POSSESSION_SCORE="+json.dumps(result,sort_keys=True),flush=True)
 
 if __name__=="__main__":

@@ -122,3 +122,5 @@ def run(d,base,control,prev,old,new,day):
         phase2ExactControls=163,partialLineupIntervalsIncluded=False,productionWrites=False)
     Path(os.environ["V3_FINAL_REPORT"]).write_text(json.dumps(report,indent=2,sort_keys=True))
     print("PBP_V3_FINAL_GRADES="+json.dumps(report,sort_keys=True),flush=True)
+    if os.environ.get("V3_CANDIDATE_GRADES"):
+        Path(os.environ["V3_CANDIDATE_GRADES"]).write_text(json.dumps(final,separators=(",",":")))
