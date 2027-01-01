@@ -4,6 +4,7 @@ on:
     branches: [integration/pbp-recovery-v3-20270101]
     paths:
       - 'scripts/pbp_v3/**'
+      - 'scripts/pbp_v3_audit.py'
       - 'scripts/pbp_v3_overlay.py'
       - 'scripts/pbp_model_daily.py'
       - 'tests/test_pbp_recovery_v3_daily.py'
@@ -51,6 +52,21 @@ jobs:
           git -C espn fetch -q --depth=1 origin ba5280e01eca592cf8254526bc0b62ad9febe511 d3283b1c0a31900b6422fd249183eb47b5904c66 8aacd12652c21434b9a75ba87bea5bcd306f5ae8 113b932e089e83f8d2b3f3ab845320ceadf921e1 f83b6961d06270bcdd20068c131fa5a612df60ce
           git clone -q --no-checkout --depth=60 https://github.com/BryceHaase8/synergy-data-feed.git syn
           git -C syn fetch -q --depth=1 origin d44dc5969531e7c8ca668a1256bfe8d9e33686a9
+          # Check the actual pinned interfaces before the long national replay.
+          mkdir preflight-grade preflight-battle
+          git -C espn fetch -q --depth=1 origin 8440d59971ba92fa03e3a6d5fe480d811f259551
+          git -C espn archive 8aacd12652c21434b9a75ba87bea5bcd306f5ae8 research_qa/skill_grades | tar -x -C preflight-grade --strip-components=2
+          git -C espn archive 8440d59971ba92fa03e3a6d5fe480d811f259551 research_qa/skill_grades | tar -x -C preflight-battle --strip-components=2
+          PYTHONPATH="$GITHUB_WORKSPACE/scripts" python - <<'PY'
+          from pathlib import Path
+          from pbp_daily_integration import prep_grade,prep_possession
+          from pbp_v3_overlay import prepare
+          for folder,mode,base in [("preflight-grade","grades",prep_grade),("preflight-battle","possession",prep_possession)]:
+              p=Path(folder)
+              base(p);prepare(p,mode)
+              for f in p.glob("*.py"):compile(f.read_text(),str(f),"exec")
+          print("Pinned V2 and V3 overlay interfaces compiled")
+          PY
           mkdir models battle profile fitresearch snapshot
           git -C espn archive 8aacd12652c21434b9a75ba87bea5bcd306f5ae8 research_qa/skill_grades | tar -x -C models --strip-components=2
           git -C espn show 113b932e089e83f8d2b3f3ab845320ceadf921e1:grades.json > grades.json

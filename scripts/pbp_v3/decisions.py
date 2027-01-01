@@ -151,7 +151,7 @@ def run(root,roster,model,battle_model,collect_exact=None):
     phase=phase2.run(root,roster,model,collect_possession=collect)
     assert len(unique)==phase["possession_inputs_only"].get("player_scoring_reconciled_games",0)
     return dict(through=phase["through"],phase2_controls=phase["exact_v2_controls"],
-        held_games=phase["possession_inputs_only"]["held_games"],scoring_reconciled_candidates=len(unique),
+        held_games=phase["possession_inputs_only"].get("held_games",0),scoring_reconciled_candidates=len(unique),
         audit=dict(audit),exact_decision_unique_players=len(exactplayers),rejectionReasons=dict(reject),
         endpointSensitivity=dict(maxPlayerGameExposureDifference=max_exposure,maxEfficiencyContributionDifference=max_eff,
             maxPossessionContributionDifference=max_effect,interpretation="two feasible endpoints, not exhaustive bounds"),
