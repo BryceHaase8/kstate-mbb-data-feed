@@ -1,0 +1,72 @@
+name: PBP Recovery V3 final opportunity-adjusted grades
+on:
+  push:
+    branches: [research/pbp-recovery-v3-20261231]
+    paths:
+      - 'research_qa/pbp_v3/final_grade_shadow.py'
+      - 'research_qa/pbp_v3/test_final_grade_shadow.py'
+      - '.github/workflows/pbp-v3-final-grade-shadow.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/research/pbp-recovery-v3-20261231'
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      OPPORTUNITY_MODE: verify
+      PBP_RECOVERY_REQUIRED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            tests
+            research_qa/pbp_v3
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Regression tests
+        run: |
+          python -m pip install numpy scipy
+          python -m unittest discover -s tests -p 'test_pbp_recovery*.py'
+          python -m unittest discover -s research_qa/pbp_v3 -p 'test_*.py' -v
+      - name: Exact final grade replay and combined defensive candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          cd "$RUNNER_TEMP"
+          url=https://github.com/BryceHaase8/kstate-mbb-data-feed.git
+          git clone -q --no-checkout --depth=1 --filter=blob:none -b main "$url" espn
+          git -C espn fetch -q --depth=1 origin ba5280e01eca592cf8254526bc0b62ad9febe511 d3283b1c0a31900b6422fd249183eb47b5904c66 8aacd12652c21434b9a75ba87bea5bcd306f5ae8 113b932e089e83f8d2b3f3ab845320ceadf921e1 f83b6961d06270bcdd20068c131fa5a612df60ce
+          git clone -q --no-checkout --depth=60 https://github.com/BryceHaase8/synergy-data-feed.git syn
+          git -C syn fetch -q --depth=1 origin d44dc5969531e7c8ca668a1256bfe8d9e33686a9
+          mkdir models
+          git -C espn archive 8aacd12652c21434b9a75ba87bea5bcd306f5ae8 research_qa/skill_grades | tar -x -C models --strip-components=2
+          git -C espn show 113b932e089e83f8d2b3f3ab845320ceadf921e1:grades.json > grades.json
+          export V3_RESEARCH_DIR="$GITHUB_WORKSPACE/research_qa/pbp_v3"
+          export V3_FINAL_REPORT="$RUNNER_TEMP/summary.json"
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("models/daily_publish.py")
+          s=p.read_text()
+          anchor="            candidate,full=preview(d,result)"
+          assert s.count(anchor)==1
+          p.write_text(s.replace(anchor,anchor+'\n            sys.path.insert(0,os.environ["V3_RESEARCH_DIR"])\n            from final_grade_shadow import run as v3_shadow\n            v3_shadow(d,result,candidate,prev,old,new,day)'))
+          PY
+          python "$GITHUB_WORKSPACE/scripts/pbp_model_daily.py" grades "$RUNNER_TEMP/models" "$RUNNER_TEMP/espn" "$RUNNER_TEMP/syn" ba5280e01eca592cf8254526bc0b62ad9febe511 d44dc5969531e7c8ca668a1256bfe8d9e33686a9 d3283b1c0a31900b6422fd249183eb47b5904c66 "$RUNNER_TEMP/grades.json"
+          test -s "$V3_FINAL_REPORT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aggregate-final-grade-sensitivity
+          path: ${{ runner.temp }}/summary.json
+          if-no-files-found: error
+          retention-days: 7
