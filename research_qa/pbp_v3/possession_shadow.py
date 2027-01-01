@@ -39,6 +39,49 @@ def augment(keys,games,decisions,records,official,day):
     assert np.array_equal(result[:len(decisions)],decisions)
     return result
 
+def guard_minutes(keys,baseline,expanded,current,day):
+    """Preserve the exact published baseline; never increase legacy overages.
+    Reject all new rows for a player if the entire proposed addition cannot
+    fit within official current minutes. No fractional or arbitrary selection.
+    """
+    n=len(keys);tol=1e-7
+    assert np.array_equal(expanded[:len(baseline)],baseline)
+    assert current.shape==(n,) and np.isfinite(current).all() and np.all(current>=0)
+    def minutes(rows):
+        a=rows[rows[:,0]<=day]
+        assert np.all(a[:,1]>=0) and np.all(a[:,1]<n) and np.all(a[:,1]==a[:,1].astype(int))
+        assert np.all(a[:,2]>=0) and np.isfinite(a[:,2]).all()
+        return np.bincount(a[:,1].astype(int),weights=a[:,2],minlength=n)
+    old=minutes(baseline);proposed=minutes(expanded)
+    bad=old>current+tol
+    overflow=proposed>current+tol
+    extra=expanded[len(baseline):]
+    keep=~overflow[extra[:,1].astype(int)]
+    retained=extra[keep];held=extra[~keep]
+    result=np.concatenate((baseline,retained))
+    after=minutes(result)
+    assert np.array_equal(result[:len(baseline)],baseline)
+    assert np.all(after<=np.maximum(old,current)+tol)
+    assert np.all(np.abs(after[bad]-old[bad])<=tol)
+    assert np.all(after[~bad]<=current[~bad]+tol)
+    assert np.array_equal(retained[:,2:].sum(0)+held[:,2:].sum(0),extra[:,2:].sum(0))
+    assert len(retained)>0,"All candidate records held"
+    return result,dict(
+        baselineOverCapPlayers=int(bad.sum()),
+        baselineMaxOverCapMinutes=float(np.maximum(old-current,0).max()),
+        proposedOverCapPlayers=int(overflow.sum()),
+        candidatePlayersHeld=len(set(held[:,1].astype(int))),
+        heldDecisionPlayerGames=len(held),
+        heldMinutes=float(held[:,2].sum()),
+        heldOffDecisions=int(held[:,3].sum()),
+        heldDefDecisions=int(held[:,4].sum()),
+        acceptedDecisionPlayerGames=len(retained),
+        acceptedPlayers=len(set(retained[:,1].astype(int))),
+        acceptedMinutes=float(retained[:,2].sum()),
+        acceptedOffDecisions=int(retained[:,3].sum()),
+        acceptedDefDecisions=int(retained[:,4].sum()),
+        legacyOveragesNotIncreased=True)
+
 def official_records(root,teams):
     names={v:str(k) for k,v in teams.items()};out={}
     for p in sorted((root/"public/portal_game_logs_2027").glob("games_*.json")):
@@ -72,8 +115,8 @@ def compare(b,root,out):
     assert np.array_equal(delta,[45453,40056,39997])
     # Rebound exposure is a subset of current official minutes, not new time.
     current=aggregate(logs,len(keys),day)
-    exposure=aggregate(merged,len(keys),day)
-    assert np.all(exposure[:,0]<=current[:,0]+1e-7)
+    merged,minute_audit=guard_minutes(keys,decisions,merged,current[:,0],day)
+    print("V3_POSSESSION_MINUTE_GUARD="+json.dumps(minute_audit,sort_keys=True),flush=True)
     c=type(b)(keys,logs,b.games,hist,merged,fit,b.ctx)
     assert c.games is b.games and c.ctx is b.ctx
     assert np.array_equal(c.y,b.y) and np.array_equal(c.w,b.w) and np.array_equal(c.idx,b.idx)
@@ -84,8 +127,13 @@ def compare(b,root,out):
     new=dict(zip(keys,g.tolist()))
     result=dict(through=control["through"],publishedControlExact=True,
                 baselineLineupGames=len(b.games),candidateLineupGames=len(c.games),
-                addedDecisionPlayerGames=2446,addedPlayers=1898,addedMinutes=45453,
-                addedOffDecisions=40056,addedDefDecisions=39997,
+                proposedDecisionPlayerGames=2446,proposedPlayers=1898,proposedMinutes=45453,
+                minuteGuard=minute_audit,
+                addedDecisionPlayerGames=minute_audit["acceptedDecisionPlayerGames"],
+                addedPlayers=minute_audit["acceptedPlayers"],
+                addedMinutes=minute_audit["acceptedMinutes"],
+                addedOffDecisions=minute_audit["acceptedOffDecisions"],
+                addedDefDecisions=minute_audit["acceptedDefDecisions"],
                 changed=shadow.summary(old,new,keys,shadow.kstate_team(roster)),
                 lineupDesignExact=True,productionWrites=False)
     Path(os.environ["V3_RESULT"]).write_text(json.dumps(result,indent=2,sort_keys=True))
