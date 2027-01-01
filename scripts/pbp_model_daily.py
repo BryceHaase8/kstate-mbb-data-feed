@@ -19,10 +19,13 @@ def run(mode,models,args):
     sp=git(syn,"rev-parse","--verify",sp+"^{commit}")
     rev,day=select(repo,syn,espn,sp)
     script="daily_publish.py" if mode=="grades" else "possession_daily.py"
+    v3=os.environ.get("PBP_RECOVERY_V3","off")
+    if v3 not in ("off","shadow"):raise ValueError("Unknown V3 activation mode")
+    if v3=="shadow" and os.environ.get("OPPORTUNITY_MODE")!="verify":raise ValueError("V3 shadow requires verify mode; live activation is not approved")
     if not has(repo,rev,META):
         # Do not fall back to strict after recovery activation. If a newer
         # selected snapshot has no recovery metadata, hold instead.
-        if os.environ.get("PBP_RECOVERY_REQUIRED")=="1" or has(repo,git(repo,"rev-parse",espn),META):raise ValueError("Matched recovery snapshot unavailable; retaining published grades")
+        if v3=="shadow" or os.environ.get("PBP_RECOVERY_REQUIRED")=="1" or has(repo,git(repo,"rev-parse",espn),META):raise ValueError("Matched recovery snapshot unavailable; retaining published grades")
         subprocess.run([sys.executable,script,*args],cwd=models,check=True);return
     with tempfile.TemporaryDirectory(prefix="pbp-model-") as tmp:
         w=Path(tmp);src=w/"source";src.mkdir()
@@ -40,6 +43,9 @@ def run(mode,models,args):
         work=w/"models";overlay.copy_models(models,work)
         if mode=="grades":overlay.prep_grade(work)
         else:overlay.prep_possession(work)
+        if v3=="shadow":
+            from pbp_v3_overlay import prepare
+            prepare(work,mode)
         subprocess.run([sys.executable,script,*args],cwd=work,env=env,check=True)
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("mode",choices=["grades","possession"]);p.add_argument("models");p.add_argument("args",nargs=argparse.REMAINDER)
