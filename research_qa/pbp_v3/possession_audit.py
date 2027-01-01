@@ -89,7 +89,7 @@ def validate_endpoint(battle,rows,tot,n):
     assert np.isclose(exposure.sum(),10) and np.isclose(clock.sum(),10)
     return exposure,clock,effect
 
-def run(root,roster,model,battle_model):
+def run(root,roster,model,battle_model,collect_exact=None):
     sys.path.insert(0,str(battle_model))
     import battle_data as battle
     audit=collections.Counter();reject=collections.Counter()
@@ -139,6 +139,8 @@ def run(root,roster,model,battle_model):
         assert np.allclose(ca,cb)
         assert np.allclose(a[3],b[3])
         d=np.abs(ea-eb);dy=np.abs(ya-yb)
+        if collect_exact is not None:
+            collect_exact(gid,exact,logs)
         audit["endpoint_replay_games"]+=1
         audit["endpoint_exposure_changed_games"]+=bool(np.any(d>1e-10))
         audit["endpoint_effect_changed_games"]+=bool(np.any(dy>1e-10))

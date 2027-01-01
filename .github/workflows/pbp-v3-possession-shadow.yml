@@ -1,0 +1,79 @@
+name: PBP Recovery V3 possession prior sensitivity
+on:
+  push:
+    branches: [research/pbp-recovery-v3-20261231]
+    paths:
+      - 'research_qa/pbp_v3/possession_shadow.py'
+      - 'research_qa/pbp_v3/test_possession_shadow.py'
+      - '.github/workflows/pbp-v3-possession-shadow.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/research/pbp-recovery-v3-20261231'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PBP_RECOVERY_REQUIRED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            tests
+            research_qa/pbp_v3
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Regression tests
+        run: |
+          python -m pip install numpy scipy
+          python -m unittest discover -s tests -p 'test_pbp_recovery*.py'
+          python -m unittest discover -s research_qa/pbp_v3 -p 'test_*.py' -v
+      - name: Exact production replay and decision-only shadow score
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          cd "$RUNNER_TEMP"
+          url=https://github.com/BryceHaase8/kstate-mbb-data-feed.git
+          git clone -q --no-checkout --depth=1 --filter=blob:none -b main "$url" espn
+          git -C espn fetch -q --depth=1 origin ba5280e01eca592cf8254526bc0b62ad9febe511 d3283b1c0a31900b6422fd249183eb47b5904c66 8aacd12652c21434b9a75ba87bea5bcd306f5ae8 8440d59971ba92fa03e3a6d5fe480d811f259551 113b932e089e83f8d2b3f3ab845320ceadf921e1 f83b6961d06270bcdd20068c131fa5a612df60ce e5a1de3462c0ef506874190a1366c67633c3eabd f6715863ac130e92c0679a839c0bfb9fca03058e 6a37b6f42d9c18b2ab7c15f2348ae5b480b355c7
+          git clone -q --no-checkout --depth=20 https://github.com/BryceHaase8/synergy-data-feed.git syn
+          git -C syn fetch -q --depth=1 origin d44dc5969531e7c8ca668a1256bfe8d9e33686a9 cd146cfaa274c3e3bba2c4c3067eae1fa1b21dff 9e69bc5f3f98602a8ddfb07a7a4b8234ce0cb730
+          mkdir snapshot model battle
+          git -C espn archive ba5280e01eca592cf8254526bc0b62ad9febe511 data/advanced_2027_pbp data/advanced_2027_verified_games data/advanced_2027_recovery_v2 data/advanced_2027_recovery_v2_summary.json data/advanced_2027_player_box.csv.gz data/roster_2027_advanced.json public/portal_game_logs_2027 | tar -x -C snapshot
+          git -C espn show d3283b1c0a31900b6422fd249183eb47b5904c66:research_data/staged/roster_2027_fast_ready.json > roster.json
+          git -C espn show 8aacd12652c21434b9a75ba87bea5bcd306f5ae8:research_qa/skill_grades/rim_defense_data.py > model/rim_defense_data.py
+          git -C espn archive 8440d59971ba92fa03e3a6d5fe480d811f259551 research_qa/skill_grades | tar -x -C battle --strip-components=2
+          git -C espn show 113b932e089e83f8d2b3f3ab845320ceadf921e1:possession.json > published.json
+          git -C espn archive e5a1de3462c0ef506874190a1366c67633c3eabd research_data/staged/portal_game_logs | tar -x
+          python battle/possession_history.py research_data/staged/portal_game_logs fit > training.log
+          export V3_RESEARCH_DIR="$GITHUB_WORKSPACE/research_qa/pbp_v3"
+          export V3_EXACT_DECISIONS="$RUNNER_TEMP/decisions.json"
+          export V3_PUBLISHED_POSSESSION="$RUNNER_TEMP/published.json"
+          export V3_RESULT="$RUNNER_TEMP/summary.json"
+          PYTHONPATH="$GITHUB_WORKSPACE/scripts" python "$V3_RESEARCH_DIR/possession_shadow.py" --root snapshot --roster roster.json --model model --battle-model battle --out "$V3_EXACT_DECISIONS"
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("battle/possession_daily.py")
+          s=p.read_text()
+          anchor="        release(b,root,out)"
+          assert s.count(anchor)==1
+          p.write_text(s.replace(anchor,anchor+'\n        sys.path.insert(0,os.environ["V3_RESEARCH_DIR"])\n        from possession_shadow import compare\n        compare(b,root,out)'))
+          PY
+          python "$GITHUB_WORKSPACE/scripts/pbp_model_daily.py" possession "$RUNNER_TEMP/battle" "$RUNNER_TEMP/espn" "$RUNNER_TEMP/syn" ba5280e01eca592cf8254526bc0b62ad9febe511 d44dc5969531e7c8ca668a1256bfe8d9e33686a9 d3283b1c0a31900b6422fd249183eb47b5904c66 "$RUNNER_TEMP/fit" "$RUNNER_TEMP/result" --bootstrap
+          test -s "$V3_RESULT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aggregate-possession-sensitivity
+          path: ${{ runner.temp }}/summary.json
+          if-no-files-found: error
+          retention-days: 7
