@@ -31,6 +31,18 @@ class PartialLineups(unittest.TestCase):
         b=box();b["11"]=dict(b["1"],started=False)
         es=shots("18:00",range(1,6))+shots("3:00",[11])
         self.assertEqual(anchored_segments(es,b,"1"),[])
+    def test_reference_preserves_source_order_at_halftime(self):
+        b=box();b["11"]=dict(b["1"],started=False)
+        es=[dict(event("20:00","Substitution","A subbing out",a="1"),period_number="2"),
+            dict(event("20:00","Substitution","B subbing in",a="11"),period_number="2"),
+            event("0:00","Substitution","B subbing out",a="11"),
+            event("0:00","Substitution","A subbing in",a="1")]
+        r=truth(es,b)
+        self.assertEqual(sum(u-l for l,u,_,_ in r),2400)
+        self.assertTrue(all("1" in ss[0] and "11" not in ss[0] for _,_,ss,_ in r))
+    def test_reference_rejects_invalid_substitution(self):
+        with self.assertRaisesRegex(ValueError,"reference_substitution"):
+            truth([event("15:00","Substitution","A subbing in",a="1")],box())
     def test_compare_overlap(self):
         a=frozenset("12345");b=frozenset("67890");c=frozenset("12346")
         ref=[(0,10,(a,b),"truth"),(10,20,(c,b),"truth")]

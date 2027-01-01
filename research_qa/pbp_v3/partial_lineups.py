@@ -119,19 +119,23 @@ def truth(es,box):
     teams=sorted({v["team"] for v in box.values()})
     active={t:{p for p,v in box.items() if v["team"]==t and v["started"]} for t in teams}
     out=[];prev=0.
-    for g in core.group_clock(core.ordered(es)):
-        clock=sum(pub.elapsed(g[0]))
+    # Match the strict publisher: stable raw source order at equal absolute
+    # clock, including 1H 0:00 / 2H 20:00 (and overtime) boundaries.
+    # V2 core.ordered deliberately adds a period tie-break, which is not the
+    # legacy reference ordering. Never normalize the reference for a challenge.
+    for e in sorted(es,key=lambda e:sum(pub.elapsed(e))):
+        clock=sum(pub.elapsed(e))
         if clock>prev:
-            assert all(len(active[t])==5 for t in teams)
+            if any(len(active[t])!=5 for t in teams):raise ValueError("reference_not_five")
             out.append((prev,clock,tuple(frozenset(active[t]) for t in teams),"truth"))
-        for e in g:
-            if pub.kind(e)=="sub":assert core.apply_sub(active,e,box)
+        if pub.kind(e)=="sub" and not core.apply_sub(active,e,box):
+            raise ValueError("reference_substitution")
         prev=clock
     end=2400+300*(max(int(e["period_number"]) for e in es)-2)
     if end>prev:
-        assert all(len(active[t])==5 for t in teams)
+        if any(len(active[t])!=5 for t in teams):raise ValueError("reference_not_five")
         out.append((prev,end,tuple(frozenset(active[t]) for t in teams),"truth"))
-    assert sum(r-l for l,r,_,_ in out)==end
+    if abs(sum(r-l for l,r,_,_ in out)-end)>1e-7:raise ValueError("reference_clock")
     return out
 
 def compare(rows,reference):
@@ -191,6 +195,7 @@ def run(root,canonical):
     boxes=pub.load_box(bf);roster=stage.roster_map(doc)
     clean=collections.Counter();masked=collections.Counter();excluded=collections.Counter();hold=collections.Counter()
     n=0;controls=0;challenges=0;baseline=collections.Counter()
+    sampled=0;reference_holds=collections.Counter()
     for f in sorted((data/"advanced_2027_pbp/games").glob("*.csv.gz")):
         gid=f.name[:-7];p=cache/(gid+".json");old=stage.read(p) if p.exists() else {}
         sp=side/(gid+".json.gz");r=read_game(sp) if sp.exists() else None
@@ -209,12 +214,19 @@ def run(root,canonical):
             # Deterministic representative subset of strict games. Full
             # reference reconstruction tested against cached player minutes.
             if int(gid)%5:continue
-            ref=truth(es,box)
+            sampled+=1
+            try:
+                ref=truth(es,box)
+            except (ValueError,KeyError) as exc:
+                reference_holds[str(exc) if isinstance(exc,ValueError) else "reference_identity"]+=1
+                continue
             reconstructed=collections.Counter()
             for l,u,ss,_ in ref:
-                for s in ss:
-                    for pid in s:reconstructed[pid]+=(u-l)/60
-            assert all(abs(reconstructed[pid]-v["stats"]["on"]["minutes"])<.001 for pid,v in old["lineup"].items())
+                for players in ss:
+                    for pid in players:reconstructed[pid]+=(u-l)/60
+            if set(reconstructed)-set(old["lineup"]) or any(abs(reconstructed[pid]-v["stats"]["on"]["minutes"])>=.001 for pid,v in old["lineup"].items()):
+                reference_holds["reference_cached_minutes_mismatch"]+=1
+                continue
             rows=candidate(es,box);clean.update(describe(rows,es));clean.update({"reference_"+k:v for k,v in compare(rows,ref).items()})
             controls+=1
             hidden=hide_batch(es,box)
@@ -227,7 +239,9 @@ def run(root,canonical):
         if not rows:hold["no_local_anchor"]+=1
     assert baseline["source"]==2336 and baseline["positions"]==2077 and n==259
     assert controls>100 and challenges>50
-    return dict(through=day,excludedGames=n,strictControls=controls,hiddenSubstitutionChallenges=challenges,
+    assert sampled==controls+sum(reference_holds.values())
+    return dict(through=day,excludedGames=n,strictSampled=sampled,strictControls=controls,
+        strictReferenceHolds=dict(reference_holds),hiddenSubstitutionChallenges=challenges,
         excludedCandidates=dict(excluded),strictReference=dict(clean),hiddenSubstitutionReference=dict(masked),
         candidateHolds=dict(hold),qualification="diagnostic_only_no_new_verified_stints",
         productionWrites=False)
