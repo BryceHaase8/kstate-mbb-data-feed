@@ -1,9 +1,16 @@
 import sys,unittest
+from unittest.mock import patch
+from types import SimpleNamespace
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"scripts"))
 import numpy as np
-from final_grade_shadow import event_counts,partial_counts,verify_changes
+from final_grade_shadow import event_counts,partial_counts,verify_changes,model_directory
 class FinalGradeShadow(unittest.TestCase):
+    def test_existing_recovery_loader_not_reinstalled(self):
+        with patch("final_grade_shadow.importlib.import_module",return_value=SimpleNamespace(__file__="/scratch/models/daily_defense.py")) as imp, patch("final_grade_shadow.hooks.defense_hook",side_effect=AssertionError("Duplicate loader installation")) as hook:
+            self.assertEqual(model_directory(),Path("/scratch/models"))
+            imp.assert_called_once_with("daily_defense")
+            hook.assert_not_called()
     def test_disruption_counts(self):
         rows=np.array([[20261230,1,*range(10),1,0],[20261230,1,*range(10),0,0]])
         a=event_counts(rows,10,"disruption")

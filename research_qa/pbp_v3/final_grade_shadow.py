@@ -39,12 +39,18 @@ def verify_changes(control,candidate,allowed):
         assert all(type(x)==int and 0<=x<=100 for x in other.values())
         assert all(row[s]==other[s] for s in row if s not in allowed)
 
+def model_directory():
+    # The production scratch overlay installs the V2 loader when
+    # daily_defense is first imported. Python caches that module, so import
+    # it once and reuse the installed loader. Never call defense_hook here.
+    return Path(importlib.import_module("daily_defense").__file__).parent
+
 def run(d,base,control,prev,old,new,day):
     from opportunity_preview import preview
     assert control==prev,"Actual published 20-grade V2 control mismatch"
     day=int(day.replace("-",""))
     source=hooks.source_root();roster=Path(os.environ["PBP_RECOVERY_ROSTER"])
-    model=Path(importlib.import_module("daily_defense").__file__).parent
+    model=model_directory()
     doc=stage.read(roster)
     keys=[str(p[0])+":"+str(p[2]) for p in doc["players"]]
     assert set(keys)==set(base["grades"]) and len(keys)==5595
@@ -60,7 +66,8 @@ def run(d,base,control,prev,old,new,day):
     assert {k:len(v) for k,v in full.items()}=={"rim":1329,"disruption":2447,"oreb":899,"dreb":899}
     assert all(len({g for g,i in partial[k]})==9 for k in ("oreb","dreb"))
     assert hooks.active(new)
-    hooks.defense_hook()
+    # The overlaid daily_defense import already installed recovery. The
+    # exact per-metric grade and opportunity controls below verify it.
     candidate=copy.deepcopy(base)
     original_counts=stage.read(d/"opps.json")
     updated=copy.deepcopy(original_counts)
