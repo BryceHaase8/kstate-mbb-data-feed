@@ -1,0 +1,124 @@
+name: PBP Recovery V3 daily adapter integration
+on:
+  push:
+    branches: [integration/pbp-recovery-v3-20270101]
+    paths:
+      - 'scripts/pbp_v3/**'
+      - 'scripts/pbp_v3_overlay.py'
+      - 'scripts/pbp_model_daily.py'
+      - 'tests/test_pbp_recovery_v3_daily.py'
+      - '.github/workflows/pbp-v3-daily-integration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/integration/pbp-recovery-v3-20270101'
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      OPPORTUNITY_MODE: verify
+      PBP_RECOVERY_REQUIRED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            tests
+            research_qa/pbp_v3
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Regression tests
+        run: |
+          python -m pip install numpy==2.3.5 scipy pandas==2.2.3 scikit-learn
+          python -m unittest discover -s tests -p 'test_pbp_recovery*.py'
+          python -m unittest discover -s research_qa/pbp_v3 -p 'test_*.py' -v
+      - name: Exact final grade replay and combined defensive candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          cd "$RUNNER_TEMP"
+          url=https://github.com/BryceHaase8/kstate-mbb-data-feed.git
+          git clone -q --no-checkout --depth=1 --filter=blob:none -b main "$url" espn
+          git -C espn fetch -q --depth=1 origin ba5280e01eca592cf8254526bc0b62ad9febe511 d3283b1c0a31900b6422fd249183eb47b5904c66 8aacd12652c21434b9a75ba87bea5bcd306f5ae8 113b932e089e83f8d2b3f3ab845320ceadf921e1 f83b6961d06270bcdd20068c131fa5a612df60ce
+          git clone -q --no-checkout --depth=60 https://github.com/BryceHaase8/synergy-data-feed.git syn
+          git -C syn fetch -q --depth=1 origin d44dc5969531e7c8ca668a1256bfe8d9e33686a9
+          mkdir models battle profile fitresearch snapshot
+          git -C espn archive 8aacd12652c21434b9a75ba87bea5bcd306f5ae8 research_qa/skill_grades | tar -x -C models --strip-components=2
+          git -C espn show 113b932e089e83f8d2b3f3ab845320ceadf921e1:grades.json > grades.json
+          export V3_RESEARCH_DIR="$GITHUB_WORKSPACE/research_qa/pbp_v3"
+          export V3_FINAL_REPORT="$RUNNER_TEMP/grade-report.json"
+          export V3_CANDIDATE_GRADES="$RUNNER_TEMP/candidate-grades.json"
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("models/daily_publish.py")
+          s=p.read_text()
+          anchor="            candidate,full=preview(d,result)"
+          assert s.count(anchor)==1
+          p.write_text(s.replace(anchor,anchor+'\n            sys.path.insert(0,os.environ["V3_RESEARCH_DIR"])\n            from final_grade_shadow import run as v3_shadow\n            v3_shadow(d,result,candidate,prev,old,new,day)'))
+          PY
+          python "$GITHUB_WORKSPACE/scripts/pbp_model_daily.py" grades "$RUNNER_TEMP/models" "$RUNNER_TEMP/espn" "$RUNNER_TEMP/syn" ba5280e01eca592cf8254526bc0b62ad9febe511 d44dc5969531e7c8ca668a1256bfe8d9e33686a9 d3283b1c0a31900b6422fd249183eb47b5904c66 "$RUNNER_TEMP/grades.json"
+          test -s "$V3_CANDIDATE_GRADES"
+          git -C espn fetch -q --depth=1 origin 8440d59971ba92fa03e3a6d5fe480d811f259551 f6715863ac130e92c0679a839c0bfb9fca03058e 6a37b6f42d9c18b2ab7c15f2348ae5b480b355c7 e5a1de3462c0ef506874190a1366c67633c3eabd bb2b244f0fecd355d784a6667d4439a264625f49 c989e7d3a1cfef5c9566579b8494ed1e3f7af2ca ddc8d408c4c672fb62b911d7ef96f531cb056dd0 b3766414c07397fc8f582e4430f0568f19685e4b 3743b1e8de5680f49f8ec7846fdfd4439e032ef9
+          git -C syn fetch -q --depth=1 origin cd146cfaa274c3e3bba2c4c3067eae1fa1b21dff 9e69bc5f3f98602a8ddfb07a7a4b8234ce0cb730 101937947df52a4157d7246de3a5b7959b544850 e4d71d726cb5a88cef166ea96064e8c9bde6547c
+          git -C espn archive ba5280e01eca592cf8254526bc0b62ad9febe511 data/advanced_2027_pbp data/advanced_2027_verified_games data/advanced_2027_recovery_v2 data/advanced_2027_recovery_v2_summary.json data/advanced_2027_player_box.csv.gz data/roster_2027_advanced.json public/portal_game_logs_2027 | tar -x -C snapshot
+          git -C espn show d3283b1c0a31900b6422fd249183eb47b5904c66:research_data/staged/roster_2027_fast_ready.json > roster.json
+          git -C espn archive 8440d59971ba92fa03e3a6d5fe480d811f259551 research_qa/skill_grades | tar -x -C battle --strip-components=2
+          git -C espn archive bb2b244f0fecd355d784a6667d4439a264625f49 research_qa/skill_grades | tar -x -C profile --strip-components=2
+          git -C espn archive c989e7d3a1cfef5c9566579b8494ed1e3f7af2ca research_qa/skill_grades | tar -x -C fitresearch --strip-components=2
+          git -C espn archive e5a1de3462c0ef506874190a1366c67633c3eabd research_data/staged/portal_game_logs | tar -x
+          git -C espn show 113b932e089e83f8d2b3f3ab845320ceadf921e1:possession.json > published-possession.json
+          python battle/possession_history.py research_data/staged/portal_game_logs fit > training.log
+          export V3_EXACT_DECISIONS="$RUNNER_TEMP/decisions.json"
+          export V3_PUBLISHED_POSSESSION="$RUNNER_TEMP/published-possession.json"
+          export V3_RESULT="$RUNNER_TEMP/possession-report.json"
+          export V3_CANDIDATE_POSSESSION="$RUNNER_TEMP/candidate-possession.json"
+          export V3_UNCORRECTED_POSSESSION="$RUNNER_TEMP/uncorrected-possession.json"
+          PYTHONPATH="$GITHUB_WORKSPACE/scripts" python "$V3_RESEARCH_DIR/possession_shadow.py" --root snapshot --roster roster.json --model models --battle-model battle --out "$V3_EXACT_DECISIONS"
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("battle/possession_daily.py")
+          s=p.read_text()
+          anchor="        release(b,root,out)"
+          assert s.count(anchor)==1
+          p.write_text(s.replace(anchor,anchor+'\n        sys.path.insert(0,os.environ["V3_RESEARCH_DIR"])\n        from possession_shadow import compare\n        compare(b,root,out)\n        from legacy_reconcile import run as reconcile_legacy\n        reconcile_legacy(b,root,out)'))
+          PY
+          python "$GITHUB_WORKSPACE/scripts/pbp_model_daily.py" possession "$RUNNER_TEMP/battle" "$RUNNER_TEMP/espn" "$RUNNER_TEMP/syn" ba5280e01eca592cf8254526bc0b62ad9febe511 d44dc5969531e7c8ca668a1256bfe8d9e33686a9 d3283b1c0a31900b6422fd249183eb47b5904c66 "$RUNNER_TEMP/fit" "$RUNNER_TEMP/possession-result" --bootstrap
+          PYTHONPATH="$GITHUB_WORKSPACE/scripts" python "$V3_RESEARCH_DIR/reconciled_downstream.py" --repo espn --syn syn --profile profile --fit-research fitresearch --scripts "$GITHUB_WORKSPACE/scripts" --out downstream --control-grades grades.json --control-possession possession-result/possession.json --candidate-grades candidate-grades.json --candidate-possession candidate-possession.json --uncorrected-possession uncorrected-possession.json --grade-report grade-report.json --possession-report possession-report.json
+          test -s downstream/summary.json
+          # Independently run actual daily entrypoints with opt-in V3 overlay.
+          # Pristine pinned models, not the research-instrumented copies.
+          mkdir live-grade live-battle live-possession
+          git -C espn archive 8aacd12652c21434b9a75ba87bea5bcd306f5ae8 research_qa/skill_grades | tar -x -C live-grade --strip-components=2
+          git -C espn archive 8440d59971ba92fa03e3a6d5fe480d811f259551 research_qa/skill_grades | tar -x -C live-battle --strip-components=2
+          git -C espn show 113b932e089e83f8d2b3f3ab845320ceadf921e1:grades.json > live-grades.json
+          export PBP_RECOVERY_V3=shadow
+          python "$GITHUB_WORKSPACE/scripts/pbp_model_daily.py" grades "$RUNNER_TEMP/live-grade" "$RUNNER_TEMP/espn" "$RUNNER_TEMP/syn" ba5280e01eca592cf8254526bc0b62ad9febe511 d44dc5969531e7c8ca668a1256bfe8d9e33686a9 d3283b1c0a31900b6422fd249183eb47b5904c66 "$RUNNER_TEMP/live-grades.json"
+          python "$GITHUB_WORKSPACE/scripts/pbp_model_daily.py" possession "$RUNNER_TEMP/live-battle" "$RUNNER_TEMP/espn" "$RUNNER_TEMP/syn" ba5280e01eca592cf8254526bc0b62ad9febe511 d44dc5969531e7c8ca668a1256bfe8d9e33686a9 d3283b1c0a31900b6422fd249183eb47b5904c66 "$RUNNER_TEMP/fit" "$RUNNER_TEMP/live-possession/result" --bootstrap
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          def read(p):return json.loads(Path(p).read_text())
+          assert read("live-grades.json")==read("candidate-grades.json"),"Daily V3 grades differ from verified research"
+          assert read("live-possession/result/possession.json")==read("candidate-possession.json"),"Daily V3 possession differs from verified research"
+          p=Path("downstream/summary.json")
+          report=read(p)
+          report["dailyAdapter"]={"gradeExact":True,"possessionExact":True,"policy":"pbp-recovery-v3.0","activation":"shadow-only","productionWrites":False}
+          p.write_text(json.dumps(report,indent=2,sort_keys=True))
+          print("PBP_V3_DAILY_INTEGRATION="+json.dumps(report["dailyAdapter"],sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aggregate-v3-daily-integration
+          path: ${{ runner.temp }}/downstream/summary.json
+          if-no-files-found: warn
+          retention-days: 7
